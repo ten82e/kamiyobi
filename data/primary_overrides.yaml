@@ -29,10 +29,10 @@ conferences:
             structured: false
             selectorOrField: deadline-text-window
             sourceUrl: https://complexnetworks.org/
-            sourceRevision: 293b95a399da9a091210f682e0c33f581abb4e0ac68f3633f807636a48dc9cd4
-            contentHash: 293b95a399da9a091210f682e0c33f581abb4e0ac68f3633f807636a48dc9cd4
-            retrievedAt: '2026-11-30T06:38:31.093Z'
-            verifiedAt: '2026-11-30T06:38:31.093Z'
+            sourceRevision: 7e880a75862f7b3ed78ef97c3ad1707a95509ddf9d70b70bc59ae8060124ddff
+            contentHash: 7e880a75862f7b3ed78ef97c3ad1707a95509ddf9d70b70bc59ae8060124ddff
+            retrievedAt: '2026-11-30T07:21:20.213Z'
+            verifiedAt: '2026-11-30T07:21:20.213Z'
             rawExcerpt: 'Paper submission: 2026-09-02'
     _comment: 一次ソース (https://complexnetworks.org/) から自動抽出 (2026-11-30)
   geoindustry-2026:
@@ -107,10 +107,10 @@ conferences:
             adapter: easychair-v1
             structured: true
             sourceUrl: https://easychair.org/cfp/flowchallenge2
-            sourceRevision: aab94ac3bfcd31c3b1144bd507502ddcfa22c2f7a61b8227761641e3c430c4a4
-            contentHash: aab94ac3bfcd31c3b1144bd507502ddcfa22c2f7a61b8227761641e3c430c4a4
-            retrievedAt: '2026-11-30T06:38:33.707Z'
-            verifiedAt: '2026-11-30T06:38:33.707Z'
+            sourceRevision: 81317ef378c0d11855c036f65735ea6541c14df2ab006767a420585c8e3586bc
+            contentHash: 81317ef378c0d11855c036f65735ea6541c14df2ab006767a420585c8e3586bc
+            retrievedAt: '2026-11-30T07:21:20.822Z'
+            verifiedAt: '2026-11-30T07:21:20.822Z'
           - kind: paper
             label: Paper submission
             date: '2026-09-19'
@@ -119,10 +119,10 @@ conferences:
             adapter: easychair-v1
             structured: true
             sourceUrl: https://easychair.org/cfp/flowchallenge2
-            sourceRevision: aab94ac3bfcd31c3b1144bd507502ddcfa22c2f7a61b8227761641e3c430c4a4
-            contentHash: aab94ac3bfcd31c3b1144bd507502ddcfa22c2f7a61b8227761641e3c430c4a4
-            retrievedAt: '2026-11-30T06:38:33.707Z'
-            verifiedAt: '2026-11-30T06:38:33.707Z'
+            sourceRevision: 81317ef378c0d11855c036f65735ea6541c14df2ab006767a420585c8e3586bc
+            contentHash: 81317ef378c0d11855c036f65735ea6541c14df2ab006767a420585c8e3586bc
+            retrievedAt: '2026-11-30T07:21:20.822Z'
+            verifiedAt: '2026-11-30T07:21:20.822Z'
     _comment: 一次ソース (https://easychair.org/cfp/flowchallenge2) から自動抽出 (2026-11-30)
   polds-2026:
     editions:
@@ -138,10 +138,10 @@ conferences:
             structured: false
             selectorOrField: deadline-text-window
             sourceUrl: https://iharp.umbc.edu/polds26/
-            sourceRevision: a1e301092333ea18e80ba2586d60d85ccdf117355b392f173b87e57b852f80c9
-            contentHash: a1e301092333ea18e80ba2586d60d85ccdf117355b392f173b87e57b852f80c9
-            retrievedAt: '2026-11-30T06:38:34.202Z'
-            verifiedAt: '2026-11-30T06:38:34.202Z'
+            sourceRevision: 1aa370f58defcbfde3ddf474834a029d8f66525d80bb021342e548313ac25da7
+            contentHash: 1aa370f58defcbfde3ddf474834a029d8f66525d80bb021342e548313ac25da7
+            retrievedAt: '2026-11-30T07:21:21.345Z'
+            verifiedAt: '2026-11-30T07:21:21.345Z'
     _comment: 一次ソース (https://iharp.umbc.edu/polds26/) から自動抽出 (2026-11-30)
   setta:
     editions:
@@ -155,10 +155,10 @@ conferences:
             adapter: easychair-v1
             structured: true
             sourceUrl: https://easychair.org/cfp/SETTA2026
-            sourceRevision: 39592f7ba89b2443a4b1439a8889b077e9292f12e0ec0c5b02404a6e18c54523
-            contentHash: 39592f7ba89b2443a4b1439a8889b077e9292f12e0ec0c5b02404a6e18c54523
-            retrievedAt: '2026-11-30T06:38:34.465Z'
-            verifiedAt: '2026-11-30T06:38:34.465Z'
+            sourceRevision: 1bc6e41903287b4eb0666b5e1a28959f3e30b9b77c3b13173638bc95a40efa9f
+            contentHash: 1bc6e41903287b4eb0666b5e1a28959f3e30b9b77c3b13173638bc95a40efa9f
+            retrievedAt: '2026-11-30T07:21:21.660Z'
+            verifiedAt: '2026-11-30T07:21:21.660Z'
         link: https://www.setta2026.sg
         place: Singapore
         date_text: December 2-4, 2026

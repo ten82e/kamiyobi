@@ -1209,6 +1209,12 @@
       "source_url_hash": "72d4a6d0d24b694aeb0a3d0c6ccadc16928b354a32edb19fab1cdc125ecd9ab3"
     },
     {
+      "fingerprint": "candidate-7eb742bfe76a4993cb17cbfe",
+      "decision": "no-reviewable-deadline",
+      "last_reviewed": "2026-11-30T07:24:02.806Z",
+      "source_url_hash": "d61b38fe99a4346e9fec007089556c1732f9eeda0ba629608064f5df505c4552"
+    },
+    {
       "fingerprint": "candidate-8fbae0f031fa96da70c06922",
       "decision": "no-official-evidence",
       "last_reviewed": "2026-11-12T01:58:50.159Z",
@@ -1849,6 +1855,12 @@
       "decision": "no-reviewable-deadline",
       "last_reviewed": "2026-11-25T03:37:38.946Z",
       "source_url_hash": "060fc85b6ef605c065fcaf85d767a84a5019a9a11811bc8b48afb30b0e808276"
+    },
+    {
+      "fingerprint": "candidate-2c76eacb40115c2d23ae3069",
+      "decision": "no-reviewable-deadline",
+      "last_reviewed": "2026-11-30T07:24:02.806Z",
+      "source_url_hash": "a8cc116078c72c0e727e1fb3ae7c25b5e6e3b609e4b4b25a7611b016b98d2ad5"
     },
     {
       "fingerprint": "candidate-c3d9678476bfd1a22074f62e",
@@ -2601,6 +2613,18 @@
       "source_url_hash": "8735cc9202c581940a35280b598135ed3742385eaf2bd33bc5a5cc1baf6d65f4"
     },
     {
+      "fingerprint": "candidate-518164a9e086a48e3474f251",
+      "decision": "expired",
+      "last_reviewed": "2026-11-30T07:24:02.806Z",
+      "source_url_hash": "d273f3884bb43cc7a57af5e06c77ed8816aebbc65460b36eaf73283b5caab8d7"
+    },
+    {
+      "fingerprint": "candidate-233c4e262971a5fe8c072065",
+      "decision": "expired",
+      "last_reviewed": "2026-11-30T07:24:02.806Z",
+      "source_url_hash": "ee2589c31aaf255a770a40512278482ac3106532a1f14327f593e69789c043fa"
+    },
+    {
       "fingerprint": "candidate-f91c1fc0b10fbfca4cf12d74",
       "decision": "no-official-evidence",
       "last_reviewed": "2026-10-04T12:42:32.442Z",
@@ -2623,6 +2647,12 @@
       "decision": "expired",
       "last_reviewed": "2026-10-04T12:42:32.442Z",
       "source_url_hash": "7ac8c3a595cf46b18913d0c2bfca4980088785d71f00ec8cf728f9177321058f"
+    },
+    {
+      "fingerprint": "candidate-b103e4c7fe909cec35a37594",
+      "decision": "duplicate",
+      "last_reviewed": "2026-11-30T07:24:02.806Z",
+      "source_url_hash": "8b5c63691ab4132651a279fa30aeba62ec0d7201dec861dc0e436baeb5a06733"
     },
     {
       "fingerprint": "candidate-e47a7ab28f1d134bc986e582",
@@ -3327,6 +3357,12 @@
       "source_url_hash": "fe9042a7e1f9bac64ccf4b5a91e7238dace8bd541db9c98e37617753186f964b"
     },
     {
+      "fingerprint": "candidate-0dfe267455c32fd9060921e6",
+      "decision": "no-official-evidence",
+      "last_reviewed": "2026-11-30T07:24:02.806Z",
+      "source_url_hash": "b526741f82de4481377cd3ded0abf007cacd264d35070d28cf31b28d62f3f6bc"
+    },
+    {
       "fingerprint": "candidate-5d0ac5fb49a86a63d6e2ace2",
       "decision": "expired",
       "last_reviewed": "2026-10-04T12:42:32.442Z",
@@ -3507,6 +3543,12 @@
       "source_url_hash": "2cea6143778fa747b65b23e7ef2c403d90d094bb40e21ba31863c978080a62a0"
     },
     {
+      "fingerprint": "candidate-a216c486f9833dad838079e5",
+      "decision": "no-official-evidence",
+      "last_reviewed": "2026-11-30T07:24:02.806Z",
+      "source_url_hash": "0f8ea4109f7608a654a82ea10a88f93c1f9b4acb233705240e6c4c4ca11a979c"
+    },
+    {
       "fingerprint": "candidate-0bb2361e8c5085a97cb063c3",
       "decision": "no-official-evidence",
       "last_reviewed": "2026-10-04T12:42:32.442Z",
@@ -3663,6 +3705,12 @@
       "source_url_hash": "69650b91f45b2158eef6fc74786a771839842241062871d5d69ca3814288cb5f"
     },
     {
+      "fingerprint": "candidate-304255b5a0a90b6fbc78a1e6",
+      "decision": "no-reviewable-deadline",
+      "last_reviewed": "2026-11-30T07:24:02.806Z",
+      "source_url_hash": "3a58dd60fb29a00ad07a2bceccaec503afb57a3e8895689cea12b979fa8b3b38"
+    },
+    {
       "fingerprint": "candidate-16dfe81a09cd08903aa096d2",
       "decision": "no-official-evidence",
       "last_reviewed": "2026-10-04T12:42:32.442Z",
@@ -3703,6 +3751,12 @@
       "decision": "no-reviewable-deadline",
       "last_reviewed": "2026-10-04T12:42:32.442Z",
       "source_url_hash": "e89820d80945158314ba713cff708f9a2c6ebaa244b42fc7c87ed409d3079127"
+    },
+    {
+      "fingerprint": "candidate-7fcb7292bbd5c23d2b9df2fb",
+      "decision": "no-reviewable-deadline",
+      "last_reviewed": "2026-11-30T07:24:02.806Z",
+      "source_url_hash": "30395e3972746649231b8dcf5ffde4b7be70c24f6284c9c65587cb0679699564"
     },
     {
       "fingerprint": "candidate-adb30144fb1010619ec0dec2",
@@ -3919,6 +3973,12 @@
       "decision": "no-official-evidence",
       "last_reviewed": "2026-10-04T12:42:32.442Z",
       "source_url_hash": "cd3182e8224ed3ffdc6630054bc556b36fc4e2ddc6bc6ca34e08f5d12dfa8792"
+    },
+    {
+      "fingerprint": "candidate-6a505e08ad9c24298470bf3a",
+      "decision": "no-reviewable-deadline",
+      "last_reviewed": "2026-11-30T07:24:02.806Z",
+      "source_url_hash": "425895cdb61b320ff7de2e72516adb940c1c7388214264029f7b69be5ea99d9e"
     },
     {
       "fingerprint": "candidate-359644a42ee287eb172a84d1",
@@ -4693,6 +4753,12 @@
       "decision": "no-official-evidence",
       "last_reviewed": "2026-10-04T12:42:32.442Z",
       "source_url_hash": "86f756eea433cbab24e2b01574fc75759660c4630a5e4c2f7dc7d0bbea9d3e88"
+    },
+    {
+      "fingerprint": "candidate-9b624b1118bf772878e61403",
+      "decision": "no-official-evidence",
+      "last_reviewed": "2026-11-30T07:24:02.806Z",
+      "source_url_hash": "4aa6b1ab1a3332686430ffbedd0fcb59d1098b4eea2243a5d3c4525ed11b1f96"
     },
     {
       "fingerprint": "candidate-fa3930448e56b55f5cfc9c4a",
@@ -5835,6 +5901,12 @@
       "source_url_hash": "4bb9b8eacfc5a2303c4521baa41baf776eb3682a4dae223f0226b85562db2257"
     },
     {
+      "fingerprint": "candidate-7629ffbb037bf9d438867d17",
+      "decision": "no-official-evidence",
+      "last_reviewed": "2026-11-30T07:24:02.806Z",
+      "source_url_hash": "d78448eedaaaa62f91ff6fd36d610847c74067730c47ca6b9c1ba35fd44b3c14"
+    },
+    {
       "fingerprint": "candidate-b6f9434558f1c902a200a4a7",
       "decision": "expired",
       "last_reviewed": "2026-10-04T12:42:32.442Z",
@@ -6645,6 +6717,18 @@
       "source_url_hash": "fadbff5200a270c92f5c76bd7d16a8ecdfaa23ecfe3e40b2f474a65f82b467ed"
     },
     {
+      "fingerprint": "candidate-207c3fa46348fa49571da6bb",
+      "decision": "no-official-evidence",
+      "last_reviewed": "2026-11-30T07:24:02.806Z",
+      "source_url_hash": "5d389cce7edf5cd0d6350caa8e274287a67e21dacc40520033fcf9a1d63d078c"
+    },
+    {
+      "fingerprint": "candidate-fbb4f371a46fd7efabf78639",
+      "decision": "no-official-evidence",
+      "last_reviewed": "2026-11-30T07:24:02.806Z",
+      "source_url_hash": "93c38582dcd2be5e8cc1381dc1080b0a8bda80dac6d88289e6f5405cce604a39"
+    },
+    {
       "fingerprint": "candidate-db90b1c736aae79768e5b756",
       "decision": "expired",
       "last_reviewed": "2026-10-04T12:42:32.442Z",
@@ -6751,6 +6835,12 @@
       "decision": "no-official-evidence",
       "last_reviewed": "2026-10-04T12:42:32.442Z",
       "source_url_hash": "d4addf7f79885dcf458ea57a12dce3d24dc50bbf149abe36f935683578b09346"
+    },
+    {
+      "fingerprint": "candidate-420b54147351e4f19bbbd2f6",
+      "decision": "no-official-evidence",
+      "last_reviewed": "2026-11-30T07:24:02.806Z",
+      "source_url_hash": "e3f3644e32dac3fdc0218b20293dd76e8fe119902305f3fc85989aa6e75d5111"
     },
     {
       "fingerprint": "candidate-a9890fd3f7110e118e4b38fa",
@@ -7923,6 +8013,12 @@
       "source_url_hash": "3c780b24e4ab253fcdd8eddfe9a49c92c90fe74560f7b4d9c2954fd68db2452e"
     },
     {
+      "fingerprint": "candidate-51a4304b2d3a6d7e1ad8807e",
+      "decision": "no-official-evidence",
+      "last_reviewed": "2026-11-30T07:24:02.806Z",
+      "source_url_hash": "1b8f75b7490f44b15cc82e90e6e99bc3fcb98049ac01ac4182b3f0952e667013"
+    },
+    {
       "fingerprint": "candidate-a0b598a13ab5c8f6967f5b0e",
       "decision": "no-official-evidence",
       "last_reviewed": "2026-09-01T00:00:00.000Z",
@@ -8059,6 +8155,12 @@
       "decision": "expired",
       "last_reviewed": "2026-10-04T12:42:32.442Z",
       "source_url_hash": "b40d5f63b02dabf7e184e43f02006431be8ff11137bbf0612dde5684a0f17aa5"
+    },
+    {
+      "fingerprint": "candidate-f2fc0a9c3c6dba71a5f87672",
+      "decision": "no-official-evidence",
+      "last_reviewed": "2026-11-30T07:24:02.806Z",
+      "source_url_hash": "d80a56ea640d1735ce69138acecf86acd6f9a8e2cf8ebf5955f9e3539597a585"
     },
     {
       "fingerprint": "candidate-c38fea1440e25fd668071ddd",
@@ -8209,6 +8311,12 @@
       "decision": "no-reviewable-deadline",
       "last_reviewed": "2026-10-04T12:42:32.442Z",
       "source_url_hash": "5dbc1c71bf72b596829e3ce5789e1887b88116c004904ccad5615cea41da765a"
+    },
+    {
+      "fingerprint": "candidate-bc45e906a8736712b7f96330",
+      "decision": "no-reviewable-deadline",
+      "last_reviewed": "2026-11-30T07:24:02.806Z",
+      "source_url_hash": "8f109b59ff804ed953dc04c8d7b572993f9efa4f4b4f47f490791232f36b97e1"
     },
     {
       "fingerprint": "candidate-24a2e31600d81a1c76e58031",
@@ -8401,6 +8509,12 @@
       "decision": "expired",
       "last_reviewed": "2026-10-04T12:42:32.442Z",
       "source_url_hash": "4e59322ecf15a7cfe1d00e7a1cd4b7b24a50e97c7e88953a4501c8906e7a0b42"
+    },
+    {
+      "fingerprint": "candidate-bdcd524ba974e8c72cccf582",
+      "decision": "no-official-evidence",
+      "last_reviewed": "2026-11-30T07:24:02.806Z",
+      "source_url_hash": "4d3cef1d793aeb7a0a5ef5c81dfe6f30170cf405e1aea800d5e30d493a6a90d1"
     },
     {
       "fingerprint": "candidate-603d49f51abb8655e4413867",
@@ -9345,6 +9459,12 @@
       "source_url_hash": "efc4c69059d28e32ffcfa86b14d7bd7d1f48fb9984b7234c22a0ee59d1b64dab"
     },
     {
+      "fingerprint": "candidate-e1f05cc2cc0408364673dcbd",
+      "decision": "no-official-evidence",
+      "last_reviewed": "2026-11-30T07:24:02.806Z",
+      "source_url_hash": "b56c1d411eda94d3201c2b874baa2c1626e142687fd3997b8e252af48e04cb27"
+    },
+    {
       "fingerprint": "candidate-d35522a06d9879cebbba6763",
       "decision": "no-reviewable-deadline",
       "last_reviewed": "2026-11-07T18:30:52.017Z",
@@ -9361,12 +9481,6 @@
       "decision": "expired",
       "last_reviewed": "2026-10-04T12:42:32.442Z",
       "source_url_hash": "bb1a5b1ec53e76fe53855789a68d1da5c26762c0915acd676ea58808b885eae0"
-    },
-    {
-      "fingerprint": "candidate-f0a7c28502189a7b1a2de462",
-      "decision": "expired",
-      "last_reviewed": "2026-11-26T02:56:36.495Z",
-      "source_url_hash": "797183829a2a022cb5e06b91e9d3771e95a587f9dbd3b4cdd5a512b75dcd117f"
     },
     {
       "fingerprint": "candidate-ccd1f2476fae6ad136773b40",
@@ -9511,6 +9625,12 @@
       "decision": "no-official-evidence",
       "last_reviewed": "2026-11-12T01:58:50.159Z",
       "source_url_hash": "58c690b86f03634aa39840c59b6b77912a6996bf7d1a67a03581128c9d1eb063"
+    },
+    {
+      "fingerprint": "candidate-6cd1938905f2bb56d601b4ee",
+      "decision": "no-official-evidence",
+      "last_reviewed": "2026-11-30T07:24:02.806Z",
+      "source_url_hash": "3e12d3240c97dabda61a690c82c70f3dc025ccaf5f435e981bf68221aae83695"
     },
     {
       "fingerprint": "candidate-2abe36dc580ecfd79106808b",
@@ -10023,6 +10143,12 @@
       "source_url_hash": "1eea61cf213ed6658712d057cd5983d4a6951949fab57c0c5f0fc8342b04b437"
     },
     {
+      "fingerprint": "candidate-ecccdaba59e10dd0f65d8eb9",
+      "decision": "no-official-evidence",
+      "last_reviewed": "2026-11-30T07:24:02.806Z",
+      "source_url_hash": "6dd5527330822d29e59290ec841ae853c76b9e740fc8e264823b351b2a805b04"
+    },
+    {
       "fingerprint": "candidate-ace141ce082b0e450bb861f2",
       "decision": "already-curated",
       "last_reviewed": "2026-09-01T00:00:00.000Z",
@@ -10177,6 +10303,12 @@
       "decision": "expired",
       "last_reviewed": "2026-10-04T12:42:32.442Z",
       "source_url_hash": "46d486a2f7420cbaa9be389667a7f97685fa7ad860489078c3b66e6b97fb16f3"
+    },
+    {
+      "fingerprint": "candidate-a1c4cb457ff38d83ad9fd3d1",
+      "decision": "expired",
+      "last_reviewed": "2026-11-30T07:24:02.806Z",
+      "source_url_hash": "bb1867d1474b00e849dbc1faeba8bd80502ce485de45853659f748df5d82549b"
     },
     {
       "fingerprint": "candidate-6d684108726abb72ff635696",
@@ -10383,6 +10515,12 @@
       "source_url_hash": "fbcae1405e9dc1ad9cc2a77a7c240ebfcd97422491e83b2d08dbbaf93d00fb46"
     },
     {
+      "fingerprint": "candidate-01e1835ac3044a5bd9d164fe",
+      "decision": "no-reviewable-deadline",
+      "last_reviewed": "2026-11-30T07:24:02.806Z",
+      "source_url_hash": "af15854e0189e2c5fd0080e0a1223a40a3ac6a3998f0c01b746c527b3354277c"
+    },
+    {
       "fingerprint": "candidate-66b1f02ddab98e8c9a765eb8",
       "decision": "expired",
       "last_reviewed": "2026-10-04T12:42:32.442Z",
@@ -10429,6 +10567,12 @@
       "decision": "no-official-evidence",
       "last_reviewed": "2026-10-04T12:42:32.442Z",
       "source_url_hash": "5a918e014376a9f30bc5920d239119f0c4f6483a7c41b5ddb7e12ca62852f744"
+    },
+    {
+      "fingerprint": "candidate-63641ab2abdeff678a6b6bfb",
+      "decision": "no-official-evidence",
+      "last_reviewed": "2026-11-30T07:24:02.806Z",
+      "source_url_hash": "21290bbd3d95fa18af22fee5d7903539538b53d43c008c6e3705d05b5bc33f92"
     },
     {
       "fingerprint": "candidate-c1953952c50f7b6fe1c30245",
@@ -10525,6 +10669,12 @@
       "decision": "no-official-evidence",
       "last_reviewed": "2026-11-12T01:58:50.159Z",
       "source_url_hash": "69b70fd87d469bc88ce38a2e18394dd8ddad355344d70b7a3183da59069fcba8"
+    },
+    {
+      "fingerprint": "candidate-2e58a79101023e19911b0cec",
+      "decision": "no-reviewable-deadline",
+      "last_reviewed": "2026-11-30T07:24:02.806Z",
+      "source_url_hash": "1909012a61e963683502f889d9f441aed189ec3a880a31038705d5e6c29b340e"
     },
     {
       "fingerprint": "candidate-5998f03940b372bb7fa86e4c",
@@ -11221,6 +11371,12 @@
       "decision": "already-curated",
       "last_reviewed": "2026-09-01T00:00:00.000Z",
       "source_url_hash": "3b4dcd323f6a9bb24d633ffe0c83466ef7563a46a0715a2a9de9d7e13a08b550"
+    },
+    {
+      "fingerprint": "candidate-f475614526341d3f46582bd7",
+      "decision": "no-official-evidence",
+      "last_reviewed": "2026-11-30T07:24:02.806Z",
+      "source_url_hash": "0e468101dbc18d2ead70567cfeff91df326154f930b7a9ed4a267be973ec549e"
     },
     {
       "fingerprint": "candidate-3d1f181ad594eb98934bcaf5",
