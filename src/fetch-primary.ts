@@ -273,6 +273,26 @@ export function parsePrimaryDate(window: string | null | undefined): ExtractedDa
   return null;
 }
 
+// 会期日そのものを名指すラベル ("Workshop day" 等)。このラベルが導入する
+// 日付はイベント当日であって締切ではない。geoindustry-2026 では一次抽出が
+// "Workshop day" の値の日付を paper 締切と誤認し、health gate を block した。
+const EVENT_DAY_LABEL_RE =
+  /\b(?:workshop|conference|event|symposium|summit)\s+(?:days?|dates?)\b|開催日/i;
+
+function sameExtractedDate(a: ExtractedDate | null, b: ExtractedDate | null): boolean {
+  return a !== null && b !== null && a.year === b.year && a.month === b.month && a.day === b.day;
+}
+
+/** テキスト中で会期日ラベルが導入する日付 (ラベルの直後にある最初の日付)。 */
+export function eventDayDateOf(text: string | null | undefined): ExtractedDate | null {
+  if (!text) return null;
+  const value = String(text);
+  const m = EVENT_DAY_LABEL_RE.exec(value);
+  if (!m) return null;
+  // ラベルから少し先までにある最初の日付だけを、そのラベルの日付とみなす。
+  return parsePrimaryDate(value.slice(m.index, m.index + m[0].length + 48));
+}
+
 export function extractDeadline(
   window: string | null | undefined,
   _year: number,
@@ -281,8 +301,11 @@ export function extractDeadline(
   if (!window) return null;
   if (!isDeadlineLine(window) && !isDeadlineLine(kindHint)) return null;
   // 対象行 (kindHint) に日付が含まれている場合は隣接行の誤検出を避けるため優先
-  const parsed = (kindHint ? parsePrimaryDate(kindHint) : null) || parsePrimaryDate(window);
+  const hintDate = kindHint ? parsePrimaryDate(kindHint) : null;
+  const parsed = hintDate || parsePrimaryDate(window);
   if (!parsed) return null;
+  // 日付の出所テキストで会期日ラベルが導入する日付は、締切として結びつけない。
+  if (sameExtractedDate(eventDayDateOf(hintDate ? kindHint : window), parsed)) return null;
   const { year: extractedYear, month, day } = parsed;
   const dt = new Date(Date.UTC(extractedYear, month - 1, day));
   if (dt.getUTCMonth() !== month - 1 || dt.getUTCDate() !== day) return null;
@@ -384,12 +407,67 @@ export function pageYearMismatch(htmlText: string, registryYear: number): number
   return titleYear !== null && titleYear !== registryYear ? titleYear : null;
 }
 
+// 強い締切マーカー。これを持つ行の窓借用は従来通り resolver の管轄とし、
+// 会期日ガードは「submission / submit に触れただけ」の弱い候補行にだけ効かせる。
+const STRONG_DEADLINE_RE =
+  /deadline|due|closing date|last date|cut-?off|締切|〆切|締め切り|必着|期限|期日/i;
+
+function countDateMentions(line: string): number {
+  return (
+    (line.match(/\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2}\b/gi)
+      ?.length ?? 0) +
+    (line.match(/\b\d{4}-\d{2}-\d{2}\b/g)?.length ?? 0) +
+    (line.match(/\d{4}年\d{1,2}月\d{1,2}日/g)?.length ?? 0)
+  );
+}
+
+/**
+ * 弱い候補行 (自前の日付も強い締切マーカーも無い行) が窓から借りた日付の
+ * 出所が、会期日の値行または会期レンジ行なら true。その日付はイベント当日
+ * (または会期の範囲) であって締切ではない (geoindustry-2026 の誤認経路:
+ * "Submission site" 行が "Workshop day" の値行の日付を、"Submit Now" 行が
+ * 会期レンジのバナー行の日付を、それぞれ paper 締切として借りた)。
+ */
+function borrowsEventDate(
+  lines: string[],
+  i: number,
+  lo: number,
+  hi: number,
+  entry: PrimaryDeadline,
+  eventDayValueLines: ReadonlySet<number>,
+): boolean {
+  const ln = lines[i];
+  if (parsePrimaryDate(ln) || STRONG_DEADLINE_RE.test(ln)) return false;
+  const entryDate = parsePrimaryDate(entry.date);
+  for (let j = lo; j < hi; j++) {
+    if (j === i) continue;
+    if (!sameExtractedDate(parsePrimaryDate(lines[j]), entryDate)) continue;
+    return eventDayValueLines.has(j) || countDateMentions(lines[j]) >= 2;
+  }
+  return false;
+}
+
 export function extractDeadlines(
   lines: string[] | null | undefined,
   year: number,
 ): PrimaryDeadline[] {
   const out: PrimaryDeadline[] = [];
   if (!lines || !Array.isArray(lines)) return out;
+  // 会期日ラベル行の値になっている行 (ラベルと日付が同行、またはラベル行の
+  // 直後の日付行) を先に印す。その日付はイベント当日である。
+  const eventDayValueLines = new Set<number>();
+  for (let j = 0; j < lines.length; j++) {
+    if (!EVENT_DAY_LABEL_RE.test(lines[j])) continue;
+    if (parsePrimaryDate(lines[j])) {
+      eventDayValueLines.add(j);
+    } else if (
+      j + 1 < lines.length &&
+      parsePrimaryDate(lines[j + 1]) &&
+      !isDeadlineLine(lines[j + 1])
+    ) {
+      eventDayValueLines.add(j + 1);
+    }
+  }
   for (let i = 0; i < lines.length; i++) {
     const ln = lines[i];
     if (!isDeadlineLine(ln)) continue;
@@ -397,7 +475,9 @@ export function extractDeadlines(
     const hi = Math.min(lines.length, i + 2);
     const window = lines.slice(lo, hi).join(" ");
     const entry = extractDeadline(window, year, ln);
-    if (entry && !out.some((e) => JSON.stringify(e) === JSON.stringify(entry))) out.push(entry);
+    if (!entry) continue;
+    if (borrowsEventDate(lines, i, lo, hi, entry, eventDayValueLines)) continue;
+    if (!out.some((e) => JSON.stringify(e) === JSON.stringify(entry))) out.push(entry);
   }
   return out;
 }
