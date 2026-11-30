@@ -836,6 +836,60 @@ describe("explicit timezone and workshop extraction regressions", () => {
   });
 });
 
+describe("event-day dates are not submission deadlines", () => {
+  it("does not bind the Workshop day value to a submission-mention line (geoindustry-2026)", () => {
+    // 公式ページの Important Dates テーブルが行分割された形。締切の正値は
+    // 9/4 AoE のみ。"Submission site" 行が "Workshop day" の値行 (11/3) を
+    // 窓から借りて paper 締切化してはならない。
+    const lines = [
+      "Important Dates",
+      "Submission deadline",
+      "September 4, 2026, 11:59 PM AoE",
+      "Acceptance notification",
+      "September 20, 2026",
+      "Camera-ready deadline",
+      "October 2, 2026",
+      "Workshop day",
+      "November 3, 2026",
+      "Submission site",
+      "https://easychair.org/conferences/?conf=geoindustry2026",
+    ];
+    const papers = extractDeadlines(lines, 2026).filter((d) => d.kind === "paper");
+    expect(papers).toEqual([
+      {
+        kind: "paper",
+        label: "Paper submission",
+        date: "2026-09-04",
+        round: 1,
+        time: "23:59:00",
+        tz: "AoE",
+      },
+    ]);
+  });
+
+  it("does not bind the event date range next to a submit call-to-action", () => {
+    // ページ冒頭の会期バナー (日付レンジ) と "Submit Now" ボタンの並び。
+    // レンジの末日 (11/6) が paper 締切になってはならない。
+    const lines = ["Tuesday, November 3 - Friday, November 6, 2026", "Submit Now", "About"];
+    expect(extractDeadlines(lines, 2026)).toEqual([]);
+  });
+
+  it("rejects a date introduced by an event-day label in a single line", () => {
+    expect(
+      extractDeadline("Workshop day: November 3, 2026 (submission site opens)", 2026),
+    ).toBeNull();
+    expect(
+      extractDeadline("Conference dates: May 15, 2026 — submit via the portal", 2026),
+    ).toBeNull();
+  });
+
+  it("still lets a weak line borrow an ordinary neighbouring date", () => {
+    // 会期日でもレンジでもない通常の日付の窓借用は従来通り (ガードの範囲外)。
+    const rows = extractDeadlines(["Submissions open", "January 5, 2027"], 2027);
+    expect(rows).toMatchObject([{ kind: "paper", date: "2027-01-05" }]);
+  });
+});
+
 it("uses each primary CFP row's label for workshop, paper and registration deadlines", () => {
   const rows = extractDeadlines(
     [
