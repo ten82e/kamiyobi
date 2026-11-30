@@ -109,6 +109,18 @@ describe("fetch-primary extraction", () => {
     ).toBe("17:00:00");
     // 日付のみのページは time を載せない (build 側の観測ゲートで前回値維持になる)
     expect(extractDeadline("Submission deadline May 10, 2026", 2026)?.time).toBeUndefined();
+    // 日付のない締切行が窓から日付を借りる場合でも、窓の中の割合表記 (100%)
+    // を時刻として拾わない (polds26 実発生: 隣接する ACM OPEN 告知の
+    // "100% Open Access" が 01:00 になり、実在しない exact を作った)
+    expect(
+      extractDeadline(
+        "The author list is considered final after the submission deadline. " +
+          "Starting January 1, 2026, ACM will fully transition to Open Access. " +
+          "All ACM publications will be 100% Open Access.",
+        2026,
+        "The author list is considered final after the submission deadline.",
+      )?.time,
+    ).toBeUndefined();
     expect(
       extractDeadline("Submission deadline: May 15, 2026 UTC+09:00", 2026)?.time,
     ).toBeUndefined();

@@ -73,6 +73,15 @@ describe("extractObservationTime", () => {
     expect(extractObservationTime("May 10, 2026")).toBeNull(); // 日付のみ
     expect(extractObservationTime("25:00")).toBeNull();
     expect(extractObservationTime(null)).toBeNull();
+    // 裸の 3 桁数字は割合・個数であり時刻ではない (polds26 の ACM OPEN 告知
+    // "100% Open Access" を 01:00 と誤読し update-data が毎夜失敗した)。
+    expect(
+      extractObservationTime(
+        "Starting January 1, 2026, ACM will fully transition to Open Access. " +
+          "All ACM publications will be 100% Open Access.",
+      ),
+    ).toBeNull();
+    expect(extractObservationTime("due 100 JST")).toBeNull();
   });
 });
 
