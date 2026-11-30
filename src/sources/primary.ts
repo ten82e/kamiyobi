@@ -109,7 +109,11 @@ export function extractObservationTime(text: string | null | undefined): string 
 
 function compactHmmDigits(text: string): string | undefined {
   const stripped = text.replace(/\b20[2-9]\d\b/g, " ");
-  return /\b((?:[01]?\d|2[0-3])[0-5]\d)\b/.exec(stripped)?.[1];
+  // 文脈なしの裸の数字は 4 桁 HHMM のみ時刻として受ける。3 桁は '100%'
+  // のような割合・個数と区別できない (polds26 の "100% Open Access" を
+  // 01:00 と誤読し、実在しない exact を捏造した – 2026-11-28 から
+  // update-data が毎夜失敗)。3 桁は 'at 900' の形でのみ受ける (上の at 側)。
+  return /\b((?:[01]\d|2[0-3])[0-5]\d)\b/.exec(stripped)?.[1];
 }
 
 interface ObservationRow {

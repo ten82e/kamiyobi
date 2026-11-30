@@ -412,7 +412,10 @@ function compactHmm(text: string): string | undefined {
   const at = /\bat\s+(\d{3,4})\b/i.exec(text);
   if (at) return hmmFromDigits(at[1]);
   const stripped = text.replace(/\b20[2-9]\d\b/g, " ");
-  const match = /\b((?:[01]?\d|2[0-3])[0-5]\d)\b/.exec(stripped);
+  // Bare digits count as a clock only in 4-digit HHMM form; a bare 3-digit
+  // number is indistinguishable from a count or percentage ('100%').
+  // 3-digit times are accepted only with the 'at' prefix above.
+  const match = /\b((?:[01]\d|2[0-3])[0-5]\d)\b/.exec(stripped);
   return match ? hmmFromDigits(match[1]) : undefined;
 }
 
@@ -650,7 +653,7 @@ export function extractCfpCandidates(body: string): CfpExtractionCandidate[] {
         raw.slice(0, extracted[0]?.index),
       ) || ABSTRACT_DEADLINE_JA.test(raw.slice(0, extracted[0]?.index));
     const hasBareMilitaryTime = extracted.some((date, index) =>
-      /\b(?:[01]?\d|2[0-3])[0-5]\d\b/.test(
+      /\b(?:[01]\d|2[0-3])[0-5]\d\b/.test(
         raw.slice(date.end, extracted[index + 1]?.index).replace(/\b20[2-9]\d\b/g, ""),
       ),
     );
