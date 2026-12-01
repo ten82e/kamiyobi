@@ -17,7 +17,7 @@ conferences:
             retrievedAt: '2026-11-07T18:28:28.724Z'
             verifiedAt: '2026-11-07T18:28:28.724Z'
             rawExcerpt: 'Paper submission: 2026-08-14 AoE'
-    _comment: 一次ソース (https://ai4s.github.io/) から自動抽出 (2026-11-30)
+    _comment: 一次ソース (https://ai4s.github.io/) から自動抽出 (2026-12-01)
   cna:
     editions:
       '2026':
@@ -29,12 +29,12 @@ conferences:
             structured: false
             selectorOrField: deadline-text-window
             sourceUrl: https://complexnetworks.org/
-            sourceRevision: 293b95a399da9a091210f682e0c33f581abb4e0ac68f3633f807636a48dc9cd4
-            contentHash: 293b95a399da9a091210f682e0c33f581abb4e0ac68f3633f807636a48dc9cd4
-            retrievedAt: '2026-11-30T06:38:31.093Z'
-            verifiedAt: '2026-11-30T06:38:31.093Z'
+            sourceRevision: ef52eaa4ad3e1b3aa6739693bd8d5ead97015b46dd35e6bd0a4be50679066ebe
+            contentHash: ef52eaa4ad3e1b3aa6739693bd8d5ead97015b46dd35e6bd0a4be50679066ebe
+            retrievedAt: '2026-12-01T09:25:32.669Z'
+            verifiedAt: '2026-12-01T09:25:32.669Z'
             rawExcerpt: 'Paper submission: 2026-09-02'
-    _comment: 一次ソース (https://complexnetworks.org/) から自動抽出 (2026-11-30)
+    _comment: 一次ソース (https://complexnetworks.org/) から自動抽出 (2026-12-01)
   geoindustry-2026:
     editions:
       '2026':
@@ -55,7 +55,7 @@ conferences:
             rawExcerpt: 'Paper submission: 2026-09-04 23:59:00 AoE'
     _comment: >-
       一次ソース (https://geoindustry.github.io/geoindustryworkshop2026/) から自動抽出
-      (2026-11-30)
+      (2026-12-01)
   hmem-2026:
     editions:
       '2026':
@@ -73,7 +73,7 @@ conferences:
             contentHash: 904c740605b2e532ecbaa524143496363590d670934a7f006428b2a736070956
             retrievedAt: '2026-11-07T18:28:33.030Z'
             verifiedAt: '2026-11-07T18:28:33.030Z'
-    _comment: 一次ソース (https://hmem-workshop.github.io/) から自動抽出 (2026-11-30)
+    _comment: 一次ソース (https://hmem-workshop.github.io/) から自動抽出 (2026-12-01)
   llvm-hpc-2026:
     editions:
       '2026':
@@ -94,7 +94,7 @@ conferences:
     _comment: >-
       一次ソース
       (https://llvm-in-hpc-workshop.github.io/LLVM-HPC-2026-Workshop.github.io/)
-      から自動抽出 (2026-11-30)
+      から自動抽出 (2026-12-01)
   network-flows-2-0:
     editions:
       '2026':
@@ -107,10 +107,10 @@ conferences:
             adapter: easychair-v1
             structured: true
             sourceUrl: https://easychair.org/cfp/flowchallenge2
-            sourceRevision: aab94ac3bfcd31c3b1144bd507502ddcfa22c2f7a61b8227761641e3c430c4a4
-            contentHash: aab94ac3bfcd31c3b1144bd507502ddcfa22c2f7a61b8227761641e3c430c4a4
-            retrievedAt: '2026-11-30T06:38:33.707Z'
-            verifiedAt: '2026-11-30T06:38:33.707Z'
+            sourceRevision: ffe6670eadd34f20766386e462295f53567011cbff9d3b1e5d2ec55a72f7e3a4
+            contentHash: ffe6670eadd34f20766386e462295f53567011cbff9d3b1e5d2ec55a72f7e3a4
+            retrievedAt: '2026-12-01T09:25:34.122Z'
+            verifiedAt: '2026-12-01T09:25:34.122Z'
           - kind: paper
             label: Paper submission
             date: '2026-09-19'
@@ -119,11 +119,11 @@ conferences:
             adapter: easychair-v1
             structured: true
             sourceUrl: https://easychair.org/cfp/flowchallenge2
-            sourceRevision: aab94ac3bfcd31c3b1144bd507502ddcfa22c2f7a61b8227761641e3c430c4a4
-            contentHash: aab94ac3bfcd31c3b1144bd507502ddcfa22c2f7a61b8227761641e3c430c4a4
-            retrievedAt: '2026-11-30T06:38:33.707Z'
-            verifiedAt: '2026-11-30T06:38:33.707Z'
-    _comment: 一次ソース (https://easychair.org/cfp/flowchallenge2) から自動抽出 (2026-11-30)
+            sourceRevision: ffe6670eadd34f20766386e462295f53567011cbff9d3b1e5d2ec55a72f7e3a4
+            contentHash: ffe6670eadd34f20766386e462295f53567011cbff9d3b1e5d2ec55a72f7e3a4
+            retrievedAt: '2026-12-01T09:25:34.122Z'
+            verifiedAt: '2026-12-01T09:25:34.122Z'
+    _comment: 一次ソース (https://easychair.org/cfp/flowchallenge2) から自動抽出 (2026-12-01)
   polds-2026:
     editions:
       '2026':
@@ -138,11 +138,11 @@ conferences:
             structured: false
             selectorOrField: deadline-text-window
             sourceUrl: https://iharp.umbc.edu/polds26/
-            sourceRevision: a1e301092333ea18e80ba2586d60d85ccdf117355b392f173b87e57b852f80c9
-            contentHash: a1e301092333ea18e80ba2586d60d85ccdf117355b392f173b87e57b852f80c9
-            retrievedAt: '2026-11-30T06:38:34.202Z'
-            verifiedAt: '2026-11-30T06:38:34.202Z'
-    _comment: 一次ソース (https://iharp.umbc.edu/polds26/) から自動抽出 (2026-11-30)
+            sourceRevision: eb0bc55238b5b49c4850d0d75044cdcaa4c6256bc91a7bad78f46dabc10a1fad
+            contentHash: eb0bc55238b5b49c4850d0d75044cdcaa4c6256bc91a7bad78f46dabc10a1fad
+            retrievedAt: '2026-12-01T09:25:34.657Z'
+            verifiedAt: '2026-12-01T09:25:34.657Z'
+    _comment: 一次ソース (https://iharp.umbc.edu/polds26/) から自動抽出 (2026-12-01)
   setta:
     editions:
       '2026':
@@ -155,14 +155,14 @@ conferences:
             adapter: easychair-v1
             structured: true
             sourceUrl: https://easychair.org/cfp/SETTA2026
-            sourceRevision: 39592f7ba89b2443a4b1439a8889b077e9292f12e0ec0c5b02404a6e18c54523
-            contentHash: 39592f7ba89b2443a4b1439a8889b077e9292f12e0ec0c5b02404a6e18c54523
-            retrievedAt: '2026-11-30T06:38:34.465Z'
-            verifiedAt: '2026-11-30T06:38:34.465Z'
+            sourceRevision: c8ec232e5bc0143126cd6d827d73e4224ce91033ce80633abbabf98713747111
+            contentHash: c8ec232e5bc0143126cd6d827d73e4224ce91033ce80633abbabf98713747111
+            retrievedAt: '2026-12-01T09:25:35.124Z'
+            verifiedAt: '2026-12-01T09:25:35.124Z'
         link: https://www.setta2026.sg
         place: Singapore
         date_text: December 2-4, 2026
-    _comment: 一次ソース (https://easychair.org/cfp/SETTA2026) から自動抽出 (2026-11-30)
+    _comment: 一次ソース (https://easychair.org/cfp/SETTA2026) から自動抽出 (2026-12-01)
   whpc-2026:
     editions:
       '2026':
