@@ -2706,14 +2706,17 @@ it("venue_info は次の投稿締切を先頭で言う（第 893 回）", async 
    * 「KDD の次の締切は？」と聞いた人が**投稿の締切**を探すのに 60 を越える行を読まなければ
    * 成らなかつた（「締切」と言へば投稿の締切を指すのが普通）。行の一覽は変へず、先頭に
    * 投稿の種別（論文・概要）の行を 1 本だけ添へる。 */
-  const 今後の在る = await call("venue_info", { key: "acisp", scope: "all" });
+  /* 時計は固定（callAt）。「ACISP の次の投稿締切は 2026 年内」と「sigkdd に今後の投稿締切が
+   * 無い」は実時計では崩れる前提で、実測 2026-12-02: ACISP の 2026-12-01 の締切が過ぎると
+   * 次が 2027-03-02 になり、この検査が落ちた。 */
+  const 今後の在る = await callAt("venue_info", { key: "acisp", scope: "all" });
   expect(今後の在る, "次の投稿締切を言つていない").toContain("次の投稿締切: 2026");
   /* 画面と同じ行の形（`line()`）なので、何時・どの回・札が読める。 */
   expect(今後の在る, "投稿の締切の行が細い").toContain("論文締切");
   expect(今後の在る, "確認の札が付いていない").toContain("要確認");
   /* 今後の投稿締切が無い会議では、**一番遲い過去**を言う（一番古い過去では「5 年前に終はつた」
    * と読めてしまう – 実測で 2021 年が出ていた）。 */
-  const 過ぎた = await call("venue_info", { key: "sigkdd", scope: "all" });
+  const 過ぎた = await callAt("venue_info", { key: "sigkdd", scope: "all" });
   expect(過ぎた, "今後の投稿締切がない事を言つていない").toContain(
     "次の投稿締切: 今後の収録にありません",
   );
@@ -4305,17 +4308,34 @@ it("venue_info の頭と行に、正式名を持つ（第 1104 回）", async ()
   expect(答, `${同しのkey} に正式名の行を出した（略號と同じ）`).not.toContain("正式名: ");
   expect(答, `${同しのkey} の會議名が出て居ない`).toContain("会議: ");
 
-  /* 行の方でも正式名を持つ（文字は 7 欄の形を崩さない侭、機械可読で）。 */
-  const 行检 = await call("search_deadlines", { query: "ACISP", limit: 1, scope: "all" });
-  expect(行检).toContain("ACISP");
+  /* 行の方でも正式名を持つ（文字は 7 欄の形を崩さない侭、機械可読で）。
+   * CLI の 1 回呼び出しは実時計でしか動かない（--now は stdio 起動の口だけ）ので、
+   * 見本は画面の窓にいま行がある会議から取る。実測 2026-12-02: ACISP 決め打ちでは、
+   * その締切（2026-12-01）が過ぎた途端に窓の行が返らなくなり、この検査が落ちた。 */
+  let 行のkey = "";
+  let 行の正式名 = "";
+  for (const [key, 正式名] of 正式名の見本) {
+    const s = (await client.ask({
+      jsonrpc: "2.0",
+      id: 2,
+      method: "tools/call",
+      params: { name: "search_deadlines", arguments: { query: key, limit: 1, scope: "screen" } },
+    })) as { result?: { structuredContent?: { rows?: Array<Record<string, unknown>> } } };
+    if ((s.result?.structuredContent?.rows ?? []).length) {
+      行のkey = key;
+      行の正式名 = 正式名;
+      break;
+    }
+  }
+  expect(行のkey, "画面の窓に行がある正式名の見本が無い（前提が崩れた）").not.toBe("");
   const 構造 = spawnSync(
     process.execPath,
-    [join(REPO_ROOT, "src", "mcp.ts"), "search", "ACISP", "1", "--limit", "1", "--json"],
+    [join(REPO_ROOT, "src", "mcp.ts"), "search", 行のkey, "1", "--limit", "1", "--json"],
     { cwd: REPO_ROOT, encoding: "utf8", timeout: 120_000 },
   );
   expect(構造.status, 構造.stderr).toBe(0);
   const 頁 = JSON.parse(構造.stdout.trim()) as { rows?: Array<{ full_name?: string | null }> };
-  expect(頁.rows?.[0]?.full_name, "行に正式名が無い").toBeTruthy();
+  expect(頁.rows?.[0]?.full_name, "行に正式名が無い").toBe(行の正式名);
 });
 
 /* 推薦の方でも正式名を持つ。畫面の推薦カードは會議名の下に正式名を出す（一覧のセルと
@@ -6722,8 +6742,11 @@ it("search_deadlines の既定の種別は、畫面より広い（常時受付�
  * カレンダーの予定へ渡る手掛かりが無かった）。**初期カタログの行にだけ**入る –
  * 収録全体の行は収録 snapshot（上流データ）から組むので、UID を持たない。 */
 it("search_deadlines の行が、配付カレンダーの UID を持つ（第 1110 回）", async () => {
+  /* 時計は固定（fixedClient）。配付カレンダー（public/）は固定時計で建てるので、窓の行も
+   * 同じ時計で引く。実測 2026-12-02: 実時計では ACISP の窓の行（締切 2026-12-01）が
+   * 過ぎて 0 件になり、この検査が落ちた。 */
   const 引く = async (scope: string) =>
-    (await client.ask({
+    (await fixedClient.ask({
       jsonrpc: "2.0",
       id: 2,
       method: "tools/call",
@@ -6761,11 +6784,13 @@ it("MCP の中でも、分野の語は 1 つの正本から取る（第 1111 回
     "Recommender.categoryLabelJa(key)",
   );
   /* 両方の道具が、同じ会議について同じ語を同じ順で言う。 */
+  /* 時計は固定（callAt / fixedClient）。実測 2026-12-02: 実時計では acisp の窓の行が
+   * 締切（2026-12-01）を過ぎて消え、前提が崩れてこの検査が落ちた。 */
   for (const key of ["acisp", "sc"]) {
-    const v = await call("venue_info", { key, scope: "all" });
+    const v = await callAt("venue_info", { key, scope: "all" });
     const 分野 = (v.match(/分野: ([^\n]*)/) ?? [])[1] ?? "";
     expect(分野, `${key} の分野が空`).not.toBe("");
-    const s = (await client.ask({
+    const s = (await fixedClient.ask({
       jsonrpc: "2.0",
       id: 2,
       method: "tools/call",
