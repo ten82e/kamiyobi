@@ -2,10 +2,14 @@ import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { expect, it } from "vitest";
 import { structuredDeadline } from "../src/mcp.ts";
-import { REPO_ROOT } from "./helpers.ts";
+import { NOW_ARG, REPO_ROOT } from "./helpers.ts";
 
-function searches(argumentsList: Record<string, unknown>[], name = "search_deadlines") {
-  const result = spawnSync(process.execPath, [join(REPO_ROOT, "src/mcp.ts")], {
+function searches(
+  argumentsList: Record<string, unknown>[],
+  name = "search_deadlines",
+  serverArgs: string[] = [],
+) {
+  const result = spawnSync(process.execPath, [join(REPO_ROOT, "src/mcp.ts"), ...serverArgs], {
     cwd: REPO_ROOT,
     input: `${argumentsList
       .map((args, id) =>
@@ -28,6 +32,11 @@ function searches(argumentsList: Record<string, unknown>[], name = "search_deadl
 }
 function search(args: Record<string, unknown>) {
   return searches([args])[0];
+}
+
+/* 固定時計（public/ を建てる時計と同じ）で引く。締切の日付に前提がかかる検査用。 */
+function searchAt(args: Record<string, unknown>) {
+  return searches([args], "search_deadlines", ["--now", NOW_ARG])[0];
 }
 
 it("100件を超える検索も全ページを取得でき、ページ幅を変えても重複・欠落がない", () => {
@@ -126,8 +135,10 @@ it("時刻未確認と推定の情報を保持し、日本時間の確定時刻�
 });
 
 it("同じ特集号募集は画面と同じ1件で返し、投稿年と掲載年・両出典を区別する", () => {
+  /* 時計は固定（searchAt）。既定の検索は過ぎた締切を除くので、実時計では特集号の
+   * 締切（2026-12-01）が過ぎた途端に統合した行が返らなくなる（実測 2026-12-02）。 */
   const official = "https://www.ipsj.or.jp/journal/cfp/27-R.html";
-  const result = search({ query: "COMPSAC", scope: "all", limit: 100 });
+  const result = searchAt({ query: "COMPSAC", scope: "all", limit: 100 });
   const calls = result.structuredContent.rows.filter(
     (row: { official_url: string }) => row.official_url === official,
   );
@@ -157,7 +168,7 @@ it("同じ特集号募集は画面と同じ1件で返し、投稿年と掲載年
     result.structuredContent.rows.some((row: { venue_key: string }) => row.venue_key === "compsac"),
   ).toBe(true);
   for (const query of ["ipsj-27-r-compsac", "英語論文", "JIP 2027"]) {
-    const page = search({ query, scope: "all", limit: 100 }).structuredContent;
+    const page = searchAt({ query, scope: "all", limit: 100 }).structuredContent;
     expect(
       page.rows.filter((row: { official_url: string }) => row.official_url === official),
       query,
@@ -177,9 +188,12 @@ it("元の出典キーで会議情報を引いても、同じ募集の投稿言�
 });
 
 it("推薦でも確認済みの特集号の投稿言語と掲載予定を返す", () => {
+  /* 時計は固定。推薦の候補は締切までの近さで顔ぶれが変わるので、実時計では特集号の
+   * 締切（2026-12-01）が近づく・過ぎるにつれて前提が崩れる（実測 2026-11-30 / 12-02）。 */
   const result = searches(
     [{ paper: "Applications and the Internet | COMPSAC", limit: 30 }],
     "recommend_venues",
+    ["--now", NOW_ARG],
   )[0];
   const text = result.content[0].text;
   const issueRows = text
