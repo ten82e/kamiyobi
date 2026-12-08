@@ -419,25 +419,59 @@ function conferenceIdentityLabel(conf: Conference): string {
     .join("|");
 }
 
+/* 会議の同一性ファクトは、そのオブジェクトに対して不変（identity を変える処理は
+ * 常に新しいオブジェクトを作る）。mergeSources の pairwise 判定は同じ会議を
+ * バケットの数だけ再計算していた（slug 化・URL 解析を含む）ので、オブジェクト
+ * 単位で一度だけ計算して使い回す。 */
+interface ConferenceIdentityFacts {
+  venueId: string;
+  dblp: string;
+  sourceIds: Map<string, string>;
+  domains: string[];
+  aliases: string[];
+  names: string[];
+}
+
+const identityFactsCache = new WeakMap<Conference, ConferenceIdentityFacts>();
+
+function identityFacts(conf: Conference): ConferenceIdentityFacts {
+  const cached = identityFactsCache.get(conf);
+  if (cached) return cached;
+  const facts: ConferenceIdentityFacts = {
+    venueId: identityToken(conf.identity?.venueId),
+    dblp: identityToken(conf.identity?.dblpKey ?? conf.dblp),
+    sourceIds: new Map(
+      Object.entries(conf.identity?.sourceIds ?? {}).map(([source, id]) => [
+        source,
+        identityToken(id),
+      ]),
+    ),
+    domains: unique(conf.identity?.officialDomains ?? []).filter((value) => domainToken(value)),
+    aliases: unique(conf.identity?.aliases ?? []).filter((value) => aliasToken(value)),
+    names: [conf.title, conf.full_name, conf.acronym].filter(
+      (value): value is string => aliasToken(value) !== "",
+    ),
+  };
+  identityFactsCache.set(conf, facts);
+  return facts;
+}
+
 function venueDomains(conf: Conference): string[] {
-  return unique(conf.identity?.officialDomains ?? []).filter((value) => domainToken(value));
+  return identityFacts(conf).domains;
 }
 
 function compatibleAliases(conf: Conference): string[] {
-  return unique(conf.identity?.aliases ?? []).filter((value) => aliasToken(value));
+  return identityFacts(conf).aliases;
 }
 
 function conferenceNames(conf: Conference): string[] {
-  return [conf.title, conf.full_name, conf.acronym].filter(
-    (value): value is string => aliasToken(value) !== "",
-  );
+  return identityFacts(conf).names;
 }
 
 function sameSourceId(left: Conference, right: Conference): boolean {
-  return Object.entries(left.identity?.sourceIds ?? {}).some(
-    ([source, id]) =>
-      identityToken(id) !== "" &&
-      identityToken(id) === identityToken(right.identity?.sourceIds?.[source]),
+  const rightIds = identityFacts(right).sourceIds;
+  return [...identityFacts(left).sourceIds].some(
+    ([source, id]) => id !== "" && id === rightIds.get(source),
   );
 }
 
@@ -600,18 +634,16 @@ function aliasMatchesCanonical(aliased: Conference, canonical: Conference): bool
     compatibleAliases(canonical).length === 0 &&
     !compatibleAliases(aliased).includes(aliased.key) &&
     (conferenceNames(canonical).some((name) => aliasToken(name) === canonical.key) ||
-      identityToken(canonical.identity?.venueId) === canonical.key)
+      identityFacts(canonical).venueId === canonical.key)
   );
 }
 
 function sameConference(left: Conference, right: Conference): boolean {
   if (explicitIdentitySplit(left, right)) return false;
-  const leftId = identityToken(left.identity?.venueId);
-  const rightId = identityToken(right.identity?.venueId);
-  if (leftId && rightId) return leftId === rightId;
-  const leftDblp = identityToken(left.identity?.dblpKey ?? left.dblp);
-  const rightDblp = identityToken(right.identity?.dblpKey ?? right.dblp);
-  if (leftDblp && rightDblp) return leftDblp === rightDblp;
+  const leftFacts = identityFacts(left);
+  const rightFacts = identityFacts(right);
+  if (leftFacts.venueId && rightFacts.venueId) return leftFacts.venueId === rightFacts.venueId;
+  if (leftFacts.dblp && rightFacts.dblp) return leftFacts.dblp === rightFacts.dblp;
   if (left.key !== right.key) return false;
   if (sameSourceId(left, right)) return true;
   if (
@@ -626,16 +658,14 @@ function sameConference(left: Conference, right: Conference): boolean {
 
 /** Distinct source identities are an explicit split, not an unresolved collision. */
 function explicitIdentitySplit(left: Conference, right: Conference): boolean {
-  const leftVenueId = identityToken(left.identity?.venueId);
-  const rightVenueId = identityToken(right.identity?.venueId);
-  if (leftVenueId && rightVenueId && leftVenueId !== rightVenueId) return true;
-  const sources = new Set([
-    ...Object.keys(left.identity?.sourceIds ?? {}),
-    ...Object.keys(right.identity?.sourceIds ?? {}),
-  ]);
+  const leftFacts = identityFacts(left);
+  const rightFacts = identityFacts(right);
+  if (leftFacts.venueId && rightFacts.venueId && leftFacts.venueId !== rightFacts.venueId)
+    return true;
+  const sources = new Set([...leftFacts.sourceIds.keys(), ...rightFacts.sourceIds.keys()]);
   return [...sources].some((source) => {
-    const leftId = identityToken(left.identity?.sourceIds?.[source]);
-    const rightId = identityToken(right.identity?.sourceIds?.[source]);
+    const leftId = leftFacts.sourceIds.get(source) ?? "";
+    const rightId = rightFacts.sourceIds.get(source) ?? "";
     return leftId !== "" && rightId !== "" && leftId !== rightId;
   });
 }
