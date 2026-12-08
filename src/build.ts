@@ -173,6 +173,11 @@ export function setRoot(root: string): void {
   ROOT = root;
 }
 
+/** 引数の現在時刻が有効な Date でなければ現在時刻で代替する（生成関数の共通の入口処理）。 */
+function validNow(now: Date | null | undefined): Date {
+  return now instanceof Date && !Number.isNaN(now.getTime()) ? now : new Date();
+}
+
 // --- constants ---------------------------------------------------------------
 
 // 種別の日本語表記はサイト側（site/recommender.ts）が正典。md も同じ表を使うことで、
@@ -923,7 +928,7 @@ export function toJson(
   now: Date | null | undefined,
   venuePapers?: Record<string, string[]>,
 ): Record<string, unknown> {
-  const safeNow = now instanceof Date && !Number.isNaN(now.getTime()) ? now : new Date();
+  const safeNow = validNow(now);
   const safeConfig = config ?? {};
   const site = (safeConfig.site as Record<string, unknown>) ?? {};
   const domain = String(site.domain ?? "kamiyobi");
@@ -1413,7 +1418,7 @@ export function toCatalog(
   calendar: IcsCalendarMeta | null | undefined = undefined,
   reranker?: Record<string, unknown> | null,
 ): Record<string, unknown> {
-  const safeNow = now instanceof Date && !Number.isNaN(now.getTime()) ? now : new Date();
+  const safeNow = validNow(now);
   const horizon = safeNow.getTime() + Math.max(1, days) * DAY_MS;
   const lookback = safeNow.getTime() - 30 * DAY_MS;
   const conferences = jsonRecords(data.conferences).map((conf) => {
@@ -1540,7 +1545,7 @@ export function toRecommendationIndex(
   venuePapers?: Record<string, string[]>,
   rerankerInput?: Record<string, unknown> | null,
 ): Record<string, unknown> {
-  const safeNow = now instanceof Date && !Number.isNaN(now.getTime()) ? now : new Date();
+  const safeNow = validNow(now);
   const reranker = readRerankerModel(rerankerInput);
   const conferences = jsonRecords(data.conferences).map((conf) => {
     const editions = jsonRecords(conf.editions)
@@ -3342,7 +3347,7 @@ export function writePublishManifest(
         ];
       }),
   );
-  const safeNow = now instanceof Date && !Number.isNaN(now.getTime()) ? now : new Date();
+  const safeNow = validNow(now);
   const profileHash = existsSync(join(outdir, "data.json"))
     ? embeddingProfileHash(JSON.parse(readFileSync(join(outdir, "data.json"), "utf8")), venuePapers)
     : "";
@@ -3613,7 +3618,7 @@ export function icsRowsWithUids(
   now: Date | null | undefined,
 ): { rows: IcsRow[]; uids: Map<string, string> } {
   const uids = new Map<string, string>();
-  const safeNow = now instanceof Date && !Number.isNaN(now.getTime()) ? now : new Date();
+  const safeNow = validNow(now);
   const stamp = jstParts(safeNow);
   const rows: IcsRow[] = [];
   const used = new Map<string, number>();
@@ -4166,7 +4171,7 @@ export function toUpcomingMd(
   now: Date | null | undefined,
   days = 180,
 ): string {
-  const safeNow = now instanceof Date && !Number.isNaN(now.getTime()) ? now : new Date();
+  const safeNow = validNow(now);
   const rawDays = Number(days);
   const safeDays =
     Number.isFinite(rawDays) && Number.isInteger(rawDays) && rawDays > 0 ? rawDays : 180;
@@ -4737,7 +4742,7 @@ export async function buildAll(
   const safeConfs = Array.isArray(confs) ? confs : [];
   const safeConfig = config ?? {};
 
-  const safeNow = now instanceof Date && !Number.isNaN(now.getTime()) ? now : new Date();
+  const safeNow = validNow(now);
   const nowUtc = new Date(safeNow.getTime());
   // DTSTAMP is derived from --now (floored to the day).
   const site = (safeConfig.site as Record<string, unknown>) ?? {};
