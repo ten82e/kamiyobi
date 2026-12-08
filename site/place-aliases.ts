@@ -7,6 +7,9 @@
  * `tests/place_spelling_variants.test.ts`、`tests/place_query_alias.test.ts`）。
  */
 export const PLACE_QUERY_ALIASES_JA: string[][] = [
+  // Published-data refresh 2026-12-07: cities that reached five recorded rows.
+  ["合肥", "hefei"],
+  ["ホーフェイ", "hefei"],
   // Published-data refresh 2026-11-25: cities that reached five recorded rows.
   ["イラクリオ", "heraklion"],
   ["ヘラクレオン", "heraklion"],

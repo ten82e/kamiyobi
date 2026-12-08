@@ -7030,6 +7030,9 @@ it("月の語の後ろに語が続いても、判定はその月だけと言う�
 });
 
 it("「国際会議」は国内研究会・国内シンポジウム以外の会議として引く（名前の International に頼らない）", async () => {
+  /* 時計は固定（fixedClient / callAt）。前提（ネットワークに国内の行がある）は実時計では
+   * 崩れる – 実測 2026-12-07: 国内の研究会の行は 2026 年内の締切が過ぎると 0 件になり、
+   * main・data 更新 branch のどちらの収録でもこの検査が落ちた（PR #981 の CI）。 */
   type 行 = {
     venue_key?: string;
     edition_id?: string;
@@ -7038,7 +7041,7 @@ it("「国際会議」は国内研究会・国内シンポジウム以外の会�
     utc?: string;
   };
   const 引く = async (query: string, id: number): Promise<行[]> => {
-    const 答 = (await client.ask({
+    const 答 = (await fixedClient.ask({
       jsonrpc: "2.0",
       id,
       method: "tools/call",
@@ -7054,19 +7057,29 @@ it("「国際会議」は国内研究会・国内シンポジウム以外の会�
     "前提（ネットワークに国内の行がある）が崩れた",
   ).toBe(true);
   expect(国際.length, "国際会議で 0 行").toBeGreaterThan(0);
-  // 国内の行と論文誌（会議ではない）を除いた物と同じ（SenSys・NOMS の様に名前に
-  // International の無い会議も残る）。
+  // 国内の行と、会議ではない論文誌・特集号を除いた物と同じ（SenSys・NOMS の様に名前に
+  // International の無い会議も残る）。特集号の行の kind は「論文締切」になるので、
+  // 収録のタグ（special-issue）で判定する — 実測 2026-12-07: IEEE Network / WCM の
+  // 特集号 2 件が固定時計では「全部」に入り、実時計では両側から落ちて見えなかった。
+  const 収録 = JSON.parse(readFileSync(join(REPO_ROOT, "data", "snapshot.json"), "utf8")) as {
+    conferences?: Array<{ key?: string; tags?: string[] }>;
+  };
+  const 特集号 = new Set(
+    (収録.conferences ?? [])
+      .filter((c) => (c.tags ?? []).includes("special-issue"))
+      .map((c) => c.key),
+  );
   expect(
     全部.some((r) => r.kind === "journal"),
     "前提（論文誌の行がある）が崩れた",
   ).toBe(true);
   expect(国際.map(鍵).sort()).toEqual(
     全部
-      .filter((r) => !r.domestic && r.kind !== "journal")
+      .filter((r) => !r.domestic && r.kind !== "journal" && !特集号.has(r.venue_key))
       .map(鍵)
       .sort(),
   );
-  const 本文 = await call("search_deadlines", { query: "ネットワークの国際会議", limit: 1 });
+  const 本文 = await callAt("search_deadlines", { query: "ネットワークの国際会議", limit: 1 });
   expect(本文).toContain("「国際会議」は国内研究会・国内シンポジウム以外の会議で探しています");
 });
 
