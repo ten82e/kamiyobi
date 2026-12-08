@@ -3365,6 +3365,11 @@ it("画面と MCP が、同じ問に同じ行を出す（第 917 回）", async 
   /* 件数が一致することは第 858・894・895 回で確かめた。**どの行**が出るかまでは見て
    * 居なかつた – AI が「載せる」と-entry 人や 画面と別の会報を答えても、中の件数は同じで
    * 氣づかれない。画面の絞り込みを**正本から**拔いて、同じ問の束で両方の行を突き合はせる。 */
+  /* 両側ともこの検査専用の固定時計（2026-12-01）で揃える。実時計だと、問に当たる
+   * 会議の直近の締切が過ぎた途端に画面側の行が消え、MCP 側は過去の版を
+   * 「次回予定」で出し続けて行がずれる（2026-12-08 の ICS27 締切通過で実発生）。
+   * helpers の NOW（2026-08-09）では「今月」の行が MCP の100行上限を超えて
+   * 揃わないため、ICS27 の締切前で12月の行数が上限に収まる 2026-12-01 を使う。 */
   const 品書 = join(REPO_ROOT, "public", "catalog.json");
   expect(
     existsSync(品書),
@@ -3379,11 +3384,23 @@ it("画面と MCP が、同じ問に同じ行を出す（第 917 回）", async 
   afterAll(() => {
     rmSync(rowsFile, { force: true });
   });
+  /* この検査専用の固定時計クライアント（2026-12-01）。 */
+  const client917 = mcpClient(["--now", "2026-12-01T00:00:00Z"]);
+  afterAll(() => client917.child.kill());
+  async function call917(name: string, args: Record<string, unknown>): Promise<string> {
+    const res = (await client917.ask({
+      jsonrpc: "2.0",
+      id: 917,
+      method: "tools/call",
+      params: { name, arguments: args },
+    })) as { result?: { content?: Array<{ text?: string }> } };
+    return String(res.result?.content?.[0]?.text ?? "");
+  }
   const 畫面の行 = (問: string): string[] => {
     const script = [
       "const DAY = 86400000;",
       `const FILTER = ${JSON.stringify(jsFunction(html, "filter"))};`,
-      `const NOW = ${Date.now()};`,
+      `const NOW = ${Date.parse("2026-12-01T00:00:00Z")};`,
       "class FakeDate extends Date { static now() { return NOW; } }",
       "const fs = require('node:fs');",
       `const catalog = JSON.parse(fs.readFileSync(${JSON.stringify(品書)}, 'utf8'));`,
@@ -3420,7 +3437,7 @@ it("画面と MCP が、同じ問に同じ行を出す（第 917 回）", async 
     "ICDE",
   ]) {
     const 畫面 = 畫面の行(問);
-    const 答 = await call("search_deadlines", { query: 問, limit: 400 });
+    const 答 = await call917("search_deadlines", { query: 問, limit: 400 });
 
     const mcp = [
       ...new Set(
