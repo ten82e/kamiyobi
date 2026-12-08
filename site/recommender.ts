@@ -13144,7 +13144,7 @@ const Recommender = (() => {
     const part = monthPartRangeJa(stem || q, nowMs);
     if (part) last = [part.year, part.month, part.to];
     if (dayOffset !== undefined) {
-      last = offsetCalendarDay(nowMs, dayOffset >= 0 ? dayOffset : 0);
+      last = offsetCalendarDay(nowMs, Math.max(dayOffset, 0));
     } else if (暦) {
       /* 年を名乗らない形はその年 – その日が今年もう過ぎてるなら来年に繰り上げる
        * （その方の日だけで探す形と同じ繰り上げ – 第 391 回）。 */

@@ -5448,7 +5448,7 @@ it("返す行の形を說明に書いて、実物もその通りに分けられ�
   }
 });
 
-it("返す行の形を說明に書いて、実物もその通りに分けられる（第 1008 回）", async () => {
+it("返す行の形を說明に書いて、実物もその通りに分けられる（第 1008 回・行は5か6つ）", async () => {
   const res = (await client.ask({ jsonrpc: "2.0", id: 1, method: "tools/list" })) as {
     result?: { tools?: Array<{ name?: string; description?: string }> };
   };

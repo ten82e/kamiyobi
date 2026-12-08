@@ -1282,7 +1282,7 @@ describe("makeCandidate", () => {
   });
 });
 
-describe("extractDeadlinesFromText", () => {
+describe("extractDeadlinesFromText (date formats)", () => {
   it("extracts ISO and slash dates in order", () => {
     const text = "Submission deadline: 2026-05-15. Notification: 2026/07/01.";
     const dls = extractDeadlinesFromText(text);
@@ -1324,7 +1324,7 @@ describe("extractDeadlinesFromText", () => {
   });
 });
 
-describe("parseDeadlineText", () => {
+describe("parseDeadlineText (table-driven)", () => {
   it.each([
     ["15-May-2026", 2026, 5, 15],
     ["15/May/2026", 2026, 5, 15],

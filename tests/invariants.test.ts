@@ -128,7 +128,7 @@ function findUnmarkedEventOnlyBlocks(raw: string, minYear = 2027): EventOnlyBloc
   return hits;
 }
 
-describe("invariants", () => {
+describe("invariants (I3)", () => {
   it("I3: overrides.yaml の 2027+ event-only edition は意図マーカー必須", () => {
     const raw = readFileSync(OVERRIDES_PATH, "utf8");
     const hits = findUnmarkedEventOnlyBlocks(raw);
@@ -164,7 +164,7 @@ conferences:
   });
 });
 
-describe("invariants", () => {
+describe("invariants (I4-I6)", () => {
   it("I4: 手編集データのカテゴリは全て config.yaml に存在する (#269)", () => {
     // 経緯: hpc-fabrics-2026 が categories: [hpc, networks]（typo）を持ち、
     // classify の既知カテゴリへのフィルタが networks を黙って落として

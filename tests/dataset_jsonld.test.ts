@@ -73,6 +73,7 @@ describe("機械可読の自己紹介（schema.org の Dataset）", () => {
         }
     expect(日々.length, "締切を数えられない（前提が崩れた）").toBeGreaterThan(100);
     expect(o.temporalCoverage, "収録の期間が data.json の実測と違う").toBe(
+      // biome-ignore lint/complexity/useMathMinMax: ISO 日付文字列の辞書順で最小・最大を取るため三項演算子が正しい（Math.min/max は数値化して壊れる）
       `${日々.reduce((a, b) => (a < b ? a : b))}/${日々.reduce((a, b) => (a > b ? a : b))}`,
     );
     expect(o.url, "頁の絶対 URL でない").toMatch(/^https?:\/\/.+\/$/);
