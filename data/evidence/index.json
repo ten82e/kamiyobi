@@ -93,15 +93,6 @@
         "data/verification-ledger.json"
       ]
     },
-    "0b6a5b0af2cff45316367a10b78c99e34ad69463a74c841276b1dc3fe4cf08f1": {
-      "bytes": 275033,
-      "content_type": "application/octet-stream",
-      "references": [
-        "data/reverification-resolutions.json",
-        "data/snapshot.json",
-        "data/verification-ledger.json"
-      ]
-    },
     "0fab5fedf01fe1e1d97e90c000b49b240bdbf1bbf9e1ccb0d75dbc6285e1e16c": {
       "bytes": 13580,
       "content_type": "application/octet-stream",
@@ -133,15 +124,6 @@
         "data/snapshot.json"
       ]
     },
-    "1339029168e09301b28389470e2542b7042457dd8ac2f8d6509c654c14ac7dbb": {
-      "bytes": 13008,
-      "content_type": "application/octet-stream",
-      "references": [
-        "data/reverification-resolutions.json",
-        "data/snapshot.json",
-        "data/verification-ledger.json"
-      ]
-    },
     "14e1aa1beb01ee493b50387163f1204673c109022511c97bf4fb40eb52ce8781": {
       "bytes": 9355,
       "content_type": "application/octet-stream",
@@ -149,6 +131,14 @@
         "data/curated.generated.yaml",
         "data/snapshot.json",
         "data/source-snapshots/local.json",
+        "data/verification-ledger.json"
+      ]
+    },
+    "161808b5fae7c7fb2bee7278bbd0311071e4acb31d6cf19f99ed7fc0b09a1af8": {
+      "bytes": 35384,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/snapshot.json",
         "data/verification-ledger.json"
       ]
     },
@@ -169,13 +159,37 @@
         "data/source-snapshots/local.json"
       ]
     },
+    "19bcbe58c7f7e601b66e83baabcdda2969a9ad451fc60cb0cca51c1a50f77d0c": {
+      "bytes": 11992,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/reverification-resolutions.json",
+        "data/snapshot.json",
+        "data/verification-ledger.json"
+      ]
+    },
+    "1a700cee7927bc493f1014287f434a94993a03170331c6b9dd5cfe27e8ffc5de": {
+      "bytes": 4769,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/snapshot.json",
+        "data/verification-ledger.json"
+      ]
+    },
     "1db79ec6dd42cf5e0e1e800ea750a52411722bc9793e29a1f3895ef8d0218958": {
       "bytes": 6333,
       "content_type": "application/octet-stream",
       "references": [
         "data/curated.generated.yaml",
         "data/snapshot.json",
-        "data/source-snapshots/local.json",
+        "data/source-snapshots/local.json"
+      ]
+    },
+    "225bafa0a9cdda28bcfc05f4403ac1085b3eeff4f8936509c4a41e1c1dd46ae8": {
+      "bytes": 9068,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/snapshot.json",
         "data/verification-ledger.json"
       ]
     },
@@ -200,7 +214,8 @@
       "content_type": "application/octet-stream",
       "references": [
         "data/curated.generated.yaml",
-        "data/snapshot.json"
+        "data/snapshot.json",
+        "data/source-snapshots/local.json"
       ]
     },
     "25ddda7467fd4e6d3c3db4c34c29d969c1db6f718904d4622d03725fed6b3a4d": {
@@ -217,8 +232,7 @@
       "references": [
         "data/curated.generated.yaml",
         "data/snapshot.json",
-        "data/source-snapshots/local.json",
-        "data/verification-ledger.json"
+        "data/source-snapshots/local.json"
       ]
     },
     "265a83c166a62e3f1853e101980f6e5ca91349e314d34ba13a1fb6b9f0eb136a": {
@@ -253,14 +267,6 @@
         "data/verification-ledger.json"
       ]
     },
-    "2a5a9d1bce6545f883b0850677aa41ebabbae7cfe1e94238511706c44c988280": {
-      "bytes": 24241,
-      "content_type": "application/octet-stream",
-      "references": [
-        "data/snapshot.json",
-        "data/verification-ledger.json"
-      ]
-    },
     "2c3b6f97366c13af5de782b6b6073432984770c9f0f576557732ed84fe0915b5": {
       "bytes": 23264,
       "content_type": "application/octet-stream",
@@ -278,20 +284,12 @@
         "data/verification-ledger.json"
       ]
     },
-    "2e32877a55a02d57c542b4f8a9de620d2f4f9a664696d686b85b487a9c4de790": {
-      "bytes": 7142,
-      "content_type": "application/octet-stream",
-      "references": [
-        "data/reverification-resolutions.json",
-        "data/snapshot.json",
-        "data/verification-ledger.json"
-      ]
-    },
     "2f3dda1265aa294e1cd266054d58a200b54202c2b4dbe43eb87d41074f1ab4e1": {
       "bytes": 36137,
       "content_type": "application/octet-stream",
       "references": [
-        "data/overrides.yaml"
+        "data/overrides.yaml",
+        "data/snapshot.json"
       ]
     },
     "313329e1b1243fb8c8297930dd410fccd368943906e10b6493354439916f6027": {
@@ -321,6 +319,15 @@
         "data/verification-ledger.json"
       ]
     },
+    "39b451e0586d29cd77724506b1bbb8566546538020c1ce3d5bda0afbac233267": {
+      "bytes": 25398,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/reverification-resolutions.json",
+        "data/snapshot.json",
+        "data/verification-ledger.json"
+      ]
+    },
     "3a70df4a304ed8db998842f824d82f02603dbd37d15ab6030285547f0037c5b9": {
       "bytes": 5794,
       "content_type": "application/octet-stream",
@@ -344,7 +351,15 @@
       "references": [
         "data/curated.generated.yaml",
         "data/snapshot.json",
-        "data/source-snapshots/local.json",
+        "data/source-snapshots/local.json"
+      ]
+    },
+    "423504b8a674b3a87cab94279637f54447d40925ce3b1929ce8b4fdb257ce0e5": {
+      "bytes": 34490,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/reverification-resolutions.json",
+        "data/snapshot.json",
         "data/verification-ledger.json"
       ]
     },
@@ -365,14 +380,21 @@
         "data/snapshot.json"
       ]
     },
+    "44c193dc7ad4ec6acbbad65496a693e628498960ca65592f93d5c387291a954c": {
+      "bytes": 171708,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/reverification-resolutions.json",
+        "data/snapshot.json",
+        "data/verification-ledger.json"
+      ]
+    },
     "461f26731d76116911c5f7cb1a1b842123a711b8cbb5a3a5451725e90768f254": {
       "bytes": 72106,
       "content_type": "application/octet-stream",
       "references": [
         "data/overrides.yaml",
-        "data/reverification-resolutions.json",
-        "data/snapshot.json",
-        "data/verification-ledger.json"
+        "data/snapshot.json"
       ]
     },
     "47f4258d5a1a9cb7ea81f9313dada6a585d7e65f47ae9220a544e3348d0b8753": {
@@ -381,7 +403,15 @@
       "references": [
         "data/curated.generated.yaml",
         "data/snapshot.json",
-        "data/source-snapshots/local.json",
+        "data/source-snapshots/local.json"
+      ]
+    },
+    "48bb2606a92edf1639dc395d21a720d931c8cc72a74da84608a2ac31d50bc622": {
+      "bytes": 7143,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/reverification-resolutions.json",
+        "data/snapshot.json",
         "data/verification-ledger.json"
       ]
     },
@@ -390,6 +420,14 @@
       "content_type": "application/octet-stream",
       "references": [
         "data/promotions/2026-08-31-conversations-2026/manifest.json"
+      ]
+    },
+    "4c37899e19b94cbfb5d88768122e813542244814063f8184b67bc349056d9073": {
+      "bytes": 43998,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/snapshot.json",
+        "data/verification-ledger.json"
       ]
     },
     "4cec899d14b03fb294dac055b5a7aec7ab28ba32c9fdad86ff2ad535eca68d35": {
@@ -408,6 +446,23 @@
         "data/curated.generated.yaml",
         "data/snapshot.json",
         "data/source-snapshots/local.json",
+        "data/verification-ledger.json"
+      ]
+    },
+    "4d7b2c7cbd4a0b3faab0c55a5c4881d30e68e49451c5bdc83f4184d7ecdc4364": {
+      "bytes": 31546,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/snapshot.json",
+        "data/verification-ledger.json"
+      ]
+    },
+    "4fcb47e96c735ec2f7756b1a3397bb3e0cb4c1a367ba90fdbdb4204ac9a3113f": {
+      "bytes": 6521,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/reverification-resolutions.json",
+        "data/snapshot.json",
         "data/verification-ledger.json"
       ]
     },
@@ -435,8 +490,7 @@
       "content_type": "application/octet-stream",
       "references": [
         "data/overrides.yaml",
-        "data/snapshot.json",
-        "data/verification-ledger.json"
+        "data/snapshot.json"
       ]
     },
     "5b9b8eb89128a93b0d8fe681ba879c4e6892c9ad10e2187344df2422a1aef9e8": {
@@ -463,8 +517,6 @@
       "bytes": 651894,
       "content_type": "application/octet-stream",
       "references": [
-        "data/reverification-resolutions.json",
-        "data/snapshot.json",
         "data/verification-ledger.json"
       ]
     },
@@ -473,6 +525,23 @@
       "content_type": "application/octet-stream",
       "references": [
         "data/overrides.yaml",
+        "data/snapshot.json",
+        "data/verification-ledger.json"
+      ]
+    },
+    "5fe95b8c53c3559fe539bc8cb31faaf378f970b20f0290089a310bfd319651ce": {
+      "bytes": 213655,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/snapshot.json",
+        "data/verification-ledger.json"
+      ]
+    },
+    "6199e997dece26ed7f0e369e73923b865ba1cac9390fba2e9a3c4a534aa0e053": {
+      "bytes": 9528,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/reverification-resolutions.json",
         "data/snapshot.json",
         "data/verification-ledger.json"
       ]
@@ -497,13 +566,38 @@
         "data/verification-ledger.json"
       ]
     },
+    "679ee1989146885f6c78d12342c2c24bcf598b8494dc9fd24ce5921a0538c0a1": {
+      "bytes": 37038,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/reverification-resolutions.json",
+        "data/snapshot.json",
+        "data/verification-ledger.json"
+      ]
+    },
     "688bf1088dfecd680bace6efe910f044975535668581016fe7670fc0c78dbb1e": {
       "bytes": 31547,
       "content_type": "application/octet-stream",
       "references": [
         "data/curated.generated.yaml",
         "data/snapshot.json",
-        "data/source-snapshots/local.json",
+        "data/source-snapshots/local.json"
+      ]
+    },
+    "695f58cb04680f7b08f1ce08c81719466cbe39bd73131c75703055d842a574d7": {
+      "bytes": 25349,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/reverification-resolutions.json",
+        "data/snapshot.json",
+        "data/verification-ledger.json"
+      ]
+    },
+    "6a54603c9dd8ed7446f65d6019ac7f490f1b42bf11d48f4a47aea4e8d1087b62": {
+      "bytes": 20309,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/snapshot.json",
         "data/verification-ledger.json"
       ]
     },
@@ -519,7 +613,16 @@
       "content_type": "application/octet-stream",
       "references": [
         "data/curated.generated.yaml",
-        "data/snapshot.json"
+        "data/snapshot.json",
+        "data/source-snapshots/local.json"
+      ]
+    },
+    "6f3453b5b526f5bb686339e4133994703ca627b7abc28aefa60e591f4219af67": {
+      "bytes": 6333,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/snapshot.json",
+        "data/verification-ledger.json"
       ]
     },
     "6faedc0b8a06a9b9f7888af19dcff75484951597267dbe1f373821206da3d6ef": {
@@ -552,8 +655,8 @@
         "data/source-snapshots/local.json"
       ]
     },
-    "7688fbd2f131347160136a58d1e6771a1404b958c50a40b7bdb77364ab3974a4": {
-      "bytes": 651410,
+    "73f9965c71ccc50f4e133e01353f8959ee8bee4a4fbb63d4fa92f7e5edcb2a45": {
+      "bytes": 23270,
       "content_type": "application/octet-stream",
       "references": [
         "data/reverification-resolutions.json",
@@ -589,6 +692,14 @@
         "data/source-snapshots/local.json"
       ]
     },
+    "792875cde3bab311928bf777d717664e26ef4c8876e763233436c4c857c570d6": {
+      "bytes": 7607,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/snapshot.json",
+        "data/verification-ledger.json"
+      ]
+    },
     "79d4d461e30d517f72da7e0c7550cee5dfb37dc3998ef4e4c29229d9886c408f": {
       "bytes": 13715,
       "content_type": "application/octet-stream",
@@ -605,7 +716,17 @@
       "bytes": 19074,
       "content_type": "application/octet-stream",
       "references": [
-        "data/overrides.yaml"
+        "data/overrides.yaml",
+        "data/snapshot.json"
+      ]
+    },
+    "84f09ef0f326fb11d83236def28057bb56b28245506dbf43c20d6be838aea93e": {
+      "bytes": 652653,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/reverification-resolutions.json",
+        "data/snapshot.json",
+        "data/verification-ledger.json"
       ]
     },
     "8646e62b7b863709f586c7d12b76ce187fcdf1845049828bc421da61e6c389c7": {
@@ -645,6 +766,14 @@
         "data/promotions/2026-08-31-sesame-jcdl-2026/manifest.json"
       ]
     },
+    "8a81ca8f8534ccc629eed2d8fcae3240793a65b0196bd5ff5eb78a1b29b4a617": {
+      "bytes": 11278,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/snapshot.json",
+        "data/verification-ledger.json"
+      ]
+    },
     "94d638e1df49fddab0e7dab40641699f0649e0cc2a88eb574261fddee1561dcc": {
       "bytes": 116736,
       "content_type": "application/octet-stream",
@@ -655,6 +784,15 @@
         "data/promotions/2026-08-31-ieee-network-6g-isac-2027/resolutions.json",
         "data/snapshot.json",
         "data/source-snapshots/local.json"
+      ]
+    },
+    "94e8196cdff31d5c19c399f7a2d33f4ceb578bcbba5715a4fbdd0612f797a064": {
+      "bytes": 37063,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/reverification-resolutions.json",
+        "data/snapshot.json",
+        "data/verification-ledger.json"
       ]
     },
     "984409d0cee40bef1215c500f87799963cbd4ce0840a32b58a4bcbe2f1f1c989": {
@@ -680,7 +818,15 @@
       "references": [
         "data/curated.generated.yaml",
         "data/snapshot.json",
-        "data/source-snapshots/local.json",
+        "data/source-snapshots/local.json"
+      ]
+    },
+    "9fa0ec2dc4e5a161e31f2e34a9f9738e80d2ce7ac80f885dd1f47c17464a1294": {
+      "bytes": 653177,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/reverification-resolutions.json",
+        "data/snapshot.json",
         "data/verification-ledger.json"
       ]
     },
@@ -690,6 +836,15 @@
       "references": [
         "data/overrides.yaml",
         "data/snapshot.json"
+      ]
+    },
+    "aa2fc624a192b7a9cce8b6ad707d6c02a45f4c6b726ff5c9327d24da327ed0b3": {
+      "bytes": 13269,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/reverification-resolutions.json",
+        "data/snapshot.json",
+        "data/verification-ledger.json"
       ]
     },
     "abc40cec790d6baa90b2c7521232b7c0537f0526ec91148149c502cc1f4128e0": {
@@ -707,7 +862,9 @@
       "content_type": "application/octet-stream",
       "references": [
         "data/curated.generated.yaml",
-        "data/snapshot.json"
+        "data/snapshot.json",
+        "data/source-snapshots/local.json",
+        "data/verification-ledger.json"
       ]
     },
     "ac3389929f7415068b75a084e68634bcb3a9459013627136896f16a83ba76a67": {
@@ -716,15 +873,15 @@
       "references": [
         "data/curated.generated.yaml",
         "data/snapshot.json",
-        "data/source-snapshots/local.json",
-        "data/verification-ledger.json"
+        "data/source-snapshots/local.json"
       ]
     },
     "b293f8fa4d5c46186185c8eb70e770c2f8680f655bda78ab2f40a4ee8e40c76a": {
       "bytes": 34845,
       "content_type": "application/octet-stream",
       "references": [
-        "data/overrides.yaml"
+        "data/overrides.yaml",
+        "data/snapshot.json"
       ]
     },
     "b49b9b1572db96b04c83c1f57208366d0c5d6e573809a54c271e1a0b0031eee3": {
@@ -743,8 +900,34 @@
         "data/promotions/2026-08-31-genai4sg-cikm-2026/manifest.json"
       ]
     },
+    "b9cce3e2e23cf62c9b2bd28b9d9e917f066cca59ce75bd7b75632d32a7483cdf": {
+      "bytes": 17706,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/reverification-resolutions.json",
+        "data/snapshot.json",
+        "data/verification-ledger.json"
+      ]
+    },
     "bb8d466c52a2ddf244b646923d4c9677a1d951f715ca9a7eee07ed441be1a852": {
       "bytes": 325416,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/snapshot.json",
+        "data/verification-ledger.json"
+      ]
+    },
+    "bd71936b2d7c5abdde5a413e27b597148d5fa035a77ad04aa79e24215ff3d36e": {
+      "bytes": 70739,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/reverification-resolutions.json",
+        "data/snapshot.json",
+        "data/verification-ledger.json"
+      ]
+    },
+    "bf4ea3e190a3f5f473388e2b772a4d32306f8634aacac85be4d5851410fbe35e": {
+      "bytes": 9284,
       "content_type": "application/octet-stream",
       "references": [
         "data/snapshot.json",
@@ -767,6 +950,14 @@
       "references": [
         "data/evidence/reviews/recovered-captures-20261004.json",
         "data/reverification-resolutions.json",
+        "data/snapshot.json",
+        "data/verification-ledger.json"
+      ]
+    },
+    "cb1389b2b485b5ed7d6cfea28b7dd6a652c17c402d8d638d6ff6146338fd1340": {
+      "bytes": 9469,
+      "content_type": "application/octet-stream",
+      "references": [
         "data/snapshot.json",
         "data/verification-ledger.json"
       ]
@@ -807,8 +998,7 @@
       "references": [
         "data/curated.generated.yaml",
         "data/snapshot.json",
-        "data/source-snapshots/local.json",
-        "data/verification-ledger.json"
+        "data/source-snapshots/local.json"
       ]
     },
     "d11e58e48b4b91b42031e3e08effa65f297c2de7f40930e052bea338f7a22603": {
@@ -829,13 +1019,29 @@
         "data/verification-ledger.json"
       ]
     },
+    "d60dc0ed350998b1a879efc0a6cc6dec0d359307c9e5d8c970dff5c672a3e09c": {
+      "bytes": 49253,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/reverification-resolutions.json",
+        "data/snapshot.json",
+        "data/verification-ledger.json"
+      ]
+    },
     "d654fae08ca0415ef7d0b7d34c50fc123f16a415e89d04a0b6e37c0c4e5282dd": {
       "bytes": 211759,
       "content_type": "application/octet-stream",
       "references": [
         "data/curated.generated.yaml",
         "data/snapshot.json",
-        "data/source-snapshots/local.json",
+        "data/source-snapshots/local.json"
+      ]
+    },
+    "d86063bffb9851b910c8a87f21eb7bc71e1f48eea477237c5491a1221b7b9e44": {
+      "bytes": 12063,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/snapshot.json",
         "data/verification-ledger.json"
       ]
     },
@@ -853,7 +1059,6 @@
       "content_type": "application/octet-stream",
       "references": [
         "data/reverification-resolutions.json",
-        "data/snapshot.json",
         "data/verification-ledger.json"
       ]
     },
@@ -893,8 +1098,7 @@
       "content_type": "application/octet-stream",
       "references": [
         "data/overrides.yaml",
-        "data/snapshot.json",
-        "data/verification-ledger.json"
+        "data/snapshot.json"
       ]
     },
     "e52df06cfa8d8c1c46a70c8952f2e5d5cdfbd3921a2d779e8f9ca3817bb266da": {
@@ -917,11 +1121,18 @@
         "data/verification-ledger.json"
       ]
     },
-    "e6f8be41255b69332d9b8f4896d924027f2a9b307a9bb27d72119640054b3247": {
-      "bytes": 17011,
+    "e748570e25b2ddd1171959893cfaa5df1bce564cf02bd51be8968318c808f9fa": {
+      "bytes": 23261,
       "content_type": "application/octet-stream",
       "references": [
-        "data/reverification-resolutions.json",
+        "data/snapshot.json",
+        "data/verification-ledger.json"
+      ]
+    },
+    "e8a071d8c5ca8ddb3b0e086082b0d6b61c04e8255ddcfb1b0fa6db77e7bb7b7a": {
+      "bytes": 13154,
+      "content_type": "application/octet-stream",
+      "references": [
         "data/snapshot.json",
         "data/verification-ledger.json"
       ]
@@ -941,6 +1152,14 @@
         "data/curated.generated.yaml",
         "data/snapshot.json",
         "data/source-snapshots/local.json",
+        "data/verification-ledger.json"
+      ]
+    },
+    "eb9b0aed70393198a0a3c3d80ecbcf121854c6fc9f6a6c6af97c5e929dacbb92": {
+      "bytes": 9528,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/snapshot.json",
         "data/verification-ledger.json"
       ]
     },
@@ -967,10 +1186,20 @@
         "data/verification-ledger.json"
       ]
     },
-    "f4358753f6ead7059896b0b9fed5b2e6788cb50c2f6789f295f08940236f1575": {
-      "bytes": 9069,
+    "f48b8d6fa06952933652a15b996c22c7c72795c2b73c9c99ec774d4c93a4494d": {
+      "bytes": 102162,
       "content_type": "application/octet-stream",
       "references": [
+        "data/reverification-resolutions.json",
+        "data/snapshot.json",
+        "data/verification-ledger.json"
+      ]
+    },
+    "f5a55bc56321226ad09397584b084c51a447313d6dd220c5788953449e2769b4": {
+      "bytes": 72214,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/reverification-resolutions.json",
         "data/snapshot.json",
         "data/verification-ledger.json"
       ]
@@ -981,8 +1210,7 @@
       "references": [
         "data/curated.generated.yaml",
         "data/snapshot.json",
-        "data/source-snapshots/local.json",
-        "data/verification-ledger.json"
+        "data/source-snapshots/local.json"
       ]
     },
     "f6cb4513ff75403485f32aa9b5d7e070d017a319a36751a33aabd14bb61c197d": {
@@ -990,9 +1218,7 @@
       "content_type": "application/octet-stream",
       "references": [
         "data/overrides.yaml",
-        "data/reverification-resolutions.json",
-        "data/snapshot.json",
-        "data/verification-ledger.json"
+        "data/snapshot.json"
       ]
     },
     "f6fde928ef2da997c2cc725747eb2d309135ad34fefef03ee3fc01e0bf1fffb3": {
@@ -1000,7 +1226,17 @@
       "content_type": "application/octet-stream",
       "references": [
         "data/curated.generated.yaml",
-        "data/snapshot.json"
+        "data/snapshot.json",
+        "data/source-snapshots/local.json"
+      ]
+    },
+    "f8dce38c4250577e6eb58f58ebab51bf67a1cf9d9c155c2984a23d11dd728494": {
+      "bytes": 275997,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/reverification-resolutions.json",
+        "data/snapshot.json",
+        "data/verification-ledger.json"
       ]
     },
     "fb70f78d0d5bdccbe8acd308296ce0c3db2a90a8672b57178bfc490f74385dc4": {
@@ -1012,21 +1248,20 @@
         "data/verification-ledger.json"
       ]
     },
-    "fbdd07e964cd3441e5e920a8cae5f5cf4da990f7a973c0c90b9c64a6dc46350d": {
-      "bytes": 13154,
-      "content_type": "application/octet-stream",
-      "references": [
-        "data/snapshot.json",
-        "data/verification-ledger.json"
-      ]
-    },
     "fd2ce0ad239cdad2045ddd642b21d9d39752a71b12ecb4a3864501ebb5adaf5b": {
       "bytes": 43998,
       "content_type": "application/octet-stream",
       "references": [
         "data/curated.generated.yaml",
         "data/snapshot.json",
-        "data/source-snapshots/local.json",
+        "data/source-snapshots/local.json"
+      ]
+    },
+    "fe258aa595eb67235d7178a1f457702fcbae850eaaecc1c38117ef37df197ba2": {
+      "bytes": 16741,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/snapshot.json",
         "data/verification-ledger.json"
       ]
     }
