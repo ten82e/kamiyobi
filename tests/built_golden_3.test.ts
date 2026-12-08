@@ -1495,7 +1495,10 @@ it("CSV の状態の列に書いた語は、そのまま検索で引ける（SPE
   ].join("\n");
   const proc = spawnSync("node", ["-e", vmSafeSource(script)], {
     encoding: "utf8",
-    timeout: 60_000,
+    // 全行走査の重い検査: 単独でも ~15 秒掛かり、全スイート併走の負荷では
+    // 60 秒を超えて flaky に落ちた（2026-12-08 実測 60.293 秒）。同ファイルの
+    // 重い検査と同じ 120 秒に揃える。
+    timeout: 120_000,
   });
   expect(proc.status, proc.stderr).toBe(0);
   const out = JSON.parse(proc.stdout) as {
