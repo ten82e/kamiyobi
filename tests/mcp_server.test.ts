@@ -114,32 +114,33 @@ const client = mcpClient();
  * 落ちた）。public/ を建てるのと同じ時計（helpers の NOW_ARG）を MCP の --now で渡し、
  * 前提と道具の両側を同じ時計で揃える。 */
 const fixedClient = mcpClient(["--now", NOW_ARG]);
+const pinnedClient = mcpClient(["--now", "2026-12-01T00:00:00Z"]);
 afterAll(() => {
   client.child.kill();
   fixedClient.child.kill();
+  pinnedClient.child.kill();
 });
 
-/** 道具を呼んで、返つた文字を取る。 */
-async function call(name: string, args: Record<string, unknown>): Promise<string> {
-  const res = (await client.ask({
+/** 道具を呼んで、返つた文字を取る（客は時計の違いだけ）。 */
+async function callWith(
+  c: ReturnType<typeof mcpClient>,
+  id: number,
+  name: string,
+  args: Record<string, unknown>,
+): Promise<string> {
+  const res = (await c.ask({
     jsonrpc: "2.0",
-    id: 2,
+    id,
     method: "tools/call",
     params: { name, arguments: args },
   })) as { result?: { content?: Array<{ text?: string }> } };
   return String(res.result?.content?.[0]?.text ?? "");
 }
-
-/** 固定時計の側で道具を呼んで、返つた文字を取る。 */
-async function callAt(name: string, args: Record<string, unknown>): Promise<string> {
-  const res = (await fixedClient.ask({
-    jsonrpc: "2.0",
-    id: 3,
-    method: "tools/call",
-    params: { name, arguments: args },
-  })) as { result?: { content?: Array<{ text?: string }> } };
-  return String(res.result?.content?.[0]?.text ?? "");
-}
+const call = (name: string, args: Record<string, unknown>) => callWith(client, 2, name, args);
+const callAt = (name: string, args: Record<string, unknown>) =>
+  callWith(fixedClient, 3, name, args);
+const callPinned = (name: string, args: Record<string, unknown>) =>
+  callWith(pinnedClient, 917, name, args);
 
 /* 第 762・763 回: 0 件と「打ち直すなら」を両立たせる語 = 収録の行に当たる語と、
  * 絶対に当たらない語（zzqxxw）の組。当たる語は**収録から**作る – 実測 2026-11-05:
@@ -3365,6 +3366,9 @@ it("画面と MCP が、同じ問に同じ行を出す（第 917 回）", async 
   /* 件数が一致することは第 858・894・895 回で確かめた。**どの行**が出るかまでは見て
    * 居なかつた – AI が「載せる」と-entry 人や 画面と別の会報を答えても、中の件数は同じで
    * 氣づかれない。画面の絞り込みを**正本から**拔いて、同じ問の束で両方の行を突き合はせる。 */
+  /* 両側とも固定時計 2026-12-01 で揃える。実時計では ICS27 の締切通過で画面の行が
+   * 消え MCP は過去の版を出し続けてずれた（2026-12-08 実発生）。helpers の NOW では
+   * 「今月」が MCP の100行上限を超えるため、この日付を使う。 */
   const 品書 = join(REPO_ROOT, "public", "catalog.json");
   expect(
     existsSync(品書),
@@ -3383,7 +3387,7 @@ it("画面と MCP が、同じ問に同じ行を出す（第 917 回）", async 
     const script = [
       "const DAY = 86400000;",
       `const FILTER = ${JSON.stringify(jsFunction(html, "filter"))};`,
-      `const NOW = ${Date.now()};`,
+      `const NOW = ${Date.parse("2026-12-01T00:00:00Z")};`,
       "class FakeDate extends Date { static now() { return NOW; } }",
       "const fs = require('node:fs');",
       `const catalog = JSON.parse(fs.readFileSync(${JSON.stringify(品書)}, 'utf8'));`,
@@ -3420,7 +3424,7 @@ it("画面と MCP が、同じ問に同じ行を出す（第 917 回）", async 
     "ICDE",
   ]) {
     const 畫面 = 畫面の行(問);
-    const 答 = await call("search_deadlines", { query: 問, limit: 400 });
+    const 答 = await callPinned("search_deadlines", { query: 問, limit: 400 });
 
     const mcp = [
       ...new Set(
