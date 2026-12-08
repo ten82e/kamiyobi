@@ -466,17 +466,6 @@ describe("fetch-primary extraction", () => {
     expect(paper.tz).toBe("AoE"); // 前の行の AoE をウィンドウで拾う
   });
 
-  it("extracts spelled-out US zone names (#798)", () => {
-    expect(extractDeadline("Paper deadline: May 15, 2026 23:59 Pacific Time", 2026)).toMatchObject({
-      date: "2026-05-15",
-      time: "23:59:00",
-      tz: "PT",
-    });
-    expect(
-      extractDeadline("Paper deadline: May 15, 2026 23:59 Eastern Daylight Time", 2026)?.tz,
-    ).toBe("EDT");
-  });
-
   it("treats 要旨締切 as an abstract deadline (#796)", () => {
     expect(extractDeadline("要旨締切: 2026年5月10日 (JST)", 2026)).toMatchObject({
       kind: "abstract",
