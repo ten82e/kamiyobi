@@ -2386,6 +2386,9 @@ export function conferencesFromJson(
             return conflict;
           })
           .filter((item): item is DeadlineConflict => item !== null);
+        const supersededDeadlines = supersededDeadlinesOf(dl.superseded_deadlines);
+        const promotionRef = promotionRefOf(dl.promotion_ref ?? dl.promotionRef);
+        const verification = verificationStateOf(dl.verification);
         const base = {
           kind: refineKindWithLabel(kindOf(String(dl.kind ?? "other")), String(dl.label ?? "")),
           label: String(dl.label ?? ""),
@@ -2397,16 +2400,10 @@ export function conferencesFromJson(
           ...(evidence.length > 0 ? { evidence } : {}),
           ...(origins.length > 0 ? { origins } : {}),
           ...(conflicts.length > 0 ? { conflicts } : {}),
-          ...(supersededDeadlinesOf(dl.superseded_deadlines).length > 0
-            ? { superseded_deadlines: supersededDeadlinesOf(dl.superseded_deadlines) }
-            : {}),
-          ...(promotionRefOf(dl.promotion_ref ?? dl.promotionRef)
-            ? { promotion_ref: promotionRefOf(dl.promotion_ref ?? dl.promotionRef) }
-            : {}),
+          ...(supersededDeadlines.length > 0 ? { superseded_deadlines: supersededDeadlines } : {}),
+          ...(promotionRef ? { promotion_ref: promotionRef } : {}),
           ...(typeof dl.selection_rule === "string" ? { selection_rule: dl.selection_rule } : {}),
-          ...(verificationStateOf(dl.verification)
-            ? { verification: verificationStateOf(dl.verification) }
-            : {}),
+          ...(verification ? { verification } : {}),
         };
         if (dl.precision === "date-only") {
           const localDate = asDate(dl.local_date);
@@ -2428,6 +2425,13 @@ export function conferencesFromJson(
           tz_raw: String(dl.tz_raw ?? ""),
         });
       }
+      const parsedEventSegments =
+        ed.event_segments === undefined
+          ? parseEventSegments(String(ed.date_text ?? ""), year)
+          : undefined;
+      const estimate = deadlineEstimateOf(ed.estimate);
+      const callIdentity = callIdentityOf(ed.call_identity ?? ed.callIdentity);
+      const legacyIds = identityStrings(ed.legacy_ids ?? ed.legacyIds);
       editions.push({
         year,
         edition_id: String(ed.id ?? ed.edition_id ?? ""),
@@ -2439,23 +2443,19 @@ export function conferencesFromJson(
           : {}),
         ...(ed.event_segments !== undefined
           ? { event_segments: ed.event_segments as EventSegment[] }
-          : parseEventSegments(String(ed.date_text ?? ""), year).length
-            ? { event_segments: parseEventSegments(String(ed.date_text ?? ""), year) }
+          : parsedEventSegments?.length
+            ? { event_segments: parsedEventSegments }
             : {}),
         ...(ed.event_review !== undefined ? { event_review: ed.event_review as EventReview } : {}),
         event_start: asDate(ed.event_start),
         event_end: asDate(ed.event_end),
         deadlines,
         estimated: Boolean(ed.estimated),
-        ...(deadlineEstimateOf(ed.estimate) ? { estimate: deadlineEstimateOf(ed.estimate) } : {}),
+        ...(estimate ? { estimate } : {}),
         source: String(ed.source ?? ""),
         ...(identity ? { identity } : {}),
-        ...(callIdentityOf(ed.call_identity ?? ed.callIdentity)
-          ? { call_identity: callIdentityOf(ed.call_identity ?? ed.callIdentity) }
-          : {}),
-        ...(identityStrings(ed.legacy_ids ?? ed.legacyIds).length
-          ? { legacy_ids: identityStrings(ed.legacy_ids ?? ed.legacyIds) }
-          : {}),
+        ...(callIdentity ? { call_identity: callIdentity } : {}),
+        ...(legacyIds.length ? { legacy_ids: legacyIds } : {}),
       });
     }
     editions.sort((a, b) => a.year - b.year || cmpStr(a.edition_id, b.edition_id));
@@ -2501,6 +2501,7 @@ export function conferencesFromJson(
             ]
           : [];
       });
+    const legacyKeys = toStringArray(conf.legacy_keys);
     out.push({
       key: String(conf.key ?? ""),
       title: String(conf.title ?? ""),
@@ -2531,9 +2532,7 @@ export function conferencesFromJson(
       editions,
       sources: toStringArray(conf.sources),
       ...(identity ? { identity } : {}),
-      ...(toStringArray(conf.legacy_keys).length
-        ? { legacy_keys: toStringArray(conf.legacy_keys) }
-        : {}),
+      ...(legacyKeys.length ? { legacy_keys: legacyKeys } : {}),
       ...(categoryAssignments.length ? { category_assignments: categoryAssignments } : {}),
     });
   }
