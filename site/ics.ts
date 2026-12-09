@@ -11,6 +11,11 @@ function utf8Length(value: string): number {
   return new TextEncoder().encode(value).length;
 }
 
+/** 引数の現在時刻が有効な Date でなければ現在時刻で代替する（`src/build.ts` の validNow と同じ入口処理）。 */
+function validNow(now: Date | null | undefined): Date {
+  return now instanceof Date && !Number.isNaN(now.getTime()) ? now : new Date();
+}
+
 /** RFC 5545 の TEXT 値で意味を持つ文字（バックスラッシュ・セミコロン・カンマ・改行）。 */
 export function icsEscapeText(value: unknown): string {
   return String(value ?? "")
@@ -165,7 +170,7 @@ export function icsEventBody(
   },
   now: Date | null | undefined,
 ): string[] {
-  const safeNow = now instanceof Date && !Number.isNaN(now.getTime()) ? now : new Date();
+  const safeNow = validNow(now);
   const link = String(input.link ?? "").trim();
   const location = String(input.location ?? "").trim();
   const catsJa = input.categories ?? [];
@@ -265,7 +270,7 @@ export function icsCalendarText(
   options?: { calName?: string; description?: string },
 ): string {
   const safe = rows ?? [];
-  const safeNow = now instanceof Date && !Number.isNaN(now.getTime()) ? now : new Date();
+  const safeNow = validNow(now);
   const stamp = jstParts(safeNow);
   const calName = options?.calName ?? ICS_CAL_NAME_JA;
   const description =
@@ -354,7 +359,7 @@ function icsRowsFromScreen(
   items: readonly ScreenDeadlineInput[] | null | undefined,
   now: Date | null | undefined,
 ): IcsRow[] {
-  const safeNow = now instanceof Date && !Number.isNaN(now.getTime()) ? now : new Date();
+  const safeNow = validNow(now);
   const rows: IcsRow[] = [];
   const used = new Map<string, number>();
   for (const item of items ?? []) {
@@ -479,7 +484,7 @@ export function icsViewText(
   generatedAt?: Date | null,
   options?: { scopeJa?: string; calName?: string },
 ): string {
-  const safeNow = now instanceof Date && !Number.isNaN(now.getTime()) ? now : new Date();
+  const safeNow = validNow(now);
   const rows = icsRowsFromScreen(items, safeNow);
   return icsCalendarText(rows, safeNow, {
     calName: options?.calName ?? ICS_VIEW_CAL_NAME_JA,
