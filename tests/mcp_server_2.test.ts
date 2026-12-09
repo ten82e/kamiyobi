@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { expect, it } from "vitest";
 import Recommender from "../site/recommendation.ts";
 import { REPO_ROOT } from "./helpers.ts";
-import { call, callAt, client, fixedClient, 推定のある会議 } from "./mcp_shared.ts";
+import { call, callAt, callPinned, client, fixedClient, 推定のある会議 } from "./mcp_shared.ts";
 import { spawnScript as spawnSync } from "./node_script.ts";
 
 it("venue_info の key に略称を渡されたら、name の方を敿へる（第 1028 回）", async () => {
@@ -684,8 +684,10 @@ it("時刻未確認の行は「いつ終はつたか」を言う（第 1055 回�
   expect(R.dateOnlyStateJa(mk(now, now), now)).toBe("uncertain-on-date");
   expect(R.dateOnlyStateJa({ dateOnly: true }, now)).toBeNull();
 
-  /* **実物** – 時刻未確認の行が「すでに終了している可能性」を言う。 */
-  const 答 = await call("venue_info", { key: "stacs-2027-first", scope: "all" });
+  /* **実物** – 時刻未確認の行が「すでに終了している可能性」を言う。
+   * 時計は 2026-12-01 に固定する（callPinned）。実時計では ICDE の未来行が
+   * 過ぎ去ると「あと N 日」の前提が崩れる（第 982・988 回と同型）。 */
+  const 答 = await callPinned("venue_info", { key: "stacs-2027-first", scope: "all" });
   const 行 = 答.split("\n").filter((l) => /^2\d{3}-/.test(l) && l.includes("時刻未確認"));
   expect(行.length, "時刻未確認の行が出ていない").toBeGreaterThan(0);
   const sourceRows = R.candidateRows(
@@ -694,7 +696,7 @@ it("時刻未確認の行は「いつ終はつたか」を言う（第 1055 回�
   for (const l of 行) {
     const row = sourceRows.find((r) => l.startsWith(String(r.localDate)));
     if (!row) throw new Error(`収録に行がありません: ${l}`);
-    const state = R.dateOnlyStateJa(row, Date.now());
+    const state = R.dateOnlyStateJa(row, Date.parse("2026-12-01T00:00:00Z"));
     if (state === "definitely-past") expect(l).toContain("締切日経過");
     else if (state === "uncertain-on-date")
       expect(l).toContain("すでに終了している可能性があります");
@@ -703,7 +705,7 @@ it("時刻未確認の行は「いつ終はつたか」を言う（第 1055 回�
     expect(l.split("（時刻未確認）").length - 1, "「（時刻未確認）」が重なっている").toBe(0);
   }
   /* **確認された時刻の行**は畫面と同じ「あと N 日」の札が付く。 */
-  const icde = await call("venue_info", { key: "icde", scope: "all" });
+  const icde = await callPinned("venue_info", { key: "icde", scope: "all" });
   const 確定 = icde.split("\n").filter((l) => /^2\d{3}-/.test(l) && /あと \d+ 日/.test(l));
   expect(確定.length, "確定の行に「あと N 日」が出ていない").toBeGreaterThan(0);
 });

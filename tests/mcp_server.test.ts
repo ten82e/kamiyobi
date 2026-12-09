@@ -4840,7 +4840,9 @@ it("list_upcoming の件数は、その窓の事実と合う（第 990 回）", 
     conferences?: unknown[];
   };
   const 行々 = displayCandidates(收錄 as never);
-  const 今 = Date.now();
+  /* 時計は固定時計（NOW）に揃える。実時計では窓の中の行が時とともに減り、
+   * 事実側の前提（> 0）がいずれ崩れる（第 982・988 回と同型の時刻爆弾）。 */
+  const 今 = NOW.getTime();
   /* 窓の終わりは JST の暦日で切る。始まりは「いま」で切る（今日の朝に過ぎた締切は
    * `list_upcoming` も出さない – 2026-10-26 に `within_days` と揃えた）。 */
   const 今の日 = Date.parse(
@@ -4848,7 +4850,7 @@ it("list_upcoming の件数は、その窓の事実と合う（第 990 回）", 
   );
   const 窓 = [7, 30, 90, 180, 400];
   for (const days of 窓) {
-    const 答 = await call("list_upcoming", { days, limit: 900 });
+    const 答 = await callAt("list_upcoming", { days, limit: 900 });
     const 頭 = 答.split("\n")[0] ?? "";
     const m = /の締切: ([\d,]+) 件/.exec(頭);
     expect(m, `days=${days} の頭から數が讀めない: ${頭.slice(0, 60)}`).not.toBeNull();
@@ -4865,7 +4867,7 @@ it("list_upcoming の件数は、その窓の事実と合う（第 990 回）", 
    * ちょっとした違いで件數がずれる（2026-10-24 實測: 書き寫しは 25 對 23）。 */
   const 開催の事實 = (days: number): number => 開催の行(days, 今).length;
   for (const days of 窓) {
-    const 答 = await call("list_upcoming", { days, limit: 900 });
+    const 答 = await callAt("list_upcoming", { days, limit: 900 });
     const 節 = 答.split("\n").find((l) => l.startsWith("開催（会期の行）")) ?? "";
     expect(節, `days=${days} に開催の節が出て居ん`).not.toBe("");
     const 表示 = Number(
@@ -4879,7 +4881,7 @@ it("list_upcoming の件数は、その窓の事実と合う（第 990 回）", 
   }
 
   /* 切り詰めの宣告も事実と合ふ（100 件まで）。180 日は 489 件なので切られる。 */
-  const 長い = await call("list_upcoming", { days: 180, limit: 900 });
+  const 長い = await callAt("list_upcoming", { days: 180, limit: 900 });
   const 頭 = 長い.split("\n")[0] ?? "";
   const 表示 = Number((/の締切: ([\d,]+) 件/.exec(頭) ?? [0, "0"])[1].replace(/,/g, ""));
   if (表示 > 100) {
