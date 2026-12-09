@@ -105,6 +105,7 @@ import {
   warningCounts,
   warningSummaries,
 } from "./model.ts";
+import { validNow } from "./util.ts";
 
 export let ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -171,11 +172,6 @@ export function compileSiteRuntime(
 
 export function setRoot(root: string): void {
   ROOT = root;
-}
-
-/** 引数の現在時刻が有効な Date でなければ現在時刻で代替する（生成関数の共通の入口処理）。 */
-function validNow(now: Date | null | undefined): Date {
-  return now instanceof Date && !Number.isNaN(now.getTime()) ? now : new Date();
 }
 
 // --- constants ---------------------------------------------------------------

@@ -17,6 +17,7 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import { warn } from "../model.ts";
+import { validNow } from "../util.ts";
 
 const USER_AGENT = "kamiyobi/1.0 (+https://github.com/ten82e/kamiyobi; node)";
 const CODELOAD = "https://codeload.github.com/{repo}/tar.gz/refs/heads/{ref}";
@@ -202,8 +203,7 @@ export async function fetchTarball(
   options: { offline?: boolean; now?: Date } = {},
 ): Promise<string> {
   const offline = Boolean(options.offline);
-  const now =
-    options.now instanceof Date && !Number.isNaN(options.now.getTime()) ? options.now : new Date();
+  const now = validNow(options.now);
   const slot = cacheSlot(cacheDir, repo, ref);
   const cached = extractedRoot(slot);
 
