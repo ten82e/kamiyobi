@@ -240,6 +240,7 @@ kamiyobi/
 │   ├── verify-live-consumers.ts     # 全収録会議の画面・MCP共通処理を隔離環境で破壊検証
 │   ├── verify-full-pool-retrieval.ts # 全収録会議・実モデルの隔離改変検査
 │   ├── verify-recommendation-retrieval.ts # 隔離環境で推薦の改変検査
+│   ├── verify-history-release.mjs # 構築済み release と ee942cd 公開 capture の照合監査
 │   ├── promote-candidates.ts    # promotion batch の決定・manifest 生成
 │   ├── reverification-manifest.ts # VerificationState からの再検証マニフェスト生成
 │   └── check-reproducible-build.zsh # 固定時刻ビルドの再現性検査
