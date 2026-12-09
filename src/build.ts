@@ -92,6 +92,7 @@ import {
   dateOnly,
   dateOnlyState,
   dateOnlyWindow,
+  deadlineSortTime,
   deadlineTrackKey,
   type Edition,
   eventDatePrecisionOf,
@@ -771,13 +772,6 @@ function sortedDeadlines(edition: Edition): Deadline[] {
       cmpStr(a.kind, b.kind) ||
       cmpStr(a.label ?? "", b.label ?? "") ||
       cmpStr(a.track ?? "", b.track ?? ""),
-  );
-}
-
-function deadlineSortTime(deadline: Deadline): number {
-  if (isExactDeadline(deadline)) return deadline.at_utc.getTime();
-  return (
-    dateOnlyWindow(deadline.local_date)?.earliestPossibleUtc.getTime() ?? Number.MAX_SAFE_INTEGER
   );
 }
 

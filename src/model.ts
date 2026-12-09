@@ -322,6 +322,14 @@ export function isExactDeadline(deadline: Deadline): deadline is ExactDeadline {
   return !isDateOnlyDeadline(deadline);
 }
 
+/** 締切の並び順に使う時刻: 正確な締切はその時刻、日付のみの締切は取り得る最も早い UTC。 */
+export function deadlineSortTime(deadline: Deadline): number {
+  if (isExactDeadline(deadline)) return deadline.at_utc.getTime();
+  return (
+    dateOnlyWindow(deadline.local_date)?.earliestPossibleUtc.getTime() ?? Number.MAX_SAFE_INTEGER
+  );
+}
+
 /** Normalized non-generic track shared by merge, health, and validation. */
 export function deadlineTrackKey(
   label: string | null | undefined,
