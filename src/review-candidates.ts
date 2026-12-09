@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import { load as loadYaml } from "js-yaml";
 import { candidateDeadlineText, deadlineIsFuture, parseDeadlineText } from "./discover.ts";
 import { localSourcePaths } from "./sources/local.ts";
+import { validNow } from "./util.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -158,7 +159,7 @@ export function runReviewCandidates(
   today: Date | null | undefined,
   root: string = ROOT,
 ): boolean {
-  const safeToday = today instanceof Date && !Number.isNaN(today.getTime()) ? today : new Date();
+  const safeToday = validNow(today);
   const resolvedPath = isAbsolute(candidatesPath) ? candidatesPath : join(root, candidatesPath);
   let text: string;
   try {

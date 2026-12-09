@@ -11,7 +11,7 @@ function utf8Length(value: string): number {
   return new TextEncoder().encode(value).length;
 }
 
-/** 引数の現在時刻が有効な Date でなければ現在時刻で代替する（`src/build.ts` の validNow と同じ入口処理）。 */
+/** 引数の現在時刻が有効な Date でなければ現在時刻で代替する（`src/util.ts` の validNow と同じ入口処理）。 */
 function validNow(now: Date | null | undefined): Date {
   return now instanceof Date && !Number.isNaN(now.getTime()) ? now : new Date();
 }

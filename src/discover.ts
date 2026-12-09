@@ -14,6 +14,7 @@ import { decode } from "html-entities";
 import { dump as dumpYaml, load as loadYaml } from "js-yaml";
 import { monthOf, repairTruncatedVenueName, slug } from "./model.ts";
 import { localSourcePaths } from "./sources/local.ts";
+import { validNow } from "./util.ts";
 
 const ROOT = join(import.meta.dirname, "..");
 
@@ -1265,7 +1266,7 @@ export function deadlineIsFuture(
   if (!dateText) return false;
   const d = parseDeadlineText(dateText);
   if (!d) return false;
-  const now = today instanceof Date && !Number.isNaN(today.getTime()) ? today : new Date();
+  const now = validNow(today);
   if (/^20\d{2}-\d{2}-\d{2}T/i.test(String(dateText).normalize("NFKC").trim())) {
     return d.getTime() >= now.getTime();
   }
