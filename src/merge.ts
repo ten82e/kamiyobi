@@ -15,6 +15,7 @@ import {
   dateOnly,
   dateOnlyState,
   dateOnlyWindow,
+  deadlineSortTime,
   deadlineTrackKey,
   type Edition,
   type EditionIdentity,
@@ -1282,13 +1283,6 @@ function mergeOrigins(
     seen.add(key);
     return true;
   });
-}
-
-function deadlineSortTime(deadline: Deadline): number {
-  if (isExactDeadline(deadline)) return deadline.at_utc.getTime();
-  return (
-    dateOnlyWindow(deadline.local_date)?.earliestPossibleUtc.getTime() ?? Number.MAX_SAFE_INTEGER
-  );
 }
 
 function unique(values: string[]): string[] {
