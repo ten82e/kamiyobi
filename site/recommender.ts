@@ -1375,6 +1375,7 @@ const Recommender = (() => {
   const lexicalTermCache = new Map<string, string[]>();
   const signalTextCache = new Map<string, string>();
   const signalPatternCache = new Map<string, RegExp>();
+  const autoDetectCatsCache = new Map<string, string[]>();
   function rememberLexicalValue<T>(cache: Map<string, T>, key: string, value: T): T {
     if (cache.size >= 1024) cache.delete(cache.keys().next().value!);
     cache.set(key, value);
@@ -1505,7 +1506,11 @@ const Recommender = (() => {
     };
   }
 
-  /* 分野自動判定: 全論文テキストで各分野シグナルのヒット数を数える */
+  /* 分野自動判定: 全論文テキストで各分野シグナルのヒット数を数える。
+   * 結果は論文テキストと展開の有効/無効だけで決まるのに、`fieldedLexicalScore` が
+   * 会議ごとに同じ論文で呼び直すため、全会議のスコアリングでは同一計算が会議数ぶん
+   * 走っていた（展開語の走査と全分野シグナルの照合を含む）。テキスト単位で覚える。
+   * 返り値は呼び出し側が書き換えても覚えた物が壊れないよう複製する（`lexicalTerms` と同じ）。 */
   function autoDetectCats(lines: readonly PaperRecord[]): string[] {
     if (!lines?.length) return [];
     const text = lines
@@ -1513,6 +1518,9 @@ const Recommender = (() => {
       .filter(Boolean)
       .join(" ")
       .toLowerCase();
+    const key = `${expandEnabled ? 1 : 0}\0${text}`;
+    const cached = autoDetectCatsCache.get(key);
+    if (cached) return cached.slice();
     const hits: Array<{ dom: string; n: number }> = [];
     const hay = `${expandJp(text)} ${text}`;
     Object.keys(DOMAIN_SIGNAL).forEach((dom) => {
@@ -1520,7 +1528,11 @@ const Recommender = (() => {
       if (n > 0) hits.push({ dom: dom, n: n });
     });
     hits.sort((a, b) => b.n - a.n);
-    return hits.map((hit) => hit.dom);
+    return rememberLexicalValue(
+      autoDetectCatsCache,
+      key,
+      hits.map((hit) => hit.dom),
+    ).slice();
   }
 
   function emptyFieldScores(): FieldScores {
