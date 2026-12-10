@@ -161,6 +161,9 @@ kamiyobi/
 │   ├── promotions/                # 証拠付き promotion batch
 │   ├── recommender-reranker.json # 軽量推薦 reranker の固定係数
 │   ├── verification-ledger.json # 公式ページ再確認の永続台帳
+│   ├── reverification-resolutions.json # 再確認の解決記録
+│   ├── source-observation-baseline.json # データ源観測の基準値
+│   ├── venue-profiles.json      # 出典情報付きプロフィール成果物
 │   ├── source-snapshots/          # データ源ごとの復元用スナップショット
 │   ├── validator-findings.json    # 検証警告のレビュー状態
 │   ├── semantic-reconciliation.json # Issue/PR の意味照合結果
@@ -382,11 +385,11 @@ export function kindOf(rawTypeOrKey: string | null | undefined): DeadlineKind;
 
 | raw | kind |
 |---|---|
-| `deadline`, `paper`, `submission`, `full_paper`, `paper_deadline`, `submission_deadline`, `fullpaper`, `paper_submission`, `short_paper`, `manuscript`, `manuscript_deadline`, `full_manuscript` | `paper` |
-| `abstract_deadline`, `abstract deadline`, `abstract` | `abstract` |
+| `deadline`, `paper`, `submission`, `full_paper`, `paper_deadline`, `submission_deadline`, `fullpaper`, `paper_submission`, `short_paper`, `research_paper`, `technical_paper`, `regular_paper`, `contributed_paper`, `position_paper`, `late_breaking_paper`, `invited_paper`, `workshop_paper`, `industry_paper`, `manuscript`, `manuscript_deadline`, `full_manuscript` | `paper` |
+| `abstract` で始まるもの全て（`abstract_deadline`, `abstract deadline`, `abstract` 等）と `extended_abstract` | `abstract` |
 | `supplementary` | `supplementary` |
-| `notification`, `first-notification`, `final-notification` | `notification` |
-| `camera_ready`, `camera-ready`, `revision-deadline`, `final_deadline` | `camera_ready` |
+| `notification` を含むもの全て（`notification`, `first-notification`, `final-notification` 等） | `notification` |
+| `camera_ready`, `camera-ready`, `camera_ready_deadline`, `camera`, `revision-deadline`, `final_paper`, `final_submission`, `final_deadline` と、`camera_ready` を含むもの全て | `camera_ready` |
 | `rebuttal_start`, `rebuttal_period_start` | `rebuttal_start` |
 | `rebuttal_end`, `rebuttal`, `rebuttal_and_revision`, `author_response`, `author_rebuttal`, `rebuttal_period_end`, `rebuttal_deadline` | `rebuttal_end` |
 | `review_release` | `review_release` |
@@ -691,6 +694,7 @@ node --experimental-strip-types src/cli.ts evidence [verify|gc] [--dry-run]
 | `latin-retype.js` | `site/latin-retype.ts` から生成する、欧文の打ち間違いへ収録の綴りを見当として出す表（`recommender.js` が import する。検索しは広げん – 打ち手の提案だけ）
 | `recommendation-core.js` | `site/recommendation-core.ts` から生成する共有推薦軸 |
 | `publish.js` | `site/publish.ts` から生成する publish manifest 検証 |
+| `ics.js` | `site/ics.ts` から生成する、カレンダー（RFC 5545）の組み立て（配付する `deadlines.ics` と画面の書き出しで共通） |
 | `app.js` | `site/app.ts` から生成するブラウザ UI 実行時処理 |
 | `submission-identity.js` | 公式照合済みの同一募集の表示・ICS方針 |
 | `icon.svg` | サイト自前のファビコン（図形のみ。外部フォントに依存しない） |
