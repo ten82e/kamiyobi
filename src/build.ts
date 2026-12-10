@@ -152,10 +152,16 @@ function clearManagedOutput(outdir: string, removeEmbeddings: boolean): void {
   }
 }
 
+const compiledSiteRuntimes = new Map<string, Record<(typeof SITE_RUNTIME_FILES)[number], string>>();
+
 /** Compile the strict browser sources once; build and runtime tests consume these bytes. */
 export function compileSiteRuntime(
   root = ROOT,
 ): Record<(typeof SITE_RUNTIME_FILES)[number], string> {
+  /* 同じ root のブラウザソースはプロセス内で変わらないので、tsc の再実行（実測約1秒）を
+   * root ごとに1回へ寄せる。buildAll を同じプロセスで繰り返す検査が主な受益者。 */
+  const cached = compiledSiteRuntimes.get(root);
+  if (cached) return cached;
   const siteBuild = mkdtempSync(join(tmpdir(), "kamiyobi-site-runtime-"));
   try {
     execFileSync(
@@ -163,9 +169,11 @@ export function compileSiteRuntime(
       ["-p", join(root, "site", "tsconfig.build.json"), "--outDir", siteBuild],
       { stdio: "pipe" },
     );
-    return Object.fromEntries(
+    const compiled = Object.fromEntries(
       SITE_RUNTIME_FILES.map((name) => [name, readFileSync(join(siteBuild, name), "utf8")]),
     ) as Record<(typeof SITE_RUNTIME_FILES)[number], string>;
+    compiledSiteRuntimes.set(root, compiled);
+    return compiled;
   } finally {
     rmSync(siteBuild, { recursive: true, force: true });
   }
