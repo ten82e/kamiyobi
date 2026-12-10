@@ -1763,26 +1763,38 @@ const Recommender = (() => {
   }
 
   /* 全行のスコア: 平均と最大の加重平均（0.6×平均 + 0.4×最大）。
-   * タグ付き論文 1 本の強シグナルが多数行の平均で薄まらないようにする。 */
+   * タグ付き論文 1 本の強シグナルが多数行の平均で薄まらないようにする。
+   * 採点済みの行から集約する形が正本 – `breakdown` は表示用に全行を採点済みなので、
+   * その結果を捨てて `scorePapers` 経由で採点し直すと、行の再正規化・`confHay`・
+   * 全行の `scoreLine` まで会議ごとの採点がまるごと二重に走る。 */
+  function aggregateTopicScore(scored: readonly { score: number; weight: number }[]): number {
+    let sum = 0;
+    let total = 0;
+    let max = 0;
+    for (const { score, weight } of scored) {
+      if (!weight) continue;
+      sum += score * weight;
+      total += weight;
+      if (score * weight > max) max = score * weight;
+    }
+    if (!total) return 0;
+    const avg = sum / total;
+    return Math.round(avg * 0.6 + max * 0.4);
+  }
+
   function scorePapers(r: unknown, lines: readonly PaperRecord[], useFielded = false): number {
     const row = normalizeCandidateLike(r);
     if (!row || !lines?.length) return 0;
     const conf = confHay(row);
     const weights = paperWeights(lines);
-    let sum = 0;
-    let total = 0;
-    let max = 0;
+    const scored: Array<{ score: number; weight: number }> = [];
     for (let i = 0; i < lines.length; i++) {
-      const s = scoreLine(row, lines[i], conf, useFielded).score;
-      const weight = weights[i].weight;
-      if (!weight) continue;
-      sum += s * weight;
-      total += weight;
-      if (s * weight > max) max = s * weight;
+      scored.push({
+        score: scoreLine(row, lines[i], conf, useFielded).score,
+        weight: weights[i].weight,
+      });
     }
-    if (!total) return 0;
-    const avg = sum / total;
-    return Math.round(avg * 0.6 + max * 0.4);
+    return aggregateTopicScore(scored);
   }
 
   /* ランクフィルタ: rankPairs ("ccf:A" 等) のグレードを厳密比較する。
@@ -15854,7 +15866,10 @@ const Recommender = (() => {
     }
     const venue = venueEvidence(perLine, lines);
     agg.venue = venue.priorVenue;
-    const topicScore = scorePapers(row, lines, useFielded);
+    // 採点済みの perLine から集約する（venueEvidence は複製の上で並べ替えるだけで
+    // perLine の score・weight は書き換えない）。scorePapers(row, ...) と同じ値になる:
+    // 正規化済みの行への normalizeCandidateLike は採点に使う欄を変えず、重みも同じ。
+    const topicScore = aggregateTopicScore(perLine);
     const signalEvidence: SignalEvidence[] = [];
     const evidenceTypes: Record<string, string> = {
       domain: "domain",
