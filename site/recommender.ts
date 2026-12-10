@@ -1385,6 +1385,7 @@ const Recommender = (() => {
   const signalTextCache = new Map<string, string>();
   const signalPatternCache = new Map<string, RegExp>();
   const autoDetectCatsCache = new Map<string, string[]>();
+  const domainHitCache = new Map<string, Set<string>>();
   function rememberLexicalValue<T>(cache: Map<string, T>, key: string, value: T): T {
     if (cache.size >= 1024) cache.delete(cache.keys().next().value!);
     cache.set(key, value);
@@ -1544,6 +1545,26 @@ const Recommender = (() => {
     ).slice();
   }
 
+  /* 論文テキストにヒットする分野の集合。テキストだけで決まるのに、`scoreLine` が
+   * 会議ごとにその会議のカテゴリぶん `DOMAIN_SIGNAL` のキーワード照合をやり直していた
+   * （同じカテゴリの会議が数百あるので、同一照合がその数だけ走る）。テキスト単位で覚える。
+   * `autoDetectCats` とは別物 – あちらは日本語→英語展開を足したテキストで数える表示用で、
+   * スコアリングは展開を使わない（`scoreLine` の注記参照）ため、結果を流用できない。
+   * 返り値は覚えた集合そのものなので、呼び出し側は読むだけにすること。 */
+  function domainSignalHits(pt: string): Set<string> {
+    const cached = domainHitCache.get(pt);
+    if (cached) return cached;
+    return rememberLexicalValue(
+      domainHitCache,
+      pt,
+      new Set(
+        Object.keys(DOMAIN_SIGNAL).filter((dom) =>
+          DOMAIN_SIGNAL[dom].some((keyword) => signalInText(pt, keyword)),
+        ),
+      ),
+    );
+  }
+
   function emptyFieldScores(): FieldScores {
     return {
       acronym: 0,
@@ -1607,10 +1628,10 @@ const Recommender = (() => {
 
     // 分野シグナル: 論文にキーワードがあり、会議がそのカテゴリを持つ。
     // ヒット数ではなく「カテゴリにヒットしたか」で +SIG_WEIGHTS.domain（累積しない）。
+    const domainHits = domainSignalHits(pt);
     Object.keys(DOMAIN_SIGNAL).forEach((dom) => {
       if (categories.indexOf(dom) === -1) return;
-      const hit = DOMAIN_SIGNAL[dom].some((keyword) => signalInText(pt, keyword));
-      if (hit) {
+      if (domainHits.has(dom)) {
         score += SIG_WEIGHTS.domain;
         details.domain += SIG_WEIGHTS.domain;
       }
