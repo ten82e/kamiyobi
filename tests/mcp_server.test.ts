@@ -1779,9 +1779,11 @@ it("list_upcoming と search_deadlines は、同じ条件なら同じ件数を�
   const 一覽の件數 = (text: string): number => Number(/(\d+) 件/.exec(text)?.[1] ?? -1);
   const 檢索の件數 = (text: string): number =>
     Number(/絞り込みだけ: ([\d,]+) 件/.exec(text)?.[1]?.replace(/,/g, "") ?? -1);
+  /* 両側とも固定時計で呼ぶ: 実時計では窓が収録の届く範囲を過ぎた途端に
+   * 「7 日で 1 件以上ある」の前提が崩れる（第 752 回と同じ扱い）。 */
   for (const 日 of [7, 30, 90]) {
-    const 一覽 = await call("list_upcoming", { days: 日, kind: "paper", scope: "screen" });
-    const 檢索 = await call("search_deadlines", {
+    const 一覽 = await callAt("list_upcoming", { days: 日, kind: "paper", scope: "screen" });
+    const 檢索 = await callAt("search_deadlines", {
       within_days: 日,
       kinds: ["paper"],
       include_estimated: true,
@@ -3412,13 +3414,15 @@ it("名簿の注は、収録の締切の日まで画面と同じ言葉で言う�
 });
 
 it("名簿の注は、収録の推定の未来も名指す（第 930 回）", async () => {
-  const text = await call("search_deadlines", { query: "SOSP", limit: 1 });
+  /* 固定時計の側で呼ぶ: 実時計では SOSP の推定の未来（2027-03-25）が過ぎた
+   * 途端に「推定の未来を名指す」前提が崩れる（第 752 回と同じ扱い）。 */
+  const text = await callAt("search_deadlines", { query: "SOSP", limit: 1 });
   const 注 = text.split("\n").find((l) => l.includes("key: sosp")) ?? "";
   expect(注, "名簿の注が出ていない").not.toBe("");
   expect(注, "推定の未来を名指していない").toContain("推定なら");
   expect(注, "推定の日に確約と書いている（確かではない）").toContain("確約ではない");
   /* 推定の日が actual と一致する（画面に出るのは `venue_info` の推定の行）。 */
-  const 室 = await call("venue_info", { key: "sosp", scope: "all" });
+  const 室 = await callAt("venue_info", { key: "sosp", scope: "all" });
 
   const 次の投稿 = 室.split("\n").find((l) => l.startsWith("次の投稿締切: ")) ?? "";
   const 日 =
@@ -3768,7 +3772,10 @@ it("venue_info の行は、今後の物から・同じ側では早い順（第 4
 });
 
 it("venue_info は過去の締切も出して、その札を書く（第 945 回）", async () => {
-  const 答 = await call("venue_info", { key: "icde" });
+  /* 固定時計の側で呼ぶ: 実時計では icde の最後の今後の行（camera_ready
+   * 2027-03-11）が過ぎた途端に「過去と今後が両方ある」前提が崩れる
+   * （第 752 回と同じ扱い）。 */
+  const 答 = await callAt("venue_info", { key: "icde" });
   const 行 = 答.split("\n").filter((l) => /^20\d\d-/.test(l));
   /* 過去の行は畫面の「殘り」欄と同じ語（「N 日前に終了」・「本日終了」）。
    * 以前は「殘り（過ぎた）」と言ふ意味の通らない文だつた。 */
@@ -4515,14 +4522,16 @@ it("長い論文は最初の 20 行だけを見て、その旨を言う（第 95
 });
 
 it("venue_info は過去の件数を頭で言う（第 961 回）", async () => {
-  const 答 = await call("venue_info", { key: "icde" });
+  /* 固定時計の側で呼ぶ: 第 945 回と同じ icde の前提（最後の今後の行は
+   * 2027-03-11）に依るので、同じく実時計では崩れる。 */
+  const 答 = await callAt("venue_info", { key: "icde" });
   const 行 = 答.split("\n").filter((l) => /^20\d\d-/.test(l));
   const 過去 = 行.filter((l) => 過去の札.test(l)).length;
   expect(過去, "過去の行がない（この検查の前提が崩れた）").toBeGreaterThan(0);
   expect(過去).toBeLessThan(行.length);
   expect(答, "過去の件数を頭で言つていない").toMatch(new RegExp(`過去は ${過去} 件`));
   /* 切り詰めと両立する（96 件の会議 – VLDB）。 */
-  const 長い = await call("venue_info", { key: "vldb" });
+  const 長い = await callAt("venue_info", { key: "vldb" });
   const 頭 = 長い.split("\n").find((l) => l.startsWith("締切と会期")) ?? "";
   expect(頭, "切り詰めの件数がない").toMatch(/\d+ 件のうち 60 件/);
   expect(頭, "切り詰めと過去の件数が両立していない").toMatch(/・過去は \d+ 件/);
