@@ -23,6 +23,7 @@ import {
 } from "./mcp_shared.ts";
 import { spawnScript as spawnSync } from "./node_script.ts";
 import { jsFunction, siteRuntime, vmSafeSource } from "./runtime_extract.ts";
+import { stringLiterals } from "./string_literals.ts";
 
 describe("MCP の手順が話せる（第 714 回）", () => {
   it("initialize に名乘りと道具の能力を返す", async () => {
@@ -651,107 +652,6 @@ const 舊字體 =
   "髮拔蠻祕拂佛變邊辨瓣辯舖步寶豐襃沒飜槇每萬滿默彌藥與搖樣謠來賴亂覽龍兩獵綠淚壘禮勵戾靈" +
   "齡曆歷戀鍊爐勞樓郞錄灣眞";
 
-function 文を集める(本文: string): Array<{ 行: number; 文: string }> {
-  const out: Array<{ 行: number; 文: string }> = [];
-  let i = 0;
-  let 行 = 1;
-  const 長さ = 本文.length;
-
-  const 文字列 = (引用: string): void => {
-    const 開始 = 行;
-    let buf = "";
-    while (i < 長さ) {
-      const c = 本文[i];
-      if (c === "\\") {
-        buf += 本文.slice(i, i + 2);
-        i += 2;
-        continue;
-      }
-      if (c === 引用) {
-        i += 1;
-        break;
-      }
-      if (c === "\n") {
-        行 += 1;
-        if (引用 !== "`") break;
-        buf += c;
-        i += 1;
-        continue;
-      }
-      if (引用 === "`" && c === "$" && 本文[i + 1] === "{") {
-        i += 2;
-        式();
-        continue;
-      }
-      buf += c;
-      i += 1;
-    }
-    out.push({ 行: 開始, 文: buf });
-  };
-
-  const 式 = (): void => {
-    let 深さ = 1;
-    while (i < 長さ && 深さ > 0) {
-      const c = 本文[i];
-      if (c === "\n") {
-        行 += 1;
-        i += 1;
-        continue;
-      }
-      if (c === "/" && 本文[i + 1] === "/") {
-        while (i < 長さ && 本文[i] !== "\n") i += 1;
-        continue;
-      }
-      if (c === "/" && 本文[i + 1] === "*") {
-        i += 2;
-        while (i < 長さ && !(本文[i] === "*" && 本文[i + 1] === "/")) {
-          if (本文[i] === "\n") 行 += 1;
-          i += 1;
-        }
-        i += 2;
-        continue;
-      }
-      if (c === '"' || c === "'" || c === "`") {
-        i += 1;
-        文字列(c);
-        continue;
-      }
-      if (c === "{") 深さ += 1;
-      else if (c === "}") 深さ -= 1;
-      i += 1;
-    }
-  };
-
-  while (i < 長さ) {
-    const c = 本文[i];
-    if (c === "\n") {
-      行 += 1;
-      i += 1;
-      continue;
-    }
-    if (c === "/" && 本文[i + 1] === "/") {
-      while (i < 長さ && 本文[i] !== "\n") i += 1;
-      continue;
-    }
-    if (c === "/" && 本文[i + 1] === "*") {
-      i += 2;
-      while (i < 長さ && !(本文[i] === "*" && 本文[i + 1] === "/")) {
-        if (本文[i] === "\n") 行 += 1;
-        i += 1;
-      }
-      i += 2;
-      continue;
-    }
-    if (c === '"' || c === "'" || c === "`") {
-      i += 1;
-      文字列(c);
-      continue;
-    }
-    i += 1;
-  }
-  return out;
-}
-
 /** 収録その物の生成時刻（`data/snapshot.json` の `snapshot_metadata`）。 */
 function 收錄の生成時刻(): string {
   const 收錄 = JSON.parse(readFileSync(join(REPO_ROOT, "data", "snapshot.json"), "utf8")) as {
@@ -901,9 +801,9 @@ it("収録が古ければ、画面と同じ斷りを付ける（第 854 回）",
 });
 
 it("MCP が返す文に、旧字体を混ぜない（第 854 回）", () => {
-  const 文々 = 文を集める(readFileSync(join(REPO_ROOT, "src", "mcp.ts"), "utf8"));
+  const 文々 = stringLiterals(readFileSync(join(REPO_ROOT, "src", "mcp.ts"), "utf8"));
   expect(文々.length, "文を一つも集められて居ない（走査が壊れている）").toBeGreaterThan(100);
-  for (const { 行, 文 } of 文々) {
+  for (const { line: 行, text: 文 } of 文々) {
     /* 走査が崩れていたら氣付ける樣に、集めた文に注の記号が混ざつて居ない事も見る（字句の
      * 読み方が崩れると、文で無い物を文として見たり、本当の文を見落としたりする）。 */
     expect(/\/\*|\*\//.test(文), `src/mcp.ts:${行} の走査が崩れて居る`).toBe(false);
@@ -919,10 +819,10 @@ it("建造物（画面が読む JS）の文にも、旧字体を混ぜない（�
   ).toBe(true);
   for (const 相 of ["public/app.js", "public/recommender.js"]) {
     const 本文 = readFileSync(join(REPO_ROOT, 相), "utf8");
-    const 文々 = 文を集める(本文);
+    const 文々 = stringLiterals(本文);
     const 行々 = 本文.split("\n");
     const 見つけた: string[] = [];
-    for (const { 行, 文 } of 文々) {
+    for (const { line: 行, text: 文 } of 文々) {
       const 元の行 = 行々[行 - 1] ?? "";
       if (/^\s*\[/.test(元の行)) continue; // 寄せ表の行（`["国際", …]`）
       if (/^\s*["'`][^"'`]*["'`],?\s*$/.test(元の行)) continue; // 語の一覽の行
@@ -935,12 +835,12 @@ it("建造物（画面が読む JS）の文にも、旧字体を混ぜない（�
 
 it("画面の文にも、旧字体を混ぜない（第 851 回の画面版）", async () => {
   for (const 相 of ["site/app.ts", "site/recommender.ts"]) {
-    const 文々 = 文を集める(readFileSync(join(REPO_ROOT, 相), "utf8"));
+    const 文々 = stringLiterals(readFileSync(join(REPO_ROOT, 相), "utf8"));
     expect(文々.length, `${相} の文を一つも集められて居ない（走査が壊れて居る）`).toBeGreaterThan(
       10,
     );
     const 行々 = readFileSync(join(REPO_ROOT, 相), "utf8").split("\n");
-    for (const { 行, 文 } of 文々) {
+    for (const { line: 行, text: 文 } of 文々) {
       const 元の行 = 行々[行 - 1] ?? "";
       if (
         /^\s*\[/.test(元の行) ||

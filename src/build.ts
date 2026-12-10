@@ -53,7 +53,7 @@ export {
   statusMarksJa,
 } from "../site/ics.ts";
 
-import Recommender, { isValidRerankerModel } from "../site/recommender.ts";
+import Recommender, { csvField, isValidRerankerModel } from "../site/recommender.ts";
 import { consolidateReviewedSubmissions, reviewedSubmission } from "../site/submission-identity.ts";
 // 代表採択論文タイトル（会議のセマンティック/語彙プロファイル強化）。
 // データパイプラインで conferences に papers として載せ、ブラウザの語彙一致と
@@ -3370,13 +3370,6 @@ export function writePublishManifest(
   };
   writeFileSync(join(outdir, "publish.json"), `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
   return manifest;
-}
-
-function csvField(value: string | number | boolean | null | undefined): string {
-  if (value === null || value === undefined) return "";
-  const s = String(value);
-  if (/[",\n\r]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
-  return s;
 }
 
 /** 締切の枠（venue・開催回・種別・回次・トラック）の印。`data.json` の締切と

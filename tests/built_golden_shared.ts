@@ -11,6 +11,7 @@ import { join } from "node:path";
 import { beforeAll, expect } from "vitest";
 import { runCli, tempWork } from "./helpers.ts";
 import { jsFunction, siteRuntime, vmSafeSource } from "./runtime_extract.ts";
+import { stringLiterals } from "./string_literals.ts";
 
 export let site: string;
 
@@ -577,44 +578,11 @@ export function effectiveCss(
   return value;
 }
 
-/** 文字列リテラルだけを拾う（ビルド後はコメントが残るため、正規表現では混ざる）。 */
+/** 日本語を含む文字列リテラルだけを拾う（ビルド後はコメントが残るため、
+ * 字句どおりに読む `string_literals.ts` を通す – 手書きの走査は正規表現の中の
+ * 引用符で同期を失い、コメントと本当の文を取り違えていた）。 */
 export function japaneseStringLiterals(src: string): string[] {
-  const out: string[] = [];
-  let i = 0;
-  while (i < src.length) {
-    const c = src[i];
-    if (c === "/" && src[i + 1] === "/") {
-      const nl = src.indexOf("\n", i);
-      if (nl < 0) break;
-      i = nl + 1;
-      continue;
-    }
-    if (c === "/" && src[i + 1] === "*") {
-      const close = src.indexOf("*/", i + 2);
-      if (close < 0) break;
-      i = close + 2;
-      continue;
-    }
-    if (c === '"' || c === "'" || c === "`") {
-      let j = i + 1;
-      let buf = "";
-      while (j < src.length) {
-        const d = src[j];
-        if (d === "\\") {
-          buf += src[j + 1] ?? "";
-          j += 2;
-          continue;
-        }
-        if (d === c) break;
-        if (d === "\n" && c !== "`") break;
-        buf += d;
-        j += 1;
-      }
-      if (/[\u3040-\u30ff\u4e00-\u9fff]/.test(buf)) out.push(buf);
-      i = j + 1;
-      continue;
-    }
-    i += 1;
-  }
-  return out;
+  return stringLiterals(src)
+    .map(({ text }) => text)
+    .filter((text) => /[\u3040-\u30ff\u4e00-\u9fff]/.test(text));
 }

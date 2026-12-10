@@ -523,6 +523,15 @@ function isEdition(value: unknown): value is EditionRecord {
   );
 }
 
+/* CSV の 1 欄の引用（RFC 4180: カンマ・引用符・改行を含む欄だけ引用符で包み、
+ * 中の引用符は二重にする。値の無い欄は空欄）。画面の CSV（`deadlinesToCsv`）と
+ * ビルドの `data.csv`（src/build.ts）の正本はここ一つ – 別々に持つと、片方だけ
+ * 引用の規則が変わったときに同じ値が出口ごとに違う字面になる。 */
+export function csvField(value: unknown): string {
+  const raw = value == null ? "" : String(value);
+  return /[",\r\n]/.test(raw) ? `"${raw.replace(/"/g, '""')}"` : raw;
+}
+
 const Recommender = (() => {
   /* 既存 template.html の DOMAIN_SIGNAL と同一（ここが正典）
    * 変更時は template.html 側の重複定義も同じ内容に保つこと。 */
@@ -8097,11 +8106,6 @@ const Recommender = (() => {
     "状態",
     "URL",
   ];
-
-  function csvField(value: unknown): string {
-    const raw = value == null ? "" : String(value);
-    return /[",\r\n]/.test(raw) ? `"${raw.replace(/"/g, '""')}"` : raw;
-  }
 
   function csvJstInstant(ms: number): string {
     const d = new Date(ms + 9 * 3600000);
