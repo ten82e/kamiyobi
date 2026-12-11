@@ -1132,15 +1132,29 @@ const Recommender = (() => {
   /* 掲載先・会議名の照合用正規化。機能語（the/of/and/& 等）を除いて
    * 「Security & Privacy」と「Security and Privacy」のような表記ゆれを吸収する。
    * 両側（venue 側・会議側）を同じ規則で正規化するので一致判定は一貫する。
+   * 結果は入力文字列だけで決まるのに、`confHay` が採点のたびに会議の全項目
+   * （名前・タグ・代表論文・範囲など）を正規化し直していた。実データ全会議×86 クエリの
+   * 採点では呼び出し約 42 万回に対し異なる入力は約 2,800 種しかないので、
+   * 文字列単位で覚える。上限はその実数に余裕を持たせた値で、超えたら古い順に
+   * 落とすだけなので結果は変わらない。
    */
   const FILLER = /\b(a|an|the|and|or|of|for|in|on|at|to|by|with)\b/g;
+  const normKeyCache = new Map<string, string>();
   function normKey(s: unknown): string {
-    return String(s || "")
-      .toLowerCase()
-      .replace(/[^a-z0-9\u3040-\u30ff\u3400-\u9fff]+/g, " ")
-      .replace(FILLER, " ")
-      .replace(/[^a-z0-9\u3040-\u30ff\u3400-\u9fff]+/g, " ")
-      .trim();
+    const raw = String(s || "");
+    const cached = normKeyCache.get(raw);
+    if (cached !== undefined) return cached;
+    return rememberLexicalValue(
+      normKeyCache,
+      raw,
+      raw
+        .toLowerCase()
+        .replace(/[^a-z0-9\u3040-\u30ff\u3400-\u9fff]+/g, " ")
+        .replace(FILLER, " ")
+        .replace(/[^a-z0-9\u3040-\u30ff\u3400-\u9fff]+/g, " ")
+        .trim(),
+      8192,
+    );
   }
 
   /* 掲載先タグの略称エイリアス: 正規化した venue 文字列 → 会議 key のリスト。
@@ -1344,9 +1358,15 @@ const Recommender = (() => {
     "システム",
   ]);
 
+  /* 論文テキストの固有日本語語彙。テキストだけで決まるのに、`scoreLine` が
+   * 日本語表記を持つ会議ごとに同じ論文で呼び直していた（形態素分割の走査を
+   * 含むので 1 回が重い）。テキスト単位で覚え、返り値は複製する
+   * （`lexicalTerms` と同じ）。 */
   function extractDistinctiveJpTerms(raw: unknown): string[] {
     const text = String(raw ?? "").toLowerCase();
     if (!text) return [];
+    const cached = jpTermCache.get(text);
+    if (cached) return cached.slice();
     const terms = new Set<string>();
     // Katakana: full sequences of length >= 3
     for (const m of text.match(/[\u30a0-\u30ff\u30fc]{3,}/g) ?? []) {
@@ -1378,7 +1398,7 @@ const Recommender = (() => {
         }
       }
     }
-    return [...terms];
+    return rememberLexicalValue(jpTermCache, text, [...terms]).slice();
   }
 
   const lexicalTermCache = new Map<string, string[]>();
@@ -1386,8 +1406,16 @@ const Recommender = (() => {
   const signalPatternCache = new Map<string, RegExp>();
   const autoDetectCatsCache = new Map<string, string[]>();
   const domainHitCache = new Map<string, Set<string>>();
-  function rememberLexicalValue<T>(cache: Map<string, T>, key: string, value: T): T {
-    if (cache.size >= 1024) cache.delete(cache.keys().next().value!);
+  const jpTermCache = new Map<string, string[]>();
+  /* 上限はキャッシュごとに渡せる。既定の 1024 はクエリ単位の物には足りるが、
+   * 会議データ全体を鍵にする物（`lexicalTerms` の文書側・`normKey`）では
+   * 異なる入力が実データで 2,300〜2,800 種あり、1024 のままだと全会議を
+   * 一巡する間に古い順の追い出しでほぼ全部が入れ替わり、覚えた意味が
+   * 無くなっていた（同条件で `lexicalTerms` は約 96 万回中約 18 万回が再計算）。
+   * そちらは実数に余裕を持たせた上限を渡す。追い出しは再計算に戻るだけ
+   * なので、上限の値は結果に影響しない。 */
+  function rememberLexicalValue<T>(cache: Map<string, T>, key: string, value: T, limit = 1024): T {
+    if (cache.size >= limit) cache.delete(cache.keys().next().value!);
     cache.set(key, value);
     return value;
   }
@@ -1435,7 +1463,7 @@ const Recommender = (() => {
         }
       }
     }
-    return rememberLexicalValue(lexicalTermCache, raw, [...terms]).slice();
+    return rememberLexicalValue(lexicalTermCache, raw, [...terms], 8192).slice();
   }
 
   function overlapScore(query: unknown, documents: readonly string[]): number {
