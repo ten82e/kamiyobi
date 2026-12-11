@@ -1726,6 +1726,64 @@ describe("discover and review boundary handling", () => {
       expect(updated.candidates.find((c) => c.key === "new-cand")?.status).toBe("discovered");
     });
 
+    it("refuses a structurally corrupt candidate registry instead of erasing review decisions", () => {
+      // discover は読み込み結果へ今回分をマージして同じファイルへ書き戻す。
+      // 読めない部分を空・欠落として扱うと accepted/rejected とメモが上書きで
+      // 消える（2026-12-11 実証）ので、書き戻しの前に中断する。
+      const reviewed = {
+        key: "keep",
+        title: "Keep Workshop",
+        full_name: "Keep Workshop",
+        link: "https://example.test/keep",
+        categories: ["systems"],
+        status: "accepted",
+        review_notes: "official CFP verified",
+        discovered_at: "2026-01-01T00:00:00.000Z",
+      };
+      expect(() => parseCandidateRegistry({ schema: 2, candidates: { keep: reviewed } })).toThrow(
+        "candidates must be an array",
+      );
+      expect(() => parseCandidateRegistry({ schema: 2, candidate: [reviewed] })).toThrow(
+        "candidates must be an array",
+      );
+      expect(() =>
+        parseCandidateRegistry({
+          schema: 2,
+          candidates: [{ ...reviewed, title: undefined, full_name: undefined }],
+        }),
+      ).toThrow("candidates[0] must be a mapping with key and title");
+      expect(() => parseCandidateRegistry({ schema: 2, candidates: [reviewed, "oops"] })).toThrow(
+        "candidates[1] must be a mapping with key and title",
+      );
+      expect(() =>
+        parseCandidateRegistry({
+          schema: 2,
+          candidates: [
+            { ...reviewed, id: "candidate-x" },
+            { ...reviewed, id: "candidate-x", key: "other", title: "Other Workshop" },
+          ],
+        }),
+      ).toThrow("duplicate candidate id candidate-x");
+      expect(() =>
+        parseCandidateRegistry({ schema: 2, candidates: [{ ...reviewed, status: "acceppted" }] }),
+      ).toThrow("unknown status acceppted");
+      expect(() => parseCandidateRegistry({ schema: 3, candidates: [reviewed] })).toThrow(
+        "schema 3 is not supported",
+      );
+      // 欠落ファイル（loadYamlFile の {}）と旧 conferences 形式は従来どおり。
+      expect(parseCandidateRegistry({}).candidates).toEqual([]);
+      expect(parseCandidateRegistry({ conferences: [reviewed] }).candidates[0]?.status).toBe(
+        "accepted",
+      );
+      expect(
+        parseCandidateRegistry({ schema: 2, candidates: [reviewed] }).candidates[0],
+      ).toMatchObject({
+        key: "keep",
+        status: "accepted",
+        review_notes: "official CFP verified",
+      });
+    });
+
     it("parseIeiceCfpHtml generates valid key for pure Japanese titles and is parseable", () => {
       const html = `
         <table>
