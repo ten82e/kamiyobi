@@ -1145,6 +1145,7 @@ export async function cmdDiscover(args: DiscoverArgs): Promise<number> {
     formatCandidateArchive,
     formatCandidateRegistry,
     formatDiscoveredYaml,
+    loadCandidateArchive,
     mergeCandidateRegistry,
     parseCandidateRegistry,
     splitCandidateLifecycle,
@@ -1174,6 +1175,11 @@ export async function cmdDiscover(args: DiscoverArgs): Promise<number> {
     loadYamlFile(candidatePathResolved, { strict: true }),
   );
   const registry = mergeCandidateRegistry(existingRegistry, candidates, new Date().toISOString());
+  // 前回 archive は書き戻しの全部より前に読む。破損していたらここで中断しないと、
+  // レジストリだけ更新された中途半端な状態で止まるか、last_reviewed の温存を
+  // 失ったまま archive ごと上書きしてしまう。
+  const archivePath = join(ROOT, "data", "discovery", "archive.json");
+  const previousArchive = args.dryRun ? undefined : loadCandidateArchive(archivePath);
   const action = discoverWriteAction(candidates.length, args.append, args.out, args.dryRun);
 
   if (action === "append") {
@@ -1203,29 +1209,17 @@ export async function cmdDiscover(args: DiscoverArgs): Promise<number> {
   }
   if (!args.dryRun) {
     // 前回 archive を渡して、判定が変わっていないレコードの last_reviewed を温存する。
-    const archivePath = join(ROOT, "data", "discovery", "archive.json");
-    let previousArchive: unknown;
-    try {
-      previousArchive = existsSync(archivePath)
-        ? (JSON.parse(readFileSync(archivePath, "utf8")) as { records?: unknown }).records
-        : undefined;
-    } catch {
-      previousArchive = undefined;
-    }
     const lifecycle = splitCandidateLifecycle(
       registry.candidates,
       new Date(),
       loadTrackedTitles(ROOT),
-      Array.isArray(previousArchive) ? previousArchive : undefined,
+      previousArchive,
     );
     writeTextFile(
       join(ROOT, "data", "discovery", "active.yaml"),
       formatActiveCandidates(lifecycle.active),
     );
-    writeTextFile(
-      join(ROOT, "data", "discovery", "archive.json"),
-      formatCandidateArchive(lifecycle.archive),
-    );
+    writeTextFile(archivePath, formatCandidateArchive(lifecycle.archive));
   }
   return 0;
 }
