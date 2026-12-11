@@ -3943,6 +3943,15 @@ function cliNumber(value: string | undefined): string | number | undefined {
   return Number.isFinite(number) ? number : value;
 }
 
+/* 固定の時計（検査・再生用の口）。stdio 起動と CLI の 1 回呼び出しで、検証も断りの文も
+ * 共有する（書き写すと、片方だけ直した日に食い違ふ）。 */
+const 固定時計の誤り =
+  "--now は固定の時計を指定します（検査・再生用）。ISO 8601 の時刻を1つ指定してください。例: node src/mcp.ts --now 2026-08-09T00:00:00Z\n";
+function 固定の時計(value: string | undefined): number | undefined {
+  const 時刻 = Date.parse(value ?? "");
+  return Number.isFinite(時刻) ? 時刻 : undefined;
+}
+
 async function main(): Promise<void> {
   const [tool, ...rawArgs] = process.argv.slice(2);
   const rest = [...rawArgs];
@@ -3951,7 +3960,7 @@ async function main(): Promise<void> {
       `${[
         "kamiyobi の MCP サーバ（読み取り専用・stdio）。",
         "  AI から: MCP クライアントからこのファイルを起動します（`node src/mcp.ts`）。",
-        "  固定の時計: --now ISO 8601（stdio 起動・検査用の口。省略すれば実時計）。例: node src/mcp.ts --now 2026-08-09T00:00:00Z",
+        '  固定の時計: --now ISO 8601（検査・再生用の口。stdio 起動にも 1 回呼び出しにも効き、省略すれば実時計）。例: node src/mcp.ts --now 2026-08-09T00:00:00Z ／ node src/mcp.ts search "セキュリティ" 5 --now 2026-08-09T00:00:00Z',
         "  手元で確認: ツール名と引数を指定すると、1 回分の結果を表示します。",
         `  ツール: ${TOOLS.map((t) => t.name).join(" / ")}`,
         "  論文の入力: --input ファイル名でUTF-8テキスト・JSONを読む。--input - は標準入力。",
@@ -3971,7 +3980,7 @@ async function main(): Promise<void> {
     );
     return;
   }
-  const now = Date.now();
+  let now = Date.now();
   /* 人の打ちやすい短い名も受ける（AI は MCP の名をそのまま使う）。 */
   const 別名: Record<string, string> = {
     search: "search_deadlines",
@@ -3994,6 +4003,19 @@ async function main(): Promise<void> {
     process.stderr.write(`${一覧}\n`);
     process.exitCode = 1;
     return;
+  }
+  /* 固定の時計は 1 回呼び出しにも通す（stdio 起動の口だけでは、CLI の経路を見る検査が
+   * 実時計に縛られて、収録の窓を過ぎた途端に前提が崩れる）。未指定なら実時計のまま。 */
+  const nowAt = rest.indexOf("--now");
+  if (nowAt >= 0) {
+    const 時刻 = 固定の時計(rest[nowAt + 1]);
+    if (rest.lastIndexOf("--now") !== nowAt || 時刻 === undefined) {
+      process.stderr.write(固定時計の誤り);
+      process.exitCode = 1;
+      return;
+    }
+    now = 時刻;
+    rest.splice(nowAt, 2);
   }
   let retrieval: string | undefined;
   const retrievalAt = rest.indexOf("--retrieval");
@@ -4181,11 +4203,9 @@ if (isDirectExecution()) {
   const 引數 = process.argv.slice(2);
   if (引數[0] === "--now") {
     /* 固定の時計（検査・再生用の口）。指定しなければ実時計のまま。 */
-    const 時刻 = Date.parse(引數[1] ?? "");
-    if (引數.length !== 2 || !Number.isFinite(時刻)) {
-      process.stderr.write(
-        "--now は固定の時計を指定します（stdio 起動・検査用）。ISO 8601 の時刻を1つ指定してください。例: node src/mcp.ts --now 2026-08-09T00:00:00Z\n",
-      );
+    const 時刻 = 固定の時計(引數[1]);
+    if (引數.length !== 2 || 時刻 === undefined) {
+      process.stderr.write(固定時計の誤り);
       process.exit(1);
     }
     runStdio(時刻);
