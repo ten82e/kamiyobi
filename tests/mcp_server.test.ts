@@ -5,13 +5,14 @@ import { afterAll, describe, expect, it } from "vitest";
 import Recommender from "../site/recommendation.ts";
 import { structuredDeadline, 開催の行 } from "../src/mcp.ts";
 import { FILTER_RUNTIME_STUBS, site } from "./built_golden_shared.ts";
-import { NOW, REPO_ROOT } from "./helpers.ts";
+import { NOW, NOW_ARG, REPO_ROOT } from "./helpers.ts";
 import {
   call,
   callAt,
   callPinned,
   client,
   displayCandidates,
+  fixedClient,
   mcpSandbox,
   rawSubmissionIsClosed,
   searchCandidates,
@@ -242,11 +243,13 @@ describe("数字と案内が画面と同じ（第 714 回）", () => {
   });
 
   it("行が出る語には、案内を付けずに行を返す", async () => {
+    /* 両側とも固定時計（NOW）で揃える: 実時計では収録の今後の行が尽きた途端に
+     * 「行が出る語」の前提が崩れる（第 752 回と同じ扱い）。 */
     /* 語はこちらで数えてから使う（0 件に成る語を選ぶと、検査が空振りする）。 */
     const 語 = "機械学習";
-    const 正 = 畫面の既定で數へる(語, Date.now());
+    const 正 = 畫面の既定で數へる(語, NOW.getTime());
     expect(正, `此の檢査の前提（既定の絞り込みで行が出る語）が崩れた: ${語}`).toBeGreaterThan(0);
-    const text = await call("search_deadlines", { query: 語, scope: "all", limit: 2 });
+    const text = await callAt("search_deadlines", { query: 語, scope: "all", limit: 2 });
     expect(text, "行を返して居ない").toContain(`に当たる締切: ${正} 件`);
     expect(text, "行が出ているのに案内を付けた").not.toContain("案内:");
     /* 日付・種別・会議名が読める形で返る（人が見る列と同じ順）。 */
@@ -515,9 +518,11 @@ it("collection_stats が、収録その物の数とファイルを返す（第 7
 });
 
 it("語を省いて、種別だけでも引ける（第 793 回）", async () => {
+  /* 固定時計の側で呼ぶ: 実時計では登録締切の今後の行が尽きた途端に
+   * 「種別だけで 1 件以上」の前提が崩れる（第 752 回と同じ扱い）。 */
   /* 実測 2026-10-06: 「登録締切を全部見たい」と云ふ聞き方に、語が空だと斷つていた。種別を
    * 指定して居れば語が無くても返す（人も AI も同じ聞き方をする）。 */
-  const text = await call("search_deadlines", {
+  const text = await callAt("search_deadlines", {
     query: "",
     kind: "registration",
     scope: "all",
@@ -526,15 +531,17 @@ it("語を省いて、種別だけでも引ける（第 793 回）", async () =>
   expect(text, "語がないと斷つている").toContain("語を指定せず、絞り込みだけ");
   expect(text, "件数を返していない").toMatch(/絞り込みだけ: [1-9]\d* 件/);
   /* 語も種別も無い時は、今まで通り斷る（何を見ればよいか分からん）。 */
-  const 空 = await call("search_deadlines", { query: "" });
+  const 空 = await callAt("search_deadlines", { query: "" });
   expect(空, "種別もないのに返した").toContain("検索語が空です");
   expect(空, "代はりの聞き方を敎へていない").toContain("kind / kinds");
 });
 
 it("explain_word は、行が出る時に中身を少し見せる（第 796 回）", async () => {
+  /* 固定時計の側で呼ぶ: 実時計では「セキュリティ」の今後の行が尽きた途端に
+   * 「中身を見せる」前提が崩れる（第 752 回と同じ扱い）。 */
   /* 前は「search_deadlines で引けます」とだけ言っていたので、語を調べた人がもう一往復する
    * 必要があった（AI も同じ）。行は search_deadlines と同じ形（`line()`）で 3 行まで。 */
-  const text = await call("explain_word", { word: "セキュリティ", scope: "all" });
+  const text = await callAt("explain_word", { word: "セキュリティ", scope: "all" });
   expect(text, "行数を言つていない").toMatch(
     /素の照合で [1-9]\d* 行・既定の絞り込み（[^）]*）を通すと \d+ 行/,
   );
@@ -902,13 +909,15 @@ it("投稿先の推薦が、画面と同じ核で出る（第 857 回）", async
 });
 
 it("行にランクが付き、等級で厳密に絞れる（画面のランク列と同じ語・同じ判定・第 858 回）", async () => {
+  /* 期待値も道具も固定時計（NOW）で揃える: 実時計では A* の今後の行が尽きて
+   * 前提が崩れるうえ、片側だけ固定すると件数が食い違ふ（第 752 回と同じ扱い）。 */
   /* 画面の一覧にはランクの列が在り「A*ランク」のボタンで絞れるのに、MCP の行にはランクが
    * 無く、語で引いても厳密に絞れなかった（実測 2026-10-08: `CCF A` の語は 101 行に当たるが、
    * `ccf:A` を持つ行は 34 行 – 語の検索では等級も体系も卷き込む）。 */
   const rows = displayCandidates(
     JSON.parse(readFileSync(join(REPO_ROOT, "data", "snapshot.json"), "utf8")) as never,
   );
-  const now = Date.now();
+  const now = NOW.getTime();
   const 語 = "セキュリティ";
   const 照合 = Recommender.searchMatcher(Recommender.expandRelativeMonths(語, now), now);
   const 正 = rows.filter(
@@ -921,17 +930,17 @@ it("行にランクが付き、等級で厳密に絞れる（画面のランク�
   ).length;
   expect(正, "この検査の前提（A* の行がある）が崩れた").toBeGreaterThan(0);
   const 數 = (t: string): number => Number(/に当たる締切: (\d+) 件/.exec(t)?.[1] ?? -1);
-  const text = await call("search_deadlines", { query: 語, rank: "A*", scope: "all", limit: 1 });
+  const text = await callAt("search_deadlines", { query: 語, rank: "A*", scope: "all", limit: 1 });
   expect(數(text), "A* の絞り込みが画面の判定と違う").toBe(正);
   expect(text, "頭にランクを出していない").toContain("／ランク A*");
   /* 行その物にもランクが付く（画面のランク列と同じ語 – 内部の `ccf:A` は出さない）。 */
-  const 広 = await call("search_deadlines", { query: 語, scope: "all", limit: 5 });
+  const 広 = await callAt("search_deadlines", { query: 語, scope: "all", limit: 5 });
   expect(広, "行にランクがない").toMatch(/\| (CCF|CORE|THCPL) [^|]*\|/);
   expect(広, "ランクの内部の書き方を出している").not.toMatch(/\| (ccf|core|thcpl):/);
   /* どのランク表にも載って居ない行は、画面と同じく「ランク未確認」と書く。 */
   /* 過去も含める（研究会の締切は毎月あるので、その日の時刻で 0 件になり得る –
    * 2026-10-24 実測: 20:55 は緑・21:07 は赤。時計で赤くならない形にする）。 */
-  const 全部 = await call("search_deadlines", {
+  const 全部 = await callAt("search_deadlines", {
     query: "研究会",
     kinds: ["all"],
     scope: "all",
@@ -940,7 +949,7 @@ it("行にランクが付き、等級で厳密に絞れる（画面のランク�
   });
   expect(全部, "「ランク未確認」を書いていない").toContain("ランク未確認");
   /* 無い等級は名指す（その侭では 0 件に成る）。 */
-  const 無 = await call("search_deadlines", { query: 語, rank: "A+", scope: "all", limit: 1 });
+  const 無 = await callAt("search_deadlines", { query: 語, rank: "A+", scope: "all", limit: 1 });
   expect(無, "知らない等級を名指していない").toContain("知らないランク");
   expect(無, "等級の一覧を敎へていない").toContain("A*・A・B・C・N");
 });
@@ -1424,6 +1433,10 @@ it("「締切まで N 日」の窓の式が、画面と一致する（第 872 �
 });
 
 it("within_days は、画面の「締切まで N 日」と同じ行を返す（第 872 回）", async () => {
+  /* 期待値も道具も固定時計（NOW）で揃える: 実時計では窓（過去 7 日込み）の中の
+   * 行が収録の届く範囲を過ぎた途端に「行が 1 本以上」の前提が崩れる
+   * （第 752 回と同じ扱い）。前後の時計で挾む形はそのまま残す – 同じ時刻なので
+   * 幅は 1 点に縮み、検査は強くなるだけである。 */
   const snap = JSON.parse(readFileSync(join(REPO_ROOT, "data", "snapshot.json"), "utf8")) as never;
   const 全行 = displayCandidates(snap);
   const 畫面 = 畫面の窓();
@@ -1442,9 +1455,9 @@ it("within_days は、画面の「締切まで N 日」と同じ行を返す（�
     Number(/絞り込みだけ: ([\d,]+) 件/.exec(text)?.[1]?.replace(/,/g, "") ?? -1);
 
   /* 語を省いて、窓だけで引ける。 */
-  const 前 = Date.now();
-  const text = await call("search_deadlines", { within_days: 30, scope: "all", limit: 1 });
-  const 後 = Date.now();
+  const 前 = NOW.getTime();
+  const text = await callAt("search_deadlines", { within_days: 30, scope: "all", limit: 1 });
+  const 後 = NOW.getTime();
   expect(text, "語を省いて窓だけで引ける事を言つていない").toContain("語を指定せず、絞り込みだけ");
   expect(text, "窓を頭に書いていない").toContain("／締切まで 30 日");
   /* 数へ方は**呼び出しの前後**の時計で挾む（道具は自分の時計で数へるので、境目を跨いでも
@@ -1455,14 +1468,14 @@ it("within_days は、画面の「締切まで N 日」と同じ行を返す（�
   expect(出た, `畫面の式と違ふ（${幅[0]}〜${幅[1]} の筈）`).toBeLessThanOrEqual(幅[1]);
 
   /* 過去も出す時は下側も効く。 */
-  const 前2 = Date.now();
-  const 過去 = await call("search_deadlines", {
+  const 前2 = NOW.getTime();
+  const 過去 = await callAt("search_deadlines", {
     within_days: 7,
     include_past: true,
     scope: "all",
     limit: 100,
   });
-  const 後2 = Date.now();
+  const 後2 = NOW.getTime();
   const 幅2 = [期待(7, 前2, true), 期待(7, 後2, true)].sort((a, b) => a - b);
   const 出た2 = 件數を讀む(過去);
   expect(出た2, `過去込みの數が畫面の式と違ふ（${幅2[0]}〜${幅2[1]} の筈）`).toBeGreaterThanOrEqual(
@@ -1486,7 +1499,7 @@ it("within_days は、画面の「締切まで N 日」と同じ行を返す（�
     );
   }
   /* 窓は語と一緒にも使へる（絞り込みの一つとして効く）。 */
-  const 語と = await call("search_deadlines", {
+  const 語と = await callAt("search_deadlines", {
     query: "セキュリティ",
     within_days: 30,
     scope: "all",
@@ -1641,7 +1654,9 @@ it("collection_stats のワークショップ数は、画面の収録状況と�
 });
 
 it("search_deadlines でプログラミング言語系の会議も引ける", async () => {
-  const text = await call("search_deadlines", { query: "ICFP", scope: "all", limit: 1 });
+  /* 固定時計の側で呼ぶ: 実時計では ICFP の今後の行が過ぎた途端に 0 件に成る
+   * （第 752 回と同じ扱い）。 */
+  const text = await callAt("search_deadlines", { query: "ICFP", scope: "all", limit: 1 });
   expect(text).not.toContain("収録の名簿に見当たりません");
   expect(text).toMatch(/に当たる締切: [1-9]/);
 });
@@ -1824,13 +1839,15 @@ it("使えない数の引数は黙つて既定に戻さない（第 878 回）",
 });
 
 it("表に表示しない種別の語は、選び方を件数つきで敿へる（第 879 回）", async () => {
+  /* 固定時計の側で呼ぶ: 実時計では採否通知などの今後の行が尽きた途端に
+   * 「敎へた件数が 1 件以上」の前提が崩れる（第 752 回と同じ扱い）。 */
   for (const [語, 種別] of [
     ["採否通知", "notification"],
     ["カメラレディ", "camera_ready"],
     ["査読結果", "review_release"],
     ["登録締切", "registration"],
   ] as const) {
-    const text = await call("search_deadlines", { query: 語 });
+    const text = await callAt("search_deadlines", { query: 語 });
     expect(text, `「${語}」に種別の話が無い`).toContain("の種別に当たります");
     expect(text, `「${語}」が表の既定を言つて居ん`).toContain("表には投稿締切だけを出します");
     const m = new RegExp(`kinds: \\[\\"${種別}\\"\\] で引けます（([\\d,]+) 件当たります）`).exec(
@@ -1840,15 +1857,15 @@ it("表に表示しない種別の語は、選び方を件数つきで敿へる�
     /* **敎へた件数は、その指定で実際に引いた結果と一致する**。 */
     const 敎へた = Number(String(m?.[1]).replace(/,/g, ""));
     expect(敎へた, `「${語}」の件數が讀めない`).toBeGreaterThan(0);
-    const 引いた = await call("search_deadlines", { query: 語, kinds: [種別] });
+    const 引いた = await callAt("search_deadlines", { query: 語, kinds: [種別] });
     const 出た = Number(/に当たる締切: ([\d,]+) 件/.exec(引いた)?.[1]?.replace(/,/g, "") ?? -1);
     expect(出た, `「${語}」の件數が實際と違ふ: ${敎へた} ≠ ${出た}`).toBe(敎へた);
   }
   /* 投稿締切の種別を打つた人には付けない（その種別は既定で出る）。 */
-  const 論文 = await call("search_deadlines", { query: "論文締切" });
+  const 論文 = await callAt("search_deadlines", { query: "論文締切" });
   expect(論文, "投稿締切に種別の話を付けた").not.toContain("の種別に当たります");
   /* 画面が黙る問（どの種別の語でも無い）にも付けない。 */
-  const 默る = await call("search_deadlines", { query: "インターネット" });
+  const 默る = await callAt("search_deadlines", { query: "インターネット" });
   const 默る數 = /に當たる締切: ([\d,]+) 件/.exec(默る);
   if (默る數 && Number(默る數[1]) > 0)
     expect(默る, "行が出る問に種別の話を付けた").not.toContain("の種別に当たります");
@@ -3229,14 +3246,18 @@ it("collection_stats も絞り込みの引数を黙って捨てない（第 922 
 });
 
 it("limit は整数で、打ち切ってない時は言わない（第 924 回）", async () => {
+  /* 時計は 2026-12-01 に固定する（callPinned – 第 917・1055 回と同じ時計）。
+   * 実時計では「セキュリティ」の行が 5 件を割つて切り詰めの前提が崩れる。
+   * NOW（2026-08-09）では逆に 101 件あつて limit 50 でも切り詰められ、
+   * 「打ち切って居ない時は言わない」の側が見えない（2026-12-01 は 30 件）。 */
   const 全文 = (t: string): string => t;
   const 劈いた = async (l: unknown): Promise<string> =>
-    全文(await call("search_deadlines", { query: "セキュリティ", limit: l }));
+    全文(await callPinned("search_deadlines", { query: "セキュリティ", limit: l }));
   const 行數 = (t: string): number =>
     t.split("\n").filter((l) => /^(?:20\d\d-|常時受付（締切なし） \|)/.test(l)).length;
 
   /* 打ち切る時は limit を言って、行数と一致する。 */
-  const t = await call("search_deadlines", { query: "セキュリティ", limit: 100 });
+  const t = await callPinned("search_deadlines", { query: "セキュリティ", limit: 100 });
   const 全部の件 = Number(
     (/に当たる締切: ([\d,]+) 件/.exec(t.split("\n")[0] ?? "") ?? [0, "0"])[1].replace(/,/g, ""),
   );
@@ -3260,7 +3281,7 @@ it("limit は整数で、打ち切ってない時は言わない（第 924 回�
   expect(行數(五十), `${全部の件} 件全部が出て居ない`).toBe(全部の件);
 
   /* 推薦の道具も同じ（同じ書き方にした – 読む人が二つで違う数字を見るのは，読む人が二つの道具で違うのを見るのは、最も見つけ難い方だから）。 */
-  const 推 = await call("recommend_venues", {
+  const 推 = await callPinned("recommend_venues", {
     paper: "Time-Sensitive Networking | tsn, scheduling",
     limit: 3,
   });
@@ -3268,16 +3289,18 @@ it("limit は整数で、打ち切ってない時は言わない（第 924 回�
 });
 
 it("explain_word も、切り詰めている時にその旨を書く（第 925 回）", async () => {
+  /* 固定時計の側で呼ぶ: 実時計では「セキュリティ」の行が 3 行を割つて
+   * 切り詰めの前提が崩れる（NOW では 101 行・ICDE は 1 行で両側が見える）。 */
   /* 切り詰めがある時 */
-  const 切替 = await call("explain_word", { word: "セキュリティ" });
+  const 切替 = await callAt("explain_word", { word: "セキュリティ" });
   const 頭 = 切替.split("\n")[0] ?? "";
   expect(頭, "切り詰めているのにその旨を書いていない").toContain("このうち 3 行を出します");
   expect(切替.split("\n").filter((l) => /^- 20\d\d-/.test(l)).length).toBe(3);
   /* 切り詰めが無い時は書かない（1 行しか無い語 – 騒音を増やさない）。 */
-  const 一行 = await call("explain_word", { word: "ICDE" });
+  const 一行 = await callAt("explain_word", { word: "ICDE" });
   expect(一行.split("\n")[0] ?? "", "1 行の語に切り詰めの文を付けた").not.toContain("このうち");
   /* 見える行数と「N 行」の N が矛盾しない（37 里有 3 行だと書く）。 */
-  const 全部 = await call("explain_word", { word: "締切" });
+  const 全部 = await callAt("explain_word", { word: "締切" });
   expect(全部.split("\n")[0] ?? "", "212 行の語に切り詰めの文がない").toContain(
     "このうち 3 行を出します",
   );
@@ -3358,7 +3381,9 @@ it("相対の語がどう解けたかを頭に書く（画面と同じ – 第 9
 });
 
 it("曖昧な語の常時の案内を出す（画面と同じ – 第 942 回）", async () => {
-  const 答 = await call("search_deadlines", { query: "ics", limit: 3 });
+  /* 固定時計の側で呼ぶ: 案内は行が出る時にだけ付くので、実時計で「ics」の
+   * 今後の行が尽きると前提が崩れる（第 752 回と同じ扱い）。 */
+  const 答 = await callAt("search_deadlines", { query: "ics", limit: 3 });
   const 案内 = 答.split("\n").find((l) => l.startsWith("「ics」のことなら")) ?? "";
   expect(案内, "曖昧さの案内が出ていない").not.toBe("");
   expect(案内).toContain("二つの物があり得ます");
@@ -3368,7 +3393,7 @@ it("曖昧な語の常時の案内を出す（画面と同じ – 第 942 回）
   expect(添, "配付物の名が出ていない").toContain("deadlines.ics");
   /* 行が出ない時は出さない（0 件案内が同じ事を言う – 画面と同じ決まり）。 */
   for (const 語 of ["セキュリティ", "締切"]) {
-    const 素 = await call("search_deadlines", { query: 語, limit: 3 });
+    const 素 = await callAt("search_deadlines", { query: 語, limit: 3 });
     expect(素, `「${語}」に關係無い案内が出た`).not.toContain("この道具が出せるのは行だけです");
   }
 });
@@ -3584,10 +3609,12 @@ it("list_upcoming は会場のランクでも絞れる（締切と会期の両�
 });
 
 it("構造化の行が、画面の深いリンクの値をそのまま返す（第 43 回）", async () => {
+  /* 固定時計の客で引く: 実時計では PODS の今後の行が過ぎた途端に前提が崩れる
+   * （scope: all でも未来の行は尽きる – 第 752 回と同じ扱い）。 */
   /* 説明は前から「`venue_key`・`year`・`kind` と `utc` を `|` で繋ぐ」と書いていたが、畫面の
    * 鍵の 4 つ目は **ミリ秒**で、ISO の文字列ではない（2026-10-23 實測: 説明どほりに組んだ URL を
    * 開いても詳細が開かなかつた）。組み立て直させず、出來合ひの値を返す。 */
-  const res = (await client.ask({
+  const res = (await fixedClient.ask({
     jsonrpc: "2.0",
     id: 2,
     method: "tools/call",
@@ -3782,6 +3809,8 @@ it("行の殘りの語は、畫面の「殘り」欄と同じ數へ方と同じ�
  * （実測 2026-10-16: ICDE の過去 18 行のうち 3 行は會期がこれから・15 行は次回が確認できる）。
  * 札の語を寫さず、畫面と同じ入口を呼ぶ事も確かめる（app.js の配線と同じ決まり）。 */
 it("過ぎた行の札は、畫面が列の外に出す同じ札を言ふ（第 1101 回）", async () => {
+  /* 正本も道具も固定時計（NOW）で揃える: 実時計では icde の会期が全部過ぎて
+   * 札の形が一つに潰れ、「區別を見て居る」前提が崩れる（第 752 回と同じ扱い）。 */
   const R = (await import("../site/recommender.ts")).default;
   const 實物 = readFileSync(join(REPO_ROOT, "src", "mcp.ts"), "utf8");
   expect(實物, "札の語を寫して居る（正本を呼ぶ）").toContain("Recommender.pastDeadlineTagJa(");
@@ -3793,7 +3822,7 @@ it("過ぎた行の札は、畫面が列の外に出す同じ札を言ふ（第 
   const 行たち = R.candidateRows(
     JSON.parse(readFileSync(join(REPO_ROOT, "data", "snapshot.json"), "utf8")),
   ) as unknown as Array<Parameters<typeof R.pastDeadlineTagJa>[0] & { conf?: { key?: unknown } }>;
-  const now = Date.now();
+  const now = NOW.getTime();
   const 正本の札 = new Map<string, number>();
   let 正本の過去 = 0;
   for (const r of 行たち) {
@@ -3808,7 +3837,7 @@ it("過ぎた行の札は、畫面が列の外に出す同じ札を言ふ（第 
   expect([...正本の札.keys()].length, "札の形が一つしかない").toBeGreaterThan(1);
 
   /* **實物** – MCP の過去の行が、正本と同じ札を同じ數だけ持つ。 */
-  const 答 = await call("venue_info", { key: "icde", scope: "all" });
+  const 答 = await callAt("venue_info", { key: "icde", scope: "all" });
   const 過ぎた行 = 答.split("\n").filter((l) => /^20\d\d-/.test(l) && 過去の札.test(l));
   expect(過ぎた行.length, "過去の行の數が正本と違ふ").toBe(正本の過去);
   const 實物の札 = new Map<string, number>();
@@ -3917,6 +3946,8 @@ it("venue_info の頭は、行の詳細の「主題」も言ふ（第 1103 回�
  * 出して居なかつたので、「ICDE と何の略？」に AI が答えられなかつた
  * （実測 2026-10-16: 收録 5,069 行のうち 5,039 行が正式名を持つ）。 */
 it("venue_info の頭と行に、正式名を持つ（第 1104 回）", async () => {
+  /* 固定時計で揃える（見本の選定も CLI の 1 回呼び出しも NOW）。実時計では
+   * 画面の窓の今後の行が尽きた途端に、行の見本が取れなくなる。 */
   const R = (await import("../site/recommender.ts")).default;
   /* 畫面も正式名を出す（一覧のセル・行の詳細の兩方）。 */
   const 畫面 = readFileSync(join(REPO_ROOT, "site", "app.ts"), "utf8");
@@ -3949,7 +3980,7 @@ it("venue_info の頭と行に、正式名を持つ（第 1104 回）", async ()
 
   /* **實物** – venue_info の頭が、會議名のすぐ下に正式名を言ふ。 */
   for (const [key, 正式名] of 正式名の見本) {
-    const 答 = await call("venue_info", { key, scope: "all" });
+    const 答 = await callAt("venue_info", { key, scope: "all" });
     const 順 = 答.split("\n");
     const 會議の位置 = 順.findIndex((l) => l.startsWith("会議: "));
     const 正式名の位置 = 順.indexOf(`正式名: ${正式名}`);
@@ -3959,18 +3990,19 @@ it("venue_info の頭と行に、正式名を持つ（第 1104 回）", async ()
 
   /* 略號と正式名が同じ會社では重ねて書かない（畫面と同じ – `full_name` は持つ）。 */
   const 同しのkey = [...同し.keys()][0]!;
-  const 答 = await call("venue_info", { key: 同しのkey, scope: "all" });
+  const 答 = await callAt("venue_info", { key: 同しのkey, scope: "all" });
   expect(答, `${同しのkey} に正式名の行を出した（略號と同じ）`).not.toContain("正式名: ");
   expect(答, `${同しのkey} の會議名が出て居ない`).toContain("会議: ");
 
   /* 行の方でも正式名を持つ（文字は 7 欄の形を崩さない侭、機械可読で）。
-   * CLI の 1 回呼び出しは実時計でしか動かない（--now は stdio 起動の口だけ）ので、
-   * 見本は画面の窓にいま行がある会議から取る。実測 2026-12-02: ACISP 決め打ちでは、
-   * その締切（2026-12-01）が過ぎた途端に窓の行が返らなくなり、この検査が落ちた。 */
+   * 見本は画面の窓に固定時計（NOW）で行がある会議から取り、CLI の 1 回呼び出しにも
+   * 同じ時計を --now で渡す。実測 2026-12-02: ACISP 決め打ちでは、その締切
+   * （2026-12-01）が過ぎた途端に窓の行が返らなくなり、この検査が落ちた。見本を
+   * 動的に選ぶだけでは、窓の今後の行が全部尽きた日にまた落ちる。 */
   let 行のkey = "";
   let 行の正式名 = "";
   for (const [key, 正式名] of 正式名の見本) {
-    const s = (await client.ask({
+    const s = (await fixedClient.ask({
       jsonrpc: "2.0",
       id: 2,
       method: "tools/call",
@@ -3985,7 +4017,17 @@ it("venue_info の頭と行に、正式名を持つ（第 1104 回）", async ()
   expect(行のkey, "画面の窓に行がある正式名の見本が無い（前提が崩れた）").not.toBe("");
   const 構造 = spawnSync(
     process.execPath,
-    [join(REPO_ROOT, "src", "mcp.ts"), "search", 行のkey, "1", "--limit", "1", "--json"],
+    [
+      join(REPO_ROOT, "src", "mcp.ts"),
+      "search",
+      行のkey,
+      "1",
+      "--limit",
+      "1",
+      "--json",
+      "--now",
+      NOW_ARG,
+    ],
     { cwd: REPO_ROOT, encoding: "utf8", timeout: 120_000 },
   );
   expect(構造.status, 構造.stderr).toBe(0);
@@ -4345,10 +4387,22 @@ it("--json でも、構造化を伴はない案内を其の侭出す（第 1099 
   expect(空論文.status, 空論文.stderr).toBe(0);
   expect(空論文.stdout, "案内が出て居ない").toContain("論文の題名か概要をください。");
 
-  /* 結果のある時は JSON の侭（案内を出す変更で JSON を壞しない）。 */
+  /* 結果のある時は JSON の侭（案内を出す変更で JSON を壞しない）。時計は
+   * --now で固定する – 実時計では「セキュリティ」の今後の行が尽きた途端に
+   * 「結果のある時」の前提が崩れる（第 752 回と同じ扱い）。 */
   const 本物 = spawnSync(
     process.execPath,
-    [join(REPO_ROOT, "src", "mcp.ts"), "search", "セキュリティ", "2", "--limit", "2", "--json"],
+    [
+      join(REPO_ROOT, "src", "mcp.ts"),
+      "search",
+      "セキュリティ",
+      "2",
+      "--limit",
+      "2",
+      "--json",
+      "--now",
+      NOW_ARG,
+    ],
     { cwd: REPO_ROOT, encoding: "utf8", timeout: 120_000 },
   );
   expect(本物.status, 本物.stderr).toBe(0);
@@ -4387,18 +4441,20 @@ it("曖昧な名の候補は、一番新しい版の繋ぎ先を添える（第 
 });
 
 it("見えている行にも、画面が添える注を出す（第 948 回）", async () => {
+  /* 固定時計の側で呼ぶ: 注は行が見えている時に付くので、実時計で「ics」などの
+   * 今後の行が尽きると前提が崩れる（第 752 回と同じ扱い）。 */
   for (const 道具 of ["search_deadlines", "explain_word"] as const) {
     const 答 =
       道具 === "search_deadlines"
-        ? await call("search_deadlines", { query: "ランク", limit: 3 })
-        : await call("explain_word", { word: "ランク" });
+        ? await callAt("search_deadlines", { query: "ランク", limit: 3 })
+        : await callAt("explain_word", { word: "ランク" });
     expect(答, `${道具} に類語の注が出て居ん`).toContain("「ランク」だけでは等級を絞れていません");
   }
   /* 関係無い語には出さない（騒音を増やさない – 第 852 回と同じ）。 */
-  const 無 = await call("search_deadlines", { query: "セキュリティ", limit: 3 });
+  const 無 = await callAt("search_deadlines", { query: "セキュリティ", limit: 3 });
   expect(無, "無関係な語に類語の注が出た").not.toContain("だけでは");
   /* 曖昧な語の方も、この經路から出る。 */
-  const 曖昧 = await call("explain_word", { word: "ics" });
+  const 曖昧 = await callAt("explain_word", { word: "ics" });
   expect(曖昧, "explain_word に曖昧さの注が出ていない").toContain("二つの物があり得ます");
   expect(曖昧.split("\n").filter((l) => l.includes("この道具が出せるのは行だけ")).length).toBe(1);
 });
@@ -4609,8 +4665,10 @@ describe("行は表示の早さで並ぶ（第 970 回）", () => {
 });
 
 it("記号だけの問は「絞り込みが効いて居ない」と言う（第 981 回）", async () => {
+  /* 固定時計の側で呼ぶ: 実時計では画面の窓の今後の行が尽きた途端に
+   * 「記号だけでも行は出す」前提が崩れる（第 752 回と同じ扱い）。 */
   for (const 問 of ["。", "-", "・", "！"]) {
-    const 答 = await call("search_deadlines", { query: 問, limit: 2 });
+    const 答 = await callAt("search_deadlines", { query: 問, limit: 2 });
     expect(答, `「${問}」で絞り込みが効いて居ないことを言つて居ん`).toContain(
       "絞り込みとして効く語がありません",
     );
@@ -4623,13 +4681,13 @@ it("記号だけの問は「絞り込みが効いて居ない」と言う（第 
   }
 
   for (const 問 of ["絞り込み", "番兵", "全部", "画面", "行を示して居ます"]) {
-    const 答 = await call("search_deadlines", { query: 問, limit: 2 });
+    const 答 = await callAt("search_deadlines", { query: 問, limit: 2 });
     expect(答, `「${問}」を記号だけと誤認識した`).not.toContain("絞り込みとして効く語がありません");
   }
 
   /* 語のある問には出さない（騒音を增やさない – 第 852 回と同じ決まり）。 */
   for (const 問 of ["セキュリティ", "KDD", "1"]) {
-    const 答 = await call("search_deadlines", { query: 問, limit: 2 });
+    const 答 = await callAt("search_deadlines", { query: 問, limit: 2 });
     expect(答, `「${問}」に關係無い斷りが出た`).not.toContain("絞り込みとして効く語がありません");
   }
   /* 他の篩り込みと**組み合はせても**出る（篩り込みが減つて居ても「質が記号だけ」は事実） */
@@ -4639,19 +4697,19 @@ it("記号だけの問は「絞り込みが効いて居ない」と言う（第 
     { kinds: ["paper"] },
     { within_days: 30 },
   ]) {
-    const 答 = await call("search_deadlines", { query: "。", limit: 2, ...追 });
+    const 答 = await callAt("search_deadlines", { query: "。", limit: 2, ...追 });
     expect(答, `飾り込み ${JSON.stringify(追)} と組み合はせた時に注が出て居ん`).toContain(
       "絞り込みとして効く語がありません",
     );
   }
 
   for (const 問 of ["セキュリティ。", "セキュリティ・", "KDD。"]) {
-    const 答 = await call("search_deadlines", { query: 問, limit: 2 });
+    const 答 = await callAt("search_deadlines", { query: 問, limit: 2 });
     expect(答, `「${問}」を記号だけと誤認識した`).not.toContain("絞り込みとして効く語がありません");
   }
 
   /* 語を省いた呼び方にも出さない（「絞り込みだけ」は全部を示すのが筋）。 */
-  const 素 = await call("search_deadlines", { kinds: ["paper"], limit: 2 });
+  const 素 = await callAt("search_deadlines", { kinds: ["paper"], limit: 2 });
   expect(素, "語を省いた呼び方に斷りが出た").not.toContain("絞り込みとして効く語がありません");
 });
 
@@ -5087,6 +5145,8 @@ it("索引が觸れている打ち方は、全部效く（第 1006 回）", asyn
 });
 
 it("返す行の形を說明に書いて、実物もその通りに分けられる（第 1008 回）", async () => {
+  /* 固定時計の側で呼ぶ: 実時計では「セキュリティ」の今後の行が尽きて
+   * 実物の側が空振りする（第 752 回と同じ扱い）。 */
   const res = (await client.ask({ jsonrpc: "2.0", id: 1, method: "tools/list" })) as {
     result?: { tools?: Array<{ name?: string; description?: string }> };
   };
@@ -5098,7 +5158,7 @@ it("返す行の形を說明に書いて、実物もその通りに分けられ�
   expect(說明, "6 つか 7 つに分かれる事を書いていない").toContain("確認状態（ある場合）");
   expect(說明, "版の識別子が丸括弧の中だと書いていない").toContain("会議名（版の識別子）");
   /* 実物もその通り – 全部の行が 6 つに分かれ、版の識別子が拔ける。 */
-  const 答 = await call("search_deadlines", { query: "セキュリティ", limit: 5 });
+  const 答 = await callAt("search_deadlines", { query: "セキュリティ", limit: 5 });
   const 行 = 答.split("\n").filter((l) => /^20\d\d-/.test(l));
   expect(行.length, "行が出ていない").toBeGreaterThan(0);
   for (const l of 行) {
@@ -5112,6 +5172,7 @@ it("返す行の形を說明に書いて、実物もその通りに分けられ�
 });
 
 it("返す行の形を說明に書いて、実物もその通りに分けられる（第 1008 回・行は5か6つ）", async () => {
+  /* 固定時計の側で呼ぶ（上の第 1008 回と同じ理由）。 */
   const res = (await client.ask({ jsonrpc: "2.0", id: 1, method: "tools/list" })) as {
     result?: { tools?: Array<{ name?: string; description?: string }> };
   };
@@ -5121,7 +5182,7 @@ it("返す行の形を說明に書いて、実物もその通りに分けられ�
   expect(說明, "區切りの書き方を書いていない").toContain("`| ` で切り");
   expect(說明, "版の識別子が丸括弧の中だと書いていない").toContain("会議名（版の識別子）");
   /* 実物もその通り – 全部の行が 6 つに分かれ、版の識別子が拔ける。 */
-  const 答 = await call("search_deadlines", { query: "セキュリティ", limit: 5 });
+  const 答 = await callAt("search_deadlines", { query: "セキュリティ", limit: 5 });
   const 行 = 答.split("\n").filter((l) => /^20\d\d-/.test(l));
   expect(行.length, "行が出ていない").toBeGreaterThan(0);
   for (const l of 行) {
@@ -5135,6 +5196,8 @@ it("返す行の形を說明に書いて、実物もその通りに分けられ�
 });
 
 it("行を返す 6 つの道具は、全部「返す行の形」を書く（第 1009 回）", async () => {
+  /* 実物の側は固定時計で引く: 実時計では検索も直近一覧も今後の行が尽きて
+   * 空振りする（第 752 回と同じ扱い）。ページ送りの検查も同じ客で掛かる。 */
   const res = (await client.ask({ jsonrpc: "2.0", id: 1, method: "tools/list" })) as {
     result?: { tools?: Array<{ name?: string; description?: string }> };
   };
@@ -5165,7 +5228,8 @@ it("行を返す 6 つの道具は、全部「返す行の形」を書く（第 
     ["list_upcoming", { days: 30, limit: 2 }],
     ["explain_word", { word: "セキュリティ" }],
   ] as const) {
-    const 答 = 名前 === "list_upcoming" ? await upcomingText(引數) : await call(名前, 引數);
+    const 答 =
+      名前 === "list_upcoming" ? await upcomingText(引數, fixedClient) : await callAt(名前, 引數);
     /* 会期の行（`- 2026-10-01(木) 〜 2026-10-31(土) | CSS（key: …・…） | 開催地 URL`）は
      * **別の形**で「（key: 」を持つので、この 6 つの検查の対象外 – それを持つ行を除く。
      * 1 日の会期（`- 2026-10-12(月) | ISTAI26（key: …`）も同樣に「（key: 」を持つ。 */
