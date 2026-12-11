@@ -165,6 +165,8 @@ it("passes the pinned packed CMaps to the real PDF read path", async () => {
     data: buffer,
     cMapUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/",
     cMapPacked: true,
+    // 固定版の CVE-2024-4367 に対する公式の回避策。既定の true へ戻さない。
+    isEvalSupported: false,
   });
   expect(Array.from(new Uint8Array(options?.data as ArrayBuffer))).toEqual([
     37, 80, 68, 70, 45, 49, 46, 55,
@@ -211,4 +213,110 @@ it("rejects a document over the page limit before reading page text", async () =
   expect(failure).toBeInstanceOf(Error);
   expect((failure as Error).message).toBe("PDF has too many pages");
   expect(requested).toBe(0);
+});
+
+/* CDN 読み込みの決着。以前は時間切れが抽出（readPdf）の中だけにあり、CDN が
+ * 停滞すると cb が一度も呼ばれず「読み込み中…」で固まった。200 でも中身が
+ * 想定と違えば pdfjsLib が無く、onload の中で落ちて同じく固まった。 */
+interface FakeScript {
+  src: string;
+  onload: (() => void) | null;
+  onerror: (() => void) | null;
+  removed: boolean;
+  remove(): void;
+}
+function pdfLoader() {
+  const app = siteRuntime();
+  const declarations = [
+    ...["PDFJS_VERSION", "PDFJS_SCRIPT", "PDFJS_WORKER", "PDF_TIMEOUT_MS"].map(
+      (name) => new RegExp(`const ${name} = [^;]+;`).exec(app)?.[0],
+    ),
+    /let pdfJsLoadWaiters[^;]+;/.exec(app)?.[0],
+  ];
+  for (const declaration of declarations) expect(declaration).toBeDefined();
+  const scripts: FakeScript[] = [];
+  const timers: Array<{ fire: () => void; ms: number }> = [];
+  const windowObject: { pdfjsLib?: unknown } = {};
+  const load = new Function(
+    "window",
+    "document",
+    "setTimeout",
+    "clearTimeout",
+    `${declarations.join("\n")}\n${jsFunction(app, "loadPdfJs")}\nreturn loadPdfJs;`,
+  )(
+    windowObject,
+    {
+      createElement: (): FakeScript => ({
+        src: "",
+        onload: null,
+        onerror: null,
+        removed: false,
+        remove() {
+          this.removed = true;
+        },
+      }),
+      head: {
+        appendChild: (script: FakeScript) => {
+          scripts.push(script);
+        },
+      },
+    },
+    (fire: () => void, ms: number) => {
+      timers.push({ fire, ms });
+      return timers.length;
+    },
+    () => {},
+  ) as (cb: (loaded: boolean) => void) => void;
+  return { load, scripts, timers, windowObject };
+}
+const pinnedLib = () => ({
+  version: "3.11.174",
+  GlobalWorkerOptions: { workerSrc: "" },
+});
+
+it("settles every waiter when the pdf.js CDN stalls, then accepts a late arrival", () => {
+  const { load, scripts, timers, windowObject } = pdfLoader();
+  const results: boolean[] = [];
+  load((ok) => results.push(ok));
+  load((ok) => results.push(ok));
+  // 読み込み中の呼び出しは 1 本の script に寄る。
+  expect(scripts).toHaveLength(1);
+  expect(scripts[0].src).toContain("/3.11.174/");
+  expect(timers).toHaveLength(1);
+  expect(timers[0].ms).toBeGreaterThan(0);
+  expect(results).toEqual([]);
+  timers[0].fire();
+  expect(results).toEqual([false, false]);
+  expect(scripts[0].removed).toBe(true);
+  // 時間切れの後に遅れて届いた script は workerSrc 未設定で残る。次の呼び出しで揃える。
+  const lib = pinnedLib();
+  windowObject.pdfjsLib = lib;
+  load((ok) => results.push(ok));
+  expect(results).toEqual([false, false, true]);
+  expect(lib.GlobalWorkerOptions.workerSrc).toContain("/3.11.174/pdf.worker.min.js");
+  expect(scripts).toHaveLength(1);
+});
+
+it("fails instead of hanging when the CDN answers without pdfjsLib, and can retry", () => {
+  const { load, scripts, windowObject } = pdfLoader();
+  const results: boolean[] = [];
+  load((ok) => results.push(ok));
+  expect(() => scripts[0].onload?.()).not.toThrow();
+  expect(results).toEqual([false]);
+  load((ok) => results.push(ok));
+  expect(scripts).toHaveLength(2);
+  const lib = pinnedLib();
+  windowObject.pdfjsLib = lib;
+  scripts[1].onload?.();
+  expect(results).toEqual([false, true]);
+  expect(lib.GlobalWorkerOptions.workerSrc).toContain("/3.11.174/pdf.worker.min.js");
+});
+
+it("rejects a pdf.js whose version is not the pinned one", () => {
+  const { load, scripts, windowObject } = pdfLoader();
+  const results: boolean[] = [];
+  load((ok) => results.push(ok));
+  windowObject.pdfjsLib = { version: "0.0.0", GlobalWorkerOptions: { workerSrc: "" } };
+  scripts[0].onload?.();
+  expect(results).toEqual([false]);
 });

@@ -333,7 +333,12 @@ interface PdfLoadingTask {
 interface PdfJsRuntime {
   version?: string;
   GlobalWorkerOptions: { workerSrc: string };
-  getDocument(options: { data: ArrayBuffer; cMapUrl: string; cMapPacked: boolean }): PdfLoadingTask;
+  getDocument(options: {
+    data: ArrayBuffer;
+    cMapUrl: string;
+    cMapPacked: boolean;
+    isEvalSupported: boolean;
+  }): PdfLoadingTask;
 }
 
 interface Window {

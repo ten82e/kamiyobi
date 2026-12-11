@@ -6766,6 +6766,11 @@ function semanticOutput(value: unknown): value is SemanticOutput {
   let pdfJob = 0;
   let paperPrimaryVenue = "";
 
+  /* CDN の読み込みにも抽出と同じ上限を掛ける。以前は時間切れが readPdf の中だけに
+   * あり、CDN が応答しないまま停滞すると「読み込み中…」で永遠に固まった。200 でも
+   * 中身が想定と違えば pdfjsLib が無く、onload の中で落ちて cb が一度も呼ばれなかった。
+   * 読み込み中の呼び出しは 1 本の script に寄せ、決着は一度だけにする。 */
+  let pdfJsLoadWaiters: Array<(loaded: boolean) => void> | null = null;
   function loadPdfJs(cb: (loaded: boolean) => void) {
     if (
       PDFJS_SCRIPT.indexOf(`/${PDFJS_VERSION}/`) < 0 ||
@@ -6774,18 +6779,43 @@ function semanticOutput(value: unknown): value is SemanticOutput {
       cb(false);
       return;
     }
-    if (window.pdfjsLib) {
-      cb(String(window.pdfjsLib.version || PDFJS_VERSION) === PDFJS_VERSION);
+    const loaded = window.pdfjsLib;
+    if (loaded) {
+      const ok = String(loaded.version || PDFJS_VERSION) === PDFJS_VERSION;
+      // 時間切れの後に遅れて届いた script は workerSrc 未設定のまま残るので、ここでも揃える。
+      if (ok) loaded.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+      cb(ok);
       return;
     }
+    if (pdfJsLoadWaiters) {
+      pdfJsLoadWaiters.push(cb);
+      return;
+    }
+    const waiters = [cb];
+    pdfJsLoadWaiters = waiters;
     const s = document.createElement("script");
+    const finish = (ok: boolean) => {
+      if (pdfJsLoadWaiters !== waiters) return;
+      pdfJsLoadWaiters = null;
+      clearTimeout(timer);
+      for (const waiter of waiters) waiter(ok);
+    };
+    const timer = setTimeout(() => {
+      s.remove();
+      finish(false);
+    }, PDF_TIMEOUT_MS);
     s.src = PDFJS_SCRIPT;
     s.onload = () => {
-      window.pdfjsLib!.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
-      cb(true);
+      const lib = window.pdfjsLib;
+      if (!lib || String(lib.version || PDFJS_VERSION) !== PDFJS_VERSION) {
+        finish(false);
+        return;
+      }
+      lib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+      finish(true);
     };
     s.onerror = () => {
-      cb(false);
+      finish(false);
     };
     document.head.appendChild(s);
   }
@@ -6797,7 +6827,17 @@ function semanticOutput(value: unknown): value is SemanticOutput {
   function readPdf(buf: ArrayBuffer, signal: AbortSignal): Promise<PdfReadResult> {
     const runtime = window.pdfjsLib;
     if (!runtime) return Promise.reject(new Error("pdfjs unavailable"));
-    const task = runtime.getDocument({ data: buf, cMapUrl: PDFJS_CMAPS, cMapPacked: true });
+    /* isEvalSupported の既定は true で、固定版 3.11.174 には FontMatrix 経由で
+     * 文字列を JS として評価させる CVE-2024-4367 がある（公式の回避策がこの false）。
+     * 今の利用形態は getTextContent のみで描画せず、CSP にも 'unsafe-eval' が無いので
+     * 其の経路には届かないが、描画や CSP の変更で黙って開かないよう明示して閉じる。
+     * テキスト抽出に評価は要らない。 */
+    const task = runtime.getDocument({
+      data: buf,
+      cMapUrl: PDFJS_CMAPS,
+      cMapPacked: true,
+      isEvalSupported: false,
+    });
     let timeout: ReturnType<typeof setTimeout> | undefined;
     const stop = () => {
       if (task.destroy) task.destroy();
