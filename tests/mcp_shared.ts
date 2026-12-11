@@ -227,13 +227,18 @@ export function 分野の無い会議(): string {
   expect(候補.length, "この検査の前提（分野の無い会議）が崩れた").toBeGreaterThan(0);
   return 候補[0]!;
 }
-export async function upcomingText(args: Record<string, unknown>): Promise<string> {
+/* 客は時計の違いだけ（`callWith` と同じ）。既定は從來の実時計で、固定時計で前提を
+ * 保つ検査は `fixedClient` を渡す（ページ送りの検查はどちらの時計でも同じに掛かる）。 */
+export async function upcomingText(
+  args: Record<string, unknown>,
+  c: ReturnType<typeof mcpClient> = client,
+): Promise<string> {
   const texts: string[] = [];
   let offset = 0;
   let total: number | undefined;
   let returned = 0;
   for (;;) {
-    const response = (await client.ask({
+    const response = (await c.ask({
       jsonrpc: "2.0",
       id: 2,
       method: "tools/call",

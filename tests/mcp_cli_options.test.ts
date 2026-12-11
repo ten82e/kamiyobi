@@ -93,11 +93,29 @@ it.each([
   ["stats", "--json"],
   ["search_venues", "memory", "--json", "--json"],
   ["search_venues", "memory", "--offset", "-1", "--json"],
+  /* 固定の時計も同じ（stdio 起動と同じ検証・同じ文で断る – 読めない時刻を黙つて
+   * 実時計に落とすと、固定した積もりの検査が実時計で走る）。 */
+  ["search", "memory", "--now"],
+  ["search", "memory", "--now", "garbage"],
+  ["search", "memory", "--now", "2026-08-09T00:00:00Z", "--now", "2026-08-09T00:00:00Z"],
 ])("rejects invalid mode/output flags %j instead of putting them into the paper", (...args) => {
   const result = run(args);
   expect(result.status).toBe(1);
   expect(result.stdout).toBe("");
-  expect(result.stderr).toMatch(/--retrieval|--json|--offset/);
+  expect(result.stderr).toMatch(/--retrieval|--json|--offset|--now/);
+});
+it("passes --now through a one-shot CLI call and keeps the real clock without it", () => {
+  /* stdio 起動の口だけでは、CLI の経路を見る検査が実時計に縛られる。判定時刻が
+   * そのまま出る欄で、旗が道具まで届いた事を見る（題名に混ざつて居ない事も兼ねる）。 */
+  const fixed = run(["search_venues", "memory", "--json", "--now", "2026-08-09T00:00:00Z"]);
+  expect(fixed.status, fixed.stderr).toBe(0);
+  expect(JSON.parse(fixed.stdout).evaluated_at).toBe("2026-08-09T00:00:00.000Z");
+  const before = Date.now();
+  const live = run(["search_venues", "memory", "--json"]);
+  expect(live.status, live.stderr).toBe(0);
+  const at = Date.parse(JSON.parse(live.stdout).evaluated_at);
+  expect(at).toBeGreaterThanOrEqual(before);
+  expect(at).toBeLessThanOrEqual(Date.now());
 });
 it("actually selects semantic inference and reports missing weights as a failure", () => {
   const result = run(["recommend", "memory storage", "--retrieval", "semantic", "--json"]);

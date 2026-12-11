@@ -114,6 +114,8 @@ it("種別は行に出す日本語の名でも絞せる（第 1030 回）", asyn
 });
 
 it("ランクは行の出し方（CCF A）でも絞せる（第 1031 回）", async () => {
+  /* 固定時計の側で呼ぶ: 実時計では「セキュリティ」の CCF A などの今後の行が
+   * 尽きて「0 件でない」前提が崩れる（第 752 回と同じ扱い）。 */
   const res = (await client.ask({ jsonrpc: "2.0", id: 1, method: "tools/list" })) as {
     result?: {
       tools?: Array<{
@@ -135,22 +137,26 @@ it("ランクは行の出し方（CCF A）でも絞せる（第 1031 回）", as
     ["CORE A*", "A*"],
     ["THCPL B", "B"],
   ] as const) {
-    const a = 件(await call("search_deadlines", { query: "セキュリティ", limit: 1, rank: 出し方 }));
-    const b = 件(await call("search_deadlines", { query: "セキュリティ", limit: 1, rank: 等級 }));
+    const a = 件(
+      await callAt("search_deadlines", { query: "セキュリティ", limit: 1, rank: 出し方 }),
+    );
+    const b = 件(await callAt("search_deadlines", { query: "セキュリティ", limit: 1, rank: 等級 }));
     /* 尺度の名を付けるとその尺度だけ（2026-10-18）。等級だけは全尺度なので、同じか多い。 */
     expect(a, `「${出し方}」が「${等級}」より多い`).toBeLessThanOrEqual(b);
     expect(a, `「${出し方}」が 0 件（検査が空振り）`).toBeGreaterThan(0);
-    const 答 = await call("search_deadlines", { query: "セキュリティ", limit: 1, rank: 出し方 });
+    const 答 = await callAt("search_deadlines", { query: "セキュリティ", limit: 1, rank: 出し方 });
     expect(答, `「${出し方}」を知らないランクとして弾いた`).not.toContain("知らないランク");
   }
   /* 素の `rankPairs` の形（`core:A*`）もそのまま效く。 */
   const ccf = 件(
-    await call("search_deadlines", { query: "セキュリティ", limit: 1, rank: "core:A*" }),
+    await callAt("search_deadlines", { query: "セキュリティ", limit: 1, rank: "core:A*" }),
   );
-  const star = 件(await call("search_deadlines", { query: "セキュリティ", limit: 1, rank: "A*" }));
+  const star = 件(
+    await callAt("search_deadlines", { query: "セキュリティ", limit: 1, rank: "A*" }),
+  );
   expect(ccf, "core:A* と A* で件数が違う").toBe(star);
   /* 本当に知らない等級は從つて通り（余計な推測を足さない）。 */
-  const 知らん = await call("search_deadlines", { query: "セキュリティ", limit: 1, rank: "D" });
+  const 知らん = await callAt("search_deadlines", { query: "セキュリティ", limit: 1, rank: "D" });
   expect(知らん, "知らない等級に敿へを出した").toContain("知らないランク");
 });
 
@@ -426,6 +432,8 @@ it("古い key（legacy_keys）でも会議を引ける（第 1039 回）", asyn
 });
 
 it("行に足した 3 つの値は、4 つの道具の行と説明に出る（第 1041 回）", async () => {
+  /* 固定時計の側で呼ぶ: 実時計では closer の締切（2026-11-18・2026-12-22）が
+   * 過ぎた途端に explain_word の行が消える（第 752 回と同じ扱い）。 */
   /* 第 1034・1035・1037 囘で**行**に推定の幅・トラック・差し替へを足した。**說明を
    * 更新し忘れていた** – 悉皆 2026-11-19: 4 つの道具のうち `search_deadlines` は
    * トラックだけ言つて居て、`list_upcoming`・`recommend_venues`・`explain_word` は
@@ -445,14 +453,14 @@ it("行に足した 3 つの値は、4 つの道具の行と説明に出る（�
   }
   /* 残る 2 つは「`search_deadlines` と同じ欄」と參照している – その參照が実際に效く事を
    * **実物**で確かめる（說明だけ合つて居て行が出して居ない、の逆を防ぐ）。 */
-  const 推薦 = await call("recommend_venues", { paper: "CLOSER の position", limit: 5 });
+  const 推薦 = await callAt("recommend_venues", { paper: "CLOSER の position", limit: 5 });
   const 推薦の行 = 推薦.split("\n").filter((l) => /^\d\. /.test(l));
   expect(推薦の行.length, "推薦の行が出ていない").toBeGreaterThan(0);
   expect(
     推薦の行.some((l) => /論文締切（[^）]+）/.test(l)),
     "推薦の行にトラックが出て居ない（search_deadlines と同じ欄の筈）",
   ).toBe(true);
-  const 語 = await call("explain_word", { word: "closer" });
+  const 語 = await callAt("explain_word", { word: "closer" });
   const 語の行 = 語.split("\n").filter((l) => /^-\s*2\d{3}-/.test(l));
   expect(語の行.length, "explain_word の行が出ていない").toBeGreaterThan(0);
   for (const l of 語の行) {
@@ -842,8 +850,10 @@ it("説明の欄数と実答の欄数が合う（第 1061 回）", async () => {
 });
 
 it("型の違う数の引数は黙つて読み替へない（第 1063 回）", async () => {
+  /* 固定時計の側で呼ぶ: 実時計では「セキュリティ」の行が 5 件を割つて
+   * 「その値はそのまま使う」側が見えなくなる（第 752 回と同じ扱い）。 */
   /* 文字列の「5」は読めるが、**変へた事を言う**。 */
-  const 文字 = await call("search_deadlines", { query: "セキュリティ", limit: "5" });
+  const 文字 = await callAt("search_deadlines", { query: "セキュリティ", limit: "5" });
   expect(文字, "型を黙つて読み替へた").toContain(
     '／limit は数で指定してください（いま "5" – 数値に変換しました）',
   );
@@ -851,20 +861,20 @@ it("型の違う数の引数は黙つて読み替へない（第 1063 回）", a
   expect(文字.split("\n").filter((line) => /^2\d{3}-/.test(line))).toHaveLength(5);
 
   /* **整数**は黙る（そのまま使う）。 */
-  const 整數 = await call("search_deadlines", { query: "セキュリティ", limit: 5 });
+  const 整數 = await callAt("search_deadlines", { query: "セキュリティ", limit: 5 });
   expect(整數, "整数に斷りを付けた").not.toContain("数値に変換しました");
 
   /* 読めない形（`"abc"`）は第 878 囮の文（変はない）。 */
-  const abc = await call("search_deadlines", { query: "セキュリティ", limit: "abc" });
+  const abc = await callAt("search_deadlines", { query: "セキュリティ", limit: "abc" });
   expect(abc, "読めない形の文が消えた").toContain("limit は 1 以上の数で指定してください");
   expect(abc, "読めない形の文が違う").toContain('（いま "abc"）');
 
   /* **他の数の引数**も同じ（`days`・`within_days`）。 */
-  const days = await call("list_upcoming", { days: "30" });
+  const days = await callAt("list_upcoming", { days: "30" });
   expect(days, "days の型を黙つて読み替へた").toContain(
     '／days は数で指定してください（いま "30" – 数値に変換しました）',
   );
-  const 窓 = await call("search_deadlines", { query: "セキュリティ", within_days: "30" });
+  const 窓 = await callAt("search_deadlines", { query: "セキュリティ", within_days: "30" });
   expect(窓, "within_days の型を黙つて読み替へた").toContain(
     '／within_days は数で指定してください（いま "30" – 数値に変換しました）',
   );
@@ -1026,6 +1036,8 @@ it("推薦の說明に「順位表に入る条件」を書く（第 1090 回）"
  * いなかった**（2026-10-17 実測: `search_deadlines` の構造化の行に `categories` が無く、
  * AI は「この締切はどの分野か」を会場ごとの別の呼び出しでしか知れなかった）。 */
 it("search_deadlines の構造化の行に、分野を持つ（第 1107 回）", async () => {
+  /* 固定時計の客で引く: 実時計では ACISP の今後の行が過ぎた途端に前提が崩れる
+   * （scope: all でも未来の行は尽きる – 第 752 回と同じ扱い）。 */
   const R = (await import("../site/recommender.ts")).default;
   /* 画面も ICS も同じ語を使う（正本は `Recommender.categoryLabelJa`）。 */
   const 畫面 = readFileSync(join(REPO_ROOT, "site", "app.ts"), "utf8");
@@ -1033,8 +1045,8 @@ it("search_deadlines の構造化の行に、分野を持つ（第 1107 回）",
   const ics = readFileSync(join(REPO_ROOT, "site", "ics.ts"), "utf8");
   expect(ics, "ICS の分野の語が正本を呼んでいない").toContain("Recommender.categoryLabelJa");
 
-  /* `call` は本文だけを返すので、構造化の側は `client.ask` を直に見る。 */
-  const 答 = (await client.ask({
+  /* `call` は本文だけを返すので、構造化の側は客の `ask` を直に見る。 */
+  const 答 = (await fixedClient.ask({
     jsonrpc: "2.0",
     id: 2,
     method: "tools/call",
@@ -1288,7 +1300,9 @@ it("list_upcoming の會期の行にも、締切と同じ欄がある（第 1114
  * `uncertainty.earliest_utc`（日付のみの行）– **畫面が自分で作る鍵と同じ物**である
  * （2026-10-17 実測: 畫面の鍵 1787565600000 は、その行の `earliest_utc` と一致した）。 */
 it("search_deadlines の行が、画面の深いリンクを組める欄を持つ（第 1115 回）", async () => {
-  const r = (await client.ask({
+  /* 固定時計の客で引く: 実時計では画面の窓の今後の行が尽きた途端に前提が崩れる
+   * （第 752 回と同じ扱い）。 */
+  const r = (await fixedClient.ask({
     jsonrpc: "2.0",
     id: 2,
     method: "tools/call",
@@ -1350,6 +1364,8 @@ it("collection_stats が、収録の出所と件数を実際のファイルと�
  * 外）は公開の `data.json` にしか UID が無いので、そちらからも引く（実測 2026-10-17:
  * 元データの 5,069 行に UID は 1 つも無く、公開の側から 928 行へ補へた）。 */
 it("窓の外の締切にも、カレンダーの UID が付く（第 1117 回）", async () => {
+  /* 見本の選定は生成時刻（固定時計）の窓が基準なので、引く側も同じ時計の客に
+   * 揃える。実時計では見本の締切が過ぎた途端に返らなくなる。 */
   /* 窓（生成から 180 日）の外にある締切を、公開の `data.json` から 1 つ選ぶ。 */
   const 公開 = JSON.parse(readFileSync(join(REPO_ROOT, "public", "data.json"), "utf8")) as {
     window?: { upcoming_days?: number };
@@ -1386,7 +1402,7 @@ it("窓の外の締切にも、カレンダーの UID が付く（第 1117 回�
       }
   expect(見本, "窓の外に UID を持つ締切が無い（前提が崩れた）").not.toBeNull();
 
-  const r = (await client.ask({
+  const r = (await fixedClient.ask({
     jsonrpc: "2.0",
     id: 2,
     method: "tools/call",
@@ -1494,19 +1510,21 @@ it("推薦の並びと参考点の違い、意味検索への切り替え方を�
 });
 
 it("rank に尺度の名（`CCF A`）を付けると、その尺度の等級だけで絞る", async () => {
+  /* 固定時計の側で呼ぶ: 実時計では CCF A の今後の行が尽きて空振りする
+   * （第 752 回と同じ扱い。NOW では CCF A 72 行・等級だけは上限の 100 行）。 */
   /* 2026-10-18 – AI の初回利用の試しで、「CCF A」が CCF B・C の行（CORE A など別の尺度で A の行）まで
    * 返した。尺度の名が付いていれば其の尺度だけを見る。等級だけ（`A`）はどの尺度でも当たる。 */
   const rows = (text: string) =>
     text.split("\n").filter((line) => /CCF .*・CORE .*・THCPL /.test(line));
-  const ccf = rows(await call("search_deadlines", { rank: "CCF A", limit: 100 }));
+  const ccf = rows(await callAt("search_deadlines", { rank: "CCF A", limit: 100 }));
   expect(ccf.length, "「CCF A」の行が無い（検査が空振り）").toBeGreaterThan(0);
   for (const line of ccf) expect(line, "CCF が A でない行が混ざった").toMatch(/CCF A・/);
-  const any = rows(await call("search_deadlines", { rank: "A", limit: 100 }));
+  const any = rows(await callAt("search_deadlines", { rank: "A", limit: 100 }));
   expect(any.length, "等級だけは全尺度で当たる").toBeGreaterThan(ccf.length);
-  const core = rows(await call("search_deadlines", { rank: "core:A*", limit: 100 }));
+  const core = rows(await callAt("search_deadlines", { rank: "core:A*", limit: 100 }));
   expect(core.length).toBeGreaterThan(0);
   for (const line of core) expect(line).toMatch(/CORE A\*・/);
-  expect(await call("search_deadlines", { rank: "CCF A", limit: 1 })).toContain("ランク CCF A");
+  expect(await callAt("search_deadlines", { rank: "CCF A", limit: 1 })).toContain("ランク CCF A");
 });
 
 /* 「投稿先を探す」のカードは会場のランク（CCF・CORE・THCPL）を札で出す。MCP の構造化の行に
