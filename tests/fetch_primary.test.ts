@@ -10,7 +10,6 @@ import {
   extractDeadlines,
   ROOT as FETCH_PRIMARY_ROOT,
   main as fetchPrimaryMain,
-  loadYamlFile,
   pageTitleYear,
   pageYearMismatch,
   parsePrimaryArgs,
@@ -21,6 +20,7 @@ import {
   toLines,
 } from "../src/fetch-primary.ts";
 import { resolvePrimaryObservations } from "../src/sources/primary.ts";
+import { loadYamlFile } from "../src/yaml-file.ts";
 import { REPO_ROOT, tempWork } from "./helpers.ts";
 
 let stderrSpy: ReturnType<typeof vi.spyOn> | null = null;
@@ -612,6 +612,50 @@ describe("runFetchPrimary", () => {
     expect(code).toBe(2);
   });
 
+  // 破損した前回値を「前回値なし」と等価に扱うと、--apply の部分成功が
+  // 取得失敗会議の締切枠ごと上書きで消して exit 0 で終わった（2026-12-11 実証:
+  // パース不能・配列・スカラー・conferences 配列の4形すべて）。取得前に中断し、
+  // ファイルには触らない。欠落（初回）だけが正常な初期状態。
+  it.each([
+    ["unparsable", "conferences:\n  gone: [unclosed\n"],
+    ["array", "- gone\n"],
+    ["scalar", "just a string\n"],
+    ["conferences array", "conferences:\n  - gone\n"],
+  ])("refuses to apply over a corrupt previous file (%s)", async (_name, corrupt) => {
+    const dir = tempWork("cfp-primary-corrupt-");
+    const registryPath = join(dir, "primary.yaml");
+    const outPath = join(dir, "primary_overrides.yaml");
+    writeFileSync(
+      registryPath,
+      "conferences:\n  ok:\n    url: https://example.test/ok\n    year: 2027\n",
+      "utf8",
+    );
+    writeFileSync(outPath, corrupt, "utf8");
+    const oldFetch = globalThis.fetch;
+    let fetched = 0;
+    globalThis.fetch = (async () => {
+      fetched += 1;
+      return new Response("<title>Ok 2027</title><p>Paper deadline: January 2, 2027</p>");
+    }) as typeof fetch;
+    try {
+      await expect(runFetchPrimary(true, registryPath, outPath)).rejects.toThrow(
+        `cannot parse ${outPath}`,
+      );
+      expect(readFileSync(outPath, "utf8")).toBe(corrupt);
+      expect(fetched).toBe(0);
+    } finally {
+      globalThis.fetch = oldFetch;
+    }
+  });
+
+  it("refuses a corrupt registry instead of reporting no conferences", async () => {
+    const registryPath = join(tempWork("cfp-primary-badreg-"), "primary.yaml");
+    writeFileSync(registryPath, "- not a mapping\n", "utf8");
+    await expect(runFetchPrimary(false, registryPath)).rejects.toThrow(
+      `cannot parse ${registryPath}`,
+    );
+  });
+
   it("keeps the previous observation when the page title is an older edition", async () => {
     spyStderr();
     const dir = tempWork("cfp-primary-year-");
@@ -662,7 +706,7 @@ describe("runFetchPrimary", () => {
     try {
       expect(await runFetchPrimary(true, registryPath, outPath)).toBe(0);
       const output = loadYamlFile(outPath);
-      const rows = output.conferences.partial.editions[2027].deadlines as Array<
+      const rows = (output.conferences as any).partial.editions[2027].deadlines as Array<
         Record<string, unknown>
       >;
       expect(rows.map((row) => row.kind).sort()).toEqual(["abstract", "paper"]);
@@ -706,7 +750,7 @@ describe("runFetchPrimary", () => {
       new Response("<p>Paper deadline: September 2, 2026 23:59 UTC</p>")) as typeof fetch;
     try {
       expect(await runFetchPrimary(true, registryPath, outPath)).toBe(0);
-      const row = loadYamlFile(outPath).conferences.generic.editions[2027].deadlines[0];
+      const row = (loadYamlFile(outPath).conferences as any).generic.editions[2027].deadlines[0];
       expect(row.date).toBe("2026-09-01 23:59:00");
       expect(row.tz).toBe("AoE");
     } finally {
