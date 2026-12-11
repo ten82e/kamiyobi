@@ -103,14 +103,22 @@ describe("守り", () => {
   });
 
   it("日付に縁のない語は今の当たり方の侭", () => {
-    for (const [語, 基] of [
-      ["人と機械", "人と機械"],
-      ["東京大阪", "東京大阪"],
-      ["来週火曜", "来週火曜"],
-    ] as Array<[string, string]>) {
-      expect(対称差(語, 基)).toBe(0);
+    /* 同じ語同士の対称差は常真 – 凍結した品書での実測件数を張り、0 行の
+     * 名詞は合成行で「繋いだ侭の文字列でだけ当たる」事を見る。 */
+    for (const [語, 件] of [
+      ["人と機械", 0],
+      ["東京大阪", 0],
+      ["来週火曜", 4],
+      ["明日", 2],
+    ] as Array<[string, number]>) {
+      expect(列(語).size, 語).toBe(件);
     }
-    expect(対称差("明日", "明日")).toBe(0);
+    const 名詞 = Recommender.searchMatcher("人と機械", 基準);
+    expect(名詞("ict 人と機械 deadline")).toBe(true);
+    expect(名詞("ict 人 機械")).toBe(false);
+    const 地名 = Recommender.searchMatcher("東京大阪", 基準);
+    expect(地名("ict 東京大阪 deadline")).toBe(true);
+    expect(地名("ict 東京 大阪")).toBe(false);
     expect(列("8月上旬").size, "対照の `8月上旬` が 0 行").toBeGreaterThan(0);
   });
 });
