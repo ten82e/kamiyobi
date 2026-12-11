@@ -445,6 +445,53 @@ describe("recommendation bundle contract", () => {
     );
   });
 
+  it("keeps the embedding runtime identity and overrides in step with the lockfile", () => {
+    // 2026-08 のセキュリティ overrides は、上流が進むと要求より下への固定に
+    // 逆転した（onnxruntime-node 1.27.0 < 要求 1.30.0）。定数の手書き同期だけでは
+    // 再発するので、解決済み lockfile と直接突き合わせる。
+    const lock = JSON.parse(
+      readFileSync(new URL("../package-lock.json", import.meta.url), "utf8"),
+    ) as {
+      packages: Record<
+        string,
+        {
+          version?: string;
+          dependencies?: Record<string, string>;
+          optionalDependencies?: Record<string, string>;
+        }
+      >;
+    };
+    const manifest = JSON.parse(
+      readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+    ) as { overrides?: Record<string, unknown> };
+    const transformers = lock.packages["node_modules/@huggingface/transformers"];
+    expect(EMBEDDING_RUNTIME_VERSION).toBe(`transformers-${transformers?.version}`);
+
+    // 範囲指定（^0.35.4 等）と完全一致の下限だけが要るので、最初の x.y.z を比べる。
+    const floor = (spec: string) => (spec.match(/\d+\.\d+\.\d+/)?.[0] ?? "").split(".").map(Number);
+    const atLeast = (actual: string, required: string) => {
+      const [a, b] = [floor(actual), floor(required)];
+      return (
+        a.length === 3 && b.length === 3 && (a[0]! - b[0]! || a[1]! - b[1]! || a[2]! - b[2]!) >= 0
+      );
+    };
+    for (const name of ["onnxruntime-node", "sharp"]) {
+      const required = transformers?.dependencies?.[name] ?? "";
+      const resolved = lock.packages[`node_modules/${name}`]?.version ?? "";
+      expect(atLeast(resolved, required), `${name} ${resolved} < required ${required}`).toBe(true);
+    }
+    for (const [name, override] of Object.entries(manifest.overrides ?? {})) {
+      if (typeof override !== "string") continue;
+      for (const entry of Object.values(lock.packages)) {
+        const required = entry.dependencies?.[name] ?? entry.optionalDependencies?.[name];
+        if (required)
+          expect(atLeast(override, required), `override ${name} ${override} < ${required}`).toBe(
+            true,
+          );
+      }
+    }
+  });
+
   it("promotes generated JSON through a temporary file and rename", () => {
     const source = readFileSync(new URL("../src/embeddings.ts", import.meta.url), "utf8");
     const dollar = String.fromCharCode(36);
