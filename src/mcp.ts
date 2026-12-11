@@ -2972,11 +2972,14 @@ function refreshDataCaches(): void {
     catalogReadFailure = null;
     軸の索引 = undefined;
   }
+  // ctime は入れない: 読み取り自体の atime 更新でも動くため（btrfs 等）、
+  // 更新していないファイルのキャッシュまで失効させる。原子的置換は ino、
+  // 同所の編集は size/mtimeNs で検出できる。
   const versions = [CATALOG_PATH, DATA_PATH, RECOMMENDATION_PATH]
     .map((path) => {
       try {
         const stat = statSync(path, { bigint: true });
-        return `${stat.dev}:${stat.ino}:${stat.size}:${stat.mtimeNs}:${stat.ctimeNs}`;
+        return `${stat.dev}:${stat.ino}:${stat.size}:${stat.mtimeNs}`;
       } catch {
         return "unavailable";
       }

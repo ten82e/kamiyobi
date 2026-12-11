@@ -1,5 +1,13 @@
 import { spawn } from "node:child_process";
-import { cpSync, mkdirSync, readFileSync, statSync, symlinkSync, writeFileSync } from "node:fs";
+import {
+  chmodSync,
+  cpSync,
+  mkdirSync,
+  readFileSync,
+  statSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { expect, it } from "vitest";
@@ -99,6 +107,8 @@ function client(
       conferences: [venue("screen", 6), venue("archive", 7)],
     }),
   );
+  // No ctimeNs: reading a file can move it via the atime update, so it
+  // cannot prove the file was not updated.
   const identity = () =>
     [
       catalog,
@@ -107,7 +117,7 @@ function client(
     ].map((path) => {
       try {
         const stat = statSync(path, { bigint: true });
-        return [stat.ino, stat.size, stat.mtimeNs, stat.ctimeNs];
+        return [stat.ino, stat.size, stat.mtimeNs];
       } catch {
         return null;
       }
@@ -164,6 +174,10 @@ runStdio(Date.parse("2030-01-01T00:00:00Z"));
     },
     restoreCatalog() {
       writeFileSync(catalog, catalogSource);
+    },
+    chmodData() {
+      // Metadata-only change: moves ctime, leaves ino/size/mtime alone.
+      for (const path of [catalog, snapshot]) chmodSync(path, 0o640);
     },
     reads() {
       return readFileSync(join(root, "catalog-reads.txt"), "utf8").trim().split("\n").length;
@@ -332,3 +346,20 @@ it.each(["missing", "invalid", "row-invalid"])(
     }
   },
 );
+
+it("does not reread data files after a metadata-only change", async () => {
+  // A read's own atime update moves ctime on some filesystems (btrfs), so
+  // ctime must not be part of the cache version; chmod moves only ctime
+  // everywhere and pins that without depending on the host filesystem.
+  const server = client(false, { transient: false });
+  try {
+    check(await server.request("search_deadlines"), "search_deadlines", "screen", false, false);
+    expect(server.reads()).toBe(1);
+    server.chmodData();
+    check(await server.request("search_deadlines"), "search_deadlines", "screen", false, false);
+    expect(server.reads()).toBe(1);
+    server.unchanged();
+  } finally {
+    server.close();
+  }
+});

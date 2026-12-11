@@ -178,9 +178,10 @@ it.each(["search_venues", "recommend"])(
 it("retries a transient read failure without a file update or a new MCP connection", () => {
   const root = workspace();
   repair(root, "transient");
+  // No ctimeNs: reading the file can move it via the atime update.
   const identity = () => {
     const stat = statSync(join(root, path), { bigint: true });
-    return [stat.ino, stat.size, stat.mtimeNs, stat.ctimeNs];
+    return [stat.ino, stat.size, stat.mtimeNs];
   };
   const before = identity();
   writeFileSync(
