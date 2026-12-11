@@ -618,20 +618,69 @@ function candidateFromRecord(value: unknown): Candidate | null {
   });
 }
 
+/**
+ * 既存レジストリの読み込み。discover はこの結果へ今回の候補をマージして
+ * 同じファイル（と active/archive）へ書き戻すので、読めなかった部分を
+ * 空・欠落として扱うと、そのまま上書きで消える（2026-12-11 実証:
+ * candidates が配列でない／キー名がずれたファイルは 0 件扱いになり、
+ * accepted/rejected のレビュー判断とメモごと今回分だけに置き換わった。
+ * key/title を失った行の黙殺、id 重複の後勝ち潰し、status の打ち間違いを
+ * discovered へ化かす経路も同じ消失だった）。欠落ファイルだけは
+ * loadYamlFile の {} を初期状態として受け、存在するのに構造が壊れている
+ * ものは書き戻しの前に中断する。
+ */
 export function parseCandidateRegistry(value: unknown): CandidateRegistry {
-  if (typeof value !== "object" || value === null) {
-    return { schema: CANDIDATE_REGISTRY_SCHEMA, candidates: [] };
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    throw new TypeError("candidate registry must contain a YAML mapping");
   }
   const record = value as Record<string, unknown>;
-  const rawCandidates = Array.isArray(record.candidates)
-    ? record.candidates
-    : Array.isArray(record.conferences)
-      ? record.conferences
-      : [];
-  const candidates = rawCandidates
-    .map(candidateFromRecord)
-    .filter((candidate): candidate is Candidate => candidate !== null)
-    .map((candidate) => recordCandidate(candidate));
+  if (Object.keys(record).length === 0) {
+    return { schema: CANDIDATE_REGISTRY_SCHEMA, candidates: [] };
+  }
+  if (
+    record.schema !== undefined &&
+    record.schema !== 1 &&
+    record.schema !== CANDIDATE_REGISTRY_SCHEMA
+  ) {
+    throw new TypeError(`candidate registry schema ${String(record.schema)} is not supported`);
+  }
+  const field =
+    record.candidates === undefined && record.conferences !== undefined
+      ? "conferences"
+      : "candidates";
+  const rawCandidates = record[field];
+  if (!Array.isArray(rawCandidates)) {
+    throw new TypeError(`candidate registry: ${field} must be an array`);
+  }
+  const candidates: Candidate[] = [];
+  const seenIds = new Set<string>();
+  for (const [index, raw] of rawCandidates.entries()) {
+    const status =
+      raw && typeof raw === "object"
+        ? ((raw as Record<string, unknown>).status ?? (raw as Record<string, unknown>).state)
+        : undefined;
+    if (
+      status !== undefined &&
+      status !== null &&
+      !CANDIDATE_STATUSES.has(status as CandidateStatus)
+    ) {
+      throw new TypeError(
+        `candidate registry: ${field}[${index}] has unknown status ${String(status)}`,
+      );
+    }
+    const candidate = candidateFromRecord(raw);
+    if (candidate === null) {
+      throw new TypeError(
+        `candidate registry: ${field}[${index}] must be a mapping with key and title`,
+      );
+    }
+    const recorded = recordCandidate(candidate);
+    if (seenIds.has(recorded.id!)) {
+      throw new TypeError(`candidate registry: duplicate candidate id ${recorded.id}`);
+    }
+    seenIds.add(recorded.id!);
+    candidates.push(recorded);
+  }
   return { schema: CANDIDATE_REGISTRY_SCHEMA, candidates };
 }
 
