@@ -59,27 +59,36 @@ describe("正午を前後の境目に続けられる（第 444 回）", () => {
 });
 
 describe("時刻の語に付いた助詞くらいで黙らない（第 444 回）", () => {
-  for (const [語, 芯] of [
-    ["17時に", "17時"],
-    ["17時台に", "17時台"],
-    ["9時30分に", "9時30分"],
-    ["5時半に", "5時半"],
-    ["17時以降に", "17時以降"],
-  ] as Array<[string, string]>) {
+  /* 凍結品書では『17時以降に』（221 行）以外は芯も 0 行で、対称差だけでは
+   * 空対空になる（2026-12-12 実測）。件数を張った上で、合成行で入る・外を
+   * 組ごとに見る（芯も同じ行で同じ当たり方をする事まで見る）。 */
+  for (const [語, 芯, 件数, 入る, 外] of [
+    ["17時に", "17時", 0, "hpc 17:30 deadline", "hpc 18:30"],
+    ["17時台に", "17時台", 0, "hpc 17:30 deadline", "hpc 18:30"],
+    ["9時30分に", "9時30分", 0, "hpc 09:30 deadline", "hpc 09:31 deadline"],
+    ["5時半に", "5時半", 0, "ai 05:30", "ai 05:31"],
+    ["17時以降に", "17時以降", 221, "hpc 17:30 deadline", "ai 05:30"],
+  ] as Array<[string, string, number, string, string]>) {
     it(`『${語}』は『${芯}』と一字も違わない`, () => {
-      /* ハーネスの品書は 17 時の行が無く対称差が空対空になり得る – 当たり方を
-       * 合成行でも見る。 */
       const 当 = Recommender.searchMatcher(語, 基準);
       const 芯当 = Recommender.searchMatcher(芯, 基準);
-      for (const 入る of ["hpc 17:30 deadline", "hpc 17:00", "ai 18:30", "ai 05:30"]) {
-        expect(当(入る), `${語} が『${入る}』に当たら無い`).toBe(芯当(入る));
-      }
+      expect(当(入る), `${語} が『${入る}』に当たらない`).toBe(true);
+      expect(当(外), `${語} が『${外}』に当たる`).toBe(false);
+      expect(芯当(入る), `${芯} が『${入る}』に当たらない`).toBe(true);
+      expect(芯当(外), `${芯} が『${外}』に当たる`).toBe(false);
+      expect(列(語).size, 語).toBe(件数);
       expect(対称差(列(語), 列(芯)), 語).toBe(0);
     });
   }
   it("日の語と繋げた形も助詞付きで割れる", () => {
     const 期待 = 交差(列("明日"), 列("17時"));
+    /* 明日∩17時 は品書では 0 件（実測）なので、繋げ形も合成行で見る。 */
+    expect(期待.size).toBe(0);
+    expect(列("明日17時に").size).toBe(0);
     expect(対称差(列("明日17時に"), 期待)).toBe(0);
+    const 明日17時 = Recommender.searchMatcher("明日17時に", 基準);
+    expect(明日17時("hpc 2026年8月10日 17:30 deadline")).toBe(true);
+    expect(明日17時("hpc 2026年8月11日 17:30 deadline")).toBe(false);
     const 後 = 交差(列("明日"), 列("17時以降"));
     expect(対称差(列("明日17時以降に"), 後)).toBe(0);
     expect(列("明日17時以降に").size).toBeGreaterThan(0);
@@ -87,12 +96,25 @@ describe("時刻の語に付いた助詞くらいで黙らない（第 444 回�
 });
 
 describe("語尾の時刻帯を繋げて打ても二語の交わりになる（第 444 回）", () => {
-  for (const [語, 空格] of [
-    ["17時JST", "17時 JST"],
-    ["12時UTC", "12時 UTC"],
-    ["9時30分日本時間", "9時30分 日本時間"],
-  ] as Array<[string, string]>) {
+  /* 凍結品書では『12時UTC』（3 行）以外は空格形も 0 行で、対称差だけでは
+   * 空対空になる（2026-12-12 実測）。件数を張った上で、合成行で入る・外を
+   * 組ごとに見る。 */
+  for (const [語, 空格, 件数, 入る, 外] of [
+    ["17時JST", "17時 JST", 0, "hpc 17:30 deadline (jst)", "hpc 17:30 deadline (utc)"],
+    ["12時UTC", "12時 UTC", 3, "hpc 12:30 deadline (utc)", "hpc 12:30 deadline (jst)"],
+    [
+      "9時30分日本時間",
+      "9時30分 日本時間",
+      0,
+      "hpc 09:30 deadline 日本時間",
+      "hpc 09:30 deadline 世界標準時",
+    ],
+  ] as Array<[string, string, number, string, string]>) {
     it(`『${語}』は『${空格}』と一字も違わない`, () => {
+      const 当 = Recommender.searchMatcher(語, 基準);
+      expect(当(入る), `${語} が『${入る}』に当たらない`).toBe(true);
+      expect(当(外), `${語} が『${外}』に当たる`).toBe(false);
+      expect(列(語).size, 語).toBe(件数);
       expect(対称差(列(語), 列(空格)), 語).toBe(0);
     });
   }
