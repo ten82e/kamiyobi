@@ -3701,6 +3701,19 @@ describe("wordInText (形態素・複数形・語境界照合 #282)", () => {
     expect(R.wordInText("system", null)).toBe(false);
     expect(R.wordInText("", "")).toBe(false);
   });
+
+  // パターンと (テキスト, 語) の結果を覚えるようになったので、共有パターンの
+  // 状態（lastIndex）やテキスト側キャッシュの追い出しで答えが揺れないことを固定する。
+  it("gives the same answer across many texts and after cache eviction", () => {
+    for (let i = 0; i < 64; i++) {
+      expect(R.wordInText(`distributed system note ${i}`, "systems")).toBe(true);
+    }
+    for (let i = 0; i < 64; i++) {
+      expect(R.wordInText(`unrelated topic note ${i}`, "systems")).toBe(false);
+    }
+    expect(R.wordInText("distributed system note 0", "systems")).toBe(true);
+    expect(R.wordInText("unrelated topic note 0", "systems")).toBe(false);
+  });
 });
 
 describe("venue normalization robustness", () => {
