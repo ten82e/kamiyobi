@@ -391,6 +391,18 @@ function mappingList(value: unknown, location: string): Array<Record<string, unk
   });
 }
 
+// スカラーも同じ決まり（2026-12-12 実証: review_notes の数値は脱落、id の
+// 数値は fingerprint を再生成して archive との連続性が切れ、link の mapping は
+// String() で "[object Object]" になって書き戻された）。欠落と null だけが
+// 「無い」で、中身の在る型外は中断する。
+function registryString(value: unknown, location: string): string | undefined {
+  if (value === undefined || value === null) return undefined;
+  if (typeof value !== "string") {
+    throw new TypeError(`candidate registry: ${location} must be a string`);
+  }
+  return value;
+}
+
 function parsedCandidateYear(value: unknown): number | undefined {
   const numeric =
     typeof value === "number"
@@ -585,54 +597,84 @@ export function makeCandidate(
 function candidateFromRecord(value: unknown, location: string): Candidate | null {
   if (typeof value !== "object" || value === null) return null;
   const record = value as Record<string, unknown>;
-  const edition = mappingList(record.editions, `${location}.editions`)[0] ?? {};
-  const key = String(record.key ?? "").trim();
-  const title = String(record.title ?? record.full_name ?? "").trim();
+  const editions = mappingList(record.editions, `${location}.editions`);
+  // 候補は 1 edition のモデルで、書き戻しも 1 件しか出さない。2 件目以降を
+  // 読まずに進むと、その年の締切が上書きで消える（2026-12-12 実証）。
+  if (editions.length > 1) {
+    throw new TypeError(
+      `candidate registry: ${location}.editions must contain at most one edition`,
+    );
+  }
+  const edition = editions[0] ?? {};
+  const str = (row: Record<string, unknown>, field: string, at = location) =>
+    registryString(row[field], `${at}.${field}`);
+  const editionAt = `${location}.editions[0]`;
+  const key = (str(record, "key") ?? "").trim();
+  const fullName = str(record, "full_name");
+  const title = (str(record, "title") ?? fullName ?? "").trim();
   if (!key || !title) return null;
-  const yearValue = record.target_year ?? record.year ?? edition.year;
-  const year = parsedCandidateYear(yearValue);
+  // 年は在るのに読めなければ、タイトル等からの導出へ化かさず中断する
+  // （導出年は締切年と 1 年ずれうるので、書かれた年と違う年で書き戻される）。
+  const yearAt =
+    record.target_year !== undefined && record.target_year !== null
+      ? `${location}.target_year`
+      : record.year !== undefined && record.year !== null
+        ? `${location}.year`
+        : edition.year !== undefined && edition.year !== null
+          ? `${editionAt}.year`
+          : undefined;
+  const year = parsedCandidateYear(record.target_year ?? record.year ?? edition.year);
+  if (yearAt !== undefined && year === undefined) {
+    throw new TypeError(`candidate registry: ${yearAt} must be a year`);
+  }
   // 行側が在ればそちらが正で、edition 側は影になる（書き戻しでも行側だけが残る）。
   const deadlines =
     record.deadlines !== undefined && record.deadlines !== null
       ? mappingList(record.deadlines, `${location}.deadlines`)
-      : mappingList(edition.deadlines, `${location}.editions[0].deadlines`);
+      : mappingList(edition.deadlines, `${editionAt}.deadlines`);
   let categories = canonicalizeCategories(stringList(record.categories, `${location}.categories`));
   if (categories.length === 0 || (categories.length === 1 && categories[0] === "unknown")) {
-    const textLower = `${title} ${String(record.full_name ?? "")}`.toLowerCase();
+    const textLower = `${title} ${fullName ?? ""}`.toLowerCase();
     const inferred: string[] = [];
     for (const [cat, keywords] of Object.entries(DOMAIN_KEYWORDS)) {
       if (keywords.some((kw) => textLower.includes(kw))) inferred.push(cat);
     }
     if (inferred.length > 0) categories = inferred;
   }
+  // evidenceList 本体はメモリ上の候補にも使うので寛容なまま、レジストリ行の
+  // 証拠スカラーだけここで確かめる（mapping の source_url が "[object Object]"
+  // として証拠に残っていた）。
+  const evidence = mappingList(record.evidence, `${location}.evidence`);
+  evidence.forEach((item, index) => {
+    const at = `${location}.evidence[${index}]`;
+    str(item, "source", at);
+    str(item, "source_item_id", at);
+    str(item, "source_url", at) ?? str(item, "sourceUrl", at);
+    str(item, "observed_at", at);
+  });
+  const firstSeenAt = str(record, "first_seen_at");
   return makeCandidate({
     key,
     title,
-    full_name: String(record.full_name ?? title),
-    link: String(record.link ?? edition.link ?? ""),
+    full_name: fullName ?? title,
+    link: str(record, "link") ?? str(edition, "link", editionAt) ?? "",
     categories,
     tags: stringList(record.tags, `${location}.tags`),
-    source_type: String(record.source_type ?? "conference"),
-    evidence_url: String(record.evidence_url ?? ""),
+    source_type: str(record, "source_type") ?? "conference",
+    evidence_url: str(record, "evidence_url") ?? "",
     status: parseStatus(record.status ?? record.state),
-    discovered_at: String(record.discovered_at ?? record.first_seen_at ?? ""),
-    id: typeof record.id === "string" ? record.id : undefined,
-    source: typeof record.source === "string" ? record.source : undefined,
-    source_item_id:
-      record.source_item_id === null || record.source_item_id === undefined
-        ? undefined
-        : String(record.source_item_id),
-    first_seen_at: typeof record.first_seen_at === "string" ? record.first_seen_at : undefined,
-    last_seen_at: typeof record.last_seen_at === "string" ? record.last_seen_at : undefined,
-    evidence: evidenceList(mappingList(record.evidence, `${location}.evidence`)),
-    review_notes: typeof record.review_notes === "string" ? record.review_notes : undefined,
-    date_text: String(record.date_text ?? edition.date_text ?? ""),
+    discovered_at: str(record, "discovered_at") ?? firstSeenAt ?? "",
+    id: str(record, "id"),
+    source: str(record, "source"),
+    source_item_id: str(record, "source_item_id"),
+    first_seen_at: firstSeenAt,
+    last_seen_at: str(record, "last_seen_at"),
+    evidence: evidenceList(evidence),
+    review_notes: str(record, "review_notes"),
+    date_text: str(record, "date_text") ?? str(edition, "date_text", editionAt) ?? "",
     year,
-    submission_deadline_text:
-      typeof record.submission_deadline_text === "string"
-        ? record.submission_deadline_text
-        : undefined,
-    place: String(record.place ?? edition.place ?? ""),
+    submission_deadline_text: str(record, "submission_deadline_text"),
+    place: str(record, "place") ?? str(edition, "place", editionAt) ?? "",
     deadlines,
   });
 }
