@@ -83,30 +83,35 @@ it("種別は行に出す日本語の名でも絞せる（第 1030 回）", asyn
       expect(文, `${n} の ${k} に日本語の名を書いて居ん`).toContain("日本語の種別名でも受けます");
     }
   }
-  /* 実物: 日本語の名と英語のキーで**同じ件数**に成る。 */
+  /* 実物: 日本語の名と英語のキーで**同じ件数**に成る。固定時計・語なし・収録の全体で
+   * 引く: 從來の実時計「セキュリティ」では今後の行が尽きると五つの種別とも 0=0 に成り、
+   * 「登録締切」は固定時計でも 0 件で最初から何も比べて居なかつた（2026-12-12 実測:
+   * 語なし・全体・固定時計なら論文 544／採否 147／カメラレディ 85／登録 6／概要 167 件）。 */
   const 件 = (t: string): number =>
     Number((t.split("\n")[0].match(/([\d,]+) 件/)?.[1] ?? "0").replace(/,/g, ""));
   for (const 名 of ["論文締切", "採否通知", "カメラレディ締切", "登録締切", "概要締切"]) {
-    const 日本 = await call("search_deadlines", { query: "セキュリティ", limit: 1, kind: 名 });
-    const 英語 = await call("search_deadlines", {
-      query: "セキュリティ",
+    const 日本 = await callAt("search_deadlines", { scope: "all", limit: 1, kind: 名 });
+    const 英語 = await callAt("search_deadlines", {
+      scope: "all",
       limit: 1,
       kind: Recommender.kindKeyJa(名),
     });
+    expect(件(英語), `「${名}」の件數が 0（この検査が空振り）`).toBeGreaterThan(0);
     expect(件(日本), `「${名}」と英語のキーで件數が違ふ`).toBe(件(英語));
     expect(日本, `「${名}」を知らない種別として弾いた`).not.toContain("知らない種別");
   }
   /* `kinds`（配列）でも同じ。 */
-  const 配列日本 = await call("search_deadlines", {
-    query: "セキュリティ",
+  const 配列日本 = await callAt("search_deadlines", {
+    scope: "all",
     limit: 1,
     kinds: ["論文締切", "採否通知"],
   });
-  const 配列英語 = await call("search_deadlines", {
-    query: "セキュリティ",
+  const 配列英語 = await callAt("search_deadlines", {
+    scope: "all",
     limit: 1,
     kinds: ["paper", "notification"],
   });
+  expect(件(配列英語), "配列の件數が 0（この検査が空振り）").toBeGreaterThan(0);
   expect(件(配列日本), "配列の日本語と英語で件数が違う").toBe(件(配列英語));
   /* 本当に知らない種別は從つて通りの文（余計な推測を足さない）。 */
   const 知らん = await call("search_deadlines", { query: "セキュリティ", limit: 1, kind: "zzz" });
@@ -206,24 +211,48 @@ it("推定の行は幅を出し、事実のやうに見せない（第 1034 回�
   expect(行[0], "推定の札が消えた").toContain("（推定）");
 
   /* 確定の行には幅を出さない（從つて通りの形）。 */
-  const 確定 = await call("search_deadlines", {
+  const 確定 = await callAt("search_deadlines", {
     query: "セキュリティ",
     limit: 3,
     kinds: ["paper"],
   });
-  for (const l of 確定.split("\n").filter((l) => /^2\d{3}-/.test(l))) {
+  const 確定の行 = 確定.split("\n").filter((l) => /^2\d{3}-/.test(l));
+  expect(確定の行.length, "確定の行が出ていない（この検査が空振り）").toBeGreaterThan(0);
+  for (const l of 確定の行) {
     expect(l, "確定の行に推定期間を出した").not.toContain("推定期間");
     expect(l, "確定の行に点推定点の但しを出した").not.toContain("点推定点の分");
   }
 
-  /* **悉皆** – 幅を持つ推定の行全部が、幅を出している（黙つて落としている行が無い）。 */
-  const 全部 = await call("search_deadlines", {
-    scope: "all",
-    limit: 100,
-    include_estimated: true,
-    kinds: [],
-  });
-  const 推定行 = 全部.split("\n").filter((l) => l.includes("（推定）"));
+  /* **悉皆** – 幅を持つ推定の行全部が、幅を出している（黙つて落としている行が無い）。
+   * 固定時計で全ページを送る: 推定の行は並びの後ろに固まるので、從來の先頭 100 件だけ
+   * では固定時計でも推定 0 行で、「悉皆」と言ひながら何も見て居なかつた（2026-12-12
+   * 実測: 固定時計・全 1,044 件を送ると推定 311 行・先頭 100 件では 0 行、実時計でも 2 行）。 */
+  const 推定行: string[] = [];
+  for (let offset = 0; ; ) {
+    const res = (await fixedClient.ask({
+      jsonrpc: "2.0",
+      id: 2,
+      method: "tools/call",
+      params: {
+        name: "search_deadlines",
+        arguments: { scope: "all", limit: 100, offset, include_estimated: true, kinds: [] },
+      },
+    })) as {
+      result?: {
+        content?: Array<{ text?: string }>;
+        structuredContent?: { next_offset?: number | null };
+      };
+    };
+    推定行.push(
+      ...String(res.result?.content?.[0]?.text ?? "")
+        .split("\n")
+        .filter((l) => l.includes("（推定）")),
+    );
+    const 次 = res.result?.structuredContent?.next_offset;
+    if (次 === null || 次 === undefined) break;
+    offset = 次;
+  }
+  expect(推定行.length, "推定の行が一つも無い（悉皆が空振り）").toBeGreaterThan(0);
   for (const l of 推定行) {
     expect(l, "幅を持つ推定の行が幅を落としている").toContain("推定期間");
   }
@@ -778,11 +807,14 @@ it("常時受付の行も版の識別子を持つ（第 1059 回）", async () =
 });
 
 it("読めない字を実答に出さない（第 1060 回）", async () => {
+  /* 固定時計の側で呼ぶ: 実時計では今後の行が尽きると検索・一覧の行の文が答えから消え、
+   * 行の組み立てに出る読めない字を見ずに通る（2026-12-12 実測: 主な 8 呼び出しの
+   * 日付の行は固定時計 273 行・2029-01-01 では venue_info の 21 行だけ）。 */
   const 全部: Array<[string, Promise<string>]> = [
-    ["search_deadlines", call("search_deadlines", { query: "セキュリティ", limit: 100 })],
+    ["search_deadlines", callAt("search_deadlines", { query: "セキュリティ", limit: 100 })],
     [
       "search_deadlines2",
-      call("search_deadlines", {
+      callAt("search_deadlines", {
         query: "ネットワーク",
         scope: "all",
         limit: 100,
@@ -790,33 +822,41 @@ it("読めない字を実答に出さない（第 1060 回）", async () => {
         include_estimated: true,
       }),
     ],
-    ["search_deadlines3", call("search_deadlines", { query: "", kind: "journal", scope: "all" })],
-    ["list_upcoming", call("list_upcoming", { days: 400 })],
-    ["venue_info", call("venue_info", { key: "icde", scope: "all" })],
-    ["venue_info2", call("venue_info", { name: "a", scope: "all" })],
-    ["explain_word", call("explain_word", { word: "セキュリティ" })],
-    ["recommend_venues", call("recommend_venues", { paper: "分散システム", limit: 30 })],
-    ["recommend_venues2", call("recommend_venues", { paper: "ネットワーク", limit: 30 })],
-    ["collection_stats", call("collection_stats", {})],
+    ["search_deadlines3", callAt("search_deadlines", { query: "", kind: "journal", scope: "all" })],
+    ["list_upcoming", callAt("list_upcoming", { days: 400 })],
+    ["venue_info", callAt("venue_info", { key: "icde", scope: "all" })],
+    ["venue_info2", callAt("venue_info", { name: "a", scope: "all" })],
+    ["explain_word", callAt("explain_word", { word: "セキュリティ" })],
+    ["recommend_venues", callAt("recommend_venues", { paper: "分散システム", limit: 30 })],
+    ["recommend_venues2", callAt("recommend_venues", { paper: "ネットワーク", limit: 30 })],
+    ["collection_stats", callAt("collection_stats", {})],
 
-    ["真偽に讀めない値", call("search_deadlines", { query: "セキュリティ", include_past: "zzz" })],
-    ["推薦の端数", call("recommend_venues", { paper: "分散", limit: 3.7 })],
+    [
+      "真偽に讀めない値",
+      callAt("search_deadlines", { query: "セキュリティ", include_past: "zzz" }),
+    ],
+    ["推薦の端数", callAt("recommend_venues", { paper: "分散", limit: 3.7 })],
 
-    ["venue key が對象", call("venue_info", { key: {} })],
-    ["venue key が配列", call("venue_info", { key: [] })],
-    ["venue key が數", call("venue_info", { key: 123 })],
-    ["推薦 paper が對象", call("recommend_venues", { paper: {} })],
-    ["推薦 paper が配列", call("recommend_venues", { paper: [] })],
+    ["venue key が對象", callAt("venue_info", { key: {} })],
+    ["venue key が配列", callAt("venue_info", { key: [] })],
+    ["venue key が數", callAt("venue_info", { key: 123 })],
+    ["推薦 paper が對象", callAt("recommend_venues", { paper: {} })],
+    ["推薦 paper が配列", callAt("recommend_venues", { paper: [] })],
     /* **種別の入口**。 */
-    ["search kinds が對象の配列", call("search_deadlines", { query: "セキュリティ", kinds: [{}] })],
-    ["list kind が對象", call("list_upcoming", { kind: {} })],
-    ["list kinds が對象の配列", call("list_upcoming", { kind: [{}] })],
+    [
+      "search kinds が對象の配列",
+      callAt("search_deadlines", { query: "セキュリティ", kinds: [{}] }),
+    ],
+    ["list kind が對象", callAt("list_upcoming", { kind: {} })],
+    ["list kinds が對象の配列", callAt("list_upcoming", { kind: [{}] })],
     /* **語の入口**。 */
-    ["query が對象", call("search_deadlines", { query: {} })],
-    ["word が對象", call("explain_word", { word: {} })],
+    ["query が對象", callAt("search_deadlines", { query: {} })],
+    ["word が對象", callAt("explain_word", { word: {} })],
   ];
+  let 日付の行 = 0;
   for (const [名, 約束] of 全部) {
     const 答 = await 約束;
+    日付の行 += 答.split("\n").filter((l) => /^2\d{3}-/.test(l)).length;
     for (const 字 of ["undefined", "NaN", "[object Object]", "[object Null]"]) {
       expect(答, `${名} の實答に「${字}」が出て居る`).not.toContain(字);
     }
@@ -825,6 +865,7 @@ it("読めない字を実答に出さない（第 1060 回）", async () => {
       expect(答, `${名} の實答に簡体字「${字}」が出て居る`).not.toContain(字);
     }
   }
+  expect(日付の行, "日付の行が一つも無い（この検査が空振り）").toBeGreaterThan(0);
 });
 
 it("説明の欄数と実答の欄数が合う（第 1061 回）", async () => {
@@ -847,8 +888,11 @@ it("説明の欄数と実答の欄数が合う（第 1061 回）", async () => {
     expect(欄, `欄の數が 6 か 7 でない（${欄}）: ${l.slice(0, 50)}`).toBeLessThanOrEqual(7);
   }
   /* **參照が效く** – `explain_word` の行も同じ 6 か 7 に割れる。 */
-  const 語 = await call("explain_word", { word: "セキュリティ" });
+  /* 固定時計の側で呼ぶ: 実時計では「セキュリティ」の今後の行が尽きると此の輪が
+   * 0 行に成る（2026-12-12 実測: 固定時計 3 行・2029-01-01 で 0 行）。 */
+  const 語 = await callAt("explain_word", { word: "セキュリティ" });
   const 語の行 = 語.split("\n").filter((l) => /^-\s*2\d{3}-/.test(l));
+  expect(語の行.length, "explain_word の行が出ていない（この検査が空振り）").toBeGreaterThan(0);
   for (const l of 語の行) {
     const 欄 = l.replace(/^-\s*/, "").split("|").length;
     expect(欄, `explain_word の欄の數が 6 か 7 でない（${欄}）`).toBeGreaterThanOrEqual(6);
