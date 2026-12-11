@@ -1407,6 +1407,8 @@ const Recommender = (() => {
   const autoDetectCatsCache = new Map<string, string[]>();
   const domainHitCache = new Map<string, Set<string>>();
   const jpTermCache = new Map<string, string[]>();
+  const wordPatternCache = new Map<string, RegExp>();
+  const wordInTextCache = new Map<string, Map<string, boolean>>();
   /* 上限はキャッシュごとに渡せる。既定の 1024 はクエリ単位の物には足りるが、
    * 会議データ全体を鍵にする物（`lexicalTerms` の文書側・`normKey`）では
    * 異なる入力が実データで 2,300〜2,800 種あり、1024 のままだと全会議を
@@ -16619,12 +16621,8 @@ const Recommender = (() => {
    * 単複形・活用形（bandit/bandits, process/processes, memory/memories, search/searches）は
    * 正当なマッチなので双方向に対称照合する。
    */
-  function wordInText(hay: unknown, w: unknown): boolean {
-    if (!hay || !w) return false;
-    const safeW = String(w)
-      .toLowerCase()
-      .replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    if (!safeW) return false;
+  function wordPattern(word: string): RegExp {
+    const safeW = word.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     let re: string;
     if (safeW.endsWith("ies") && safeW.length > 4) {
       re = `${safeW.slice(0, -3)}(?:y|ies)`;
@@ -16643,7 +16641,33 @@ const Recommender = (() => {
     } else {
       re = `${safeW}s?`;
     }
-    return new RegExp(`\\b${re}\\b`, "i").test(String(hay));
+    return new RegExp(`\\b${re}\\b`, "i");
+  }
+
+  /* 同じ論文テキストを全会議の名前・代表論文語彙と照合するので、同じ
+   * (テキスト, 語) が会議をまたいで繰り返される。実データ計装（763 会議 ×
+   * 実クエリ 86 件で 581,743 回）では語は 2,168 種、組は 175,702 種しかなく、
+   * 毎回の正規表現構築と走査の大半が再演だった。結果はテキストごとに、
+   * パターンは語ごとに覚える（テキストが替わった後の再構築も避けるため
+   * 両方持つ。どちらか片方では単一クエリ初回か多クエリ定常のどちらかが
+   * 伸びなかった）。上限は実数に余裕を持たせた値で、テキスト側は同時採点
+   * される行数ぶんに絞る。追い出しは再計算に戻るだけで結果は変わらない。
+   * パターンは i フラグのみ（g/y 無し）なので、共有しても lastIndex は
+   * 動かない。 */
+  function wordInText(hay: unknown, w: unknown): boolean {
+    if (!hay || !w) return false;
+    const text = String(hay);
+    const word = String(w);
+    if (!word) return false;
+    const seen =
+      wordInTextCache.get(text) ??
+      rememberLexicalValue(wordInTextCache, text, new Map<string, boolean>(), 32);
+    const cached = seen.get(word);
+    if (cached !== undefined) return cached;
+    const pattern =
+      wordPatternCache.get(word) ??
+      rememberLexicalValue(wordPatternCache, word, wordPattern(word), 8192);
+    return rememberLexicalValue(seen, word, pattern.test(text), 8192);
   }
 
   /* Domain/tag signals use token boundaries so short signals such as "ai" do not
