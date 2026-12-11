@@ -900,23 +900,28 @@ venue_identities:         # §3.1。source-local ID を stable venue ID に対�
   sec-sc: {source_ids: {ccfddl: SC/sec}}
 
 taxonomy:
-  networking: {ccfddl_subs: [NW]}
-  ai:         {ccfddl_subs: [AI], sources: [aideadlines]}   # OR 合成
-  security:   {ccfddl_subs: [SC]}
-  hpc:        {venues: [sc, ipdps, hpdc, icpp, cluster, ppopp, ics, euro-par,
-                             ccgrid, pact, hpcc, ica3pp, ispa, pdcat, appt, mlsys, ...]}
-  systems:    {ccfddl_subs: [SE], venues: [asplos, isca, micro, hpca, fast,
-                             sigops-atc, eurosys, socc, sigmetrics, icdcs, podc, rtas,
-                             msst, vee, apsys, hot-chips, hotstorage, lisa, sec, ...]}
+  hpc:        {venues: [appt, ccgrid, cluster, euro-par, hpdc, icpp, ics, ipdps,
+                         pact, ppopp, sc, ...]}   # DS は名指しで hpc / systems へ割り振る
+  networking: {ccfddl_subs: [NW], venues: [pam, noms, ...]}
+  systems:    {ccfddl_subs: [SE], venues: [apsys, asplos, eurosys, fast, hot-chips,
+                         hotstorage, hpca, isca, micro, sigmetrics, sigops-atc, ...]}
+  ai:         {ccfddl_subs: [AI], sources: [aideadlines], venues: [mlsys, ...]}  # OR 合成
+  security:   {ccfddl_subs: [SC], venues: [aft, ...]}
+  db:         {ccfddl_subs: [DB], venues: [bigdata, sigspatial, ...]}
+  graphics:   {ccfddl_subs: [CG]}
+  hci:        {ccfddl_subs: [HI], venues: [sigcse, ...]}
+  theory:     {ccfddl_subs: [CT], venues: [wine, ...]}
 
-# taxonomy 内の条件は OR 合成。exclude が最優先で打ち消す
-exclude: [popl, pldi, icfp, oopsla, ecoop, aplas, cp, sas, vmcai, ...]
+# taxonomy 内の条件は OR 合成。トップレベルの exclude が最優先で打ち消す
+# （分野ごとの exclude は無い）。現在は空で、PL 系 (popl / pldi 等) も SE の
+# 丸ごと取り込みで systems に収録されている。
+exclude: []
 
 rank_filter:
   ccf: []
   core: []
   keep_if_no_rank: true
-  always_keep: [hotnets, apnet, apsys, hot-chips, hotstorage]
+  always_keep: [apnet, apsys, hotnets, hotstorage, iiswc]
 ```
 
 **綴りの罠（実データと照合済み）**: `atc` は存在せず `sigops-atc`（USENIX ATC 相当、ccf A）、
@@ -927,7 +932,7 @@ rank_filter:
 混ざるので、venues で名指しして拾う。local 正典に MLSys を重複登録しない。
 
 **DS 分野の全数割り当て**: DS 60 会議はすべて分類対象である。
-`conference/DS/` を一件ずつ見て hpc / systems / exclude のいずれかに割り当て、
+`conference/DS/` を一件ずつ見て hpc / systems のいずれかに割り当て、
 未分類が 0 件であることを検査スクリプトで実測すること。
 
 ### `data/manual.yaml` と `data/curated.generated.yaml`（local 正典）
