@@ -12,10 +12,12 @@ import {
   deadlineIsFuture,
   easyChairEntriesFromRows,
   extractDeadlinesFromText,
+  formatCandidateArchive,
   formatCandidateRegistry,
   formatCandidateYaml,
   formatDiscoveredYaml,
   inDomain,
+  loadCandidateArchive,
   makeCandidate,
   mergeCandidateRegistry,
   NicheDiscoverer,
@@ -1782,6 +1784,116 @@ describe("discover and review boundary handling", () => {
         status: "accepted",
         review_notes: "official CFP verified",
       });
+    });
+
+    it("refuses type-broken list fields in a registry row instead of emptying them", () => {
+      // 構造が正しくても行の中の配列フィールドが型外だと、空・欠落へ化けて
+      // 書き戻しでその候補の締切・証拠・分類だけが消えていた（2026-12-11 実証:
+      // deadlines が mapping の行は締切 0 件で書き戻され、日付文字列の要素も
+      // 黙って落ちた）。中身の在る型外は行とフィールドを名指しして中断する。
+      const reviewed = {
+        key: "keep",
+        title: "Keep Workshop",
+        full_name: "Keep Workshop",
+        link: "https://example.test/keep",
+        categories: ["systems"],
+        status: "accepted",
+        discovered_at: "2026-01-01T00:00:00.000Z",
+      };
+      const deadline = { kind: "paper", date: "2027-05-15 23:59:00", tz: "AoE" };
+      const evidence = {
+        source: "manual-check",
+        source_url: "https://example.test/cfp",
+        observed_at: "2026-01-01T00:00:00.000Z",
+      };
+      const corrupt: Array<[Record<string, unknown>, string]> = [
+        [{ deadlines: deadline }, "candidates[0].deadlines must be an array"],
+        [{ deadlines: [deadline, "2027-06-01"] }, "candidates[0].deadlines[1] must be a mapping"],
+        // 配列要素は typeof "object" なので、素の filter では mapping として素通りした。
+        [{ deadlines: [[deadline]] }, "candidates[0].deadlines[0] must be a mapping"],
+        [
+          { editions: { year: 2027, date_text: "Sep 1, 2027", deadlines: [deadline] } },
+          "candidates[0].editions must be an array",
+        ],
+        [{ editions: ["oops", { year: 2027 }] }, "candidates[0].editions[0] must be a mapping"],
+        [
+          { editions: [{ year: 2027, deadlines: deadline }] },
+          "candidates[0].editions[0].deadlines must be an array",
+        ],
+        [{ evidence }, "candidates[0].evidence must be an array"],
+        [{ evidence: [evidence, null] }, "candidates[0].evidence[1] must be a mapping"],
+        [{ categories: "systems" }, "candidates[0].categories must be an array"],
+        [{ categories: ["systems", 42] }, "candidates[0].categories[1] must be a string"],
+        [{ tags: "niche" }, "candidates[0].tags must be an array"],
+        [{ tags: ["niche", null] }, "candidates[0].tags[1] must be a string"],
+      ];
+      for (const [patch, message] of corrupt) {
+        expect(() =>
+          parseCandidateRegistry({ schema: 2, candidates: [{ ...reviewed, ...patch }] }),
+        ).toThrow(message);
+      }
+      // 欠落と null（YAML の `tags:`）は中身が無いので従来どおり空で受ける。
+      expect(
+        parseCandidateRegistry({
+          schema: 2,
+          candidates: [{ ...reviewed, editions: null, evidence: null, tags: null }],
+        }).candidates[0],
+      ).toMatchObject({ deadlines: [], tags: [] });
+      // 正しい形は行側・edition フォールバックともそのまま残る。
+      expect(
+        parseCandidateRegistry({ schema: 2, candidates: [{ ...reviewed, deadlines: [deadline] }] })
+          .candidates[0]?.deadlines,
+      ).toEqual([deadline]);
+      expect(
+        parseCandidateRegistry({
+          schema: 2,
+          candidates: [{ ...reviewed, editions: [{ year: 2027, deadlines: [deadline] }] }],
+        }).candidates[0]?.deadlines,
+      ).toEqual([deadline]);
+    });
+
+    it("refuses a corrupt candidate archive instead of restamping last_reviewed", () => {
+      // 前回 archive が読めない物を「前回なし」に化かすと、判定の変わっていない
+      // レコードまで今回時刻へ再スタンプされ、破損ファイルごと上書きされて
+      // 元の時刻が残らない（2026-12-11 実証）。cmdDiscover はこれを書き戻しの
+      // 全部より前に読むので、ここで投げればレジストリも含め何も書かれない。
+      const dir = tempWork("kamiyobi-archive-");
+      const path = join(dir, "archive.json");
+      expect(loadCandidateArchive(path)).toBeUndefined();
+      const rejected = parseCandidateRegistry({
+        schema: 2,
+        candidates: [
+          {
+            key: "keep",
+            title: "Keep Workshop",
+            full_name: "Keep Workshop",
+            link: "https://example.test/keep",
+            categories: ["systems"],
+            status: "rejected",
+            discovered_at: "2026-01-01T00:00:00.000Z",
+          },
+        ],
+      }).candidates;
+      const first = splitCandidateLifecycle(rejected, new Date("2026-01-01T00:00:00Z"));
+      writeFileSync(path, formatCandidateArchive(first.archive));
+      expect(
+        splitCandidateLifecycle(
+          rejected,
+          new Date("2026-12-11T00:00:00Z"),
+          new Set(),
+          loadCandidateArchive(path),
+        ).archive[0]?.last_reviewed,
+      ).toBe("2026-01-01T00:00:00.000Z");
+      writeFileSync(path, formatCandidateArchive(first.archive).slice(0, -20));
+      expect(() => loadCandidateArchive(path)).toThrow(`cannot parse ${path}`);
+      for (const broken of [
+        { schema: 1, records: { keep: first.archive[0] } },
+        { schema: 1 },
+        first.archive,
+      ]) {
+        writeFileSync(path, JSON.stringify(broken));
+        expect(() => loadCandidateArchive(path)).toThrow("records must be an array");
+      }
     });
 
     it("parseIeiceCfpHtml generates valid key for pure Japanese titles and is parseable", () => {

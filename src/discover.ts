@@ -8,7 +8,7 @@
  */
 
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { decode } from "html-entities";
 import { dump as dumpYaml, load as loadYaml } from "js-yaml";
@@ -360,10 +360,35 @@ const CANDIDATE_STATUSES = new Set<CandidateStatus>([
   "stale",
 ]);
 
-function stringList(value: unknown): string[] {
-  return Array.isArray(value)
-    ? value.filter((item): item is string => typeof item === "string")
-    : [];
+// レジストリ行の配列フィールド。discover は読み込み結果を同じファイルへ
+// 書き戻すので、「在るのに配列でない」「要素の型が違う」を空・欠落へ化かすと
+// その候補の締切・証拠・分類が上書きで消える（2026-12-11 実証: deadlines が
+// mapping の行は締切 0 件で書き戻され、文字列要素も黙って落ちた）。欠落と
+// null（YAML の `tags:`）は中身が無いので空として受け、中身の在る型外は中断する。
+function registryList(value: unknown, location: string): unknown[] {
+  if (value === undefined || value === null) return [];
+  if (!Array.isArray(value)) {
+    throw new TypeError(`candidate registry: ${location} must be an array`);
+  }
+  return value;
+}
+
+function stringList(value: unknown, location: string): string[] {
+  return registryList(value, location).map((item, index) => {
+    if (typeof item !== "string") {
+      throw new TypeError(`candidate registry: ${location}[${index}] must be a string`);
+    }
+    return item;
+  });
+}
+
+function mappingList(value: unknown, location: string): Array<Record<string, unknown>> {
+  return registryList(value, location).map((item, index) => {
+    if (typeof item !== "object" || item === null || Array.isArray(item)) {
+      throw new TypeError(`candidate registry: ${location}[${index}] must be a mapping`);
+    }
+    return item as Record<string, unknown>;
+  });
 }
 
 function parsedCandidateYear(value: unknown): number | undefined {
@@ -557,27 +582,21 @@ export function makeCandidate(
   };
 }
 
-function candidateFromRecord(value: unknown): Candidate | null {
+function candidateFromRecord(value: unknown, location: string): Candidate | null {
   if (typeof value !== "object" || value === null) return null;
   const record = value as Record<string, unknown>;
-  const editions = Array.isArray(record.editions)
-    ? record.editions.filter(
-        (item): item is Record<string, unknown> => typeof item === "object" && item !== null,
-      )
-    : [];
-  const edition = editions[0] ?? {};
+  const edition = mappingList(record.editions, `${location}.editions`)[0] ?? {};
   const key = String(record.key ?? "").trim();
   const title = String(record.title ?? record.full_name ?? "").trim();
   if (!key || !title) return null;
   const yearValue = record.target_year ?? record.year ?? edition.year;
   const year = parsedCandidateYear(yearValue);
-  const rawDeadlines = record.deadlines ?? edition.deadlines;
-  const deadlines = Array.isArray(rawDeadlines)
-    ? rawDeadlines.filter(
-        (item): item is Record<string, unknown> => typeof item === "object" && item !== null,
-      )
-    : [];
-  let categories = canonicalizeCategories(stringList(record.categories));
+  // 行側が在ればそちらが正で、edition 側は影になる（書き戻しでも行側だけが残る）。
+  const deadlines =
+    record.deadlines !== undefined && record.deadlines !== null
+      ? mappingList(record.deadlines, `${location}.deadlines`)
+      : mappingList(edition.deadlines, `${location}.editions[0].deadlines`);
+  let categories = canonicalizeCategories(stringList(record.categories, `${location}.categories`));
   if (categories.length === 0 || (categories.length === 1 && categories[0] === "unknown")) {
     const textLower = `${title} ${String(record.full_name ?? "")}`.toLowerCase();
     const inferred: string[] = [];
@@ -592,7 +611,7 @@ function candidateFromRecord(value: unknown): Candidate | null {
     full_name: String(record.full_name ?? title),
     link: String(record.link ?? edition.link ?? ""),
     categories,
-    tags: stringList(record.tags),
+    tags: stringList(record.tags, `${location}.tags`),
     source_type: String(record.source_type ?? "conference"),
     evidence_url: String(record.evidence_url ?? ""),
     status: parseStatus(record.status ?? record.state),
@@ -605,7 +624,7 @@ function candidateFromRecord(value: unknown): Candidate | null {
         : String(record.source_item_id),
     first_seen_at: typeof record.first_seen_at === "string" ? record.first_seen_at : undefined,
     last_seen_at: typeof record.last_seen_at === "string" ? record.last_seen_at : undefined,
-    evidence: evidenceList(record.evidence),
+    evidence: evidenceList(mappingList(record.evidence, `${location}.evidence`)),
     review_notes: typeof record.review_notes === "string" ? record.review_notes : undefined,
     date_text: String(record.date_text ?? edition.date_text ?? ""),
     year,
@@ -668,7 +687,7 @@ export function parseCandidateRegistry(value: unknown): CandidateRegistry {
         `candidate registry: ${field}[${index}] has unknown status ${String(status)}`,
       );
     }
-    const candidate = candidateFromRecord(raw);
+    const candidate = candidateFromRecord(raw, `${field}[${index}]`);
     if (candidate === null) {
       throw new TypeError(
         `candidate registry: ${field}[${index}] must be a mapping with key and title`,
@@ -1032,6 +1051,30 @@ export function formatCandidateArchive(
   records: CandidateArchiveRecord[] | null | undefined,
 ): string {
   return `${JSON.stringify({ schema: 1, lifecycle: "archive", records: records ?? [] }, null, 2)}\n`;
+}
+
+/**
+ * 前回 archive の読み込み。判定の変わっていないレコードの last_reviewed 温存は
+ * これだけが根拠で、discover は結果を同じファイルへ書き戻す。存在するのに
+ * 読めない物を「前回なし」に化かすと、全件が今回時刻へ再スタンプされたうえで
+ * 破損ファイルごと上書きされ、元の時刻はどこにも残らない（2026-12-11 実証:
+ * 切り詰められた JSON と records が mapping の両方で温存が静かに失われた）。
+ * 欠落だけを初回として受け、破損は書き戻しの前に中断する。
+ */
+export function loadCandidateArchive(path: string): CandidateArchiveRecord[] | undefined {
+  if (!existsSync(path)) return undefined;
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(readFileSync(path, "utf8"));
+  } catch (exc) {
+    throw new Error(`cannot parse ${path}: ${String(exc)}`);
+  }
+  const records =
+    parsed && typeof parsed === "object" ? (parsed as Record<string, unknown>).records : undefined;
+  if (!Array.isArray(records)) {
+    throw new TypeError(`candidate archive ${path}: records must be an array`);
+  }
+  return records as CandidateArchiveRecord[];
 }
 
 /** Backwards-compatible formatter for a single discovery batch. */
