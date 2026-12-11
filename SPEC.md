@@ -177,6 +177,7 @@ kamiyobi/
 │   ├── model.ts                 # 型・時刻解決・日付パーサ・snapshot 入出力
 │   ├── args.ts                  # CLI の短縮引数互換
 │   ├── util.ts                  # 共有ユーティリティ（配列正規化等）
+│   ├── yaml-file.ts             # YAML 入力の共通読み込み（欠落と破損の区別）
 │   ├── sources/
 │   │   ├── base.ts
 │   │   ├── ccfddl.ts
@@ -986,6 +987,9 @@ conferences:
   ページが時刻を公表していない場合は `time` を載せない（#504）。
   各観測にはページ本文の SHA-256、取得・検証時刻、公式 URL を付ける。
   一部の締切枠だけを抽出できた場合は、その枠だけを更新し、今回見えなかった前回枠を保持する。
+  入力2件（`primary.yaml` と前回値）は strict に読む: 欠落は初回として扱うが、
+  存在するのに読めない・形が違う物は取得前に中断する（破損を「前回値なし」と
+  等価に扱うと、部分成功の上書きが取得失敗会議の締切枠を消すため）。
 - build (`src/cli.ts` の `cmdBuild`) は読み込んだ primary_overrides を
   `resolvePrimaryObservations` (src/sources/primary.ts) で「検証済み観測」だけに
   フィルタしてから `overrides.yaml` → primary の順に適用する（#504）。観測は次の

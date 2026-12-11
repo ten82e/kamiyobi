@@ -5,12 +5,12 @@
  */
 
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs as parseNodeArgs } from "node:util";
 import { decode } from "html-entities";
-import { dump as dumpYaml, load as loadYaml } from "js-yaml";
+import { dump as dumpYaml } from "js-yaml";
 import { booleanValue, normalizeShortEquals, stringValue } from "./args.ts";
 import {
   deadlineTrackKey,
@@ -21,9 +21,9 @@ import {
   resolveTzStatus,
   roundOf,
   usTimeZonePhraseOf,
-  warn,
 } from "./model.ts";
 import { extractObservationTime } from "./sources/primary.ts";
+import { loadYamlFile } from "./yaml-file.ts";
 
 export let ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -502,17 +502,17 @@ export function primaryAdapter(url: string): PrimaryAdapter {
   return PRIMARY_ADAPTERS.find((adapter) => adapter.matches(parsed)) ?? PRIMARY_ADAPTERS.at(-1)!;
 }
 
-export function loadYamlFile(path: string): Record<string, any> {
-  try {
-    const loaded = loadYaml(readFileSync(path, "utf8"));
-    return typeof loaded === "object" && loaded !== null ? (loaded as Record<string, any>) : {};
-  } catch (exc) {
-    // 静かに {} を返すと primary_overrides の「前回値」が失われ、前回値維持の
-    // 保証（SPEC §data/primary.yaml）が無警告で機能しなくなる。
-    // cli.ts の loadYamlFile と同じ形式で必ず警告する。
-    warn(`cannot parse ${path}: ${String(exc)}`);
-    return {};
+// 両入力とも strict に読む。破損した前回値 (primary_overrides.yaml) を
+// 「前回値なし」と等価に扱うと、--apply の部分成功が取得失敗会議の締切枠ごと
+// 上書きで消し、exit 0 で終わる（配列・スカラーは無警告。2026-12-11 実証）。
+// 欠落だけが {}（初回実行）。conferences 自体の形も同じ理由で確かめる。
+function conferencesOf(path: string): Record<string, any> {
+  const conferences = loadYamlFile(path, { strict: true }).conferences;
+  if (conferences === undefined) return {};
+  if (conferences === null || typeof conferences !== "object" || Array.isArray(conferences)) {
+    throw new Error(`cannot parse ${path}: conferences must be a YAML mapping`);
   }
+  return conferences as Record<string, any>;
 }
 
 export async function runFetchPrimary(
@@ -522,8 +522,8 @@ export async function runFetchPrimary(
 ): Promise<number> {
   const resolvedRegistry = isAbsolute(registryPath) ? registryPath : join(ROOT, registryPath);
   const resolvedOut = isAbsolute(outPath) ? outPath : join(ROOT, outPath);
-  const registry = (loadYamlFile(resolvedRegistry).conferences as Record<string, any>) ?? {};
-  const previous = (loadYamlFile(resolvedOut).conferences as Record<string, any>) ?? {};
+  const registry = conferencesOf(resolvedRegistry);
+  const previous = conferencesOf(resolvedOut);
   if (Object.keys(registry).length === 0) {
     process.stderr.write(`error: ${resolvedRegistry} に conferences が無い\n`);
     return 2;
