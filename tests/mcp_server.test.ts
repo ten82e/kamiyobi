@@ -276,19 +276,25 @@ describe("数字と案内が画面と同じ（第 714 回）", () => {
   });
 
   it("種別は all で全部、知らないキーはその旨を言う（第 727 回）", async () => {
+    /* 固定時計の側で呼ぶ: 実時計では収録の今後の行が尽きた途端に前提が崩れる
+     * （2026-12-11 実測: 時計を 2029-01-01 へ進めると落ちた。第 752 回と同じ扱い）。 */
     /* 実測 2026-10-06: `kinds: ["all"]` を彈いていたので、**全ての種別を見る道が無く**、
      * 「kinds を試してください」と言はれても試す物が無かつた。未知のキーは 0 件に成るので、
      * 黙らず「知らない種別」と名指す（AI が打ち直せる樣に）。*/
-    const 全部 = await call("search_deadlines", {
+    const 全部 = await callAt("search_deadlines", {
       query: "セキュリティ",
       kinds: ["all"],
       scope: "all",
       limit: 1,
     });
-    const 既定 = await call("search_deadlines", { query: "セキュリティ", scope: "all", limit: 1 });
+    const 既定 = await callAt("search_deadlines", {
+      query: "セキュリティ",
+      scope: "all",
+      limit: 1,
+    });
     const 數 = (t: string): number => Number(/に当たる締切: (\d+) 件/.exec(t)?.[1] ?? -1);
     expect(數(全部), "all で絞られている").toBeGreaterThan(數(既定));
-    const 未知 = await call("search_deadlines", {
+    const 未知 = await callAt("search_deadlines", {
       query: "セキュリティ",
       kinds: ["xxx"],
       scope: "all",
@@ -296,7 +302,7 @@ describe("数字と案内が画面と同じ（第 714 回）", () => {
     });
     expect(未知, "知らない種別を名指していない").toContain("知らない種別");
     /* 既定では屆かん種別も、名指せば屆く（camera_ready は既定の三つに入らん）。 */
-    const カメラ = await call("search_deadlines", {
+    const カメラ = await callAt("search_deadlines", {
       query: "カメラレディ",
       kinds: ["camera_ready"],
       scope: "all",
@@ -306,17 +312,19 @@ describe("数字と案内が画面と同じ（第 714 回）", () => {
   });
 
   it("種別の名は道具の間で揃っている（kind でも kinds でも受ける・第 728 回）", async () => {
+    /* 固定時計の側で呼ぶ: 実時計では収録の今後の行が尽きた途端に前提が崩れる
+     * （2026-12-11 実測: 時計を 2029-01-01 へ進めると落ちた。第 752 回と同じ扱い）。 */
     /* 実測 2026-10-06: `list_upcoming` は `kind`（単数）、`search_deadlines` は `kinds`（複数）で、
      * 同じ事を指していた。片方を覺えた機械が 0 件で黙るのを防ぐ。*/
     const 數 = (t: string): number => Number(/締切: (\d+) 件/.exec(t)?.[1] ?? -1);
-    const 單 = await call("list_upcoming", { days: 60, kind: "paper", scope: "all" });
-    const 複 = await call("list_upcoming", { days: 60, kinds: ["paper"], scope: "all" });
+    const 單 = await callAt("list_upcoming", { days: 60, kind: "paper", scope: "all" });
+    const 複 = await callAt("list_upcoming", { days: 60, kinds: ["paper"], scope: "all" });
     expect(數(單), "kind で絞れていない").toBeGreaterThan(0);
     expect(數(複), "kinds で絞れていない").toBe(數(單));
-    const 全部 = await call("list_upcoming", { days: 60, kind: "all", scope: "all" });
+    const 全部 = await callAt("list_upcoming", { days: 60, kind: "all", scope: "all" });
     expect(數(全部), "all で広がつていない").toBeGreaterThan(數(單));
     /* search_deadlines も単数の名を受ける。 */
-    const 檢 = await call("search_deadlines", {
+    const 檢 = await callAt("search_deadlines", {
       query: "カメラレディ",
       kind: "camera_ready",
       scope: "all",
@@ -676,6 +684,8 @@ function 畫面の書き方(iso: string): string {
 }
 
 it("入力の形が、道具の説明と一致する（第 854 回）", async () => {
+  /* 固定時計の側で呼ぶ: 実時計では収録の今後の行が尽きた途端に前提が崩れる
+   * （2026-12-11 実測: 時計を 2029-01-01 へ進めると落ちた。第 752 回と同じ扱い）。 */
   const res = (await client.ask({ jsonrpc: "2.0", id: 7, method: "tools/list" })) as {
     result?: {
       tools?: Array<{
@@ -749,8 +759,8 @@ it("入力の形が、道具の説明と一致する（第 854 回）", async ()
   /* 擧動でも確かめる（形だけ直して、受け方が違つては意味が無い）。 */
   const 數 = (t: string): number =>
     Number(/絞り込みだけ: ([\d,]+) 件/.exec(t)?.[1]?.replace(/,/g, "") ?? -1);
-  const 單 = await call("search_deadlines", { kind: "paper", scope: "all", limit: 1 });
-  const 複 = await call("search_deadlines", { kinds: ["paper"], scope: "all", limit: 1 });
+  const 單 = await callAt("search_deadlines", { kind: "paper", scope: "all", limit: 1 });
+  const 複 = await callAt("search_deadlines", { kinds: ["paper"], scope: "all", limit: 1 });
   expect(數(單), "語を省いて kind だけでは引けない").toBeGreaterThan(0);
   expect(數(複), "kind と kinds で数が違う").toBe(數(單));
 });
@@ -1316,11 +1326,13 @@ it("窓の外にだけある締切を「ない」と言わない（第 869 回�
 });
 
 it("日数の幅は、同じ幅を引ける検索語に置き換へて敎へる（第 871 回）", async () => {
+  /* 固定時計の側で呼ぶ: 実時計では収録の今後の行が尽きた途端に前提が崩れる
+   * （2026-12-11 実測: 時計を 2029-01-01 へ進めると落ちた。第 752 回と同じ扱い）。 */
   /* 画面は「1か月以内」を「『締切まで』の選擇欄で『30 日以内』を選ぶと同じ話です」と送る
    * （`dayRangeNoteJa`）が、**MCP にその欄は無い**。実測 2026-10-08（窓 870 行）: `1か月以内` は
    * 0 件で案内も無く、同じ幅の `30日以内` は 90 件だつた – AI は「1 か月以内の締切は無い」と
    * 答へてしまう。 */
-  const text = await call("search_deadlines", { query: "1か月以内", scope: "all", limit: 1 });
+  const text = await callAt("search_deadlines", { query: "1か月以内", scope: "all", limit: 1 });
   expect(text, "日数の幅をその侭検索語として扱つた").toContain(
     "日数の幅はそのままでは検索語に当たりません",
   );
@@ -1330,7 +1342,7 @@ it("日数の幅は、同じ幅を引ける検索語に置き換へて敎へる�
   const 敎へた件數 = Number(String(m?.[2]).replace(/,/g, ""));
   expect(敎へた件數, "敎へた引数が 0 件（行き止まりへ送つた）").toBeGreaterThan(0);
   /* **敎へた引数で引くと、言つた件数と一致する**（その侭打ち直せる – 第 762 回と同じ約束）。 */
-  const 引いた = await call("search_deadlines", {
+  const 引いた = await callAt("search_deadlines", {
     within_days: 敎へた日數,
     scope: "all",
     limit: 1,
@@ -1338,16 +1350,16 @@ it("日数の幅は、同じ幅を引ける検索語に置き換へて敎へる�
   const 出た = Number(/絞り込みだけ: ([\d,]+) 件/.exec(引いた)?.[1]?.replace(/,/g, "") ?? -1);
   expect(出た, `敎へた件數と結果が違ふ: within_days ${敎へた日數}`).toBe(敎へた件數);
   /* 幅の終はりが書かれて居ない言ひ方（過去の幅）は、過去を出す引数を敎へる（行は作らない）。 */
-  const 過去 = await call("search_deadlines", { query: "3日前まで", scope: "all", limit: 1 });
+  const 過去 = await callAt("search_deadlines", { query: "3日前まで", scope: "all", limit: 1 });
   expect(過去, "過去の幅に何も言はん").toContain("include_past: true");
   /* 語を調べる道具でも同じ事を言う。 */
-  const 語の = await call("explain_word", { word: "1か月以内", scope: "all" });
+  const 語の = await callAt("explain_word", { word: "1か月以内", scope: "all" });
   expect(語の, "explain_word が同じ幅を敎へていない").toContain(`within_days: ${敎へた日數}`);
   /* 時間・分の幅は日で丸める（この表は締切を日単位で持つ – 丸めた事を隱さない）。 */
-  const 時間 = await call("search_deadlines", { query: "3時間以内", scope: "all", limit: 1 });
+  const 時間 = await callAt("search_deadlines", { query: "3時間以内", scope: "all", limit: 1 });
   expect(時間, "時間の幅に丸めた事を言はん").toContain("時間・分の幅は日で丸めます");
   /* 行が出る語には付けない（要らない斷りを増やさない）。 */
-  const 有 = await call("search_deadlines", { query: "30日以内", scope: "all", limit: 1 });
+  const 有 = await callAt("search_deadlines", { query: "30日以内", scope: "all", limit: 1 });
   expect(有, "行が出る幅に斷りを付けた").not.toContain("日数の幅はそのままでは");
 });
 
@@ -1508,32 +1520,34 @@ it("within_days は、画面の「締切まで N 日」と同じ行を返す（�
 });
 
 it("欄の名前を打たれたら、値で打ち直す案内を返す（第 873 回）", async () => {
-  const text = await call("search_deadlines", { query: "種別", scope: "all", limit: 1 });
+  /* 固定時計の側で呼ぶ: 実時計では収録の今後の行が尽きた途端に前提が崩れる
+   * （2026-12-11 実測: 時計を 2029-01-01 へ進めると落ちた。第 752 回と同じ扱い）。 */
+  const text = await callAt("search_deadlines", { query: "種別", scope: "all", limit: 1 });
   expect(text, "欄の名前だと言つていない").toContain(
     "この表の欄の名前で、値そのものではありません",
   );
   expect(text, "値の例を名指していない").toContain("論文締切");
   /* **案内の例で打つと行が出る**（行き止まりへ送つて居ない）。 */
-  const 値 = await call("search_deadlines", { query: "論文締切", scope: "all", limit: 1 });
+  const 値 = await callAt("search_deadlines", { query: "論文締切", scope: "all", limit: 1 });
   expect(値, "案内の例で行が出ん").toMatch(/に当たる締切: [1-9]\d* 件/);
   /* 種別・会期の下に出る「原表記: …」も欄の名前（2026-10-18 に足した）。値の例で行が出る
    * 事も同じく確かめる（案内が行き止まりでない）。 */
-  const 原表記 = await call("search_deadlines", { query: "原表記", scope: "all", limit: 1 });
+  const 原表記 = await callAt("search_deadlines", { query: "原表記", scope: "all", limit: 1 });
   expect(原表記, "原表記を欄の名前と言っていない").toContain(
     "この表の欄の名前で、値そのものではありません",
   );
   expect(原表記, "原表記の値の例を名指していない").toContain("Paper submission");
-  const 原表記の値 = await call("search_deadlines", {
+  const 原表記の値 = await callAt("search_deadlines", {
     query: "Paper submission",
     scope: "all",
     limit: 1,
   });
   expect(原表記の値, "原表記の例で行が出ん").toMatch(/に当たる締切: [1-9]\d* 件/);
   /* 行が出る語には付けない（要らない斷りを増やさない）。 */
-  const 有 = await call("search_deadlines", { query: "締切", scope: "all", limit: 1 });
+  const 有 = await callAt("search_deadlines", { query: "締切", scope: "all", limit: 1 });
   expect(有, "行が出る語に欄の案内を付けた").not.toContain("欄の名前で");
   /* 語を調べる道具でも同じ事を言う。 */
-  const 語の = await call("explain_word", { word: "参加形式", scope: "all" });
+  const 語の = await callAt("explain_word", { word: "参加形式", scope: "all" });
   expect(語の, "explain_word が欄の名前を敎へていない").toContain("欄の名前で");
 });
 
@@ -1680,8 +1694,10 @@ it("収録に無い会議名＋年のとき、年を外しても出ないと言�
 });
 
 it("list_upcoming の workshop は、ワークショップの行・開催回だけに絞る", async () => {
-  const 全 = await call("list_upcoming", { days: 400, scope: "all", limit: 1 });
-  const 絞 = await call("list_upcoming", { days: 400, scope: "all", limit: 1, workshop: true });
+  /* 固定時計の側で呼ぶ: 実時計では収録の今後の行が尽きた途端に前提が崩れる
+   * （2026-12-11 実測: 時計を 2029-01-01 へ進めると落ちた。第 752 回と同じ扱い）。 */
+  const 全 = await callAt("list_upcoming", { days: 400, scope: "all", limit: 1 });
+  const 絞 = await callAt("list_upcoming", { days: 400, scope: "all", limit: 1, workshop: true });
   expect(全, "絞り込みを掛けていないのに注記がある").not.toContain("／ワークショップのみ");
   expect(絞, "絞り込みの注記がない").toContain("／ワークショップのみ");
   const 數 = (t: string): number =>
@@ -2153,27 +2169,29 @@ it("どの案内にも当たらなかつた問に、この表が何を出す画�
 });
 
 it("list_upcoming の種別はどれかで選び、知らない種別を名指す（第 886 回）", async () => {
+  /* 固定時計の側で呼ぶ: 実時計では収録の今後の行が尽きた途端に前提が崩れる
+   * （2026-12-11 実測: 時計を 2029-01-01 へ進めると落ちた。第 752 回と同じ扱い）。 */
   /* 複数の種別は**どれか**（61 件 = `paper` だけと同じ）。 */
-  const 複数 = await call("list_upcoming", { kinds: ["paper", "zzz"] });
+  const 複数 = await callAt("list_upcoming", { kinds: ["paper", "zzz"] });
   expect(複数, "どれかで選べていない").toMatch(/締切: [1-9]\d* 件/);
   expect(複数, "知らない種別を名指していない").toContain("知らない種別: zzz");
   /* 大文字でも受け付ける（AI は `PAPER` を送る）。 */
-  const 大文字 = await call("list_upcoming", { kind: "PAPER" });
+  const 大文字 = await callAt("list_upcoming", { kind: "PAPER" });
   expect(大文字, "大文字の種別を受け付けていない").toMatch(/締切: [1-9]\d* 件/);
-  const 小文字 = await call("list_upcoming", { kind: "paper" });
+  const 小文字 = await callAt("list_upcoming", { kind: "paper" });
   const 數 = (t: string): string => /締切: ([\d,]+) 件/.exec(t)?.[1] ?? "-1";
   expect(數(大文字), "大文字と小文字で件数が違う").toBe(數(小文字));
   /* 知らない種別だけの時は 0 件だが、その種別がある事を言う。 */
-  const 知らん = await call("list_upcoming", { kind: "nosuchkind" });
+  const 知らん = await callAt("list_upcoming", { kind: "nosuchkind" });
   expect(知らん).toContain("知らない種別");
   expect(知らん, "知らない種別がある様に見せている").toMatch(/締切: 0 件/);
   /* 知つている種別には斷りを付けない。 */
   for (const 語 of ["paper", "all"]) {
-    const 答 = await call("list_upcoming", { kind: 語 });
+    const 答 = await callAt("list_upcoming", { kind: 語 });
     expect(答, `「${語}」に知らない種別の斷りを付けた`).not.toContain("知らない種別");
   }
   /* `search_deadlines` と同じ言ひ方（両方の道具で同じ文を返す）。 */
-  const 檢索 = await call("search_deadlines", { kinds: ["zzz", "paper"] });
+  const 檢索 = await callAt("search_deadlines", { kinds: ["zzz", "paper"] });
   expect(檢索, "検索の方が知らない種別を名指していない").toContain("知らない種別");
 });
 
@@ -2828,7 +2846,9 @@ it("真偽の引数は文字列でも効く – 読めない値は名指す（�
 });
 
 it("list_upcoming に会期（開催）の行を出す（第 910 回）", async () => {
-  const text = await upcomingText({ days: 30, scope: "all", limit: 1 });
+  /* 固定時計の側で呼ぶ: 実時計では収録の今後の行が尽きた途端に前提が崩れる
+   * （2026-12-11 実測: 時計を 2029-01-01 へ進めると落ちた。第 752 回と同じ扱い）。 */
+  const text = await upcomingText({ days: 30, scope: "all", limit: 1 }, fixedClient);
   expect(text, "開催の節がない").toContain("開催（会期の行）");
   /* **どこにも無い物ではない**ことを書く（AI が表に読みに行く様に）。 */
   expect(text, "同じ表の場所を言つていない").toContain("upcoming.md");
@@ -2956,6 +2976,8 @@ it("collection_stats が上流のソースの状態を出す – 品書と同じ
 });
 
 it("道具の說明が、実際に出ているものを名指す（第 914 回）", async () => {
+  /* 固定時計の側で呼ぶ: 実時計では収録の今後の行が尽きた途端に前提が崩れる
+   * （2026-12-11 実測: 時計を 2029-01-01 へ進めると落ちた。第 752 回と同じ扱い）。 */
   const 必要な語: Array<[string, string[]]> = [
     ["search_deadlines", ["0 件", "within_days", "scope", "kinds"]],
     ["list_upcoming", ["開催", "kind", "days"]],
@@ -2991,9 +3013,9 @@ it("道具の說明が、実際に出ているものを名指す（第 914 回�
     }
   }
   /* 実際の返り値にその語があることも見る（說明だけの書き起こしが reality とずれない – 第 910 回の開催）。 */
-  const 上記 = await call("collection_stats", {});
+  const 上記 = await callAt("collection_stats", {});
   expect(上記, "說明にある節が実際の返り値にない").toContain("分野別の会議数");
-  const 一覧 = await call("list_upcoming", { days: 30, scope: "all", limit: 1 });
+  const 一覧 = await callAt("list_upcoming", { days: 30, scope: "all", limit: 1 });
   expect(一覧, "說明にある開催の節が実際の返り値にない").toContain("開催（会期の行）");
 });
 
@@ -3407,6 +3429,8 @@ describe("list_upcoming の行が画面と同じ（第 944 回）", () => {
    * `kind: ""`（篩）・同じ窓にして突き合はせる。 */
   const 品書 = join(REPO_ROOT, "public", "catalog.json");
   it("同じ窓で、同じ行を返す", async () => {
+    /* 両側とも固定時計で呼ぶ: 実時計では窓の行が尽きると両側とも空になり、
+     * 何も見て居ないのに一致して通つて了ふ（2026-12-11 実測: 2029-01-01 で空の侭通過）。 */
     expect(
       existsSync(品書),
       "検証に必要な生成物がありません。オフラインビルドを実行してください",
@@ -3422,7 +3446,7 @@ describe("list_upcoming の行が画面と同じ（第 944 回）", () => {
       const script = [
         "const DAY = 86400000;",
         `const FILTER = ${JSON.stringify(jsFunction(html, "filter"))};`,
-        `const NOW = ${Date.now()};`,
+        `const NOW = ${NOW.getTime()};`,
         "class FakeDate extends Date { static now() { return NOW; } }",
         "const fs = require('node:fs');",
         `const catalog = JSON.parse(fs.readFileSync(${JSON.stringify(品書)}, 'utf8'));`,
@@ -3457,12 +3481,15 @@ describe("list_upcoming の行が画面と同じ（第 944 回）", () => {
        * 全部（常時受付のジャーナルも足す）だが、画面の一覧は「投稿締切」か「常時受付」の
        * どちらかで、両方を混ぜた表示が無い（2026-10-19 実測: ジャーナルを混ぜると、
        * 画面の一覧に無いジャーナルの行（`regular`）が MCP だけに出て食い違った）。 */
-      const 答 = await upcomingText({
-        days,
-        kinds: ["abstract", "paper"],
-        limit: 400,
-        scope: "screen",
-      });
+      const 答 = await upcomingText(
+        {
+          days,
+          kinds: ["abstract", "paper"],
+          limit: 400,
+          scope: "screen",
+        },
+        fixedClient,
+      );
       /* 会場の行の版の識別子だけを拾う。丸括弧は**トラック名**にも付く（実測 2026-10-19:
        * CLOSER の論文締切に「（regular）」= トラック名が付き、締切が 30 日の窓に入った日に
        * 画面側（`r.ed.id` を集める）と食い違った）。会場の版は行の中で「）|」と続く。 */
@@ -3476,6 +3503,8 @@ describe("list_upcoming の行が画面と同じ（第 944 回）", () => {
         console.log("DBG MCP だけ:", [...a].filter((x) => !b.has(x)).slice(0, 10));
         console.log("DBG 畫面だけ:", [...b].filter((x) => !a.has(x)).slice(0, 14));
       }
+      /* 両側とも空では一致して了ふので、行がある事自体も張る。 */
+      expect(mcp.length, `この検査の前提（${days} 日の窓に行がある）が崩れた`).toBeGreaterThan(0);
       expect(mcp, `list_upcoming と畫面の行が違ふ（${days} 日）`).toEqual(畫面);
     }
   });
@@ -3567,11 +3596,13 @@ it("list_upcoming のランクの絞り込みは、締切の検索と同じ（�
 });
 
 it("list_upcoming は会場のランクでも絞れる（締切と会期の両方 – 第 39 回）", async () => {
+  /* 固定時計の側で呼ぶ: 実時計では収録の今後の行が尽きた途端に前提が崩れる
+   * （2026-12-11 実測: 時計を 2029-01-01 へ進めると落ちた。第 752 回と同じ扱い）。 */
   /* 締切の検索と推薦には前から `rank` が在るのに、直近の一覧だけ持っていなかった
    * （「来月の CCF A の締切と會期」を 1 回で聞けない）。同じ判定・同じ語を使う。 */
-  const 素 = await upcomingText({ days: 30, limit: 200 });
-  const A級 = await upcomingText({ days: 30, limit: 200, rank: "A*" });
-  const CCFA = await upcomingText({ days: 30, limit: 200, rank: "CCF A" });
+  const 素 = await upcomingText({ days: 30, limit: 200 }, fixedClient);
+  const A級 = await upcomingText({ days: 30, limit: 200, rank: "A*" }, fixedClient);
+  const CCFA = await upcomingText({ days: 30, limit: 200, rank: "CCF A" }, fixedClient);
   /* 絞ると減る（會期の行にも掛かる）。 */
   const 數 = (text: string): number => Number(/の締切: (\d+) 件/.exec(text)?.[1] ?? "-1");
   expect(數(素), "この検査の前提（直近 30 日の締切がある）が崩れた").toBeGreaterThan(0);
@@ -3583,13 +3614,13 @@ it("list_upcoming は会場のランクでも絞れる（締切と会期の両�
   );
   expect(CCFA, "尺度の名を書いていない").toContain("／ランク CCF A");
   /* 知らない等級は 0 件と、その理由を書く。 */
-  const 知らん = await upcomingText({ days: 30, rank: "Z" });
+  const 知らん = await upcomingText({ days: 30, rank: "Z" }, fixedClient);
   expect(數(知らん), "知らない等級で 0 件になっていない").toBe(0);
   expect(知らん, "知らない等級だと言っていない").toContain(
     "「Z」は知らない等級なので 0 件になります",
   );
   /* 構造化結果にも絞り込みを載せる。 */
-  const 構 = (await client.ask({
+  const 構 = (await fixedClient.ask({
     jsonrpc: "2.0",
     id: 2,
     method: "tools/call",
@@ -3604,7 +3635,7 @@ it("list_upcoming は会場のランクでも絞れる（締切と会期の両�
     ).toContain("A*");
   }
   /* 文字列以外は型エラー（絞ったつもりで絞れていないを作らない）。 */
-  const 配列 = await call("list_upcoming", { days: 30, rank: ["A*"] });
+  const 配列 = await callAt("list_upcoming", { days: 30, rank: ["A*"] });
   expect(配列, "配列を黙って受けた").toContain("rank は文字列で指定してください");
 });
 
@@ -4497,7 +4528,9 @@ it("venue_info は過去の件数を頭で言う（第 961 回）", async () => 
 });
 
 it("名簿の注は、窓に行がある会議でも推定の日を言う（第 964 回）", async () => {
-  const 答 = await call("search_deadlines", { query: "TrustCom", limit: 1 });
+  /* 固定時計の側で呼ぶ: 実時計では収録の今後の行が尽きた途端に前提が崩れる
+   * （2026-12-11 実測: 時計を 2029-01-01 へ進めると落ちた。第 752 回と同じ扱い）。 */
+  const 答 = await callAt("search_deadlines", { query: "TrustCom", limit: 1 });
   const 注 = 答.split("\\n").find((l) => l.includes("key: trustcom")) ?? "";
   expect(注, "名簿の注が出ていない").not.toBe("");
   expect(注, "窓の分の話が出ていない").toContain("締切の行はありますが");
@@ -4772,6 +4805,8 @@ it("venue_info の確認の内訣は、その会議の行の数と合う（第 9
 });
 
 it("検索の頭の「当たる件数」と「絞る前」は、両方事実と合う（第 989 回）", async () => {
+  /* 固定時計の側で呼ぶ: 実時計では収録の今後の行が尽きた途端に前提が崩れる
+   * （2026-12-11 実測: 時計を 2029-01-01 へ進めると落ちた。第 752 回と同じ扱い）。 */
   /* 第 987・988 回で統計と会議の内訣を収録で確かめた。**検索の頭**の二つの数も – 実測
    * 2026-11-19: 10 問で 0 件の誤り。「当たる締切: N 件」は画面の既定（今後・投稿締切・
    * 推定を除く）を通した数、「絞る前は M 行」は**絞り込みの前**の生の数。
@@ -4779,12 +4814,12 @@ it("検索の頭の「当たる件数」と「絞る前」は、両方事実と�
   const 品書 = JSON.parse(readFileSync(join(REPO_ROOT, "public", "catalog.json"), "utf8")) as {
     conferences?: unknown[];
   };
-  const 今 = Date.now();
+  const 今 = NOW.getTime();
   const 行々 = searchCandidates(品書 as never, 今);
   const 投稿の種別 = new Set(["abstract", "paper", "journal"]);
   const 問 = ["セキュリティ", "今月", "締切", "3月", "ICDE", "国内", "オンライン", "来月"];
   for (const q of 問) {
-    const 答 = await call("search_deadlines", { query: q, limit: 400 });
+    const 答 = await callAt("search_deadlines", { query: q, limit: 400 });
     const 頭 = 答.split("\n")[0] ?? "";
     const m = /に当たる締切: ([\d,]+) 件[\s\S]*?絞る前は ([\d,]+) 行/.exec(頭);
     expect(m, `「${q}」の頭から數が讀めない: ${頭.slice(0, 70)}`).not.toBeNull();
@@ -5306,6 +5341,8 @@ it("list_upcoming の days が上限を超えたら黙つて截めない（第 1
 });
 
 it("days と within_days は「境目が同じ・件数は違う」と書く（第 1027 回）", async () => {
+  /* 固定時計の側で呼ぶ: 実時計では収録の今後の行が尽きた途端に前提が崩れる
+   * （2026-12-11 実測: 時計を 2029-01-01 へ進めると落ちた。第 752 回と同じ扱い）。 */
   const res = (await client.ask({ jsonrpc: "2.0", id: 1, method: "tools/list" })) as {
     result?: { tools?: Array<{ name?: string; description?: string }> };
   };
@@ -5318,20 +5355,20 @@ it("days と within_days は「境目が同じ・件数は違う」と書く（�
   const 件 = (t: string): number =>
     Number((t.split("\n")[0].match(/([\d,]+) 件/)?.[1] ?? "0").replace(/,/g, ""));
   /* 黙つたつまりでは divergent（86 vs 85 – 種別と推定の二つが乘る）。 */
-  const 默つた = await call("list_upcoming", { days: 30, scope: "all", limit: 1 });
-  const 檢索 = await call("search_deadlines", { within_days: 30, scope: "all", limit: 1 });
+  const 默つた = await callAt("list_upcoming", { days: 30, scope: "all", limit: 1 });
+  const 檢索 = await callAt("search_deadlines", { within_days: 30, scope: "all", limit: 1 });
   const a = 件(默つた);
   const b = 件(檢索);
   expect(a, "list_upcoming の件数が読めない").toBeGreaterThan(0);
   expect(b, "search_deadlines の件数が読めない").toBeGreaterThan(0);
   /* 件数を揃へると一致する（種別と推定を同じにした時）。 */
-  const 揃へた = await call("list_upcoming", {
+  const 揃へた = await callAt("list_upcoming", {
     days: 30,
     scope: "all",
     kind: ["abstract", "paper", "journal"],
     limit: 1,
   });
-  const 檢索2 = await call("search_deadlines", {
+  const 檢索2 = await callAt("search_deadlines", {
     within_days: 30,
     scope: "all",
     include_estimated: true,

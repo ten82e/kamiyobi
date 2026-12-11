@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, it } from "vitest";
 import Recommender from "../site/recommendation.ts";
-import { REPO_ROOT } from "./helpers.ts";
+import { NOW_ARG, REPO_ROOT } from "./helpers.ts";
 import { call, callAt, callPinned, client, fixedClient, 推定のある会議 } from "./mcp_shared.ts";
 import { spawnScript as spawnSync } from "./node_script.ts";
 
@@ -548,6 +548,9 @@ it("端数と上限は両方続けて言う（第 1044 回）", async () => {
 });
 
 it("ヘルプの例は 7 つの道具を全部覆ひ、実際に效く（第 1046 回）", async () => {
+  /* 例の実走は CLI の `--now` で固定時計にする: 実時計では収録の今後の行が尽きた途端に
+   * `list_upcoming 30` の例が 0 件になり「使へない例」と誤つて落ちる
+   * （2026-12-11 実測: 時計を 2029-01-01 へ進めると落ちた。第 752 回と同じ扱い）。 */
   const res = (await client.ask({ jsonrpc: "2.0", id: 1, method: "tools/list" })) as {
     result?: { tools?: Array<{ name?: string }> };
   };
@@ -568,10 +571,14 @@ it("ヘルプの例は 7 つの道具を全部覆ひ、実際に效く（第 104
       .replace("  例: node src/mcp.ts ", "")
       .split(" ")
       .filter((s) => s.length > 0);
-    const r = spawnSync(process.execPath, [join(REPO_ROOT, "src", "mcp.ts"), ...引數], {
-      encoding: "utf8",
-      timeout: 60000,
-    });
+    const r = spawnSync(
+      process.execPath,
+      [join(REPO_ROOT, "src", "mcp.ts"), ...引數, "--now", NOW_ARG],
+      {
+        encoding: "utf8",
+        timeout: 60000,
+      },
+    );
     const 出た = r.stdout.split("\n")[0] ?? "";
     expect(r.status, `例が落ちた: ${l}`).toBe(0);
     expect(出た, `例が知らない道具を返した: ${l}`).not.toContain("知らない道具");
@@ -1219,7 +1226,9 @@ it("MCP の中でも、分野の語は 1 つの正本から取る（第 1111 回
  * 無く、`search_deadlines` の初期カタログの行にだけ在った – 同じ締切が道具に依って
  * UID を持ったり持たなかったりすると、AI が「カレンダーのどの予定か」を言へない）。 */
 it("list_upcoming の締切の行にも、カレンダーの UID が付く（第 1112 回）", async () => {
-  const r = (await client.ask({
+  /* 固定時計の側で呼ぶ: 実時計では収録の今後の行が尽きた途端に前提が崩れる
+   * （2026-12-11 実測: 時計を 2029-01-01 へ進めると落ちた。第 752 回と同じ扱い）。 */
+  const r = (await fixedClient.ask({
     jsonrpc: "2.0",
     id: 2,
     method: "tools/call",
@@ -1266,7 +1275,9 @@ it("venue_info の締切の行にも、カレンダーの UID が付く（第 11
  * `categories`・`rank`・`domestic` が在るのに、會期の行には 1 つも無かつた – 「今度開かれる
  * 私の分野の會議」を AI が答えられない）。 */
 it("list_upcoming の會期の行にも、締切と同じ欄がある（第 1114 回）", async () => {
-  const r = (await client.ask({
+  /* 固定時計の側で呼ぶ: 実時計では収録の今後の行が尽きた途端に前提が崩れる
+   * （2026-12-11 実測: 時計を 2029-01-01 へ進めると落ちた。第 752 回と同じ扱い）。 */
+  const r = (await fixedClient.ask({
     jsonrpc: "2.0",
     id: 2,
     method: "tools/call",
