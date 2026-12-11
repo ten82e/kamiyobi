@@ -1852,6 +1852,79 @@ describe("discover and review boundary handling", () => {
       ).toEqual([deadline]);
     });
 
+    it("refuses type-broken scalars in a registry row instead of dropping or mangling them", () => {
+      // 配列フィールドの次に残っていた同型（2026-12-12 実証）: review_notes の
+      // 数値は脱落、id の数値は fingerprint を再生成して archive との連続性が
+      // 切れ、link / evidence.source_url の mapping は "[object Object]" で
+      // 書き戻され、editions の 2 件目と読めない target_year は黙って消えた。
+      const reviewed = {
+        key: "keep",
+        title: "Keep Workshop 2027",
+        full_name: "Keep Workshop",
+        link: "https://example.test/keep",
+        categories: ["systems"],
+        status: "accepted",
+        id: "candidate-keep",
+        review_notes: "official CFP verified",
+        discovered_at: "2026-01-01T00:00:00.000Z",
+      };
+      const edition = { year: 2027, date_text: "Sep 1, 2027", place: "Kyoto", deadlines: [] };
+      const corrupt: Array<[Record<string, unknown>, string]> = [
+        [{ review_notes: 2027 }, "candidates[0].review_notes must be a string"],
+        [{ id: 12345 }, "candidates[0].id must be a string"],
+        [{ link: { url: "https://example.test/keep" } }, "candidates[0].link must be a string"],
+        [{ key: 2027 }, "candidates[0].key must be a string"],
+        [{ source_item_id: 12345 }, "candidates[0].source_item_id must be a string"],
+        [{ discovered_at: 20260101 }, "candidates[0].discovered_at must be a string"],
+        [{ target_year: "2027年" }, "candidates[0].target_year must be a year"],
+        [
+          { editions: [edition, { ...edition, year: 2028 }] },
+          "candidates[0].editions must contain at most one edition",
+        ],
+        [
+          { editions: [{ ...edition, place: ["Kyoto"] }] },
+          "candidates[0].editions[0].place must be a string",
+        ],
+        [
+          { evidence: [{ source: "manual-check", source_url: { u: "https://example.test" } }] },
+          "candidates[0].evidence[0].source_url must be a string",
+        ],
+      ];
+      for (const [patch, message] of corrupt) {
+        expect(() =>
+          parseCandidateRegistry({ schema: 2, candidates: [{ ...reviewed, ...patch }] }),
+        ).toThrow(message);
+      }
+      // 欠落と null は「無い」のまま。target_year が null なら edition の年、
+      // 文字列の年も従来どおり読める。
+      expect(
+        parseCandidateRegistry({
+          schema: 2,
+          candidates: [{ ...reviewed, review_notes: null, target_year: null, editions: [edition] }],
+        }).candidates[0],
+      ).toMatchObject({ id: "candidate-keep", year: 2027, place: "Kyoto" });
+      expect(
+        parseCandidateRegistry({ schema: 2, candidates: [{ ...reviewed, target_year: "2027" }] })
+          .candidates[0]?.year,
+      ).toBe(2027);
+      // 行側が在る場合の影の edition 側は deadlines と同じく検査しない
+      // （書き戻しでも行側だけが残る）。
+      expect(
+        parseCandidateRegistry({
+          schema: 2,
+          candidates: [
+            {
+              ...reviewed,
+              date_text: "Sep 1, 2027",
+              place: "Kyoto",
+              deadlines: [],
+              editions: [{ ...edition, link: { url: "https://example.test/shadow" } }],
+            },
+          ],
+        }).candidates[0]?.link,
+      ).toBe("https://example.test/keep");
+    });
+
     it("refuses a corrupt candidate archive instead of restamping last_reviewed", () => {
       // 前回 archive が読めない物を「前回なし」に化かすと、判定の変わっていない
       // レコードまで今回時刻へ再スタンプされ、破損ファイルごと上書きされて
