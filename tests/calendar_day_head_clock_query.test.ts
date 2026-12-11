@@ -54,16 +54,24 @@ describe("暦日を頭に繋げた時刻の打ち方が通る（第 448 回）",
     expect(列("2026-08-22").size).toBe(列("2026年8月22日").size);
   });
   it("他の日の頭の打ち方を壊して居ない", () => {
-    for (const 語 of [
-      "明日17時以降",
-      "来週月曜17時以降",
-      "8月10日17時",
-      "今週末以降",
-      "来週17時",
-    ]) {
-      expect(対称差(列(語), 列(語)), 語).toBe(0);
-      expect(列(語).size, 語).toBeGreaterThanOrEqual(0);
+    /* 自分自身との対称差と「0 以上」は常真で何も張れていなかつた – 凍結した品書
+     * （477 行）での実測件数を張る。0 行の 2 語は合成行で当たり方その物を見る。 */
+    for (const [語, 件] of [
+      ["明日17時以降", 2],
+      ["来週月曜17時以降", 2],
+      ["8月10日17時", 0],
+      ["今週末以降", 452],
+      ["来週17時", 0],
+    ] as Array<[string, number]>) {
+      expect(列(語).size, 語).toBe(件);
     }
+    const その日 = Recommender.searchMatcher("8月10日17時", 基準);
+    expect(その日("ict 2026年8月10日 17:30 deadline")).toBe(true);
+    expect(その日("ict 2026年8月11日 17:30 deadline")).toBe(false);
+    expect(その日("ict 2026年8月10日 09:00 deadline")).toBe(false);
+    const 来週 = Recommender.searchMatcher("来週17時", 基準);
+    expect(来週("ict 2026年8月12日 17:00 deadline")).toBe(true);
+    expect(来週("ict 2026年8月17日 17:00 deadline")).toBe(false);
     /* 空格形との一致 – 繋げた形だけ違う当たり方に成つて居ない事。 */
     expect(対称差(列("8月10日17時"), 列("8月10日 17時"))).toBe(0);
   });

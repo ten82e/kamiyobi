@@ -52,7 +52,8 @@ describe("日の語に時間帯の名前を繋げた断りが打ち方を取り�
     expect(列("明日").size).toBeGreaterThan(0);
     /* 切りの暦日（`12/24`）はこの方の語其侭では行が出ない（`/` の目 – 第 412 回 – が
      * そこから先だけ通す為）。その日を決める形は画面の暦日で見る。 */
-    expect(列("12月24日").size).toBeGreaterThanOrEqual(0);
+    /* 「0 以上」は常真 – 実測件数を張る。 */
+    expect(列("12月24日").size, "『12月24日』の当たりが動いた").toBe(1);
     expect(列("24日").size).toBeGreaterThan(0);
     expect(列("来月").size).toBeGreaterThan(0);
     /* 時間帯の名前其単体も断り – 行は作らない。 */
