@@ -7460,6 +7460,22 @@ const Recommender = (() => {
         return;
       }
 
+      /* 時刻と幅の語尾の間にゾーンの語が入る形（`17時 JST 以降`） – 検索側の
+       * `範囲の語を寄せるJa` と同じく、語尾だけを手前の時刻へ継いで案内も帯で書く。
+       * ゾーンの語の entry は其侭残る（其の方の案内は元々出ない）。 */
+      if (
+        前 &&
+        前々 &&
+        時刻の後ろのゾーン語Ja.has(前.解) &&
+        /^(?:以降|より|から|前|前に)$/.test(token) &&
+        clockTimeTermsJa(前々.解) !== null &&
+        clockTimeTermsJa(`${前々.解}${token}`) !== null
+      ) {
+        前々.見せ = `${前々.見せ} ${前.見せ} ${token}`;
+        前々.解 = `${前々.解}${token}`;
+        return;
+      }
+
       if (
         前 &&
         幅の語尾の語Ja.test(token) &&
@@ -11317,6 +11333,21 @@ const Recommender = (() => {
         dayRangeTermsJa(prev + token, nowMs).length > 0
       ) {
         out[out.length - 1] = prev + token;
+        return;
+      }
+      /* 時刻と幅の語尾の間にゾーンの語が入る形（`17時 JST 以降`） – ゾーンの語は
+       * 其侭残し、語尾だけを手前の時刻へ継ぐ（`17時以降`＋`JST` の交わりと同じ）。
+       * 継いだ形が時刻の文法で解ける時だけ寄せる – `まで`（第 333 回の断り）や
+       * 日の語尾（`以前`）は時刻の文法が受けないので其侭流れる。 */
+      const 前々 = out.length > 1 ? (out[out.length - 2] as string) : "";
+      if (
+        前々 &&
+        時刻の後ろのゾーン語Ja.has(prev) &&
+        /^(?:以降|より|から|前|前に)$/.test(token) &&
+        clockTimeTermsJa(前々) !== null &&
+        clockTimeTermsJa(`${前々}${token}`) !== null
+      ) {
+        out[out.length - 2] = `${前々}${token}`;
         return;
       }
       /* 幅の語尾を前に離して打つ形（`来週 まで`） – 語尾だけの語を残すと 0 行になるので
