@@ -173,6 +173,68 @@ describe("時刻の語と単位・幅の語尾を離って打つと詰め形と�
       expect(列(形).size, 形).toBe(0);
     }
   });
+  it("ゾーンを時刻に繋げた形（`17時JST以降`）も空格形と同じく帯が効く", () => {
+    /* 第 51 回の残存（2026-12-13 実測）: ゾーンを繋げると割る所が無く、
+     * 時形・コロン形とも 0 件だった（コロン形の `23:59JST締切` = 177 件と対照的）。
+     * `splitQueryToken` で空格形と同じ語の並びに割る – 帯の語尾は時刻へ
+     * 継いだ形が時刻の文法で解ける時だけ継ぐ。凍結品書 477 行・基準時計
+     * 2026-08-09、2026-12-13 実測。 */
+    for (const [形, 件] of [
+      ["17時JST以降", 221],
+      ["17時 JST以降", 221],
+      ["17時JSTから", 221],
+      ["17時JSTより", 221],
+      ["17時JST前", 71],
+      ["17時JST前に", 71],
+      ["17時JST以降に", 221],
+      ["23:59JST以降", 221],
+      ["17:30JST以降", 221],
+      ["午後5時JST以降", 221],
+      ["9時30分JST以降", 232],
+      ["正午JST以降", 231],
+      ["午後JST以降", 231],
+      ["17時日本時間以降", 221],
+      ["17時AoE以降", 201],
+      ["17時UTC以降", 0],
+      ["23:59JST締切", 177],
+      ["23:59JST論文締切", 111],
+    ] as Array<[string, number]>) {
+      expect(列(形).size, 形).toBe(件);
+    }
+    /* ゾーンは繋げても絞りとして効く（UTC の行は JST の形に当たらない）。 */
+    for (const 形 of ["17時JST以降", "17時 JST以降"]) {
+      const 当 = Recommender.searchMatcher(形, 基準);
+      expect(当("hpc 17:30 deadline (jst)"), `${形} が入る行に当たらない`).toBe(true);
+      expect(当("hpc 23:59 deadline (jst)"), `${形} が入る行に当たらない`).toBe(true);
+      expect(当("hpc 16:59 deadline (jst)"), `${形} が外の行に当たる`).toBe(false);
+      expect(当("hpc 17:30 deadline (utc)"), `${形} が外の行に当たる`).toBe(false);
+    }
+    const utc = Recommender.searchMatcher("17時UTC以降", 基準);
+    expect(utc("hpc 17:30 deadline (utc)")).toBe(true);
+    expect(utc("hpc 17:30 deadline (jst)")).toBe(false);
+    /* 締切の語尾を繋げた形は空格形と同じ行に当たる（合成行は種別の語を含む形で見る）。 */
+    for (const 形 of ["17時JST締切", "17時 JST 締切", "17時JST 締切"]) {
+      const 当 = Recommender.searchMatcher(形, 基準);
+      expect(当("hpc 17:30 締切 (jst)"), `${形} が入る行に当たらない`).toBe(true);
+      expect(当("hpc 17:30 締切 (utc)"), `${形} が外の行に当たる`).toBe(false);
+      expect(当("hpc 16:59 締切 (jst)"), `${形} が外の行に当たる`).toBe(false);
+    }
+    expect(Recommender.relativeDayNotes("17時JST以降", 基準)[0]).toContain(
+      "17:00〜23:59（17時以降）",
+    );
+    /* 時刻の文法が受けない語尾・相手は繋げても寄せない（空格形と同じ断りと 0 件）。 */
+    for (const 形 of [
+      "17時JSTまで",
+      "17時JST以内",
+      "17時JST台",
+      "17時JST締め切り",
+      "25時JST以降",
+      "午前12時JST以降",
+      "8月22日JST以降",
+    ]) {
+      expect(列(形).size, 形).toBe(0);
+    }
+  });
 });
 
 describe("その方の機械が解かない単位・語尾は寄せない（第 464 回 – 締切の推測はしない）", () => {
