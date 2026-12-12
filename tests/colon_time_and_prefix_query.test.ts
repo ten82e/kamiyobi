@@ -36,20 +36,53 @@ function 交差(x: Set<string>, y: Set<string>): Set<string> {
 }
 
 describe("コロン打ちの時刻も時の打ち方と同じに解ける（第 445 回）", () => {
-  for (const [語, 芯] of [
-    ["17:00以降", "17時以降"],
-    ["18:30以降", "18時30分以降"],
-    ["9:30", "9時30分"],
-    ["17:00-19:00", "17時から19時"],
-  ] as Array<[string, string]>) {
-    it(`『${語}』は『${芯}』と一字も違わない`, () => {
-      /* ハーネスの品書では行が空対空になり得る – 当たり方を合成行でも見る。 */
-      const 当 = Recommender.searchMatcher(語, 基準);
-      const 芯当 = Recommender.searchMatcher(芯, 基準);
-      for (const 入る of ["hpc 17:30 deadline", "hpc 09:30", "hpc 18:00", "hpc 20:15"]) {
-        expect(当(入る), `${語} が『${入る}』で違う当たり方をした`).toBe(芯当(入る));
-      }
+  /* 凍結品書（477 行）＋基準時計 2026-08-09 の実測（2026-12-12）では、4 組中
+   * 2 組が両側空（『9:30』『17:00-19:00』、各 0/0）で、前は対称差 0 と共有の
+   * 合成行での当たり方比較だけで見ていたので其の 2 組は空振りになり得た。
+   * 非空は『17:00以降』『18:30以降』とも両形 221。件数を両形で張った上で、
+   * 合成行で形ごとに入る/外を見る（以降は其の時刻ちょうどから入る、時点は
+   * 其の分ちょうどの行だけ、幅は両端の時を含むので 17:00-19:00 の帯は
+   * 19:59 まで入り 20:00 は外 – どれも実測で確認済み）。4 組とも両形で
+   * 件数・合成行の当たりが一致し、コロン形と漢字形の乖離は無い。 */
+  for (const [語, 芯, 件, 入る, 外] of [
+    [
+      "17:00以降",
+      "17時以降",
+      221,
+      ["hpc 17:00 deadline", "hpc 17:30 deadline"],
+      ["hpc 16:59 deadline", "hpc 09:30 deadline"],
+    ],
+    [
+      "18:30以降",
+      "18時30分以降",
+      221,
+      ["hpc 18:30 deadline", "hpc 19:00 deadline"],
+      ["hpc 18:29 deadline", "hpc 17:30 deadline"],
+    ],
+    [
+      "9:30",
+      "9時30分",
+      0,
+      ["hpc 09:30 deadline"],
+      ["hpc 09:29 deadline", "hpc 09:31 deadline", "hpc 10:30 deadline"],
+    ],
+    [
+      "17:00-19:00",
+      "17時から19時",
+      0,
+      ["hpc 17:00 deadline", "hpc 17:30 deadline", "hpc 19:30 deadline", "hpc 19:59 deadline"],
+      ["hpc 16:59 deadline", "hpc 20:00 deadline", "hpc 20:15 deadline"],
+    ],
+  ] as Array<[string, string, number, string[], string[]]>) {
+    it(`『${語}』は『${芯}』と一字も違わず ${件} 行で、合成行でも形ごとに同じく入る/外を見る`, () => {
+      expect(列(語).size, 語).toBe(件);
+      expect(列(芯).size, 芯).toBe(件);
       expect(対称差(列(語), 列(芯)), 語).toBe(0);
+      for (const 形 of [語, 芯]) {
+        const 当 = Recommender.searchMatcher(形, 基準);
+        for (const 行 of 入る) expect(当(行), `${形} が『${行}』に当たらない`).toBe(true);
+        for (const 行 of 外) expect(当(行), `${形} が『${行}』に当たる`).toBe(false);
+      }
     });
   }
   it("日の語と繋げたコロン打ちも割れる", () => {
