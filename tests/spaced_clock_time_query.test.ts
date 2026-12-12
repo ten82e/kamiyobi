@@ -74,6 +74,92 @@ describe("時刻の語と単位・幅の語尾を離って打つと詰め形と�
       expect(対称差(列(空格), 列(詰め)), 空格).toBe(0);
     });
   }
+  /* 0 件固定の 6 組（凍結品書 477 行・基準時計 2026-08-09、2026-12-12 実測）は
+   * 上の対称差だけでは両側空になる。件数を空格・詰めの両側で 0 と張った上で、
+   * 合成行で空格形・詰め形（芯）の両方が入る行・外の行を組ごとに見る。 */
+  for (const [空格, 詰め, 入る, 外] of [
+    [
+      "17 時",
+      "17時",
+      ["ai 17:30 deadline", "hpc 17:00", "sec 17:59"],
+      ["ai 16:59 deadline", "hpc 18:00", "sec 12:00", "ai 09:30 deadline"],
+    ],
+    [
+      "9 時",
+      "9時",
+      ["ai 09:30 deadline", "hpc 09:00", "sec 09:59"],
+      ["ai 08:59 deadline", "hpc 10:00", "sec 17:30"],
+    ],
+    [
+      "9 時 30 分",
+      "9時30分",
+      ["ai 09:30 deadline", "hpc 09:30"],
+      ["ai 09:31 deadline", "hpc 09:29", "sec 09:00", "ai 17:30 deadline"],
+    ],
+    [
+      "午後 5 時",
+      "午後5時",
+      ["ai 17:30 deadline", "hpc 17:00", "sec 17:59"],
+      ["ai 16:59 deadline", "hpc 18:00", "ai 05:30 deadline"],
+    ],
+    [
+      "午前 9 時",
+      "午前9時",
+      ["ai 09:30 deadline", "hpc 09:00", "sec 09:59"],
+      ["ai 08:59 deadline", "hpc 10:00", "sec 21:30"],
+    ],
+  ] as Array<[string, string, Array<string>, Array<string>]>) {
+    it(`「${空格}」は 0 件の侭、合成行では「${詰め}」と同じくその時刻にだけ当たる`, () => {
+      expect(列(空格).size, 空格).toBe(0);
+      expect(列(詰め).size, 詰め).toBe(0);
+      for (const 形 of [空格, 詰め]) {
+        const 当 = Recommender.searchMatcher(形, 基準);
+        for (const 行 of 入る) expect(当(行), `${形} が『${行}』に当たらない`).toBe(true);
+        for (const 行 of 外) expect(当(行), `${形} が『${行}』に当たってしまう`).toBe(false);
+      }
+    });
+  }
+  it("「17 時 JST 以降」は 0 件の侭、合成行でも帯が効かない（実測の乖離を張る）", () => {
+    /* 乖離（2026-12-12 実測、修正せずピンで明記）: 時刻と `以降` の間に
+     * ゾーン語が入ると `以降` が解けず、案内も `17時 = 17:00〜17:59` だけになる。
+     * そのため下の入るはずの行（`JST 17時以降`・`17時以降 JST`・`17時 JST`
+     * の合成では当たる行）にも、空格形・詰め形とも当たらない。両形が互いに
+     * 一致する事自体は上の対称差で張れている – 壊れているのは帯の解き方。 */
+    expect(列("17 時 JST 以降").size).toBe(0);
+    expect(列("17時 JST 以降").size).toBe(0);
+    const 入るはず = [
+      "hpc 17:30 deadline (jst)",
+      "hpc 23:59 deadline (jst)",
+      "ai 17:30 JST deadline",
+    ];
+    for (const 行 of 入るはず) {
+      expect(Recommender.searchMatcher("JST 17時以降", 基準)(行), `JST 17時以降 が『${行}』`).toBe(
+        true,
+      );
+      expect(Recommender.searchMatcher("17時以降 JST", 基準)(行), `17時以降 JST が『${行}』`).toBe(
+        true,
+      );
+      expect(
+        Recommender.searchMatcher("17時 JST 以降", 基準)(行),
+        `17時 JST 以降 が『${行}』に当たらない（乖離）`,
+      ).toBe(false);
+      expect(
+        Recommender.searchMatcher("17 時 JST 以降", 基準)(行),
+        `17 時 JST 以降 が『${行}』に当たらない（乖離）`,
+      ).toBe(false);
+    }
+    /* 芯の単独形は同じ行で正しく効く: `17時 JST` は 17 時台の JST 行だけ、
+     * `17時以降` は帯の行に当たる。 */
+    expect(Recommender.searchMatcher("17時 JST", 基準)("hpc 17:30 deadline (jst)")).toBe(true);
+    expect(Recommender.searchMatcher("17時 JST", 基準)("hpc 23:59 deadline (jst)")).toBe(false);
+    expect(Recommender.searchMatcher("17時 JST", 基準)("hpc 17:30 deadline (utc)")).toBe(false);
+    for (const 形 of ["17時 JST 以降", "17 時 JST 以降"]) {
+      const 当 = Recommender.searchMatcher(形, 基準);
+      expect(当("hpc 16:59 deadline (jst)"), `${形} が外の行に当たる`).toBe(false);
+      expect(当("hpc 17:30 deadline (utc)"), `${形} が外の行に当たる`).toBe(false);
+    }
+    expect(Recommender.relativeDayNotes("17時 JST 以降", 基準)[0]).toContain("17時 = 17:00〜17:59");
+  });
 });
 
 describe("その方の機械が解かない単位・語尾は寄せない（第 464 回 – 締切の推測はしない）", () => {
