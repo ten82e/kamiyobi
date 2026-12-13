@@ -178,7 +178,7 @@ describe("直した形がビルド成果物に残る（第 459 回）", () => {
     /* 語の形が決まつている幅（`年内まで`）は日付の語の語尾の表が、位を付けた日
      * （`10日までに`）・記号で書いた幅（`8/20から8/25まで`）・時刻（`17時まで`）は
      * 語尾の連なりの表が受ける – 実測で下の番だけを外すと 43 本の検査が落ちた。 */
-    expect(物.split("const 幅の語尾Ja = /(?:までに|まで|なので|のに|ので)").length - 1).toBe(1);
+    expect(物.split("const 幅の語尾Ja = /(?:までに|まで|迄に|迄|なので|のに|ので)").length - 1).toBe(1);
     const 表 = 物.slice(物.indexOf("const DATE_TOKEN_TAILS_JA = ["));
     expect(表.slice(0, 120)).toContain('"までに"');
     expect(表.slice(0, 160)).toContain('"まで"');
