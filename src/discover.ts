@@ -272,12 +272,7 @@ export function canonicalizeCategories(rawCategories: string[]): string[] {
 }
 
 export type CandidateStatus =
-  | "discovered"
-  | "reviewed"
-  | "accepted"
-  | "rejected"
-  | "superseded"
-  | "stale";
+  "discovered" | "reviewed" | "accepted" | "rejected" | "superseded" | "stale";
 
 export interface CandidateEvidence {
   source: string;

@@ -38,11 +38,7 @@ export const KINDS: readonly string[] = [
 
 export type DeadlineConfidence = "official" | "aggregator" | "estimated";
 export type EvidenceClass =
-  | "official-cfp"
-  | "publisher"
-  | "curated-manual"
-  | "aggregator"
-  | "assumption";
+  "official-cfp" | "publisher" | "curated-manual" | "aggregator" | "assumption";
 
 export type EvidenceField = "date" | "time" | "timezone" | "kind" | "round" | "track";
 
@@ -87,12 +83,7 @@ export interface SupersededDeadline {
 }
 
 export type EventDatePrecision =
-  | "split-dates"
-  | "exact-range"
-  | "single-day"
-  | "month-only"
-  | "not-announced"
-  | "unverified";
+  "split-dates" | "exact-range" | "single-day" | "month-only" | "not-announced" | "unverified";
 
 const EVENT_DATE_PRECISIONS = new Set<EventDatePrecision>([
   "split-dates",
