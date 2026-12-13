@@ -3,12 +3,7 @@
 type JsonRecord = Record<string, unknown>;
 
 type TrustLevel =
-  | "official"
-  | "publisher"
-  | "curated-manual"
-  | "aggregator"
-  | "assumption"
-  | "unverified";
+  "official" | "publisher" | "curated-manual" | "aggregator" | "assumption" | "unverified";
 export type SourceFreshness = "fresh" | "cache-fallback" | "snapshot-fallback" | "unknown";
 
 export interface VenueEvidence {

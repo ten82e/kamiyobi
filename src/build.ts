@@ -1613,11 +1613,7 @@ export function toRecommendationIndex(
 }
 
 export type HealthSourceStatus =
-  | "fresh"
-  | "cache-fallback"
-  | "snapshot-fallback"
-  | "failed"
-  | "success";
+  "fresh" | "cache-fallback" | "snapshot-fallback" | "failed" | "success";
 
 export const HEALTH_SCHEMA_VERSION = 3;
 const HEALTH_DEADLINE_LOOKBACK_MS = 14 * DAY_MS;
