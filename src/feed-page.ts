@@ -1,0 +1,161 @@
+/**
+ * スマホで開く 1 枚（`today.html`）。
+ *
+ * `feed.json` を読む口も用意したが、この頁は**その場で中身を持つ**。理由は転送の
+ * 段数 — 素の HTML 1 枚なら 4G のスマホでも 1 往復で描き終わり、`fetch` の待ちが
+ * 無い。`index.html`（gzip 239 KB）と `data.json`（同 570 KB）を埋め合わせに
+ * 行かせない為に、ここだけは自己完結にする。
+ *
+ * 出すのは今日から先の締切と会期だけ。カードを左右に振ると次の札へ移る。
+ */
+
+import type { Feed, FeedItem } from "./feed.ts";
+
+/** 属性に置ける形へ。 */
+function attr(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+/** 残り日数の言い方。 */
+function remaining(n: number): string {
+  if (n === 0) return "今日";
+  if (n === 1) return "明日";
+  return `${n}日後`;
+}
+
+function card(item: FeedItem): string {
+  const marks: string[] = [];
+  if (item.e) marks.push("推定");
+  const mark = marks.length ? `<span class="mk">${marks.join("・")}</span>` : "";
+  const place = item.p ? `<span class="pl">${attr(item.p)}</span>` : "";
+  const rank = item.r ? `<span class="rk">${attr(item.r)}</span>` : "";
+  const span = item.s ? `<span class="sp">${attr(item.s)}</span>` : "";
+  const href = item.u ? attr(item.u) : "";
+  const body = `
+      <span class="num"><b>${item.n === 0 ? "今日" : item.n}</b>${item.n === 0 ? "" : "<i>日後</i>"}</span>
+      <span class="main">
+        <span class="kind">${attr(item.k)}${mark}</span>
+        <span class="title">${attr(item.t)}</span>
+        <span class="meta">${span}${place}${rank}</span>
+      </span>`;
+  const tag = href
+    ? `<a class="card" href="${href}" rel="noopener">${body}</a>`
+    : `<div class="card">${body}</div>`;
+  return `    <li data-kind="${attr(item.k)}">${tag}</li>`;
+}
+
+export function toTodayHtml(feed: Feed, baseUrl = ""): string {
+  const kinds = [...new Set(feed.items.map((i) => i.k))].filter(Boolean);
+  const chips = ["すべて", ...kinds]
+    .map(
+      (k, index) =>
+        `<button class="chip${index === 0 ? " on" : ""}" data-filter="${
+          index === 0 ? "" : attr(k)
+        }" type="button">${attr(k)}</button>`,
+    )
+    .join("");
+  const today = feed.today;
+  const count = feed.items.length;
+  const canonical = baseUrl ? `<link rel="canonical" href="${attr(baseUrl)}/today.html">` : "";
+  return `<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>近い締切 — ${attr(today)}</title>
+<meta name="description" content="今日から ${feed.days} 日先までの学会・研究会の締切と会期を、日の近い順に読める軽い頁。">
+<meta name="theme-color" content="#101418" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="近い締切">
+${canonical}
+<link rel="icon" href="icon.svg">
+<style>
+:root{--bg:#f7f7f5;--fg:#1a1a18;--dim:#6b6b66;--line:#dededa;--card:#fff;--accent:#2f6f4e}
+@media (prefers-color-scheme:dark){:root{--bg:#101418;--fg:#e8e8e4;--dim:#9a9a94;--line:#2c3238;--card:#171c21;--accent:#7fc9a1}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.5;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);max-width:34rem;margin:0 auto}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:.6rem .9rem;z-index:2}
+.hd{display:flex;align-items:baseline;gap:.55rem;justify-content:space-between}
+h1{font-size:1rem;margin:0;font-weight:650;letter-spacing:.01em}
+.hd .t{font-size:.8rem;color:var(--dim);font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:.4rem;overflow-x:auto;margin-top:.55rem;padding-bottom:.15rem;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font:inherit;font-size:.8rem;padding:.3rem .7rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--dim)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+ul{list-style:none;margin:0;padding:.5rem .6rem 4rem}
+li{margin:.45rem 0}
+.card{display:flex;gap:.8rem;align-items:flex-start;padding:.85rem .8rem;background:var(--card);border:1px solid var(--line);border-radius:.8rem;text-decoration:none;color:inherit}
+.card:active{transform:scale(.99)}
+li.today .card{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.num{flex:0 0 3.1rem;text-align:center;font-variant-numeric:tabular-nums;line-height:1.1}
+.num b{display:block;font-size:1.5rem;font-weight:700}
+.num i{font-size:.65rem;font-style:normal;color:var(--dim)}
+.main{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.kind{font-size:.72rem;color:var(--accent);font-weight:650;letter-spacing:.02em}
+.title{font-size:.95rem;font-weight:560;word-break:break-word}
+.meta{display:flex;flex-wrap:wrap;gap:.45rem;font-size:.75rem;color:var(--dim);margin-top:.1rem}
+.meta span:empty{display:none}
+.mk{color:#a4552c;font-size:.68rem;margin-left:.35rem}
+@media (prefers-color-scheme:dark){.mk{color:#d99a63}}
+footer{padding:.8rem .9rem 2rem;font-size:.75rem;color:var(--dim);border-top:1px solid var(--line)}
+footer a{color:var(--dim)}
+.empty{padding:2rem .9rem;color:var(--dim);font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <h1>近い締切</h1>
+    <span class="t">${attr(today)} ・ ${count} 件</span>
+  </div>
+  <div class="chips">${chips}</div>
+</header>
+<ul id="list">
+${feed.items.map(card).join("\n")}
+</ul>
+<p class="empty" id="empty" hidden>この種類の予定は無い。</p>
+<footer>
+  今日から ${feed.days} 日先までの締切と会期。日付は日本時間の暦日。<br>
+  全部を絞り込むなら <a href="index.html">一覧</a>、カレンダーに入れるなら
+  <a href="deadlines.ics">購読</a>、機械が読むなら <a href="feed.json">feed.json</a>。
+</footer>
+<script>
+(function () {
+  var list = document.getElementById("list");
+  var empty = document.getElementById("empty");
+  var items = [].slice.call(list.children);
+  items.forEach(function (li) {
+    var n = li.querySelector(".num b");
+    if (n && n.textContent === "今日") li.classList.add("today");
+  });
+  document.querySelectorAll(".chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      document.querySelectorAll(".chip").forEach(function (c) {
+        c.classList.remove("on");
+      });
+      chip.classList.add("on");
+      var want = chip.getAttribute("data-filter");
+      var shown = 0;
+      items.forEach(function (li) {
+        var show = !want || li.getAttribute("data-kind") === want;
+        li.hidden = !show;
+        if (show) shown++;
+      });
+      empty.hidden = shown > 0;
+    });
+  });
+})();
+</script>
+</body>
+</html>
+`;
+}
+
+/** 残り日数の言い方（他の頁からも使えるように出す）。 */
+export { remaining };
