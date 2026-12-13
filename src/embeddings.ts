@@ -10,7 +10,8 @@
 
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { parseArgs as parseNodeArgs } from "node:util";
 import { env, type FeatureExtractionPipeline, pipeline } from "@huggingface/transformers";
 import { booleanValue, normalizeShortEquals } from "./args.ts";
@@ -762,6 +763,22 @@ export async function buildEmbeddings(
   localFilesOnly = false,
   venuePapers?: Record<string, string[]>,
 ): Promise<Record<string, number[]>> {
+  // The pinned model weights live in the repository's `.cache/embedding-models`
+  // (the same directory `prepare-models.ts` and `mcp-semantic.ts` use). Without
+  // this, `local_files_only` resolves against the library's default cache and
+  // the offline build silently drops to lexical-only. Tests that set
+  // `env.cacheDir` to a fixture keep their value; only the library default is
+  // replaced (detected from the package layout: main path under dist/, default
+  // .cache at the package root).
+  const defaultCache = resolve(
+    dirname(fileURLToPath(import.meta.resolve("@huggingface/transformers"))),
+    "..",
+    ".cache",
+  );
+  if (env.cacheDir && resolve(env.cacheDir) === defaultCache) {
+    const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+    env.cacheDir = join(repoRoot, ".cache", "embedding-models");
+  }
   const data = JSON.parse(readFileSync(dataPath, "utf8")) as {
     conferences: Array<Record<string, unknown>>;
     categories?: Record<string, string>;
