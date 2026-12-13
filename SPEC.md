@@ -199,6 +199,10 @@ kamiyobi/
 │   ├── embedding-runtime.ts     # 実モデルの推論とベクトル生成
 │   ├── bench-recommender.ts     # 推薦ベンチ
 │   ├── build.ts                 # JSON/CSV/MD/llms.txt/HTML 出力
+│   ├── feed.ts                  # 今日から先の日付だけの FeedItem 一覧
+│   ├── feed-page.ts             # その一覧を描く自己完結 HTML
+│   ├── guide.ts                 # 合同開催の塊・締切の山・定番/穴場の数
+│   ├── guide-page.ts            # それを読む自己完結 HTML
 │   ├── semantic-profile-cache.ts # MCPの推論入力別キャッシュ
 │   ├── mcp-semantic.ts          # MCPの英日実モデル推論
 │   ├── semantic-model-error.ts  # 実モデルの失敗情報

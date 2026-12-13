@@ -34,6 +34,10 @@ import {
   statusMarksJa,
 } from "../site/ics.ts";
 import { recommendationAxes, type SourceFreshness } from "../site/recommendation-core.ts";
+import { buildFeed } from "./feed.ts";
+import { toTodayHtml } from "./feed-page.ts";
+import { buildGuide } from "./guide.ts";
+import { toGuideHtml } from "./guide-page.ts";
 
 export type { IcsCalendarMeta, IcsRow } from "../site/ics.ts";
 export {
@@ -134,6 +138,10 @@ const MANAGED_OUTPUT_FILES = [
   "data.csv",
   "upcoming.md",
   "upcoming.html",
+  "today.html",
+  "feed.json",
+  "guide.html",
+  "guide.json",
   "404.html",
   "robots.txt",
   "sitemap.xml",
@@ -430,6 +438,23 @@ const LLMS_OUTPUT_NOTES_JA: Record<string, string> = {
   "upcoming.html":
     "`upcoming.md` と同じ表を、ブラウザでそのまま読める形にしたもの（第 263 回）。Markdown の" +
     " 方は機械が読む用のまま残してある。",
+  "today.html":
+    "スマホで気軽に開く 1 枚。今日から 30 日先までの締切と会期だけを、日の近い順にカードで並べる。" +
+    "`index.html`（gzip 239 KB）と `data.json`（同 570 KB）を待たず、この頁だけで中身を持って、" +
+    "4G の回線で 1 往復（gzip 約 9 KB）で描き終わる。`upcoming.html` が「表を全部読む」頁なのへ、" +
+    "こちらは「今日何をするか」だけを見る頁。",
+  "feed.json":
+    "`today.html` が抱えるのと同じ中身を、単独で読める形にしたもの（`generated_at`・`today`・" +
+    "`items` の締切と会期）。`items[]` は `t`（名前）・`u`（行き先）・`d`（JST の暦日）・" +
+    "`n`（残りの日数、今日を 0）・`k`（種別）を短く持つ。`data.json` のように全部を運ばないため、" +
+    "gzip で数 KB しか無い。",
+  "guide.html":
+    "会議を選ぶときに読む 1 枚。同じ週に同じ街で開かれる合同開催、1 日に最も重なる締切、" +
+    "5 年以上続く定番・穴場・国内・論文誌の件数を、収録済みの数だけで並べる。" +
+    "`index.html`（gzip 239 KB）を待たずに読める（gzip 約 8 KB）。",
+  "guide.json":
+    "`guide.html` が抱えるのと同じ数字を、単独で読める形にしたもの（`clusters`・`peaks`・" +
+    "`staple_count` など）。採択率・参加費・ビザのような未収録の事は `not_recorded` に並べる。",
   "404.html":
     "見つけられなかった場所に対する日本語の案内（GitHub Pages がない場所に対して出すページ）。" +
     "画面・直近の一覧・カレンダー・機械可読のデータへの口を、サイトの絶対 URL で並べる" +
@@ -3938,8 +3963,8 @@ export function toRobotsTxt(baseUrl = ""): string {
 export function toSitemapXml(baseUrl = "", lastmod = ""): string {
   const base = baseUrl.replace(/\/+$/, "");
   const day = /^\d{4}-\d{2}-\d{2}$/.test(lastmod) ? lastmod : "";
-  const 口 = ["", "upcoming.html", "upcoming.md", "llms.txt"].map((file) =>
-    base ? `${base}/${file}` : file || "index.html",
+  const 口 = ["", "today.html", "guide.html", "upcoming.html", "upcoming.md", "llms.txt"].map(
+    (file) => (base ? `${base}/${file}` : file || "index.html"),
   );
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -4813,6 +4838,13 @@ export async function buildAll(
    * この文字列から作る（同じ表を二重に作らないため）。 */
   const upcomingMd = toUpcomingMd(records, nowUtc, upcomingDays使ふ);
   write("upcoming.md", upcomingMd);
+  /* スマホで「次の締切」を 1 行見るだけの口。`upcoming.md` と同じ組から、今日から先の
+   * 30 日だけを数十 KB で出す（画面の 0.8 MB を埋め合わせに行かせない）。 */
+  const feed = buildFeed(records, nowUtc, 30);
+  write("feed.json", jsonCompact(feed));
+  /* 読み物（`guide.html`）の数字も同じ組から – 合同開催の塊と締切の山を訪ねる。 */
+  const guide = buildGuide(records, nowUtc);
+  write("guide.json", jsonCompact(guide));
   write("deadlines.ics", icsCalendarText(icsRows, nowUtc));
 
   // セマンティックレコメンド用の埋め込み（transformers.js が無ければスキップして語彙のみで動作）
@@ -4910,6 +4942,11 @@ export async function buildAll(
     // `upcoming.md` は Markdown のまま渡すとブラウザが表に整形してくれないので、
     // 同じ内容の読みやすい版を隣に置く。画面からの導線はこっちに向ける。
     write("upcoming.html", toUpcomingHtml(upcomingMd, siteStyleBlock, siteBaseUrl));
+    /* `feed.json` をその場で抱えた 1 枚。`fetch` を待たないので、4G のスマホでも
+     * 1 往復で描き終わる（`index.html` の 0.8 MB とは別ルート）。 */
+    write("today.html", toTodayHtml(feed, siteBaseUrl));
+    /* 合同開催・締切の山・定番/穴場を数える読み物。`index.html` とは別に 8 KB で読める。 */
+    write("guide.html", toGuideHtml(guide, siteBaseUrl));
     // 無い場所を開いた人に日本語で口を渡す。画面の見た目のままにする。
     write("404.html", toNotFoundHtml(siteStyleBlock, siteBaseUrl));
     /* 機械が最初に読む 1 枚と、人が開く口の一覧。索引（`llms.txt`）への道を
