@@ -8,7 +8,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "build": "b=$(mktemp) && cp data/snapshot.json \"$b\" && trap 'rc=$?; cp \"$b\" data/snapshot.json || rc=1; rm -f \"$b\" || rc=1; exit \"$rc\"' 0 && node src/cli.ts build",
+    "build": "b=$(mktemp) && cp data/snapshot.json \"$b\" && trap 'rc=$?; if [ $rc -ne 0 ]; then cp \"$b\" data/snapshot.json || rc=1; fi; rm -f \"$b\" || rc=1; exit \"$rc\"' 0 && node src/cli.ts build",
     "discover": "node src/cli.ts discover",
     "generate:curated": "node scripts/generate-curated.ts",
     "bench": "node src/bench-recommender.ts --real-v2-dev data/benchmarks/real-paper-dev.json --real-v2-heldout data/benchmarks/real-paper-heldout.json --real-v2-negative data/benchmarks/real-paper-negative.json --real-v2-features data/benchmarks/real-paper-features.jsonl --real-v2-feature-baseline data/benchmarks/real-paper-feature-baseline.json",
