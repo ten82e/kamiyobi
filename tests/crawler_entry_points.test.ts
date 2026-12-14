@@ -37,7 +37,7 @@ describe("機械と AI の入口（robots.txt と sitemap.xml）", () => {
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     );
     const locs = [...text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    expect(locs.length, "口が 6 つでない").toBe(6);
+    expect(locs.length, "口が 7 つでない").toBe(7);
     for (const loc of locs) {
       expect(loc.startsWith(`${base}/`), `絶対 URL でない: ${loc}`).toBe(true);
       const file = loc.slice(base.length + 1) || "index.html";
