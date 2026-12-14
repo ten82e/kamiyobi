@@ -2,6 +2,7 @@
 // 外部の CSS も `fetch` も要らない – ファイル 1 つで描き終わる。
 
 import type { Guide } from "./guide.ts";
+import { VISA_SOURCE } from "./visa-free.ts";
 
 function esc(s: string): string {
   return s.replace(
@@ -50,7 +51,7 @@ export function toGuideHtml(guide: Guide, baseUrl: string): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>🐴 学会を選ぶ読み物 — 合同開催と締切の山</title>
-<meta name="description" content="同じ週に同じ街で開かれる会議、1 日に最も重なる締切、定番・穴場・国内・論文誌の件数。採択率・参加費・ビザはこの表が持っていません。">
+<meta name="description" content="同じ週に同じ街で開かれる会議、1 日に最も重なる締切、定番・穴場・国内・論文誌の件数、ビザなしで行ける会期。採択率・参加費はこの表が持っていません。">
 <link rel="canonical" href="${esc(canonical)}">
 <style>
 :root{--fg:#1c1c1a;--muted:#6b6b66;--bg:#f8f8f6;--card:#fff;--line:#e4e4df;--accent:#2a7d5c;}
@@ -99,6 +100,12 @@ footer{padding:1rem;color:var(--muted);font-size:.78rem;border-top:1px solid var
   <section>
     <h2>定番・穴場・国内・論文誌</h2>
     <p class="lede">${guide.staple_count} 会議が 5 年以上続いています。${guide.niche_count} 件は穴場、${guide.domestic_count} 件は国内、${guide.journal_count} 件は論文誌です。</p>
+  </section>
+
+  <section>
+    <h2>🛂 ビザなしで行けるか</h2>
+    <p class="lede">収録した会期のうち <strong>${guide.visa_free_count} 件</strong>は、日本の旅券ならビザなしで渡航できます（要ビザ ${guide.visa_required_count} 件、会場名から国を判定できず ${guide.visa_unknown_count} 件）。${guide.domestic_count} 件の国内開催も含みます。</p>
+    <p class="gap">出典: <a href="${esc(VISA_SOURCE.url)}">${esc(VISA_SOURCE.publisher)}「${esc(VISA_SOURCE.title)}」</a>（${esc(VISA_SOURCE.as_of)}）。一覧に載る国は短期滞在の上陸許可、インドネシア・タイ 15 日、ブルネイ・カタール 30 日、その他 90 日です。入国審査の可否や就労の可否はまた別の話。</p>
   </section>
 
   <section>

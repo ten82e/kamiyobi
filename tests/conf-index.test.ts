@@ -27,7 +27,16 @@ function rec(over: Record<string, unknown>): DataRecord {
 describe("buildConfIndex（1 会議を軽く開く）", () => {
   test("key で引くと略称・正式名・等級が載る", () => {
     const idx = buildConfIndex(
-      [rec({ conf: { key: "icse", title: "ICSE", acronym: "ICSE", rank: { ccf: "A" } } })],
+      [
+        rec({
+          conf: {
+            key: "icse",
+            title: "ICSE",
+            acronym: "ICSE",
+            rank: { ccf: "A" },
+          },
+        }),
+      ],
       NOW,
     );
     expect(idx.count).toBe(1);
@@ -39,8 +48,14 @@ describe("buildConfIndex（1 会議を軽く開く）", () => {
   test("今日より前の締切は載せない", () => {
     const idx = buildConfIndex(
       [
-        rec({ conf: { key: "a", title: "A" }, start: new Date("2026-08-01T00:00:00Z") }),
-        rec({ conf: { key: "b", title: "B" }, start: new Date("2026-09-01T00:00:00Z") }),
+        rec({
+          conf: { key: "a", title: "A" },
+          start: new Date("2026-08-01T00:00:00Z"),
+        }),
+        rec({
+          conf: { key: "b", title: "B" },
+          start: new Date("2026-09-01T00:00:00Z"),
+        }),
       ],
       NOW,
     );
@@ -69,7 +84,7 @@ describe("buildConfIndex（1 会議を軽く開く）", () => {
       NOW,
     );
     expect(idx.confs[0].e).toEqual([
-      { y: 2026, p: "Kyoto, Japan", s: "2026-10-02", x: "2026-10-08" },
+      { y: 2026, p: "Kyoto, Japan", s: "2026-10-02", x: "2026-10-08", v: 1 },
     ]);
   });
 

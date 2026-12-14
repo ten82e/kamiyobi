@@ -69,7 +69,7 @@ function render(c,i){
   }).join("")||'<li><span class="hint">今日以降の締切は載っていません。</span></li>';
   var ed=c.e||[];
   document.getElementById("ed").innerHTML=ed.map(function(x){
-    return '<li><span class="d">'+x.y+'年</span><span class="p">'+esc(x.p||"")+(x.s?("　"+day(x.s)+"〜"+day(x.x||x.s)):"")+'</span></li>';
+    return '<li><span class="d">'+x.y+'年</span><span class="p">'+esc(x.p||"")+(x.v===1?"　🛂 ビザなし":x.v===0?"　🛂 要ビザ":"")+(x.s?("　"+day(x.s)+"〜"+day(x.x||x.s)):"")+'</span></li>';
   }).join("")||'<li><span class="hint">会期の記録はありません。</span></li>';
   var known=i.confs.map(function(x){return x.k;});
   document.getElementById("hint").textContent=known.indexOf(c.k)<0?"この key は見つかりませんでした。":"収録 "+i.count+" 会議の 1 件。";

@@ -1,0 +1,120 @@
+import { describe, expect, it } from "vitest";
+import {
+  COUNTRY_ALIASES,
+  canonicalCountry,
+  VISA_FREE,
+  VISA_REQUIRED,
+  VISA_SOURCE,
+  visaVerdict,
+} from "../src/visa-free.ts";
+
+describe("外務省の査証免除リスト", () => {
+  it("74 の国・地域を載せる", () => {
+    expect(VISA_FREE).toHaveLength(74);
+    expect(new Set(VISA_FREE).size).toBe(74);
+  });
+
+  it("出どころを明記する", () => {
+    expect(VISA_SOURCE.publisher).toBe("外務省");
+    expect(VISA_SOURCE.as_of).toBe("2025-09-01");
+    expect(VISA_SOURCE.url).toContain("mofa.go.jp");
+  });
+
+  it("自国 Japan は免除一覧に載らない（国内なので）", () => {
+    expect(VISA_FREE).not.toContain("Japan");
+  });
+});
+
+describe("canonicalCountry", () => {
+  it("表記ゆれを 1 つの正典名へ寄せる", () => {
+    expect(canonicalCountry("USA")).toBe("USA");
+    expect(canonicalCountry("United States")).toBe("USA");
+    expect(canonicalCountry("united state")).toBe("USA");
+    expect(canonicalCountry("Republic of Korea")).toBe("South Korea");
+    expect(canonicalCountry("Türkiye")).toBe("Turkey");
+  });
+
+  it("括弧・オンライン・州名を落とす", () => {
+    expect(canonicalCountry("Germany (hybrid)")).toBe("Germany");
+    expect(canonicalCountry("Spain / Online")).toBe("Spain");
+    expect(canonicalCountry("China and Online")).toBe("China");
+    expect(canonicalCountry("California")).toBe("USA");
+  });
+
+  it("都道府県・主要市名から国内と判定する", () => {
+    expect(canonicalCountry("札幌市教育文化会館（北海道）")).toBe("Japan");
+    expect(canonicalCountry("東京（ハイブリッド）")).toBe("Japan");
+    expect(canonicalCountry("北九州市（FIT2026）")).toBe("Japan");
+  });
+
+  it("渡航先ではない語は null", () => {
+    expect(canonicalCountry("Virtual")).toBeNull();
+    expect(canonicalCountry("Online")).toBeNull();
+    expect(canonicalCountry("TBD")).toBeNull();
+    expect(canonicalCountry("未定")).toBeNull();
+    expect(canonicalCountry(undefined)).toBeNull();
+  });
+
+  it("判定できない日本語の会場名は null（推測しない）", () => {
+    expect(canonicalCountry("能登方面の予定（ハイブリッド）")).toBeNull();
+  });
+});
+
+describe("visaVerdict", () => {
+  it("免除国は在留期間を添える", () => {
+    expect(visaVerdict("USA")).toEqual({
+      country: "USA",
+      free: true,
+      stay: "90 日",
+    });
+    expect(visaVerdict("Thailand")).toEqual({
+      country: "Thailand",
+      free: true,
+      stay: "15 日",
+    });
+    expect(visaVerdict("Qatar")).toEqual({
+      country: "Qatar",
+      free: true,
+      stay: "30 日",
+    });
+  });
+
+  it("免除に無い国は要ビザ", () => {
+    expect(visaVerdict("China")).toEqual({
+      country: "China",
+      free: false,
+      stay: null,
+    });
+    expect(visaVerdict("Vietnam / Online")).toEqual({
+      country: "Vietnam",
+      free: false,
+      stay: null,
+    });
+  });
+
+  it("国内はビザ不要（在留期間の話ではない）", () => {
+    expect(visaVerdict("Japan")).toEqual({
+      country: "Japan",
+      free: true,
+      stay: null,
+    });
+  });
+
+  it("判定できない綴りは null", () => {
+    expect(visaVerdict("TBD")).toBeNull();
+  });
+});
+
+describe("COUNTRY_ALIASES", () => {
+  it("正典名は免除・要ビザ・自国のいずれかに載る", () => {
+    for (const canonical of Object.values(COUNTRY_ALIASES)) {
+      const known =
+        VISA_FREE.includes(canonical) || VISA_REQUIRED.includes(canonical) || canonical === "Japan";
+      expect(known).toBe(true);
+    }
+  });
+
+  it("免除と要ビザは重なっていない", () => {
+    for (const country of VISA_REQUIRED) expect(VISA_FREE.includes(country)).toBe(false);
+  });
+});

@@ -1,7 +1,9 @@
 // 会議を選ぶときの「読み物」を、収録済みの数だけで組み立てる。
-// 採択率・参加費・ビザのような未収録の情報は、ここで勝手に作らず「持っていない」と書く。
+// 採択率・参加費のような未収録の情報は、ここで勝手に作らず「持っていない」と書く。
+// ビザだけは外務省の公式な一覧で判定できる（`src/visa-free.ts`）。
 
 import type { DataRecord } from "./build.ts";
+import { countryFromPlace, VISA_FREE } from "./visa-free.ts";
 
 /** 同じ都市で日程が重なる会議を 1 塊にまとめる（推移的に連結）。 */
 export interface CoLocationCluster {
@@ -47,7 +49,13 @@ export interface Guide {
   journal_count: number;
   /** 収録した会議の総数。 */
   conference_count: number;
-  /** 採択率・参加費・ビザなど、この表が持っていない事柄。 */
+  /** 日本の旅券でビザなしで行ける会期の数（外務省の一覧で判定）。 */
+  visa_free_count: number;
+  /** 要ビザと判定した会期の数。 */
+  visa_required_count: number;
+  /** 会場名から国を判定できなかった会期の数。 */
+  visa_unknown_count: number;
+  /** 採択率・参加費のような、この表が持っていない事柄。 */
   not_recorded: string[];
 }
 
@@ -186,7 +194,11 @@ function collectPeaks(records: DataRecord[]): DeadlinePeak[] {
     byDay.set(day, set);
   }
   return [...byDay.entries()]
-    .map(([day, set]) => ({ day, count: set.size, names: [...set].slice(0, MAX_PEAK_NAMES) }))
+    .map(([day, set]) => ({
+      day,
+      count: set.size,
+      names: [...set].slice(0, MAX_PEAK_NAMES),
+    }))
     .sort((a, b) => b.count - a.count || a.day.localeCompare(b.day))
     .slice(0, MAX_PEAKS);
 }
@@ -213,6 +225,18 @@ export function buildGuide(records: DataRecord[], nowUtc: Date): Guide {
   let staple = 0;
   for (const years of yearsByConf.values()) if (years.size >= 5) staple++;
 
+  /* ビザは外務省の公式な一覧で判定する。国を特定できない会期は「不明」と数える。 */
+  let visaFree = 0;
+  let visaRequired = 0;
+  let visaUnknown = 0;
+  for (const rec of records) {
+    if (rec.type !== "event" || !rec.edition?.place) continue;
+    const country = countryFromPlace(rec.edition.place);
+    if (!country) visaUnknown++;
+    else if (country === "Japan" || VISA_FREE.includes(country)) visaFree++;
+    else visaRequired++;
+  }
+
   const clusters = collectClusters(records);
   const conferenceCount = yearsByConf.size || records.length;
   return {
@@ -225,6 +249,9 @@ export function buildGuide(records: DataRecord[], nowUtc: Date): Guide {
     domestic_count: tagged.domestic.size,
     journal_count: tagged.journal.size,
     conference_count: conferenceCount,
-    not_recorded: ["採択率", "参加費", "学生・会員割引", "レセプション", "賞", "ビザ"],
+    visa_free_count: visaFree,
+    visa_required_count: visaRequired,
+    visa_unknown_count: visaUnknown,
+    not_recorded: ["採択率", "参加費", "学生・会員割引", "レセプション", "賞"],
   };
 }

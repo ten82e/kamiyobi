@@ -1,0 +1,378 @@
+/**
+ * 日本の旅券で「ビザなしで行ける国」の判定。
+ *
+ * 出どころは外務省「査証免除国・地域（短期滞在）」令和7年9月1日
+ * https://www.mofa.go.jp/mofaj/toko/visa/tanki/novisa.html
+ * （74 の国・地域。上陸許可の在留期間はインドネシア・タイが 15 日、
+ *   ブルネイ・カタールが 30 日、その他は 90 日）。
+ *
+ * この表が持つのは「ビザ免除かどうか」だけ。入国審査の可否、ESTA の要否、
+ * 滞在日数の厳密な判定は持たない（それは外務省と大使館の持ち場）。
+ */
+
+/** 外務省の一覧の見出し（頁と日付）。 */
+export const VISA_SOURCE = {
+  title: "査証免除国・地域（短期滞在）",
+  publisher: "外務省",
+  as_of: "2025-09-01",
+  url: "https://www.mofa.go.jp/mofaj/toko/visa/tanki/novisa.html",
+} as const;
+
+/**
+ * `place` の末尾に出る国名の表記ゆれを、1 つの正典へ寄せる。
+ * 例: `USA` / `United States` / `United State` は同じ `USA`。
+ */
+export const COUNTRY_ALIASES: Record<string, string> = {
+  usa: "USA",
+  "u.s.a.": "USA",
+  us: "USA",
+  "united states": "USA",
+  "united state": "USA",
+  "united states of america": "USA",
+  canada: "Canada",
+  mexico: "Mexico",
+  "mexico city": "Mexico",
+  italy: "Italy",
+  uk: "UK",
+  "united kingdom": "UK",
+  germany: "Germany",
+  spain: "Spain",
+  france: "France",
+  portugal: "Portugal",
+  netherlands: "Netherlands",
+  "the netherlands": "Netherlands",
+  greece: "Greece",
+  belgium: "Belgium",
+  ireland: "Ireland",
+  sweden: "Sweden",
+  hungary: "Hungary",
+  denmark: "Denmark",
+  czechia: "Czechia",
+  "czech republic": "Czechia",
+  poland: "Poland",
+  romania: "Romania",
+  austria: "Austria",
+  cyprus: "Cyprus",
+  iceland: "Iceland",
+  switzerland: "Switzerland",
+  estonia: "Estonia",
+  bulgaria: "Bulgaria",
+  finland: "Finland",
+  luxembourg: "Luxembourg",
+  malta: "Malta",
+  serbia: "Serbia",
+  croatia: "Croatia",
+  norway: "Norway",
+  lithuania: "Lithuania",
+  slovakia: "Slovakia",
+  slovenia: "Slovenia",
+  latvia: "Latvia",
+  andorra: "Andorra",
+  "san marino": "San Marino",
+  monaco: "Monaco",
+  montenegro: "Montenegro",
+  "north macedonia": "North Macedonia",
+  liechtenstein: "Liechtenstein",
+  singapore: "Singapore",
+  "south korea": "South Korea",
+  korea: "South Korea",
+  "republic of korea": "South Korea",
+  taiwan: "Taiwan",
+  "taiwan, china": "Taiwan",
+  "hong kong": "Hong Kong",
+  macau: "Macau",
+  malaysia: "Malaysia",
+  thailand: "Thailand",
+  indonesia: "Indonesia",
+  brunei: "Brunei",
+  australia: "Australia",
+  "new zealand": "New Zealand",
+  brazil: "Brazil",
+  argentina: "Argentina",
+  uruguay: "Uruguay",
+  "el salvador": "El Salvador",
+  guatemala: "Guatemala",
+  "costa rica": "Costa Rica",
+  suriname: "Suriname",
+  chile: "Chile",
+  "dominican republic": "Dominican Republic",
+  panama: "Panama",
+  bahamas: "Bahamas",
+  paraguay: "Paraguay",
+  barbados: "Barbados",
+  peru: "Peru",
+  honduras: "Honduras",
+  uae: "UAE",
+  "united arab emirates": "UAE",
+  israel: "Israel",
+  qatar: "Qatar",
+  turkey: "Turkey",
+  türkiye: "Turkey",
+  tunisia: "Tunisia",
+  mauritius: "Mauritius",
+  lesotho: "Lesotho",
+  japan: "Japan",
+  /* 要ビザ（外務省の免除一覧に無い） */
+  china: "China",
+  vietnam: "Vietnam",
+  india: "India",
+  "south africa": "South Africa",
+  morocco: "Morocco",
+  ghana: "Ghana",
+  nigeria: "Nigeria",
+  cambodia: "Cambodia",
+  cameroon: "Cameroon",
+  ecuador: "Ecuador",
+  armenia: "Armenia",
+  /* 米国の州名は USA に寄せる */
+  ca: "USA",
+  california: "USA",
+  colorado: "USA",
+};
+
+/** 47 都道府県（会場名から日本の国内開催を見分ける）。 */
+const JP_PREFECTURES: readonly string[] = [
+  "北海道",
+  "青森",
+  "岩手",
+  "宮城",
+  "秋田",
+  "山形",
+  "福島",
+  "茨城",
+  "栃木",
+  "群馬",
+  "埼玉",
+  "千葉",
+  "東京",
+  "神奈川",
+  "新潟",
+  "富山",
+  "石川",
+  "福井",
+  "山梨",
+  "長野",
+  "岐阜",
+  "静岡",
+  "愛知",
+  "三重",
+  "滋賀",
+  "京都",
+  "大阪",
+  "兵庫",
+  "奈良",
+  "和歌山",
+  "鳥取",
+  "島根",
+  "岡山",
+  "広島",
+  "山口",
+  "徳島",
+  "香川",
+  "愛媛",
+  "高知",
+  "福岡",
+  "佐賀",
+  "長崎",
+  "熊本",
+  "大分",
+  "宮崎",
+  "鹿児島",
+  "沖縄",
+];
+
+/** 都道府県名を伴わない国内の会場（市名）。 */
+const JP_CITIES: readonly string[] = [
+  "札幌",
+  "函館",
+  "仙台",
+  "那覇",
+  "名古屋",
+  "神戸",
+  "横浜",
+  "川崎",
+  "福岡市",
+  "京都市",
+  "大阪市",
+  "松江",
+  "倉敷",
+  "高山",
+  "別府",
+  "武蔵野",
+  "大津",
+  "北九州",
+];
+
+/**
+ * 会場名が日本のどこかを判定する。
+ * `place` が日本語のとき、都道府県名か主要市名が入っていれば `Japan`。
+ */
+function japanFromJapanesePlace(raw: string): string | null {
+  if (!/[\u3040-\u30ff\u4e00-\u9fff]/.test(raw)) return null;
+  if (JP_PREFECTURES.some((p) => raw.includes(p))) return "Japan";
+  if (JP_CITIES.some((c) => raw.includes(c))) return "Japan";
+  return null;
+}
+
+/** 外務省の一覧に載る 74 の国・地域（正典名）。 */
+export const VISA_FREE: readonly string[] = [
+  /* アジア */
+  "Indonesia",
+  "Singapore",
+  "Thailand",
+  "Malaysia",
+  "Brunei",
+  "South Korea",
+  "Taiwan",
+  "Hong Kong",
+  "Macau",
+  /* 北米 */
+  "USA",
+  "Canada",
+  /* 中南米 */
+  "Argentina",
+  "Uruguay",
+  "El Salvador",
+  "Guatemala",
+  "Costa Rica",
+  "Suriname",
+  "Chile",
+  "Dominican Republic",
+  "Panama",
+  "Bahamas",
+  "Paraguay",
+  "Barbados",
+  "Brazil",
+  "Peru",
+  "Honduras",
+  "Mexico",
+  /* 大洋州 */
+  "Australia",
+  "New Zealand",
+  /* 中東 */
+  "UAE",
+  "Israel",
+  "Qatar",
+  "Turkey",
+  /* アフリカ */
+  "Tunisia",
+  "Mauritius",
+  "Lesotho",
+  /* 欧州 */
+  "Iceland",
+  "Ireland",
+  "Andorra",
+  "Italy",
+  "Estonia",
+  "Austria",
+  "Netherlands",
+  "North Macedonia",
+  "Cyprus",
+  "Greece",
+  "Croatia",
+  "San Marino",
+  "Switzerland",
+  "Sweden",
+  "Spain",
+  "Slovakia",
+  "Slovenia",
+  "Serbia",
+  "Czechia",
+  "Denmark",
+  "Germany",
+  "Norway",
+  "Hungary",
+  "Finland",
+  "France",
+  "Bulgaria",
+  "Belgium",
+  "Poland",
+  "Portugal",
+  "Malta",
+  "Monaco",
+  "Montenegro",
+  "Latvia",
+  "Lithuania",
+  "Liechtenstein",
+  "Romania",
+  "Luxembourg",
+  "UK",
+];
+
+/** 上陸許可の在留期間が 90 日でない国・地域。 */
+const SHORT_STAY: Record<string, string> = {
+  Indonesia: "15 日",
+  Thailand: "15 日",
+  Brunei: "30 日",
+  Qatar: "30 日",
+};
+
+/**
+ * `place` の末尾（`Kyoto, Japan` の `Japan`）を正典の国名に寄せる。
+ * 判定できない綴り（日本語の会場名など）は `null`。
+ */
+export function canonicalCountry(raw: string | undefined): string | null {
+  if (!raw) return null;
+  const key = raw
+    .trim()
+    .replace(/，/g, ",") // 全角コンマも区切りとして扱う
+    .toLowerCase()
+    .replace(/\s*\([^)]*\)\s*$/, "") // `Germany (hybrid)` → `Germany`
+    .replace(/\s*\/.*$/, "") // `Spain / Online` → `Spain`
+    .replace(/\s+(and|&)\s+.*$/, "") // `China and Online` → `China`
+    .replace(/\s+(hybrid|online|virtual|only)\s*$/i, "")
+    .trim();
+  if (COUNTRY_ALIASES[key]) return COUNTRY_ALIASES[key];
+  /* `Virtual`・`Online`・`TBD`・`未定` は渡航先ではない。 */
+  if (/^(virtual|online|tbd|web|未定|online only)$/i.test(key)) return null;
+  return japanFromJapanesePlace(raw.trim());
+}
+
+/** 判定の結果。 */
+export interface VisaVerdict {
+  /** 正典の国名（判定できたときだけ）。 */
+  country: string;
+  /** ビザ免除の一覧に載っているか。 */
+  free: boolean;
+  /** 在留期間（`90 日` など）。免除でなければ `null`。 */
+  stay: string | null;
+}
+
+/** 外務省の一覧に載らないことが既知の国（要ビザ）。 */
+export const VISA_REQUIRED: readonly string[] = [
+  "China",
+  "Vietnam",
+  "India",
+  "South Africa",
+  "Morocco",
+  "Ghana",
+  "Nigeria",
+  "Cambodia",
+  "Cameroon",
+  "Ecuador",
+  "Armenia",
+];
+
+/**
+ * `place`（`Boston, USA` のような文字列）から国名だけを取り出す。
+ * 末尾の区切りが国名という约定。判定できない綴りは `null`。
+ */
+export function countryFromPlace(place: string | undefined): string | null {
+  if (!place) return null;
+  const parts = place.split(",");
+  return canonicalCountry(parts[parts.length - 1]);
+}
+
+/** 国の綴りからビザ免除かどうかを判定する。判定できない綴りは `null`。 */
+export function visaVerdict(raw: string | undefined): VisaVerdict | null {
+  const country = canonicalCountry(raw);
+  if (!country) return null;
+  /* `Japan` は外務省の一覧に載らない（自国だから）。国内開催にビザは要らない。 */
+  if (country === "Japan") return { country, free: true, stay: null };
+  const free = VISA_FREE.includes(country);
+  return {
+    country,
+    free,
+    stay: free ? (SHORT_STAY[country] ?? "90 日") : null,
+  };
+}
