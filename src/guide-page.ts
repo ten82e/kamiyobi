@@ -27,7 +27,7 @@ export function toGuideHtml(guide: Guide, baseUrl: string): string {
       <span class="n">${c.members.length} 本</span>
       <strong>${esc(where)}</strong>
       <span class="when">${esc(span)}</span>
-      <ul class="who">${c.members.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
+      <ul class="who">${c.members.map((m) => `<li><a href="conf.html?k=${esc(m.k)}">${esc(m.n)}</a></li>`).join("")}</ul>
       ${c.rank ? `<p class="rank">${esc(c.rank)}</p>` : ""}
     </li>`;
   });
