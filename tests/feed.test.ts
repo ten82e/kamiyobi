@@ -129,4 +129,13 @@ describe("toTodayHtml", () => {
   it("canonical は site.base_url の绝对 URL", () => {
     expect(html).toContain('<link rel="canonical" href="https://kamiyobi.example/today.html">');
   });
+
+  it("上部の札は「すべて」と載っている種類だけ", () => {
+    expect(html).toContain('<button class="chip on" data-filter="" type="button">すべて</button>');
+    expect(html).toContain(
+      '<button class="chip" data-filter="Paper Submission" type="button">Paper Submission</button>',
+    );
+    expect(html.match(/data-filter="/g)?.length).toBe(2);
+    expect(html).toContain('<li data-kind="Paper Submission">');
+  });
 });
