@@ -205,6 +205,7 @@ kamiyobi/
 │   ├── guide-page.ts            # それを読む自己完結 HTML
 │   ├── conf-index.ts            # 1 会議を軽く開くための索引
 │   ├── conf-page.ts             # `?k=` で 1 件だけ描く頁
+│   ├── conf-static.ts           # 1 会議ぶんの静的頁（`c-page/<key>.html`・fetch ゼロ）
 │   ├── visa-free.ts             # 外務省の査証免除リストと国名の表記ゆれ
 │   ├── semantic-profile-cache.ts # MCPの推論入力別キャッシュ
 │   ├── mcp-semantic.ts          # MCPの英日実モデル推論

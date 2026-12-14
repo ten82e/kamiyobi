@@ -84,7 +84,8 @@ function pick(idx){
     document.getElementById("hint").textContent="収録 "+idx.count+" 会議にこの key はありません。";
     return;
   }
-  render(hit,idx);
+  /* 静的頁 c-page/<key>.html が本体（fetch ゼロ・gzip 1.7 KB）。シェルは入口だけ務める。 */
+  location.replace("c-page/"+hit.k+".html");
 }
 fetch("conf-index.json").then(function(r){return r.json();}).then(pick).catch(function(){
   document.getElementById("a").textContent="読み込めなかった";

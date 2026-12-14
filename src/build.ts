@@ -36,6 +36,7 @@ import {
 import { recommendationAxes, type SourceFreshness } from "../site/recommendation-core.ts";
 import { buildConfIndex } from "./conf-index.ts";
 import { toConfHtml } from "./conf-page.ts";
+import { confStaticPath, toConfStaticHtml } from "./conf-static.ts";
 import { buildFeed } from "./feed.ts";
 import { toTodayHtml } from "./feed-page.ts";
 import { buildGuide } from "./guide.ts";
@@ -146,6 +147,7 @@ const MANAGED_OUTPUT_FILES = [
   "guide.json",
   "conf.html",
   "conf-index.json",
+  "c-page",
   "404.html",
   "robots.txt",
   "sitemap.xml",
@@ -160,7 +162,8 @@ const MANAGED_OUTPUT_FILES = [
 function clearManagedOutput(outdir: string, removeEmbeddings: boolean): void {
   for (const name of MANAGED_OUTPUT_FILES) {
     if (name === "embeddings.json" && !removeEmbeddings) continue;
-    rmSync(join(outdir, name), { force: true });
+    /* `c` のような袋は中身ごと消す（素の rmSync は directory で EISDIR）。 */
+    rmSync(join(outdir, name), { force: true, recursive: true });
   }
 }
 
@@ -466,6 +469,10 @@ const LLMS_OUTPUT_NOTES_JA: Record<string, string> = {
   "conf-index.json":
     "`conf.html` が読む軽い索引。収録した全会議を 1 件数百バイトで並べる（`k` キー・`a` 略称・" +
     "`n` 正式名・`r` 等級・`t` 札・`e` 会期・`d` 今日以降の締切）。`data.json` の全部を運ばない。",
+  "c-page":
+    "1 会議ぶんの静的 HTML を収めた袋。`c-page/<key>.html`（例: `c-page/osdi.html`）は gzip 約 1.7 KB で、" +
+    "`fetch` も `<script>` も無く、締切・会期・ビザをその場で読むためのもの。`conf.html?k=` は" +
+    "ここへ飛ぶ（索引 67 KB を引かない）。",
   "404.html":
     "見つけられなかった場所に対する日本語の案内（GitHub Pages がない場所に対して出すページ）。" +
     "画面・直近の一覧・カレンダー・機械可読のデータへの口を、サイトの絶対 URL で並べる" +
@@ -3971,7 +3978,7 @@ export function toRobotsTxt(baseUrl = ""): string {
 
 /** 人が開く口の一覧。データのファイル（`data.json` など）は索引（`llms.txt`）が名指す –
  * ここに並べるのは頁として開ける物だけにする。 */
-export function toSitemapXml(baseUrl = "", lastmod = ""): string {
+export function toSitemapXml(baseUrl = "", lastmod = "", keys: string[] = []): string {
   const base = baseUrl.replace(/\/+$/, "");
   const day = /^\d{4}-\d{2}-\d{2}$/.test(lastmod) ? lastmod : "";
   const 口 = [
@@ -3979,6 +3986,7 @@ export function toSitemapXml(baseUrl = "", lastmod = ""): string {
     "today.html",
     "guide.html",
     "conf.html",
+    ...keys.map((k) => `c-page/${k}.html`),
     "upcoming.html",
     "upcoming.md",
     "llms.txt",
@@ -4969,12 +4977,24 @@ export async function buildAll(
     write("guide.html", toGuideHtml(guide, siteBaseUrl));
     /* 1 会議を `?k=` で軽く開く頁。索引は `conf-index.json` を 1 往復。 */
     write("conf.html", toConfHtml(siteBaseUrl));
+    /* 1 会議ぶんの静的頁（`c-page/<key>.html`）。`conf.html` は JS で 67 KB の索引を引くが、
+     * これは fetch ゼロで `<title>` と `og:` を実値で出す – 共有した瞬間に締切が見える。 */
+    mkdirSync(join(outdir, "c-page"), { recursive: true });
+    for (const e of confIndex.confs)
+      write(confStaticPath(e.k), toConfStaticHtml(e, confIndex.count, siteBaseUrl));
     // 無い場所を開いた人に日本語で口を渡す。画面の見た目のままにする。
     write("404.html", toNotFoundHtml(siteStyleBlock, siteBaseUrl));
     /* 機械が最初に読む 1 枚と、人が開く口の一覧。索引（`llms.txt`）への道を
      * ここにも書く – クローラは頁より先に robots.txt を読む。 */
     write("robots.txt", toRobotsTxt(siteBaseUrl));
-    write("sitemap.xml", toSitemapXml(siteBaseUrl, nowUtc.toISOString().slice(0, 10)));
+    write(
+      "sitemap.xml",
+      toSitemapXml(
+        siteBaseUrl,
+        nowUtc.toISOString().slice(0, 10),
+        confIndex.confs.map((e) => e.k),
+      ),
+    );
   } else {
     throw new Error(`required site template missing: ${templatePath}`);
   }

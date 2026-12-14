@@ -1,0 +1,126 @@
+// 1 会議ぶんの HTML を、ビルド時に組み立てる（`c-page/<key>.html`）。
+// `conf.html` はシェル（gzip 2.3 KB）＋ `conf-index.json`（gzip 67 KB）を JS で引くので、
+// 「開いた瞬間に読める」は実は fetch 待ちだった。静的頁はそれを 0 にする。
+//
+// 中身は `conf-page.ts` の JS が描く物と同じ姿。`<title>` と `og:` を実値で出すため、
+// 共有（X / Slack / LINE）したときに「OSDI — 論文締切 2026年12月9日」が先に出る。
+
+import type { ConfDeadline, ConfEdition, ConfEntry } from "./conf-index.ts";
+
+/** `c-page/<key>.html` の相対パス（`conf-index.json` の `k` をそのまま使う）。 */
+export function confStaticPath(key: string): string {
+  return `c-page/${key}.html`;
+}
+
+/** 静的頁の `<title>`。 */
+export function confStaticTitle(e: ConfEntry): string {
+  return `${e.a} — 会議 1 件 | kamiyobi`;
+}
+
+/** `og:description` / `meta description` — 次の締切を先に言う。 */
+export function confStaticDescription(e: ConfEntry, count: number): string {
+  const next = (e.d ?? [])[0];
+  const 先 = next
+    ? `次の締切は ${next.k} ${dayText(next.u)}。`
+    : "今日以降の締切は載っていません。";
+  return `${e.a}。${先}収録 ${count} 会議の 1 件を、締切・会期・ビザだけで開く。`;
+}
+
+/** `c-page/<key>.html` の自己完結 HTML（fetch なし・JS なし）。 */
+export function toConfStaticHtml(e: ConfEntry, count: number, baseUrl = ""): string {
+  const base = baseUrl.replace(/\/+$/, "");
+  const canonical = `${base}/c-page/${esc(e.k)}.html`;
+  const desc = confStaticDescription(e, count);
+  const title = confStaticTitle(e);
+  const dl = e.d ?? [];
+  const ed = e.e ?? [];
+  const badges: string[] = [];
+  if (e.r) badges.push(`<span class="badge">${esc(e.r)}</span>`);
+  for (const t of e.t ?? []) badges.push(`<span class="tag">${esc(t)}</span>`);
+  if (e.l) badges.push(` <a href="${esc(e.l)}" rel="nofollow">公式</a>`);
+  return `<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="${esc(canonical)}">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="${esc(canonical)}">
+<style>${CSS}</style>
+</head>
+<body>
+<header>
+  <h1><span class="a">${esc(e.a)}</span></h1>
+  <p class="sub">${esc(e.n)}</p>
+</header>
+<main>
+  <div id="meta">${badges.join("")}</div>
+  <h2>${dl.length ? `近い締切 ${dl.length} 件` : "近い締切"}</h2>
+  <ul>${dlRows(dl) || `<li><span class="hint">今日以降の締切は載っていません。</span></li>`}</ul>
+  <h2>過去の会期</h2>
+  <ul>${edRows(ed) || `<li><span class="hint">会期の記録はありません。</span></li>`}</ul>
+  <p class="hint">収録 ${count} 会議の 1 件。</p>
+</main>
+<footer><a href="${base}/index.html">表を全部読む</a> / <a href="${base}/today.html">近い締切だけ</a> / <a href="${base}/guide.html">読み物</a></footer>
+</body>
+</html>`;
+}
+
+/** 締切の行（`conf-page.ts` の JS と同じ並び・同じ整形）。 */
+function dlRows(dl: ConfDeadline[]): string {
+  return dl
+    .map(
+      (x) => `<li><span class="d">${esc(x.k)} ${dayText(x.u)}</span><span class="p"></span></li>`,
+    )
+    .join("");
+}
+
+/** 会期の行（`🛂` は外務省の査証免除リストで判定した値だけを出す）。 */
+function edRows(ed: ConfEdition[]): string {
+  return ed
+    .map((x) => {
+      const v = x.v === 1 ? "　🛂 ビザなし" : x.v === 0 ? "　🛂 要ビザ" : "";
+      const span = x.s ? `　${dayText(x.s)}〜${dayText(x.x ?? x.s)}` : "";
+      return `<li><span class="d">${x.y}年</span><span class="p">${esc(x.p ?? "")}${v}${span}</span></li>`;
+    })
+    .join("");
+}
+
+/** `YYYY-MM-DD` を日本語の日付に寄せる（`conf-page.ts` の `day()` と同じ）。 */
+function dayText(ja: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ja);
+  return m ? `${m[1]}年${+m[2]}月${+m[3]}日` : ja;
+}
+
+const CSS = `:root{--fg:#1c1c1a;--muted:#6b6b66;--bg:#f8f8f6;--card:#fff;--line:#e4e4df;--accent:#2a7d5c;}
+@media (prefers-color-scheme:dark){:root{--fg:#ececea;--muted:#9a9a94;--bg:#151513;--card:#1f1f1d;--line:#33332f;--accent:#7fc9a1;}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;color:var(--fg);background:var(--bg);line-height:1.8;max-width:34rem;font-size:15px;padding:0 1rem}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -1rem;padding:.7rem 1rem .6rem}
+h1{margin:0;font-size:1.15rem;display:flex;align-items:baseline;gap:.4rem;flex-wrap:wrap}
+h1 .a{font-weight:700}
+.sub{margin:.15rem 0 0;color:var(--muted);font-size:.8rem}
+main{padding:1rem 0 2rem}
+.badge{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:.05rem .5rem;font-size:.75rem;font-weight:700;margin-right:.3rem}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.02rem .45rem;font-size:.72rem;color:var(--muted);margin:.1rem .25rem .1rem 0}
+h2{font-size:.9rem;margin:1.4rem 0 .4rem;color:var(--muted)}
+ul{list-style:none;margin:0;padding:0}
+li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem;margin-bottom:.45rem;display:flex;justify-content:space-between;gap:.6rem;align-items:baseline}
+li .d{font-weight:700;white-space:nowrap}
+li .p{color:var(--muted);font-size:.82rem;text-align:right}
+a{color:var(--accent)}
+.hint{color:var(--muted);font-size:.85rem}
+footer{padding:1rem 0;color:var(--muted);font-size:.78rem;border-top:1px solid var(--line);margin:0 -1rem;padding-left:1rem;padding-right:1rem}`;
+
+/** HTML に埋める文字列を最小限に整える（`conf-page.ts` と同じ規則）。 */
+function esc(s: string): string {
+  return s.replace(
+    /[&<>"]/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!,
+  );
+}
