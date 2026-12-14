@@ -2,6 +2,7 @@
 // 待たなくて済むよう、会議ごとの軽い索引を作る。1 会議あたり数百バイト。
 
 import type { DataRecord } from "./build.ts";
+import { countryFromPlace, VISA_FREE } from "./visa-free.ts";
 
 /** 1 つの版（会期）。 */
 export interface ConfEdition {
@@ -9,6 +10,8 @@ export interface ConfEdition {
   p?: string;
   s?: string;
   x?: string;
+  /** ビザ: 1 = 免除（自国含む）、0 = 要ビザ。判定できなければ無し。 */
+  v?: number;
 }
 
 /** 1 つの締切。 */
@@ -68,7 +71,11 @@ export function buildConfIndex(records: DataRecord[], nowUtc: Date): ConfIndex {
   const today = jstDay(nowUtc);
   const byKey = new Map<
     string,
-    { meta: DataRecord["conf"]; editions: Map<number, ConfEdition>; dl: ConfDeadline[] }
+    {
+      meta: DataRecord["conf"];
+      editions: Map<number, ConfEdition>;
+      dl: ConfDeadline[];
+    }
   >();
 
   for (const rec of records) {
@@ -116,6 +123,9 @@ export function buildConfIndex(records: DataRecord[], nowUtc: Date): ConfIndex {
           if (e.p) out.p = e.p;
           if (e.s) out.s = e.s;
           if (e.x) out.x = e.x;
+          /* 渡航の负担を、公式で裏が取れた一覧から判定する（推測しない）。 */
+          const v = countryFromPlace(e.p);
+          if (v) out.v = VISA_FREE.includes(v) || v === "Japan" ? 1 : 0;
           return out;
         });
     }

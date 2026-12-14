@@ -90,9 +90,18 @@ describe("buildGuide（収録済みの数だけ）", () => {
   test("1 日に重なる締切は件数の多い順に並ぶ", () => {
     const g = buildGuide(
       [
-        rec({ conf: { key: "a", title: "A" }, start: new Date("2026-08-15T00:00:00Z") }),
-        rec({ conf: { key: "b", title: "B" }, start: new Date("2026-08-15T00:00:00Z") }),
-        rec({ conf: { key: "c", title: "C" }, start: new Date("2026-08-20T00:00:00Z") }),
+        rec({
+          conf: { key: "a", title: "A" },
+          start: new Date("2026-08-15T00:00:00Z"),
+        }),
+        rec({
+          conf: { key: "b", title: "B" },
+          start: new Date("2026-08-15T00:00:00Z"),
+        }),
+        rec({
+          conf: { key: "c", title: "C" },
+          start: new Date("2026-08-20T00:00:00Z"),
+        }),
       ],
       NOW,
     );
@@ -116,11 +125,42 @@ describe("buildGuide（収録済みの数だけ）", () => {
     expect(g.conference_count).toBe(2);
   });
 
-  test("採択率・参加費・ビザは「持っていない」と書く", () => {
+  test("採択率・参加費は「持っていない」と書く", () => {
     const g = buildGuide([rec({ conf: { key: "a", title: "A" } })], NOW);
     expect(g.not_recorded).toContain("採択率");
     expect(g.not_recorded).toContain("参加費");
-    expect(g.not_recorded).toContain("ビザ");
+  });
+
+  test("ビザは外務省の一覧で判定し、「持っていない」に数えない", () => {
+    const g = buildGuide(
+      [
+        rec({
+          type: "event",
+          conf: { key: "a", title: "A" },
+          edition: { place: "Boston, USA" },
+        }),
+        rec({
+          type: "event",
+          conf: { key: "b", title: "B" },
+          edition: { place: "Xi'an, China" },
+        }),
+        rec({
+          type: "event",
+          conf: { key: "c", title: "C" },
+          edition: { place: "Kyoto, Japan" },
+        }),
+        rec({
+          type: "event",
+          conf: { key: "d", title: "D" },
+          edition: { place: "TBD" },
+        }),
+      ],
+      NOW,
+    );
+    expect(g.not_recorded).not.toContain("ビザ");
+    expect(g.visa_free_count).toBe(2); // USA と国内
+    expect(g.visa_required_count).toBe(1); // China
+    expect(g.visa_unknown_count).toBe(1); // TBD
   });
 });
 
