@@ -53,7 +53,7 @@ describe("buildGuide（収録済みの数だけ）", () => {
       NOW,
     );
     expect(g.clusters.length).toBe(1);
-    expect(g.clusters[0].members.sort()).toEqual(["A", "B"]);
+    expect(g.clusters[0].members.map((m) => m.n).sort()).toEqual(["A", "B"]);
     expect(g.trip_max).toBe(2);
   });
 
@@ -84,7 +84,7 @@ describe("buildGuide（収録済みの数だけ）", () => {
       ],
       NOW,
     );
-    expect(g.clusters[0].members.sort()).toEqual(["A", "B"]);
+    expect(g.clusters[0].members.map((m) => m.n).sort()).toEqual(["A", "B"]);
   });
 
   test("1 日に重なる締切は件数の多い順に並ぶ", () => {

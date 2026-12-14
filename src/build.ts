@@ -34,6 +34,8 @@ import {
   statusMarksJa,
 } from "../site/ics.ts";
 import { recommendationAxes, type SourceFreshness } from "../site/recommendation-core.ts";
+import { buildConfIndex } from "./conf-index.ts";
+import { toConfHtml } from "./conf-page.ts";
 import { buildFeed } from "./feed.ts";
 import { toTodayHtml } from "./feed-page.ts";
 import { buildGuide } from "./guide.ts";
@@ -142,6 +144,8 @@ const MANAGED_OUTPUT_FILES = [
   "feed.json",
   "guide.html",
   "guide.json",
+  "conf.html",
+  "conf-index.json",
   "404.html",
   "robots.txt",
   "sitemap.xml",
@@ -455,6 +459,13 @@ const LLMS_OUTPUT_NOTES_JA: Record<string, string> = {
   "guide.json":
     "`guide.html` が抱えるのと同じ数字を、単独で読める形にしたもの（`clusters`・`peaks`・" +
     "`staple_count` など）。採択率・参加費・ビザのような未収録の事は `not_recorded` に並べる。",
+  "conf.html":
+    "1 つの会議を軽く開くための 1 枚。`?k=` に `catalog.json` の `key`（例: `?k=icse`）を付けて" +
+    "開くと、その会議の近い締切と過去の会期だけを描く。`index.html`（gzip 239 KB）と " +
+    "`data.json`（同 570 KB）を待たない（頁そのものは gzip 約 1.6 KB ＋ 索引 1 往復）。",
+  "conf-index.json":
+    "`conf.html` が読む軽い索引。収録した全会議を 1 件数百バイトで並べる（`k` キー・`a` 略称・" +
+    "`n` 正式名・`r` 等級・`t` 札・`e` 会期・`d` 今日以降の締切）。`data.json` の全部を運ばない。",
   "404.html":
     "見つけられなかった場所に対する日本語の案内（GitHub Pages がない場所に対して出すページ）。" +
     "画面・直近の一覧・カレンダー・機械可読のデータへの口を、サイトの絶対 URL で並べる" +
@@ -3963,9 +3974,15 @@ export function toRobotsTxt(baseUrl = ""): string {
 export function toSitemapXml(baseUrl = "", lastmod = ""): string {
   const base = baseUrl.replace(/\/+$/, "");
   const day = /^\d{4}-\d{2}-\d{2}$/.test(lastmod) ? lastmod : "";
-  const 口 = ["", "today.html", "guide.html", "upcoming.html", "upcoming.md", "llms.txt"].map(
-    (file) => (base ? `${base}/${file}` : file || "index.html"),
-  );
+  const 口 = [
+    "",
+    "today.html",
+    "guide.html",
+    "conf.html",
+    "upcoming.html",
+    "upcoming.md",
+    "llms.txt",
+  ].map((file) => (base ? `${base}/${file}` : file || "index.html"));
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -4845,6 +4862,9 @@ export async function buildAll(
   /* 読み物（`guide.html`）の数字も同じ組から – 合同開催の塊と締切の山を訪ねる。 */
   const guide = buildGuide(records, nowUtc);
   write("guide.json", jsonCompact(guide));
+  /* 1 会議を軽く開くための索引。`index.html` の 244 KB を待たせない。 */
+  const confIndex = buildConfIndex(records, nowUtc);
+  write("conf-index.json", jsonCompact(confIndex));
   write("deadlines.ics", icsCalendarText(icsRows, nowUtc));
 
   // セマンティックレコメンド用の埋め込み（transformers.js が無ければスキップして語彙のみで動作）
@@ -4947,6 +4967,8 @@ export async function buildAll(
     write("today.html", toTodayHtml(feed, siteBaseUrl));
     /* 合同開催・締切の山・定番/穴場を数える読み物。`index.html` とは別に 8 KB で読める。 */
     write("guide.html", toGuideHtml(guide, siteBaseUrl));
+    /* 1 会議を `?k=` で軽く開く頁。索引は `conf-index.json` を 1 往復。 */
+    write("conf.html", toConfHtml(siteBaseUrl));
     // 無い場所を開いた人に日本語で口を渡す。画面の見た目のままにする。
     write("404.html", toNotFoundHtml(siteStyleBlock, siteBaseUrl));
     /* 機械が最初に読む 1 枚と、人が開く口の一覧。索引（`llms.txt`）への道を

@@ -14,7 +14,7 @@ export interface CoLocationCluster {
   /** 塊の最後の日は JST の暦日。 */
   end: string;
   /** 塊に並ぶ会議（`title` または `acronym`）。 */
-  members: string[];
+  members: { k: string; n: string }[];
   /** 塊の主催格（CCF/CORE/THCPL の最上位を要約）。 */
   rank?: string;
 }
@@ -156,11 +156,11 @@ function collectClusters(records: DataRecord[]): CoLocationCluster[] {
     const start = Math.min(...list.map((r) => r.s));
     const end = Math.max(...list.map((r) => r.t));
     const seen = new Set<string>();
-    const members: string[] = [];
+    const members: { k: string; n: string }[] = [];
     for (const r of list.sort((a, b) => a.s - b.s)) {
       if (seen.has(r.key)) continue;
       seen.add(r.key);
-      members.push(r.name);
+      members.push({ k: r.key, n: r.name });
     }
     clusters.push({
       city: list[0].city.replace(/^\w/, (c) => c.toUpperCase()),

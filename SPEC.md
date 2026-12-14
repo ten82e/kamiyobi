@@ -14,11 +14,11 @@ Pages 配信とデータ更新 PR を扱える。
 
 ## 1. データ源（実データ全件走査で検証済み・2026-08-09 時点）
 
-| 名前 | リポジトリ | ライセンス | 形状 |
-|---|---|---|---|
-| `ccfddl` | `ccfddl/ccf-deadlines` (main) | MIT | `conference/**/*.yml` **353 本 / 1150 版** |
-| `aideadlines` | `huggingface/ai-deadlines` (main) | MIT | `src/data/conferences/*.yml` 68 本 / 122 版 |
-| `local` | 本リポジトリ `data/manual.yaml` + `data/curated.generated.yaml` | - | 上流が扱わない会議 |
+| 名前          | リポジトリ                                                      | ライセンス | 形状                                        |
+| ------------- | --------------------------------------------------------------- | ---------- | ------------------------------------------- |
+| `ccfddl`      | `ccfddl/ccf-deadlines` (main)                                   | MIT        | `conference/**/*.yml` **353 本 / 1150 版**  |
+| `aideadlines` | `huggingface/ai-deadlines` (main)                               | MIT        | `src/data/conferences/*.yml` 68 本 / 122 版 |
+| `local`       | 本リポジトリ `data/manual.yaml` + `data/curated.generated.yaml` | -          | 上流が扱わない会議                          |
 
 取得方法は **tarball 一括ダウンロード**（`https://codeload.github.com/<repo>/tar.gz/refs/heads/main`）。
 Git API のファイル単位取得はレート制限に当たるので使わない。
@@ -27,20 +27,20 @@ Git API のファイル単位取得はレート制限に当たるので使わな
 
 ```yaml
 - title: SIGCOMM
-  description: ACM International Conference on ...   # = full_name
-  sub: NW                                            # AI CG CT DB DS HI MX NW SC SE
-  rank: {ccf: A, core: A*, thcpl: A}
+  description: ACM International Conference on ... # = full_name
+  sub: NW # AI CG CT DB DS HI MX NW SC SE
+  rank: { ccf: A, core: A*, thcpl: A }
   dblp: sigcomm
   confs:
     - year: 2026
       id: sigcomm26
       link: https://...
       timeline:
-        - abstract_deadline: '2026-01-30 23:59:59'   # 任意
-          deadline: '2026-02-06 23:59:59'            # 必須
-          comment: '...'                             # 任意
+        - abstract_deadline: "2026-01-30 23:59:59" # 任意
+          deadline: "2026-02-06 23:59:59" # 必須
+          comment: "..." # 任意
       timezone: AoE
-      date: August 17 - 21, 2026                     # 自由文
+      date: August 17 - 21, 2026 # 自由文
       place: Denver, Colorado, USA
 ```
 
@@ -91,15 +91,15 @@ Git API のファイル単位取得はレート制限に当たるので使わな
   full_name: Conference on Neural Information Processing Systems
   link: https://neurips.cc/
   deadlines:
-    - {type: abstract, label: '...', date: '2026-05-04 23:59:59', timezone: AoE}
-    - {type: paper,    label: '...', date: '2026-05-06 23:59:59', timezone: AoE}
+    - { type: abstract, label: "...", date: "2026-05-04 23:59:59", timezone: AoE }
+    - { type: paper, label: "...", date: "2026-05-06 23:59:59", timezone: AoE }
   date: December 6-12, 2026
-  start: '2026-12-06'      # 構造化。113/122 版に存在
-  end: '2026-12-12'
+  start: "2026-12-06" # 構造化。113/122 版に存在
+  end: "2026-12-12"
   city: Sydney
   country: Australia
   era_rating: a
-  rankings: 'CCF: A, CORE: A*, THCPL: A'   # 自由文字列。構造化 dict ではない
+  rankings: "CCF: A, CORE: A*, THCPL: A" # 自由文字列。構造化 dict ではない
   tags: [machine-learning]
 ```
 
@@ -203,6 +203,8 @@ kamiyobi/
 │   ├── feed-page.ts             # その一覧を描く自己完結 HTML
 │   ├── guide.ts                 # 合同開催の塊・締切の山・定番/穴場の数
 │   ├── guide-page.ts            # それを読む自己完結 HTML
+│   ├── conf-index.ts            # 1 会議を軽く開くための索引
+│   ├── conf-page.ts             # `?k=` で 1 件だけ描く頁
 │   ├── semantic-profile-cache.ts # MCPの推論入力別キャッシュ
 │   ├── mcp-semantic.ts          # MCPの英日実モデル推論
 │   ├── semantic-model-error.ts  # 実モデルの失敗情報
@@ -264,13 +266,57 @@ kamiyobi/
 
 ```ts
 // 型・時刻解決・日付パーサ・snapshot 入出力（src/model.ts）
-interface DeadlineBase { kind: string; label: string; round: number; track?: string; comment: string | null; }
-export interface ExactDeadline extends DeadlineBase { precision?: "exact"; at_utc: Date; tz_raw: string; }
-export interface DateOnlyDeadline extends DeadlineBase { precision: "date-only"; local_date: string; }
+interface DeadlineBase {
+  kind: string;
+  label: string;
+  round: number;
+  track?: string;
+  comment: string | null;
+}
+export interface ExactDeadline extends DeadlineBase {
+  precision?: "exact";
+  at_utc: Date;
+  tz_raw: string;
+}
+export interface DateOnlyDeadline extends DeadlineBase {
+  precision: "date-only";
+  local_date: string;
+}
 export type Deadline = ExactDeadline | DateOnlyDeadline;
-export interface DeadlineEstimate { point_estimate: string; window_start: string; window_end: string; source_editions: number[]; method: "median-interval"; confidence: "low" | "medium"; }
-export interface Edition { year: number; edition_id: string; link: string; place: string; date_text: string; event_start: Date | null; event_end: Date | null; deadlines: Deadline[]; estimated: boolean; estimate?: DeadlineEstimate; source: string; }
-export interface Conference { key: string; title: string; full_name: string; link: string; rank: Record<string, string>; dblp: string | null; upstream_sub: string | null; tags: string[]; categories: string[]; editions: Edition[]; sources: string[]; }
+export interface DeadlineEstimate {
+  point_estimate: string;
+  window_start: string;
+  window_end: string;
+  source_editions: number[];
+  method: "median-interval";
+  confidence: "low" | "medium";
+}
+export interface Edition {
+  year: number;
+  edition_id: string;
+  link: string;
+  place: string;
+  date_text: string;
+  event_start: Date | null;
+  event_end: Date | null;
+  deadlines: Deadline[];
+  estimated: boolean;
+  estimate?: DeadlineEstimate;
+  source: string;
+}
+export interface Conference {
+  key: string;
+  title: string;
+  full_name: string;
+  link: string;
+  rank: Record<string, string>;
+  dblp: string | null;
+  upstream_sub: string | null;
+  tags: string[];
+  categories: string[];
+  editions: Edition[];
+  sources: string[];
+}
 // Optional event metadata: event_review pins this edition's exact source wording,
 // date bounds, HTTPS evidence URL, review date and note. held_year distinguishes
 // a reviewed postponed event from its nominal edition year; changed source dates
@@ -297,12 +343,12 @@ export function slug(title: string): string;
 実データで確認された衝突は 2 組。`venue_identities` と
 `merge_sources` の分割で解決する。
 
-| 上流 | title | 実体 | 解決後 key |
-|---|---|---|---|
-| `SC/fse.yml` | FSE | Fast Software Encryption | `fse-sc` |
-| `SE/fse.yml` | FSE | Foundations of Software Engineering | `fse-se` |
-| `DS/sec.yml` | SEC | ACM/IEEE Symposium on Edge Computing | `sec` |
-| `SC/sec.yml` | SEC | IFIP Information Security Conference | `sec-sc` |
+| 上流         | title | 実体                                 | 解決後 key |
+| ------------ | ----- | ------------------------------------ | ---------- |
+| `SC/fse.yml` | FSE   | Fast Software Encryption             | `fse-sc`   |
+| `SE/fse.yml` | FSE   | Foundations of Software Engineering  | `fse-se`   |
+| `DS/sec.yml` | SEC   | ACM/IEEE Symposium on Edge Computing | `sec`      |
+| `SC/sec.yml` | SEC   | IFIP Information Security Conference | `sec-sc`   |
 
 **新たな衝突が上流に生じたら検証を失敗させる。** `tests/merge.test.ts` で
 「同じ key を共有する会議が 0 件（sub 分割後）」を検査する。
@@ -317,13 +363,9 @@ ccfddl と hf で同一会議が別 title になっている組は `data/overrid
 
 ```ts
 // src/model.ts
-export type Tz =
-  | { kind: "fixed"; offsetMinutes: number }
-  | { kind: "iana"; name: string };
+export type Tz = { kind: "fixed"; offsetMinutes: number } | { kind: "iana"; name: string };
 
-export type TzResolution =
-  | { status: "confirmed"; tz: Tz }
-  | { status: "unconfirmed" };
+export type TzResolution = { status: "confirmed"; tz: Tz } | { status: "unconfirmed" };
 
 export function resolveTzStatus(tzRaw: string | null | undefined): TzResolution;
 export function isConfirmedTimezone(tzRaw: string | null | undefined): boolean;
@@ -368,7 +410,7 @@ export function parseDateRange(
 時刻とタイムゾーンを確認できないローカル締切は `parseInstant` へ渡さず、次の形で収録する。
 
 ```yaml
-- {kind: paper, label: Submission deadline, date: '2026-08-24', precision: date-only}
+- { kind: paper, label: Submission deadline, date: "2026-08-24", precision: date-only }
 ```
 
 `date-only` は暦日だけを表し、UTC、JST、AoE の時刻へ変換しない。
@@ -388,18 +430,18 @@ export function kindOf(rawTypeOrKey: string | null | undefined): DeadlineKind;
 `raw` の入力は **ccfddl の timeline キー名**と **hf の `type` 値**の両方である。
 実在値からの写像を全て書き下す。ここに漏れがあると締切が消える。
 
-| raw | kind |
-|---|---|
-| `deadline`, `paper`, `submission`, `full_paper`, `paper_deadline`, `submission_deadline`, `fullpaper`, `paper_submission`, `short_paper`, `research_paper`, `technical_paper`, `regular_paper`, `contributed_paper`, `position_paper`, `late_breaking_paper`, `invited_paper`, `workshop_paper`, `industry_paper`, `manuscript`, `manuscript_deadline`, `full_manuscript` | `paper` |
-| `abstract` で始まるもの全て（`abstract_deadline`, `abstract deadline`, `abstract` 等）と `extended_abstract` | `abstract` |
-| `supplementary` | `supplementary` |
-| `notification` を含むもの全て（`notification`, `first-notification`, `final-notification` 等） | `notification` |
-| `camera_ready`, `camera-ready`, `camera_ready_deadline`, `camera`, `revision-deadline`, `final_paper`, `final_submission`, `final_deadline` と、`camera_ready` を含むもの全て | `camera_ready` |
-| `rebuttal_start`, `rebuttal_period_start` | `rebuttal_start` |
-| `rebuttal_end`, `rebuttal`, `rebuttal_and_revision`, `author_response`, `author_rebuttal`, `rebuttal_period_end`, `rebuttal_deadline` | `rebuttal_end` |
-| `review_release` | `review_release` |
-| `registration`, `reviewer_registration`, `commitment_deadline` | `registration` |
-| 上記以外（`withdrawal` 等） | `other` |
+| raw                                                                                                                                                                                                                                                                                                                                                                       | kind             |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| `deadline`, `paper`, `submission`, `full_paper`, `paper_deadline`, `submission_deadline`, `fullpaper`, `paper_submission`, `short_paper`, `research_paper`, `technical_paper`, `regular_paper`, `contributed_paper`, `position_paper`, `late_breaking_paper`, `invited_paper`, `workshop_paper`, `industry_paper`, `manuscript`, `manuscript_deadline`, `full_manuscript` | `paper`          |
+| `abstract` で始まるもの全て（`abstract_deadline`, `abstract deadline`, `abstract` 等）と `extended_abstract`                                                                                                                                                                                                                                                              | `abstract`       |
+| `supplementary`                                                                                                                                                                                                                                                                                                                                                           | `supplementary`  |
+| `notification` を含むもの全て（`notification`, `first-notification`, `final-notification` 等）                                                                                                                                                                                                                                                                            | `notification`   |
+| `camera_ready`, `camera-ready`, `camera_ready_deadline`, `camera`, `revision-deadline`, `final_paper`, `final_submission`, `final_deadline` と、`camera_ready` を含むもの全て                                                                                                                                                                                             | `camera_ready`   |
+| `rebuttal_start`, `rebuttal_period_start`                                                                                                                                                                                                                                                                                                                                 | `rebuttal_start` |
+| `rebuttal_end`, `rebuttal`, `rebuttal_and_revision`, `author_response`, `author_rebuttal`, `rebuttal_period_end`, `rebuttal_deadline`                                                                                                                                                                                                                                     | `rebuttal_end`   |
+| `review_release`                                                                                                                                                                                                                                                                                                                                                          | `review_release` |
+| `registration`, `reviewer_registration`, `commitment_deadline`                                                                                                                                                                                                                                                                                                            | `registration`   |
+| 上記以外（`withdrawal` 等）                                                                                                                                                                                                                                                                                                                                               | `other`          |
 
 `supplementary` を `paper` に落としてはならない（CVPR は本文と補足で別日）。
 `rebuttal_start` と `rebuttal_end` を同一 kind にしてはならない（AAAI は開始と終了が別日）。
@@ -538,10 +580,10 @@ export function dedupDeadlinesAfterRollforward(
 slot は `kind`・`round`・正規化した非汎用 `track` で識別し、異なる round や track は畳まない。
 **畳む条件は源が同じか異なるかで別**である。
 
-| 2 件の出どころ | 畳む条件 |
-|---|---|
-| **異なる源** | `at_utc` の差が許容幅以内。既定 **90000 秒（25 時間）**。`config['deadline_merge_cross_source_seconds']` で変えられる |
-| **同じ源** | `at_utc` が完全一致し、かつ空白と大小文字を正規化した `label` も一致 |
+| 2 件の出どころ | 畳む条件                                                                                                              |
+| -------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **異なる源**   | `at_utc` の差が許容幅以内。既定 **90000 秒（25 時間）**。`config['deadline_merge_cross_source_seconds']` で変えられる |
+| **同じ源**     | `at_utc` が完全一致し、かつ空白と大小文字を正規化した `label` も一致                                                  |
 
 この時刻幅は `exact` 同士に適用する。
 
@@ -562,12 +604,12 @@ ccfddl の `Paper submission`（`2026-01-22T22:00:00Z`）が aideadlines の
 
 源をまたぐ食い違いは秒の丸めから暦日そのもののずれまで連続的に分布する。
 
-| 差 | 実例 |
-|---|---|
-| 1 秒 | NeurIPS の paper が ccfddl `11:59:00Z`・aideadlines `11:59:59Z` |
-| 1 時間 + 59 秒 | SGP 2026 の abstract / paper（時差解釈 1 時間と秒丸めの合成で 3659 秒） |
-| 4〜12 時間 | FG・IROS・ICASSP・COLT・ICDAR・Interspeech。源ごとに元の壁時計を別のタイムゾーンで読んでいる |
-| 24 時間 | CVPR 2026 の abstract（`11-07 11:59:00Z` と `11-08 11:59:59Z`）、IROS 2025・WACV 2027 の paper |
+| 差             | 実例                                                                                           |
+| -------------- | ---------------------------------------------------------------------------------------------- |
+| 1 秒           | NeurIPS の paper が ccfddl `11:59:00Z`・aideadlines `11:59:59Z`                                |
+| 1 時間 + 59 秒 | SGP 2026 の abstract / paper（時差解釈 1 時間と秒丸めの合成で 3659 秒）                        |
+| 4〜12 時間     | FG・IROS・ICASSP・COLT・ICDAR・Interspeech。源ごとに元の壁時計を別のタイムゾーンで読んでいる   |
+| 24 時間        | CVPR 2026 の abstract（`11-07 11:59:00Z` と `11-08 11:59:59Z`）、IROS 2025・WACV 2027 の paper |
 
 3600 秒では源をまたぐ重複が **21 組**残り（実測）、`rollforward` がそのうち
 **9 件**を推定版へ複製して増幅していた。
@@ -674,36 +716,36 @@ node --experimental-strip-types src/cli.ts evidence [verify|gc] [--dry-run]
 標準ビルドは次のファイルを生成する。推定値は `data.json` と `data.csv` に含め、
 `estimated` フラグで確定値と区別する。
 
-| ファイル | 内容 |
-|---|---|
-| `upcoming.html` | 直近の締切と開催の静的な表 |
-| `404.html` | 存在しない URL から一覧へ戻る案内 |
-| `robots.txt` | 機械が最初に読む 1 枚（RFC 9309）。`Allow: /` と `Sitemap:`、AI の索引 `llms.txt` の絶対 URL |
-| `sitemap.xml` | 人が開く口（`/`・`upcoming.html`・`upcoming.md`・`llms.txt`）の絶対 URL と `lastmod` |
-| `deadlines.ics` | 今後の締切の購読用カレンダー（§4.2） |
-| `index.html` | 静的サイト（テンプレートに正規化データを埋め込む） |
-| `data.json` | 正規化データ全体（機械可読の正）。推定版も含む |
-| `health.json` | 確定・推定締切、ソース状態、警告、カテゴリ、出力ファイルの健全性レポート |
-| `health.md` | `health.json` の人間向け要約 |
-| `publish.json` | 埋め込み復元・生成後の最終成果物ハッシュと `semantic_status` |
-| `catalog.json` | 締切画面向けの現在・近日期間カタログ（画面の最初の一覧に出る物）。履歴と論文プロフィールを含めず、全履歴の `history_ref` を持つ。**載る締切の件数と範囲は索引に実測で書く** |
-| `recommendation-index.json` | 投稿先推薦用の会議プロフィール、代表締切、埋め込みマニフェスト参照 |
-| `data.csv` | 1 行 1 締切の平坦な表。推定版も含む |
-| `upcoming.md` | 直近 N 日の締切と開催日の表（N は `site.upcoming_days`、既定 180）。列は 日付・残り・会議・種別・ラウンド・推定・開催地・会期・状態・**ランク**。列は**末尾に足す**（列の順序で読む下流を壊さない – `data.csv` の `kind_ja` と同じ判断） |
-| `llms.txt` | エージェント向け出力索引 |
-| `embeddings.json` | 会議スコープの埋め込み（§10）。`--no-embeddings` で省略可 |
-| `recommender.js` | `site/recommender.ts` から生成するサイトの推薦ロジック |
-| `recommendation.js` | `site/recommendation.ts` から生成する共有の語彙fallback・掲載先指定処理 |
-| `place-aliases.js` | `site/place-aliases.ts` から生成する、開催地の寄せ先の表（`recommender.js` が import） |
-| `topic-aliases.js` | `site/topic-aliases.ts` から生成する、主題の寄せ先の表（`recommender.js` が import） |
-| `latin-retype.js` | `site/latin-retype.ts` から生成する、欧文の打ち間違いへ収録の綴りを見当として出す表（`recommender.js` が import する。検索しは広げん – 打ち手の提案だけ）
-| `recommendation-core.js` | `site/recommendation-core.ts` から生成する共有推薦軸 |
-| `publish.js` | `site/publish.ts` から生成する publish manifest 検証 |
-| `ics.js` | `site/ics.ts` から生成する、カレンダー（RFC 5545）の組み立て（配付する `deadlines.ics` と画面の書き出しで共通） |
-| `app.js` | `site/app.ts` から生成するブラウザ UI 実行時処理 |
-| `submission-identity.js` | 公式照合済みの同一募集の表示・ICS方針 |
-| `icon.svg` | サイト自前のファビコン（図形のみ。外部フォントに依存しない） |
-| `.nojekyll` | Pages の Jekyll 処理を無効化 |
+| ファイル                    | 内容                                                                                                                                                                                                                                     |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `upcoming.html`             | 直近の締切と開催の静的な表                                                                                                                                                                                                               |
+| `404.html`                  | 存在しない URL から一覧へ戻る案内                                                                                                                                                                                                        |
+| `robots.txt`                | 機械が最初に読む 1 枚（RFC 9309）。`Allow: /` と `Sitemap:`、AI の索引 `llms.txt` の絶対 URL                                                                                                                                             |
+| `sitemap.xml`               | 人が開く口（`/`・`upcoming.html`・`upcoming.md`・`llms.txt`）の絶対 URL と `lastmod`                                                                                                                                                     |
+| `deadlines.ics`             | 今後の締切の購読用カレンダー（§4.2）                                                                                                                                                                                                     |
+| `index.html`                | 静的サイト（テンプレートに正規化データを埋め込む）                                                                                                                                                                                       |
+| `data.json`                 | 正規化データ全体（機械可読の正）。推定版も含む                                                                                                                                                                                           |
+| `health.json`               | 確定・推定締切、ソース状態、警告、カテゴリ、出力ファイルの健全性レポート                                                                                                                                                                 |
+| `health.md`                 | `health.json` の人間向け要約                                                                                                                                                                                                             |
+| `publish.json`              | 埋め込み復元・生成後の最終成果物ハッシュと `semantic_status`                                                                                                                                                                             |
+| `catalog.json`              | 締切画面向けの現在・近日期間カタログ（画面の最初の一覧に出る物）。履歴と論文プロフィールを含めず、全履歴の `history_ref` を持つ。**載る締切の件数と範囲は索引に実測で書く**                                                              |
+| `recommendation-index.json` | 投稿先推薦用の会議プロフィール、代表締切、埋め込みマニフェスト参照                                                                                                                                                                       |
+| `data.csv`                  | 1 行 1 締切の平坦な表。推定版も含む                                                                                                                                                                                                      |
+| `upcoming.md`               | 直近 N 日の締切と開催日の表（N は `site.upcoming_days`、既定 180）。列は 日付・残り・会議・種別・ラウンド・推定・開催地・会期・状態・**ランク**。列は**末尾に足す**（列の順序で読む下流を壊さない – `data.csv` の `kind_ja` と同じ判断） |
+| `llms.txt`                  | エージェント向け出力索引                                                                                                                                                                                                                 |
+| `embeddings.json`           | 会議スコープの埋め込み（§10）。`--no-embeddings` で省略可                                                                                                                                                                                |
+| `recommender.js`            | `site/recommender.ts` から生成するサイトの推薦ロジック                                                                                                                                                                                   |
+| `recommendation.js`         | `site/recommendation.ts` から生成する共有の語彙fallback・掲載先指定処理                                                                                                                                                                  |
+| `place-aliases.js`          | `site/place-aliases.ts` から生成する、開催地の寄せ先の表（`recommender.js` が import）                                                                                                                                                   |
+| `topic-aliases.js`          | `site/topic-aliases.ts` から生成する、主題の寄せ先の表（`recommender.js` が import）                                                                                                                                                     |
+| `latin-retype.js`           | `site/latin-retype.ts` から生成する、欧文の打ち間違いへ収録の綴りを見当として出す表（`recommender.js` が import する。検索しは広げん – 打ち手の提案だけ）                                                                                |
+| `recommendation-core.js`    | `site/recommendation-core.ts` から生成する共有推薦軸                                                                                                                                                                                     |
+| `publish.js`                | `site/publish.ts` から生成する publish manifest 検証                                                                                                                                                                                     |
+| `ics.js`                    | `site/ics.ts` から生成する、カレンダー（RFC 5545）の組み立て（配付する `deadlines.ics` と画面の書き出しで共通）                                                                                                                          |
+| `app.js`                    | `site/app.ts` から生成するブラウザ UI 実行時処理                                                                                                                                                                                         |
+| `submission-identity.js`    | 公式照合済みの同一募集の表示・ICS方針                                                                                                                                                                                                    |
+| `icon.svg`                  | サイト自前のファビコン（図形のみ。外部フォントに依存しない）                                                                                                                                                                             |
+| `.nojekyll`                 | Pages の Jekyll 処理を無効化                                                                                                                                                                                                             |
 
 `index.html` には機械可読の自己紹介を 1 つ置く（`<script type="application/ld+json">` の
 schema.org `Dataset`）。題と説明は雛形の `<title>` と `<meta name="description">` から取り
@@ -780,33 +822,71 @@ schema 4 は `source_commit`、`data_commit`、`workflow_run_id`、`dirty_worktr
 ```json
 {
   "generated_at": "2026-08-09T00:00:00Z",
-  "site": {"domain": "ten82e.github.io", "base_url": "https://ten82e.github.io/kamiyobi"},
-  "sources": [{"name": "ccfddl", "repo": "...", "license": "MIT", "url": "..."}],
-  "categories": {"hpc": "High Performance Computing", "...": "..."},
+  "site": { "domain": "ten82e.github.io", "base_url": "https://ten82e.github.io/kamiyobi" },
+  "sources": [{ "name": "ccfddl", "repo": "...", "license": "MIT", "url": "..." }],
+  "categories": { "hpc": "High Performance Computing", "...": "..." },
   "conferences": [
-    {"key":"sigcomm","title":"SIGCOMM","full_name":"...","categories":["networking"],
-     "rank":{"ccf":"A","core":"A*"},"link":"...","sources":["ccfddl"],"tags":[],
-     "papers":["..."],
-     "editions":[{"year":2026,"id":"sigcomm26","place":"...","link":"...",
-       "event_start":"2026-08-17","event_end":"2026-08-21","estimated":false,
-       "deadlines":[{"kind":"paper","label":"...","precision":"exact",
-                     "utc":"2026-02-07T11:59:59Z",
-                     "aoe":"2026-02-06 23:59:59 AoE","tz_raw":"AoE","round":1,
-                     "status":"confirmed",
-                     "selection_rule":"source_priority_then_nearest_within_configured_window",
-                     "evidence":[{"source_name":"ccfddl",
-                       "source_url":"https://github.com/ccfddl/ccf-deadlines",
-                       "observed_at":"2026-08-09T00:00:00Z",
-                       "original_value":"2026-02-06 23:59:59 AoE",
-                       "confidence":"aggregator"}],
-                     "conflicts":[{"at_utc":"2026-02-06T23:59:00Z",
-                       "label":"Paper submission","source":"aideadlines",
-                       "original_value":"2026-02-06T23:59:00Z",
-                       "evidence":[{"source_name":"aideadlines",
-                         "source_url":"https://github.com/huggingface/ai-deadlines",
-                         "observed_at":"2026-08-09T00:00:00Z",
-                         "original_value":"2026-02-06T23:59:00Z",
-                         "confidence":"aggregator"}]}]}]}]}
+    {
+      "key": "sigcomm",
+      "title": "SIGCOMM",
+      "full_name": "...",
+      "categories": ["networking"],
+      "rank": { "ccf": "A", "core": "A*" },
+      "link": "...",
+      "sources": ["ccfddl"],
+      "tags": [],
+      "papers": ["..."],
+      "editions": [
+        {
+          "year": 2026,
+          "id": "sigcomm26",
+          "place": "...",
+          "link": "...",
+          "event_start": "2026-08-17",
+          "event_end": "2026-08-21",
+          "estimated": false,
+          "deadlines": [
+            {
+              "kind": "paper",
+              "label": "...",
+              "precision": "exact",
+              "utc": "2026-02-07T11:59:59Z",
+              "aoe": "2026-02-06 23:59:59 AoE",
+              "tz_raw": "AoE",
+              "round": 1,
+              "status": "confirmed",
+              "selection_rule": "source_priority_then_nearest_within_configured_window",
+              "evidence": [
+                {
+                  "source_name": "ccfddl",
+                  "source_url": "https://github.com/ccfddl/ccf-deadlines",
+                  "observed_at": "2026-08-09T00:00:00Z",
+                  "original_value": "2026-02-06 23:59:59 AoE",
+                  "confidence": "aggregator"
+                }
+              ],
+              "conflicts": [
+                {
+                  "at_utc": "2026-02-06T23:59:00Z",
+                  "label": "Paper submission",
+                  "source": "aideadlines",
+                  "original_value": "2026-02-06T23:59:00Z",
+                  "evidence": [
+                    {
+                      "source_name": "aideadlines",
+                      "source_url": "https://github.com/huggingface/ai-deadlines",
+                      "observed_at": "2026-08-09T00:00:00Z",
+                      "original_value": "2026-02-06T23:59:00Z",
+                      "confidence": "aggregator"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
   ]
 }
 ```
@@ -818,6 +898,7 @@ schema 4 は `source_commit`、`data_commit`、`workflow_run_id`、`dirty_worktr
 CSV では `deadline_precision` と `deadline_local_date` に同じ区別を保持する。
 
 ---
+
 ### 4.2 `deadlines.ics` の形
 
 1 個の `VEVENT` は 1 個の締切。**会期（開催行）は載せない** – カレンダー側に終日が並ぶと
@@ -900,22 +981,38 @@ CSV では `deadline_precision` と `deadline_local_date` に同じ区別を保�
 実データ全件に対して、HotNets・APNet・SIGMETRICS・MLSys・USENIX ATC・Euro-Par を落とさない設定を契約とする。
 
 ```yaml
-venue_identities:         # §3.1。source-local ID を stable venue ID に対応付ける
-  sec: {source_ids: {ccfddl: DS/sec}}
-  sec-sc: {source_ids: {ccfddl: SC/sec}}
+venue_identities: # §3.1。source-local ID を stable venue ID に対応付ける
+  sec: { source_ids: { ccfddl: DS/sec } }
+  sec-sc: { source_ids: { ccfddl: SC/sec } }
 
 taxonomy:
-  hpc:        {venues: [appt, ccgrid, cluster, euro-par, hpdc, icpp, ics, ipdps,
-                         pact, ppopp, sc, ...]}   # DS は名指しで hpc / systems へ割り振る
-  networking: {ccfddl_subs: [NW], venues: [pam, noms, ...]}
-  systems:    {ccfddl_subs: [SE], venues: [apsys, asplos, eurosys, fast, hot-chips,
-                         hotstorage, hpca, isca, micro, sigmetrics, sigops-atc, ...]}
-  ai:         {ccfddl_subs: [AI], sources: [aideadlines], venues: [mlsys, ...]}  # OR 合成
-  security:   {ccfddl_subs: [SC], venues: [aft, ...]}
-  db:         {ccfddl_subs: [DB], venues: [bigdata, sigspatial, ...]}
-  graphics:   {ccfddl_subs: [CG]}
-  hci:        {ccfddl_subs: [HI], venues: [sigcse, ...]}
-  theory:     {ccfddl_subs: [CT], venues: [wine, ...]}
+  hpc: { venues: [appt, ccgrid, cluster, euro-par, hpdc, icpp, ics, ipdps, pact, ppopp, sc, ...] } # DS は名指しで hpc / systems へ割り振る
+  networking: { ccfddl_subs: [NW], venues: [pam, noms, ...] }
+  systems:
+    {
+      ccfddl_subs: [SE],
+      venues:
+        [
+          apsys,
+          asplos,
+          eurosys,
+          fast,
+          hot-chips,
+          hotstorage,
+          hpca,
+          isca,
+          micro,
+          sigmetrics,
+          sigops-atc,
+          ...,
+        ],
+    }
+  ai: { ccfddl_subs: [AI], sources: [aideadlines], venues: [mlsys, ...] } # OR 合成
+  security: { ccfddl_subs: [SC], venues: [aft, ...] }
+  db: { ccfddl_subs: [DB], venues: [bigdata, sigspatial, ...] }
+  graphics: { ccfddl_subs: [CG] }
+  hci: { ccfddl_subs: [HI], venues: [sigcse, ...] }
+  theory: { ccfddl_subs: [CT], venues: [wine, ...] }
 
 # taxonomy 内の条件は OR 合成。トップレベルの exclude が最優先で打ち消す
 # （分野ごとの exclude は無い）。現在は空で、PL 系 (popl / pldi 等) も SE の
@@ -968,7 +1065,7 @@ ANCS は 2021 年以降開催されていない。収録しない旨を §9 に�
 
 ```yaml
 conferences:
-  - key: isc-hpc                      # 明示指定。slug(title) より優先
+  - key: isc-hpc # 明示指定。slug(title) より優先
     title: ISC High Performance
     full_name: ISC High Performance
     link: https://isc-hpc.com/
@@ -980,7 +1077,7 @@ conferences:
         place: Hamburg, Germany
         date_text: June 14-18, 2026
         deadlines:
-          - {kind: paper, label: Research Paper submission, date: '2025-10-27 23:59:59', tz: AoE}
+          - { kind: paper, label: Research Paper submission, date: "2025-10-27 23:59:59", tz: AoE }
 ```
 
 ### `data/primary.yaml`（一次ソースからの自動抽出）
@@ -1009,14 +1106,14 @@ conferences:
      DateOnly は時刻や tz を補わない
   3. 締切が開催時期と矛盾しない。会期が既知なら `event_start -
      primary.max_lead_days` から `event_end` まで、会期が不明なら開催年または前年を許可する
-  検証を通らない行は edition パッチの `deadlines` キーごと消えるため、
-  applyOverrides はメタデータのみパッチし、**既存の確定値（手書き overrides /
+     検証を通らない行は edition パッチの `deadlines` キーごと消えるため、
+     applyOverrides はメタデータのみパッチし、**既存の確定値（手書き overrides /
   上流）が保持される**。検証済み観測があるときだけ一次ソースの実測が確定値を
-  上書きする。マージ層 (`src/merge.ts` の `patchDeadlineSemantics`) でも同じ
-  保護を二重に持ち、全行棄却のパッチが既存配列を空で置換しない。既存締切の
-  明示的な空化は `clear_deadlines: true` のときのみ許可する（#504）。
-  値の手訂正は data/overrides.yaml、tz 補完は data/primary.yaml の
-  tz ヒント（公式明記のみ。曖昧略称は fetch-primary 側でも外して警告）が担う。
+     上書きする。マージ層 (`src/merge.ts` の `patchDeadlineSemantics`) でも同じ
+     保護を二重に持ち、全行棄却のパッチが既存配列を空で置換しない。既存締切の
+     明示的な空化は `clear_deadlines: true` のときのみ許可する（#504）。
+     値の手訂正は data/overrides.yaml、tz 補完は data/primary.yaml の
+     tz ヒント（公式明記のみ。曖昧略称は fetch-primary 側でも外して警告）が担う。
 - 抽出した edition が上流に存在しない場合、`_patch_editions` が新規 edition として
   追加する（`source: override`・`estimated: false`）。rollforward はその実測を基準に
   次 edition を推定する。
@@ -1113,7 +1210,6 @@ conferences:
 - 公式の tz 表記が無い日付は AoE 慣例（UTC-12）で解釈し、時刻が確認できた値には `date` に時刻を含め `tz: AoE` + `precision: exact` を置く。date-only 条目の `date` に 時刻を混ぜない（validator が warning を出す）。
 - 訂正の証拠は evidence 条目（source_name / source_url / contentHash / evidenceRef）で残す。 取得に失敗した page の blob は `evidence verify` の orphan body blob として検出されるので、 未参照の blob は削除して 0 issues を保つ。
 - 大規模な訂正の後は計測ピン（local_sources の date-only 計数、mcp_ongoing の matched_before_filters、built_golden_2 の llms.txt 行数）が動く。値が安定した後に実測値へ揃える（反復パスで受信値をその場で上書きすると振れる）。
-
 
 ---
 
@@ -1447,7 +1543,6 @@ paperVecs 適用条件は「1 分野に収まる + 語彙非衝突」の 2 条�
 - 複数候補がある旧URLは先頭行を黙って開かず、ラウンド・トラック付きの候補ボタンを出す。候補を選ぶと識別可能な新URLになる。元の一覧条件と日付精度は変更しない。
 - COMPSACの例外統合は各出典の元年度（JIP 2027、IPSJ 2026）・確認済みラベル（投稿締切、Submission）・明示round 1も固定する。未確認の別年度やラベルのみの別トラックは統合しない。
 
-
 ### 自動更新の入力と推薦検証
 
 自動更新では `data/source-snapshots/` を生成物とデータ更新 PR に含める。offline ビルドは統合済み snapshot より先にデータ源別 snapshot を復元し、古い集約データで上書きしない。
@@ -1518,11 +1613,11 @@ MCPの `venue_info` は同じ処理で作った `research_topics` を返す。�
 
 raw上流と正典入力から構成した714会議・採択論文データなし・開発用6論文18入力で比較した。評価用論文・正解・上位5件の基準は変更せず、以下の案はいずれも採用しない。
 
-| 比較条件 | 検索の上位5件到達 | 推薦の上位5件到達 |
-| --- | --- | --- |
-| 現行のq8クエリ | 16/18 | 15/18 |
-| 複数募集分野の補助加点を外し、最大類似度だけを使う | 15/18 | 15/18 |
-| 全文と冒頭のクエリベクトルを平均せず、それぞれの類似度の最大を使う | 16/18 | 15/18 |
+| 比較条件                                                           | 検索の上位5件到達 | 推薦の上位5件到達 |
+| ------------------------------------------------------------------ | ----------------- | ----------------- |
+| 現行のq8クエリ                                                     | 16/18             | 15/18             |
+| 複数募集分野の補助加点を外し、最大類似度だけを使う                 | 15/18             | 15/18             |
+| 全文と冒頭のクエリベクトルを平均せず、それぞれの類似度の最大を使う | 16/18             | 15/18             |
 
 最大類似度だけの案では、日本語Tigonの概要に対する検索の最初の許容投稿先が5位から14位へ下がった。全文と冒頭を別々に照合する案でも、既存の未達は解消しない。平均化や補助加点の単純な除去だけを解決策とは扱わない。
 
