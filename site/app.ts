@@ -5619,10 +5619,20 @@ function semanticOutput(value: unknown): value is SemanticOutput {
       official.className = "card-section";
       card.appendChild(official);
     }
+    const 鍵 = String(r.conf.key || "").trim();
+    /* 検索結果から 1 会議ぶんだけの軽い頁（`conf.html?k=`）へ渡す。候補の一覧は重いので、
+     * 気になった 1 件を、締切・会期・ビザだけの 1 枚で読み直せるようにする（2026-12-14）。 */
+    if (鍵) {
+      const 一枚 = document.createElement("a");
+      一枚.href = `conf.html?k=${encodeURIComponent(鍵)}`;
+      一枚.textContent = "この会議を1枚で読む";
+      一枚.className = "card-section";
+      一枚.title = "締切・会期・ビザだけを、1 枚に絞って開きます。";
+      card.appendChild(一枚);
+    }
     /* この会議の締切を、締切の一覧で 1 会場だけに絞って開く（推薦の候補から、その会議の
      * 日程・種別を確かめられる）。検索語ではなく `venue=<鍵>` なので、同じ語を含む別の
      * 会議は混ざらない（2026-10-23）。 */
-    const 鍵 = String(r.conf.key || "").trim();
     if (鍵) {
       /* 締切が過ぎた候補は、既定の一覧（今後の締切）には行が無い。過去も出す条件を添えて、
        * 押した先が空にならないようにする（その会議の最後の締切は、次回の目安になる）。 */
