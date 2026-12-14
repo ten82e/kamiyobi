@@ -22,7 +22,9 @@ it("索引の出力一覧が、配付しているファイルと一致する", (
 
   const 実物 = new Set(
     readdirSync(out, { withFileTypes: true })
-      .filter((e) => e.isFile())
+      /* `c-page/` のように、袋ごと配る物もある。索引が指す「一覧に載る口」と
+       * ディレクトリは消さない – 中身の 1 枚 1 枚は数えない。 */
+      .filter((e) => e.isFile() || e.isDirectory())
       .map((e) => e.name),
   );
   /* 埋め込みを有効にしたビルドだけに出る物（索引が其う書いている）。 */
