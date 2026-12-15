@@ -1451,7 +1451,7 @@ const KNOWN_MONTH_TYPOS: Record<string, number> = {
 export function monthOf(word: string): number | null {
   const w = word.toLowerCase();
   if (w.length < 3) return null;
-  if (w in KNOWN_MONTH_TYPOS) return KNOWN_MONTH_TYPOS[w];
+  if (Object.hasOwn(KNOWN_MONTH_TYPOS, w)) return KNOWN_MONTH_TYPOS[w];
   for (let i = 0; i < MONTHS.length; i++) {
     if (MONTHS[i].startsWith(w)) return i + 1;
   }

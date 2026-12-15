@@ -599,6 +599,22 @@ describe("parse_date_range", () => {
     expect(monthOf("Dezember")).toBe(12);
   });
 
+  it("monthOf ignores prototype-chain words instead of returning inherited members", () => {
+    // `w in KNOWN_MONTH_TYPOS` would walk the prototype chain, so these
+    // returned functions (e.g. Object.prototype.toString) instead of null,
+    // violating the `number | null` type and letting a stray word consume
+    // the month slot in scan() and block the real month that follows.
+    expect(monthOf("toString")).toBeNull();
+    expect(monthOf("constructor")).toBeNull();
+    expect(monthOf("valueOf")).toBeNull();
+    expect(monthOf("hasOwnProperty")).toBeNull();
+    expect(monthOf("__proto__")).toBeNull();
+    expect(parseDateRange("constructor 15-17 August 2026", 2026)).toEqual([
+      new Date("2026-08-15T00:00:00Z"),
+      new Date("2026-08-17T00:00:00Z"),
+    ]);
+  });
+
   it("parses continental day-period and German month event dates (#820)", () => {
     const [mayStart, mayEnd] = parseDateRange("15. May 2026", 2026);
     expect(mayStart?.toISOString().slice(0, 10)).toBe("2026-05-15");
