@@ -1,0 +1,54 @@
+/**
+ * Small pure helpers in src/model.ts: DAY_MS, usTimeZonePhraseOf (#798),
+ * and isNonPaperWorkshopLabel — none of which had direct unit tests.
+ */
+
+import { describe, expect, it } from "vitest";
+import { DAY_MS, isNonPaperWorkshopLabel, usTimeZonePhraseOf } from "../src/model.ts";
+
+describe("DAY_MS", () => {
+  it("is exactly one day in milliseconds", () => {
+    expect(DAY_MS).toBe(86_400_000);
+  });
+});
+
+describe("usTimeZonePhraseOf", () => {
+  it("abbreviates spelled-out US zones in upper case", () => {
+    expect(usTimeZonePhraseOf("Deadline 5pm Pacific Time")).toBe("PT");
+    expect(usTimeZonePhraseOf("eastern daylight time")).toBe("EDT");
+    expect(usTimeZonePhraseOf("Central Standard Time")).toBe("CT");
+    expect(usTimeZonePhraseOf("mountain time")).toBe("MT");
+  });
+
+  it("normalizes extra whitespace between the words", () => {
+    expect(usTimeZonePhraseOf("pacific   standard  time")).toBe("PST");
+  });
+
+  it("returns null for non-US zones and near-misses", () => {
+    expect(usTimeZonePhraseOf("Japan Standard Time")).toBeNull();
+    expect(usTimeZonePhraseOf("Central Timezone")).toBeNull();
+    expect(usTimeZonePhraseOf("no zone here")).toBeNull();
+  });
+});
+
+describe("isNonPaperWorkshopLabel", () => {
+  it("accepts workshop labels that propose rather than submit papers", () => {
+    expect(isNonPaperWorkshopLabel("Workshop proposals due March 1")).toBe(true);
+    expect(isNonPaperWorkshopLabel("PhD Symposium submissions")).toBe(true);
+    expect(isNonPaperWorkshopLabel("Doctoral consortium deadline")).toBe(true);
+    expect(isNonPaperWorkshopLabel("ワークショップ 募集")).toBe(true);
+    expect(isNonPaperWorkshopLabel("博士コンソーシアム締切")).toBe(true);
+  });
+
+  it("rejects workshop labels that mention papers or manuscripts", () => {
+    expect(isNonPaperWorkshopLabel("Workshop paper deadline")).toBe(false);
+    expect(isNonPaperWorkshopLabel("Workshop manuscripts")).toBe(false);
+    expect(isNonPaperWorkshopLabel("ワークショップ 論文提出")).toBe(false);
+    expect(isNonPaperWorkshopLabel("博士コンソーシアム 原稿")).toBe(false);
+  });
+
+  it("rejects labels without a workshop keyword", () => {
+    expect(isNonPaperWorkshopLabel("Paper proposals")).toBe(false);
+    expect(isNonPaperWorkshopLabel("Camera-ready deadline")).toBe(false);
+  });
+});
