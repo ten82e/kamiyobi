@@ -106,4 +106,17 @@ describe("toConfHtml（`?k=` の 1 枚）", () => {
     expect(html).not.toContain('fetch("data.json")');
     expect(html.match(/fetch\(/g)?.length).toBe(1);
   });
+
+  test("canonical は末尾スラッシュを畳んで `conf.html` を指す", () => {
+    for (const base of [
+      "https://example.org",
+      "https://example.org/",
+      "https://example.org///",
+      "https://example.org/sub/dir/",
+    ]) {
+      const html = toConfHtml(base);
+      const expected = `${base.replace(/\/+$/, "")}/conf.html`;
+      expect(html).toContain(`<link rel="canonical" href="${expected}">`);
+    }
+  });
 });
