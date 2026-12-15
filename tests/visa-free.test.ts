@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   COUNTRY_ALIASES,
   canonicalCountry,
+  countryFromPlace,
   VISA_FREE,
   VISA_REQUIRED,
   VISA_SOURCE,
@@ -57,6 +58,23 @@ describe("canonicalCountry", () => {
 
   it("判定できない日本語の会場名は null（推測しない）", () => {
     expect(canonicalCountry("能登方面の予定（ハイブリッド）")).toBeNull();
+  });
+});
+
+describe("countryFromPlace", () => {
+  it("末尾の区切りの国名を取り出す", () => {
+    expect(countryFromPlace("Boston, USA")).toBe("USA");
+    expect(countryFromPlace("ソウル, South Korea")).toBe("South Korea");
+    expect(countryFromPlace("USA")).toBe("USA");
+  });
+
+  it("全角コンマも区切りとして扱う（canonicalCountry と揃える）", () => {
+    expect(countryFromPlace("Boston，USA")).toBe("USA");
+  });
+
+  it("空・未定義は null", () => {
+    expect(countryFromPlace(undefined)).toBeNull();
+    expect(countryFromPlace("")).toBeNull();
   });
 });
 

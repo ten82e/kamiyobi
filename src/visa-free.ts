@@ -359,7 +359,8 @@ export const VISA_REQUIRED: readonly string[] = [
  */
 export function countryFromPlace(place: string | undefined): string | null {
   if (!place) return null;
-  const parts = place.split(",");
+  /* `canonicalCountry` と同じく全角コンマも区切りとして扱う。 */
+  const parts = place.replace(/，/g, ",").split(",");
   return canonicalCountry(parts[parts.length - 1]);
 }
 
