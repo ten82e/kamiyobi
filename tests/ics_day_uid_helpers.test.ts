@@ -12,6 +12,8 @@ describe("icsNextDay", () => {
   it("returns the input unchanged when no numeric prefix exists", () => {
     expect(icsNextDay("abcd1234")).toBe("abcd1234");
     expect(icsNextDay("ab")).toBe("ab");
+    expect(icsNextDay("")).toBe("");
+    expect(icsNextDay("2026-12-31")).toBe("2026-12-31");
   });
 });
 
