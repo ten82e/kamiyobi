@@ -530,7 +530,11 @@ export function classifyDeadlineChange(
 }
 
 export function explicitDeadlineExtension(evidence: string | undefined): boolean {
-  return /\b(?:extend(?:ed|s|ing)?|extension|new deadline|deadline changed|再延長|延長|延期)\b/i.test(
+  // \b is ASCII-only, so the Japanese keywords sat inside the group's \b...\b
+  // and never matched. Keep the Latin alternatives boundary-guarded and let
+  // CJK keywords match without one (same lesson as countryFromPlace's
+  // full-width comma fix).
+  return /(?:\b(?:extend(?:ed|s|ing)?|extension|new deadline|deadline changed)\b|再延長|延長|延期)/i.test(
     evidence ?? "",
   );
 }

@@ -1,10 +1,16 @@
 /**
  * Small pure helpers in src/model.ts: DAY_MS, usTimeZonePhraseOf (#798),
- * and isNonPaperWorkshopLabel — none of which had direct unit tests.
+ * isNonPaperWorkshopLabel, and explicitDeadlineExtension — none of which
+ * had direct unit tests.
  */
 
 import { describe, expect, it } from "vitest";
-import { DAY_MS, isNonPaperWorkshopLabel, usTimeZonePhraseOf } from "../src/model.ts";
+import {
+  DAY_MS,
+  explicitDeadlineExtension,
+  isNonPaperWorkshopLabel,
+  usTimeZonePhraseOf,
+} from "../src/model.ts";
 
 describe("DAY_MS", () => {
   it("is exactly one day in milliseconds", () => {
@@ -50,5 +56,27 @@ describe("isNonPaperWorkshopLabel", () => {
   it("rejects labels without a workshop keyword", () => {
     expect(isNonPaperWorkshopLabel("Paper proposals")).toBe(false);
     expect(isNonPaperWorkshopLabel("Camera-ready deadline")).toBe(false);
+  });
+});
+
+describe("explicitDeadlineExtension", () => {
+  it("recognizes Latin extension phrasing", () => {
+    expect(explicitDeadlineExtension("Deadline extended to March 15")).toBe(true);
+    expect(explicitDeadlineExtension("Extension announced")).toBe(true);
+    expect(explicitDeadlineExtension("extends the round")).toBe(true);
+    expect(explicitDeadlineExtension("New deadline: April 2")).toBe(true);
+    expect(explicitDeadlineExtension("deadline changed without notice")).toBe(true);
+  });
+
+  it("recognizes Japanese extension keywords despite ASCII-only \\b", () => {
+    expect(explicitDeadlineExtension("締切を延長しました")).toBe(true);
+    expect(explicitDeadlineExtension("再延長のお知らせ")).toBe(true);
+    expect(explicitDeadlineExtension("投稿期限の延期")).toBe(true);
+  });
+
+  it("returns false for unrelated or missing evidence", () => {
+    expect(explicitDeadlineExtension("Camera-ready due Friday")).toBe(false);
+    expect(explicitDeadlineExtension("")).toBe(false);
+    expect(explicitDeadlineExtension(undefined)).toBe(false);
   });
 });
