@@ -1033,6 +1033,14 @@ describe("review helpers", () => {
     expect(stripSponsorPrefix("ieee icsps")).toBe("icsps");
     expect(stripSponsorPrefix("ieee acm cgo")).toBe("cgo");
     expect(stripSponsorPrefix("情報処理学会 hpc 研究会")).toBe("hpc 研究会");
+    // Remaining sponsors enumerated in SPONSOR_PREFIX_PATTERN and its case flag
+    expect(stripSponsorPrefix("ACM SIGCOMM 2026")).toBe("SIGCOMM 2026");
+    expect(stripSponsorPrefix("IFIP WS 2026")).toBe("WS 2026");
+    expect(stripSponsorPrefix("Springer ICIST 2026")).toBe("ICIST 2026");
+    expect(stripSponsorPrefix("USENIX ATC 2026")).toBe("ATC 2026");
+    expect(stripSponsorPrefix("IPSJ SIGEM 2026")).toBe("SIGEM 2026");
+    expect(stripSponsorPrefix("IEICE CPS 2026")).toBe("CPS 2026");
+    expect(stripSponsorPrefix("電子情報通信学会 CPS 2026")).toBe("CPS 2026");
 
     expect(normGroupKey(null)).toBe("");
     expect(normGroupKey(undefined)).toBe("");
@@ -1097,6 +1105,13 @@ describe("review helpers", () => {
     expect(tagSource(undefined)).toBe("?");
     expect(tagSource([])).toBe("?");
     expect(tagSource([""])).toBe("?");
+    // Whitespace-only strings and null/undefined/blank trailing array entries
+    expect(tagSource("")).toBe("?");
+    expect(tagSource("   ")).toBe("?");
+    expect(tagSource(" wikicfp ")).toBe("wikicfp");
+    expect(tagSource(["niche", null])).toBe("?");
+    expect(tagSource(["niche", undefined])).toBe("?");
+    expect(tagSource(["niche", "  "])).toBe("?");
   });
 
   it("parseDeadlineText parses NFKC full-width dates and 'of' prepositions (#280)", () => {
