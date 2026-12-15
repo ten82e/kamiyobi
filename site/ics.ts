@@ -88,6 +88,7 @@ export function icsUidDayOf(at: unknown, localDate: unknown): string {
 
 /** JST の暦日を 1 日後ろへ（終日イベントの `DTEND` は「その日の終わり」ではないため）。 */
 export function icsNextDay(day: string): string {
+  if (!/^\d{8}$/.test(String(day ?? ""))) return day;
   const y = Number(day.slice(0, 4));
   const m = Number(day.slice(4, 6));
   const d = Number(day.slice(6, 8));
