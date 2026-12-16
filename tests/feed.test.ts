@@ -88,6 +88,99 @@ describe("buildFeed", () => {
     expect(feed.items[0]).toMatchObject({ n: 1, v: true, e: true, s: "2026-08-10〜2026-08-13" });
   });
 
+  it("kind_label が無ければ kind_ja、両方無ければ空の種別", () => {
+    const feed = buildFeed(
+      [
+        row({ kind_label: undefined, kind_ja: "論文締切", start: new Date(Date.UTC(2026, 7, 9)) }),
+        row({ kind_label: undefined, kind_ja: undefined, start: new Date(Date.UTC(2026, 7, 9)) }),
+      ],
+      NOW,
+    );
+    expect(feed.items.map((i) => i.k)).toEqual(["論文締切", ""]);
+  });
+
+  it("title が無ければ key、link は edition → conf の順に拾う", () => {
+    const feed = buildFeed(
+      [
+        row({
+          conf: {
+            key: "sigmod",
+            title: undefined,
+            acronym: "SIGMOD",
+            rank: {},
+            link: "https://sigmod.org/",
+            categories: [],
+          } as unknown as DataRecord["conf"],
+          edition: {
+            key: "sigmod-2026",
+            acronym: "SIGMOD 2026",
+            title: "SIGMOD 2026",
+            rank: {},
+            link: "",
+            place: " 京都 ",
+            editions: [],
+          } as unknown as DataRecord["edition"],
+          start: new Date(Date.UTC(2026, 7, 9)),
+        }),
+      ],
+      NOW,
+    );
+    expect(feed.items[0].t).toBe("sigmod");
+    // edition の link が空なら conf の link に落ち、place は空白を詰めて載る。
+    expect(feed.items[0].u).toBe("https://sigmod.org/");
+    expect(feed.items[0].p).toBe("京都");
+  });
+
+  it("会期行（deadline:null・all_day:false）は end の日を読む", () => {
+    // start が昨日でも end が今日なら `n` は 0 — 締切日でなく会期の終わりで測る。
+    const feed = buildFeed(
+      [
+        row({
+          // 会期行は締切なし（null）— `at` は end に落ちる。
+          deadline: null,
+          start: new Date(Date.UTC(2026, 7, 8)),
+          end: new Date(Date.UTC(2026, 7, 9)),
+        }),
+      ],
+      NOW,
+    );
+    expect(feed.items.map((i) => i.n)).toEqual([0]);
+    expect(feed.items[0].d).toBe("2026-08-09");
+  });
+
+  it("days は正の整数だけ（0・負・小数・NaN・Infinity は 30）", () => {
+    const rows = [row({ start: new Date(Date.UTC(2026, 7, 20)) })];
+    for (const bad of [0, -5, 1.5, Number.NaN, Number.POSITIVE_INFINITY]) {
+      expect(buildFeed(rows, NOW, bad).days).toBe(30);
+    }
+    expect(buildFeed(rows, NOW, 5).days).toBe(5);
+  });
+
+  it("records が null や undefined でも空の口になる", () => {
+    for (const empty of [null, undefined]) {
+      const feed = buildFeed(empty, NOW);
+      expect(feed.items).toEqual([]);
+      expect(feed.today).toBe("2026-08-09");
+    }
+  });
+
+  it("同じ日の行は名前の順に並ぶ", () => {
+    const feed = buildFeed(
+      [
+        row({
+          conf: { key: "b", title: "Beta" } as unknown as DataRecord["conf"],
+          start: new Date(Date.UTC(2026, 7, 9)),
+        }),
+        row({
+          conf: { key: "a", title: "Alpha" } as unknown as DataRecord["conf"],
+          start: new Date(Date.UTC(2026, 7, 9)),
+        }),
+      ],
+      NOW,
+    );
+    expect(feed.items.map((i) => i.t)).toEqual(["Alpha", "Beta"]);
+  });
+
   it("評価なし（N）をランクの要約に載せない", () => {
     const feed = buildFeed(
       [
