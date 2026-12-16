@@ -109,6 +109,89 @@ describe("browser publish manifest", () => {
     expect(result.index.conferences).toEqual(_name === "schema" ? catalog.conferences : []);
   });
 
+  // validSchema3Provenance の各条件は正常系（schema 3 受理）しか検査されていなかった
+  //（2026-12-16 実測）。来歴の型が一つでも崩れれば schema 2 相当の経路と同じ
+  // manifest/index unavailable に落ちることを固定する。
+  const provenance3 = {
+    schema_version: 3,
+    source_commit: "source",
+    data_commit: "data",
+    workflow_run_id: null,
+    dirty_worktree: false,
+    inputs: { "config.yaml": { sha256: "a".repeat(64) } },
+    promotion_batches: [{ id: "batch", sha256: "b".repeat(64) }],
+    build: {
+      now: "2026-08-09T00:00:00.000Z",
+      offline: true,
+      node: "v24.0.0",
+      command: "node src/cli.ts build --offline --now <publish.build.now>",
+      source_cache: "offline-with-snapshot-fallback",
+    },
+  };
+
+  it.each([
+    ["non-string source_commit", { source_commit: 42 }],
+    ["non-boolean dirty_worktree", { dirty_worktree: "yes" }],
+    ["unparseable build.now", { build: { ...provenance3.build, now: "not a date" } }],
+    ["non-boolean build.offline", { build: { ...provenance3.build, offline: "true" } }],
+    ["unknown build.source_cache", { build: { ...provenance3.build, source_cache: "maybe" } }],
+    ["short input sha256", { inputs: { "config.yaml": { sha256: "abc" } } }],
+    ["non-string batch id", { promotion_batches: [{ id: 1, sha256: "b".repeat(64) }] }],
+    ["missing inputs", { inputs: undefined }],
+    ["missing promotion_batches", { promotion_batches: undefined }],
+    ["missing build", { build: undefined }],
+  ])("rejects schema 3 with %s", async (_name, override) => {
+    const data = fixture({ ...provenance3, ...override });
+    const result = await loadPublishedRecommendation(data.fetch, catalog);
+    expect(result.state).toEqual({ semantic: false, reason: "manifest/index unavailable" });
+    expect(result.index).toEqual(catalog);
+  });
+
+  it("falls back for an unknown schema version or unparseable manifest json", async () => {
+    const data = fixture({ schema_version: 5 });
+    expect((await loadPublishedRecommendation(data.fetch, catalog)).state.reason).toBe(
+      "manifest/index unavailable",
+    );
+    const broken = fixture();
+    broken.texts["publish.json"] = "not json";
+    expect((await loadPublishedRecommendation(broken.fetch, catalog)).state.reason).toBe(
+      "manifest/index unavailable",
+    );
+  });
+
+  it("reports index structure mismatch when conferences is not an array", async () => {
+    const data = fixture();
+    const index = JSON.stringify({ build_id: "build-a", content_id: "content-a" });
+    data.texts["recommendation-index.json"] = index;
+    data.manifest.artifacts["recommendation-index.json"] = {
+      bytes: Buffer.byteLength(index),
+      sha256: hash(index),
+    };
+    data.texts["publish.json"] = JSON.stringify(data.manifest);
+    const result = await loadPublishedRecommendation(data.fetch, catalog);
+    expect(result.state).toEqual({ semantic: false, reason: "index structure mismatch" });
+    expect(result.index).toEqual(catalog);
+  });
+
+  it("reports index build_id mismatch while keeping the fetched index", async () => {
+    const data = fixture();
+    const index = JSON.stringify({
+      build_id: "build-b",
+      content_id: "content-a",
+      conferences: [],
+      embedding_manifest: { profile_hash: "p" },
+    });
+    data.texts["recommendation-index.json"] = index;
+    data.manifest.artifacts["recommendation-index.json"] = {
+      bytes: Buffer.byteLength(index),
+      sha256: hash(index),
+    };
+    data.texts["publish.json"] = JSON.stringify(data.manifest);
+    const result = await loadPublishedRecommendation(data.fetch, catalog);
+    expect(result.state).toEqual({ semantic: false, reason: "index build_id mismatch" });
+    expect(result.index.conferences).toEqual([]);
+  });
+
   it("handles index hash, profile, and embeddings hash mismatches", async () => {
     let data = fixture();
     data.texts["recommendation-index.json"] = "changed";
