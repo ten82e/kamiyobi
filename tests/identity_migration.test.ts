@@ -3,6 +3,7 @@ import {
   type DeadlineIdentity,
   type DeadlineIdentitySelector,
   identityKey,
+  identityMigrationManifestForData,
   isIdentityMigrationManifest,
   matchesIdentitySelector,
   validateIdentityMigrationManifest,
@@ -154,4 +155,105 @@ it("recognizes well-formed manifests only", () => {
   expect(isIdentityMigrationManifest(undefined)).toBe(false);
   expect(isIdentityMigrationManifest({ ...manifest(), schema_version: 2 })).toBe(false);
   expect(isIdentityMigrationManifest([])).toBe(false);
+});
+
+const paperDeadline = {
+  kind: "paper",
+  round: 1,
+  track: "",
+  label: "Paper Deadline",
+  at_utc: "2026-09-01T23:59:00.000Z",
+};
+
+function redirectData(deadlines: unknown[], estimated = false): Record<string, unknown> {
+  return {
+    legacy_key_redirects: { oldvenue: "newvenue" },
+    conferences: [
+      { key: "newvenue", editions: [{ id: "newvenue26", year: 2026, estimated, deadlines }] },
+    ],
+  };
+}
+
+it("throws when supplied reviewed migrations fail validation", () => {
+  expect(() => identityMigrationManifestForData(redirectData([paperDeadline]))).not.toThrow();
+  expect(() =>
+    identityMigrationManifestForData(redirectData([paperDeadline]), [
+      { from, to: { ...to, edition: "*" }, action: "rename", evidence_ref: "t://x" },
+    ]),
+  ).toThrow(/invalid reviewed identity migrations/);
+});
+
+it("splits same-source candidates by range and drops unresolved ties", () => {
+  const split = identityMigrationManifestForData(
+    redirectData([paperDeadline, { ...paperDeadline, at_utc: "2026-10-01T23:59:00.000Z" }]),
+  );
+  const ranges = split.migrations
+    .map((migration) => `${migration.from.earliest_utc}~${migration.from.latest_utc}`)
+    .sort();
+  expect(ranges).toEqual([
+    "2026-09-01T23:59:00.000Z~2026-09-01T23:59:00.000Z",
+    "2026-10-01T23:59:00.000Z~2026-10-01T23:59:00.000Z",
+  ]);
+  const tied = identityMigrationManifestForData(
+    redirectData([paperDeadline, { ...paperDeadline }]),
+  );
+  expect(tied.migrations).toEqual([]);
+});
+
+it("derives a date-only window range when no exact instant exists", () => {
+  const manifest = identityMigrationManifestForData(
+    redirectData([
+      { ...paperDeadline, at_utc: undefined, local_date: "2026-09-01" },
+      { ...paperDeadline, at_utc: undefined, local_date: "2026-10-01" },
+    ]),
+  );
+  expect(manifest.migrations).toHaveLength(2);
+  for (const from of manifest.migrations.map((migration) => migration.from))
+    expect(Date.parse(String(from.earliest_utc))).toBeLessThan(Date.parse(String(from.latest_utc)));
+});
+
+it("skips estimated editions and blank edition ids", () => {
+  expect(identityMigrationManifestForData(redirectData([paperDeadline], true)).migrations).toEqual(
+    [],
+  );
+  const blank = {
+    legacy_key_redirects: { oldvenue: "newvenue" },
+    conferences: [
+      { key: "newvenue", editions: [{ id: "  ", year: 2026, deadlines: [paperDeadline] }] },
+    ],
+  };
+  expect(identityMigrationManifestForData(blank).migrations).toEqual([]);
+});
+
+it("collapses aliases that share one canonical venue and filters stray reviewed targets", () => {
+  const shared = identityMigrationManifestForData({
+    legacy_key_redirects: { oldvenue: "newvenue", oldervenue: "newvenue" },
+    conferences: [
+      { key: "newvenue", editions: [{ id: "newvenue26", deadlines: [paperDeadline] }] },
+    ],
+  });
+  expect(shared.migrations.map((migration) => migration.action)).toEqual([
+    "duplicate-collapse",
+    "duplicate-collapse",
+  ]);
+  const reviewedTo: DeadlineIdentity = {
+    venue: "newvenue",
+    edition: "newvenue26",
+    kind: "paper",
+    round: 1,
+    track: "",
+  };
+  const filtered = identityMigrationManifestForData(redirectData([paperDeadline]), [
+    { from, to: reviewedTo, action: "rename" as const, evidence_ref: "t://known" },
+    {
+      from: { ...from, venue: "legacy2" },
+      to: { ...reviewedTo, venue: "ghost" },
+      action: "rename" as const,
+      evidence_ref: "t://ghost",
+    },
+  ]);
+  expect(filtered.migrations.map((migration) => migration.evidence_ref)).toEqual([
+    "data://legacy-key-redirect/oldvenue->newvenue",
+    "t://known",
+  ]);
 });
