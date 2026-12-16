@@ -67,6 +67,13 @@ describe("latinNearestJa", () => {
     expect(latinNearestJa(語彙, "camera")).toEqual([]);
   });
 
+  it("生字の型も骨に畳んでから組む（大文字・ハイフンを渡す門）", () => {
+    // `Cammera` はそのままでは `Camera` の骨にならず空振りする – 骨型へ畳んでから編集を組む
+    expect(latinNearestJa(語彙, "Cammera").map((x) => x.word)).toContain("camera");
+    expect(latinNearestJa(語彙, "Camera")).toEqual([]); // 畳めば同じ骨 – 見当に立てない
+    expect(latinNearestJa(語彙, "Cam")).toEqual([]); // 畳んで四字未満なら空
+  });
+
   it("置換・落・插・轉位の各一编辑で辿れる収録語を返す", () => {
     // 轉位 – `camrea` の r/e を戻す
     expect(latinNearestJa(語彙, "camrea").map((x) => x.word)).toContain("camera");

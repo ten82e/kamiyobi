@@ -43,29 +43,32 @@ export function latinAttestedJa(語彙: LatinVocabularyJa, 語: string): boolean
 /**
  * 打たれた綴りの骨から、一文字違いの収録語を頻度の多い順に返す（見当の数だけ – 既定は二語）。
  * 同じ骨（打ち方が違ふだけ）は返さん（検索しは既に同じ行へ屆いている）。
+ * 型は骨に畳んでから組む（`latinAttestedJa` と同じ門 – 大文字やハイフンの殘る
+ * 生字を渡しても、骨の門をくぐる前の空振りにならん）。
  */
 export function latinNearestJa(
   語彙: LatinVocabularyJa,
   型: string,
   limit = 2,
 ): Array<{ word: string; count: number }> {
-  if (!型 || 型.length < 4) return [];
+  const 骨型 = latinSkeletonJa(型);
+  if (!骨型 || 骨型.length < 4) return [];
   const 文字 = "abcdefghijklmnopqrstuvwxyz0123456789";
   const 見付: LatinVocabularyJa = new Map();
   const 見る = (骨: string): void => {
-    if (骨 === 型 || 骨.length < 4) return;
+    if (骨 === 骨型 || 骨.length < 4) return;
     const 當 = 語彙.get(骨);
     if (當 && !見付.has(骨)) 見付.set(骨, 當);
   };
-  const 字 = Array.from(型);
+  const 字 = Array.from(骨型);
   for (let i = 0; i < 字.length; i++) {
-    for (const c of 文字) if (c !== 字[i]) 見る(型.slice(0, i) + c + 型.slice(i + 1)); // 置換
-    見る(型.slice(0, i) + 型.slice(i + 1)); // 落
+    for (const c of 文字) if (c !== 字[i]) 見る(骨型.slice(0, i) + c + 骨型.slice(i + 1)); // 置換
+    見る(骨型.slice(0, i) + 骨型.slice(i + 1)); // 落
     if (i + 1 < 字.length && 字[i] !== 字[i + 1])
-      見る(型.slice(0, i) + 字[i + 1] + 字[i] + 型.slice(i + 2)); // 轉位
+      見る(骨型.slice(0, i) + 字[i + 1] + 字[i] + 骨型.slice(i + 2)); // 轉位
   }
-  for (let i = 0; i <= 型.length; i++) {
-    for (const c of 文字) 見る(型.slice(0, i) + c + 型.slice(i)); // 插
+  for (let i = 0; i <= 骨型.length; i++) {
+    for (const c of 文字) 見る(骨型.slice(0, i) + c + 骨型.slice(i)); // 插
   }
   /* 頻度の同じ時は、打たれた語の形に残るほうを先に出す（実測 – `camera redy` には
    * 『camera ready』（147 件）を『ready』（147 件）より先に讓る – 落とした一文字を足す打ち手
@@ -74,8 +77,8 @@ export function latinNearestJa(
     .sort(
       (a, b) =>
         b.count - a.count ||
-        Math.abs(latinSkeletonJa(a.word).length - 型.length) -
-          Math.abs(latinSkeletonJa(b.word).length - 型.length),
+        Math.abs(latinSkeletonJa(a.word).length - 骨型.length) -
+          Math.abs(latinSkeletonJa(b.word).length - 骨型.length),
     )
     .slice(0, limit > 0 ? limit : 1);
 }
