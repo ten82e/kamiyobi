@@ -167,6 +167,42 @@ it("fails closed when an evidence reference directory cannot be traversed", () =
   }
 });
 
+it("reports non-SHA-256 names, oversize bodies and duplicate blobs", () => {
+  const root = tempWork("kamiyobi-evidence-blob-name-");
+  const blobs = join(root, "data", "evidence", "blobs");
+  mkdirSync(join(blobs, "x"), { recursive: true });
+  mkdirSync(join(blobs, "y"), { recursive: true });
+  const oversized = "a".repeat(5 * 1024 * 1024 + 1);
+  const oversizeHash = createHash("sha256").update(oversized).digest("hex");
+  writeFileSync(join(blobs, "notes.body"), "not a hash name");
+  writeFileSync(join(blobs, `${oversizeHash}.body`), oversized);
+  const dupBody = "duplicate captured page";
+  const dupHash = createHash("sha256").update(dupBody).digest("hex");
+  writeFileSync(join(blobs, "x", `${dupHash}.body`), dupBody);
+  writeFileSync(join(blobs, "y", `${dupHash}.body`), dupBody);
+  writeFileSync(
+    join(root, "data", "verification-ledger.json"),
+    JSON.stringify({
+      entries: [
+        { body_ref: `evidence/blobs/${oversizeHash}.body` },
+        { body_ref: `evidence/blobs/x/${dupHash}.body` },
+      ],
+    }),
+  );
+
+  const report = verifyEvidence(root);
+  expect(report.issues).toContain(
+    "data/evidence/blobs/notes.body: filename is not a SHA-256 body name",
+  );
+  expect(report.issues).toContain(
+    `data/evidence/blobs/${oversizeHash}.body: body exceeds ${5 * 1024 * 1024} bytes`,
+  );
+  expect(report.issues).toContain(`${dupHash}: duplicate body blobs`);
+  expect(report.duplicate_hashes).toEqual([dupHash]);
+  expect(report.orphan_hashes).toEqual([]);
+  expect(Object.keys(report.index.blobs).sort()).toEqual([dupHash, oversizeHash].sort());
+});
+
 it("preserves orphan body blobs when the trash command is unavailable (#758)", () => {
   const root = tempWork("kamiyobi-evidence-gc-fallback-");
   const data = join(root, "data");
