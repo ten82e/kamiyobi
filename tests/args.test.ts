@@ -1,5 +1,10 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { booleanValue, positiveIntegerValue } from "../src/args.ts";
+import {
+  booleanValue,
+  normalizeShortEquals,
+  positiveIntegerValue,
+  stringValue,
+} from "../src/args.ts";
 import { parseArgs } from "../src/cli.ts";
 
 afterEach(() => vi.restoreAllMocks());
@@ -91,4 +96,38 @@ it("applies boolean normalization and integer precision checks through the actua
   expect(args).toMatchObject({ offline: false, noEmbeddings: true, limit: 60 });
   expect(warning).toHaveBeenCalledOnce();
   expect(String(warning.mock.calls[0][0])).toContain("9007199254740993");
+});
+
+it("expands only single-letter short flags that have an alias, leaving other shapes intact", () => {
+  const aliases = { o: "out", f: "feed" } as const;
+  const cases: [string[] | null | undefined, string[]][] = [
+    [["-o=out"], ["--out=out"]],
+    [["-f="], ["--feed="]],
+    [["-o=a=b"], ["--out=a=b"]],
+    [[], []],
+    [null, []],
+    [undefined, []],
+    [["--out=x"], ["--out=x"]],
+    [["-out=x"], ["-out=x"]],
+    [["-1=x"], ["-1=x"]],
+    [["-O=out"], ["-O=out"]],
+    [["-x=out"], ["-x=out"]],
+    [["-o"], ["-o"]],
+  ];
+  for (const [argv, expected] of cases)
+    expect(normalizeShortEquals(argv, aliases), JSON.stringify(argv)).toEqual(expected);
+});
+
+it("passes strings through and maps every other value to undefined", () => {
+  for (const [value, expected] of [
+    ["build", "build"],
+    ["", ""],
+    [undefined, undefined],
+    [null, undefined],
+    [true, undefined],
+    [42, undefined],
+    [{}, undefined],
+    [[], undefined],
+  ] as const)
+    expect(stringValue(value), JSON.stringify(value)).toBe(expected);
 });
