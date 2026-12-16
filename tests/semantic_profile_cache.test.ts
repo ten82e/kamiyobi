@@ -71,6 +71,21 @@ it("shares work that is still running and retries after its failure", async () =
   ).toBe("recovered");
   expect(calls).toBe(2);
 });
+it("rejects a capacity that is not a positive safe integer", () => {
+  for (const capacity of [
+    0,
+    -1,
+    1.5,
+    Number.NaN,
+    Number.POSITIVE_INFINITY,
+    Number.MAX_SAFE_INTEGER + 1,
+  ])
+    expect(() => new SemanticProfileCache<string>(capacity)).toThrow(
+      "cache capacity must be a positive integer",
+    );
+  expect(() => new SemanticProfileCache<string>(1)).not.toThrow();
+  expect(() => new SemanticProfileCache<string>(Number.MAX_SAFE_INTEGER)).not.toThrow();
+});
 it("does not let an evicted failed request remove a newer request for the same profile", async () => {
   const cache = new SemanticProfileCache<string>(1);
   let fail!: (reason: Error) => void;
