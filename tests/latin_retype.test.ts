@@ -74,6 +74,13 @@ describe("latinNearestJa", () => {
     expect(latinNearestJa(語彙, "redy").map((x) => x.word)).toContain("ready");
   });
 
+  it("末尾への插（i = 型の長さ）も辿る", () => {
+    // `read` は落（三字）・置換・轉位（四字のまゝ）では `ready`（五字）に屆かん –
+    // 插のループが `i <= 型の長さ` を回る末の一手が唯一の道（2026-12-16 に実測）。
+    const 狭 = latinVocabularyJa(["ready"]);
+    expect(latinNearestJa(狭, "read").map((x) => x.word)).toContain("ready");
+  });
+
   it("骨の短い収録語（二字・三字）は門で落とす", () => {
     expect(latinNearestJa(語彙, "aid").map((x) => x.word)).not.toContain("ai");
     expect(latinNearestJa(語彙, "btsa").map((x) => x.word)).not.toContain("bts");
