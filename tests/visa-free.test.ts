@@ -42,6 +42,21 @@ describe("canonicalCountry", () => {
     expect(canonicalCountry("California")).toBe("USA");
   });
 
+  it("末尾の hybrid・online・virtual・only は大小無視で落ちる", () => {
+    expect(canonicalCountry("Italy HYBRID")).toBe("Italy");
+    expect(canonicalCountry("France Virtual")).toBe("France");
+    expect(canonicalCountry("Monaco only")).toBe("Monaco");
+    expect(canonicalCountry("UK Online")).toBe("UK");
+  });
+
+  it("canonicalCountry も全角コンマを区切りとして扱う（countryFromPlace と揃える）", () => {
+    expect(canonicalCountry("Taiwan， China")).toBe("Taiwan");
+  });
+
+  it("空文字は null（undefined と同じ扱い）", () => {
+    expect(canonicalCountry("")).toBeNull();
+  });
+
   it("都道府県・主要市名から国内と判定する", () => {
     expect(canonicalCountry("札幌市教育文化会館（北海道）")).toBe("Japan");
     expect(canonicalCountry("東京（ハイブリッド）")).toBe("Japan");
@@ -89,6 +104,16 @@ describe("visaVerdict", () => {
       country: "Thailand",
       free: true,
       stay: "15 日",
+    });
+    expect(visaVerdict("Indonesia")).toEqual({
+      country: "Indonesia",
+      free: true,
+      stay: "15 日",
+    });
+    expect(visaVerdict("Brunei")).toEqual({
+      country: "Brunei",
+      free: true,
+      stay: "30 日",
     });
     expect(visaVerdict("Qatar")).toEqual({
       country: "Qatar",
