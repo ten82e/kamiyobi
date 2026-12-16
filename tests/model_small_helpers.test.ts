@@ -1,12 +1,16 @@
 /**
  * Small pure helpers in src/model.ts: DAY_MS, usTimeZonePhraseOf (#798),
- * isNonPaperWorkshopLabel, and explicitDeadlineExtension — none of which
- * had direct unit tests.
+ * isNonPaperWorkshopLabel, explicitDeadlineExtension, and deadlineSortTime —
+ * none of which had direct unit tests.
  */
 
 import { describe, expect, it } from "vitest";
 import {
   DAY_MS,
+  type DateOnlyDeadline,
+  dateOnlyWindow,
+  deadlineSortTime,
+  type ExactDeadline,
   explicitDeadlineExtension,
   isNonPaperWorkshopLabel,
   usTimeZonePhraseOf,
@@ -78,5 +82,45 @@ describe("explicitDeadlineExtension", () => {
     expect(explicitDeadlineExtension("Camera-ready due Friday")).toBe(false);
     expect(explicitDeadlineExtension("")).toBe(false);
     expect(explicitDeadlineExtension(undefined)).toBe(false);
+  });
+});
+
+describe("deadlineSortTime", () => {
+  const exact: ExactDeadline = {
+    kind: "paper",
+    label: "Paper",
+    at_utc: new Date(Date.UTC(2026, 7, 9, 23, 59)),
+    tz_raw: "AoE",
+    round: 1,
+    comment: null,
+  };
+  const dateOnly: DateOnlyDeadline = {
+    kind: "paper",
+    label: "Paper",
+    precision: "date-only",
+    local_date: "2026-08-09",
+    round: 1,
+    comment: null,
+  };
+
+  it("returns the exact UTC instant for an exact deadline", () => {
+    expect(deadlineSortTime(exact)).toBe(Date.UTC(2026, 7, 9, 23, 59));
+  });
+
+  it("returns the earliest possible UTC instant for a date-only deadline", () => {
+    const window = dateOnlyWindow("2026-08-09");
+    expect(window).not.toBeNull();
+    expect(deadlineSortTime(dateOnly)).toBe(window!.earliestPossibleUtc.getTime());
+  });
+
+  it("falls back to MAX_SAFE_INTEGER when the local date cannot be parsed", () => {
+    const broken: DateOnlyDeadline = { ...dateOnly, local_date: "not a date" };
+    expect(dateOnlyWindow(broken.local_date)).toBeNull();
+    expect(deadlineSortTime(broken)).toBe(Number.MAX_SAFE_INTEGER);
+  });
+
+  it("sorts an exact deadline before a later date-only one", () => {
+    const earlyExact: ExactDeadline = { ...exact, at_utc: new Date(Date.UTC(2026, 7, 8, 1)) };
+    expect(deadlineSortTime(earlyExact)).toBeLessThan(deadlineSortTime(dateOnly));
   });
 });
