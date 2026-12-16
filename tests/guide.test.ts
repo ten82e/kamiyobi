@@ -162,6 +162,95 @@ describe("buildGuide（収録済みの数だけ）", () => {
     expect(g.visa_required_count).toBe(1); // China
     expect(g.visa_unknown_count).toBe(1); // TBD
   });
+
+  test("niche・domestic-jp・journal タグは key で重複除去した件数", () => {
+    const g = buildGuide(
+      [
+        rec({ conf: { key: "a", title: "A", tags: ["niche", "journal"] } }),
+        rec({ conf: { key: "a", title: "A", tags: ["niche"] } }),
+        rec({ conf: { key: "b", title: "B", tags: ["domestic-jp"] } }),
+        rec({ conf: { key: "c", title: "C", tags: [] } }),
+      ],
+      NOW,
+    );
+    expect(g.niche_count).toBe(1);
+    expect(g.journal_count).toBe(1);
+    expect(g.domestic_count).toBe(1);
+  });
+
+  test("generated_at はミリ秒を落とした秒精度の UTC", () => {
+    const g = buildGuide([], new Date("2026-08-09T00:00:00.123Z"));
+    expect(g.generated_at).toBe("2026-08-09T00:00:00Z");
+  });
+
+  test("塊の主催格は並ぶ会期のうち最初の非空の要約（CCF・CORE・THCPL）", () => {
+    const g = buildGuide(
+      [
+        rec({
+          type: "event",
+          conf: { key: "a", title: "A" }, // rank 無し（start 順で先頭）
+          edition: { place: "Atlanta, USA", year: 2027 },
+          start: new Date("2027-06-01T00:00:00Z"),
+          end: new Date("2027-06-04T00:00:00Z"),
+        }),
+        rec({
+          type: "event",
+          conf: { key: "b", title: "B", rank: { core: "A*", thcpl: "Tier 1" } },
+          edition: { place: "Atlanta, USA", year: 2027 },
+          start: new Date("2027-06-02T00:00:00Z"),
+          end: new Date("2027-06-06T00:00:00Z"),
+        }),
+        rec({
+          type: "event",
+          conf: { key: "c", title: "C", rank: { ccf: "A" } },
+          edition: { place: "Denver, USA", year: 2027 },
+          start: new Date("2027-06-02T00:00:00Z"),
+          end: new Date("2027-06-06T00:00:00Z"),
+        }),
+      ],
+      NOW,
+    );
+    expect(g.clusters[0].rank).toBe("CORE A*・THCPL Tier 1");
+    expect(g.conference_count).toBe(3);
+  });
+
+  test("Virtual・Online・TBD・Web の会期は渡航先の塊に混ぜない（大文字小文字を区別しない）", () => {
+    const g = buildGuide(
+      [
+        rec({
+          type: "event",
+          conf: { key: "a", title: "A" },
+          edition: { place: "Virtual" },
+          start: new Date("2027-06-01T00:00:00Z"),
+          end: new Date("2027-06-04T00:00:00Z"),
+        }),
+        rec({
+          type: "event",
+          conf: { key: "b", title: "B" },
+          edition: { place: "online" },
+          start: new Date("2027-06-02T00:00:00Z"),
+          end: new Date("2027-06-06T00:00:00Z"),
+        }),
+        rec({
+          type: "event",
+          conf: { key: "c", title: "C" },
+          edition: { place: "TBD" },
+          start: new Date("2027-06-02T00:00:00Z"),
+          end: new Date("2027-06-06T00:00:00Z"),
+        }),
+        rec({
+          type: "event",
+          conf: { key: "d", title: "D" },
+          edition: { place: "Web" },
+          start: new Date("2027-06-02T00:00:00Z"),
+          end: new Date("2027-06-06T00:00:00Z"),
+        }),
+      ],
+      NOW,
+    );
+    expect(g.clusters).toEqual([]);
+    expect(g.trip_max).toBe(0);
+  });
 });
 
 describe("toGuideHtml（自己完結 HTML）", () => {
