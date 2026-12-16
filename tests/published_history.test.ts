@@ -125,6 +125,37 @@ describe("actual publication to PR958 history regression", () => {
     );
   });
 
+  it("joins a renamed venue through legacy_keys in either direction without duplicating it", () => {
+    const saved = makeConference({
+      key: "old-key",
+      title: "Old",
+      editions: [makeEdition({ year: 2025, edition_id: "v25" })],
+    });
+    const current = makeConference({
+      key: "new-key",
+      title: "New",
+      editions: [makeEdition({ year: 2025, edition_id: "v25" })],
+    });
+    // The current side remembers the retired key (`c.legacy_keys` includes `saved.key`).
+    const viaCurrent = retainPublishedHistory(
+      [{ ...current, legacy_keys: ["old-key"] }],
+      [saved],
+      now,
+    );
+    expect(viaCurrent.conferences).toHaveLength(1);
+    expect(viaCurrent.conferences[0].key).toBe("new-key");
+    expect(viaCurrent.retained).toEqual([]);
+    // Or the published side lists the renamed key (`saved.legacy_keys` includes `c.key`).
+    const viaSaved = retainPublishedHistory(
+      [current],
+      [{ ...saved, legacy_keys: ["new-key"] }],
+      now,
+    );
+    expect(viaSaved.conferences).toHaveLength(1);
+    expect(viaSaved.conferences[0].key).toBe("new-key");
+    expect(viaSaved.retained).toEqual([]);
+  });
+
   it("reserves explicit IDs before URLs and independently restores another published edition", () => {
     const saved = makeConference({
       key: "venue",
