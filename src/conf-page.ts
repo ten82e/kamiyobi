@@ -1,5 +1,5 @@
 // `conf-index.json` を 1 往復して、`?k=` で指された 1 会議だけをその場で描く。
-// 页のシェルは小さく、重い `index.html`（gzip 244 KB）を待たない。
+// 頁のシェルは小さく、重い `index.html`（gzip 244 KB）を待たない。
 
 /** `conf.html` の自己完結 HTML（`conf-index.json` を同じ場所に `fetch` する）。 */
 export function toConfHtml(baseUrl: string): string {
