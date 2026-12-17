@@ -131,4 +131,44 @@ describe("data.csv の確認の状態", () => {
           if (!(dl.verification as Record<string, unknown> | undefined)) 記録なし += 1;
     expect(空.length, "空欄の行數が data.json の記録なしと違う").toBe(記録なし);
   });
+
+  it("索引が「上流の集約データの多くは空欄」とは言わない（2026-12-17 実測）", () => {
+    const out = builtSite();
+    const 項目 =
+      readFileSync(join(out, "llms.txt"), "utf8")
+        .split("\n")
+        .find((l) => l.startsWith("- verification_status：")) ?? "";
+    expect(項目, "data.csv の列の項目に verification_status が無い").not.toBe("");
+    /* 「空欄が多い」は 2026-10-17 の変更（CSV が `data.json` と同じ狀態を書くようになり、
+     * 実測で 5,325 行のうち空欄 325）より前仕様の説明だった。直さないままにすると、
+     * `data.csv` の読む人が空欄を普通のこととして扱う。 */
+    expect(
+      項目.includes("上流の集約データの多くがこれで"),
+      "上流の集約行は空欄が多いとまだ書いている",
+    ).toBe(false);
+    /* 今の説明が書く事 – 確かめきれていない行は空欄では無く集約元 'aggregator' の
+     * 'manual-required' に並ぶ、という行き先。 */
+    expect(項目, "確かめきれていない行の行き先を説明していない").toContain("aggregator");
+    /* 実構築物でも同じ向きか – 確認の記録を伴う行が空欄行を上回っている事。 */
+    const 行々 = 解析(readFileSync(join(out, "data.csv"), "utf8"));
+    const 頭 = 行々[0];
+    const i源 = 頭.indexOf("sources");
+    const i狀 = 頭.indexOf("verification_status");
+    expect(i源, "data.csv に sources の列が無い").toBeGreaterThanOrEqual(0);
+    let 空欄 = 0;
+    let 刻印 = 0;
+    for (const r of 行々.slice(1)) {
+      if (!(r.length > 1 || r[0] !== "")) continue;
+      const 源 = r[i源] ?? "";
+      if (!源.includes("ccfddl") && !源.includes("aideadlines")) continue;
+      const 狀 = (r[i狀] ?? "").trim();
+      if (!狀) 空欄 += 1;
+      else if (狀 === "manual-required") 刻印 += 1;
+    }
+    expect(空欄, "この検査の前提: 集約由来に空欄の行が無い").toBeGreaterThan(0);
+    expect(
+      刻印,
+      "空欄が集約由来の記録付き行を上回っている（説明と実データが再びズレた）",
+    ).toBeGreaterThan(空欄);
+  });
 });
