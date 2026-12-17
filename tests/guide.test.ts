@@ -281,4 +281,26 @@ describe("toGuideHtml（自己完結 HTML）", () => {
     expect(html).not.toContain("<script");
     expect(html).not.toContain("fetch(");
   });
+
+  test("名前の打ち切りは「…ほか N 件」（実測 2026-12-17: guide.html が「… 彼」を出していた）", () => {
+    // 1 日に 9 件の締切が重なり、名前は 8 件で打ち切る（MAX_PEAK_NAMES）。
+    const g = buildGuide(
+      Array.from({ length: 9 }, (_, i) => rec({ conf: { key: `k${i}`, title: `T${i}` } })),
+      NOW,
+    );
+    expect(g.peaks[0].count).toBe(9);
+    expect(g.peaks[0].names.length).toBe(8);
+    const html = toGuideHtml(g, "https://example.org/");
+    expect(html).toContain("…ほか 1 件");
+    expect(html).not.toContain("彼");
+  });
+
+  test("名前が打ち切られなければ「…ほか」を付けない", () => {
+    const g = buildGuide(
+      [rec({ conf: { key: "a", title: "A" } }), rec({ conf: { key: "b", title: "B" } })],
+      NOW,
+    );
+    const html = toGuideHtml(g, "https://example.org/");
+    expect(html).not.toContain("…ほか");
+  });
 });
