@@ -95,6 +95,84 @@ describe("buildConfIndex（1 会議を軽く開く）", () => {
     );
     expect(idx.confs.map((c) => c.k)).toEqual(["a", "z"]);
   });
+
+  test("版は新しい 8 件だけ残す（古い版は落とす）", () => {
+    const records: DataRecord[] = [];
+    for (let y = 2019; y <= 2030; y++) {
+      records.push(
+        rec({
+          type: "event",
+          conf: { key: "a", title: "A" },
+          edition: { year: y },
+          start: new Date(`${y}-06-01T00:00:00Z`),
+        }),
+      );
+    }
+    const idx = buildConfIndex(records, NOW);
+    expect(idx.confs[0].e?.map((e) => e.y)).toEqual([
+      2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030,
+    ]);
+  });
+
+  test("締切は近い 12 件に絞り、同じ札同じ日の重複は畳む", () => {
+    const records: DataRecord[] = [];
+    for (let day = 1; day <= 14; day++) {
+      records.push(
+        rec({
+          conf: { key: "a", title: "A" },
+          kind_label: "締切",
+          start: new Date(`2026-09-${String(day).padStart(2, "0")}T00:00:00Z`),
+        }),
+      );
+    }
+    /* 同じ札・同じ日の重複は 1 件になる。 */
+    records.push(
+      rec({
+        conf: { key: "a", title: "A" },
+        kind_label: "締切",
+        start: new Date("2026-09-05T00:00:00Z"),
+      }),
+    );
+    const idx = buildConfIndex(records, NOW);
+    const d = idx.confs[0].d;
+    expect(d).toHaveLength(12);
+    expect(d?.[0]).toEqual({ k: "締切", u: "2026-09-01" });
+    expect(d?.[11]).toEqual({ k: "締切", u: "2026-09-12" });
+    expect(d?.filter((x) => x.u === "2026-09-05")).toHaveLength(1);
+  });
+
+  test("UTC では前日でも JST で今日になる締切は残る", () => {
+    const idx = buildConfIndex(
+      [
+        /* UTC では 8/8 でも JST では 8/9（今日）なので残る。 */
+        rec({ conf: { key: "a", title: "A" }, start: new Date("2026-08-08T15:00:00Z") }),
+        /* JST でも 8/8（過ぎた日）なので落ちる。 */
+        rec({ conf: { key: "b", title: "B" }, start: new Date("2026-08-08T14:59:59Z") }),
+      ],
+      NOW,
+    );
+    expect(idx.confs.find((c) => c.k === "a")?.d).toEqual([{ k: "締切", u: "2026-08-09" }]);
+    expect(idx.confs.find((c) => c.k === "b")?.d).toBeUndefined();
+  });
+
+  test("免除一覧に載らない国は v=0、略称が無ければ正式名を載せる", () => {
+    const idx = buildConfIndex(
+      [
+        rec({
+          type: "event",
+          conf: { key: "a", title: "Annual Conf" },
+          edition: { year: 2026, place: "Beijing, China" },
+          start: new Date("2026-10-01T00:00:00Z"),
+          end: new Date("2026-10-05T00:00:00Z"),
+        }),
+      ],
+      NOW,
+    );
+    expect(idx.confs[0].a).toBe("Annual Conf");
+    expect(idx.confs[0].e).toEqual([
+      { y: 2026, p: "Beijing, China", s: "2026-10-01", x: "2026-10-05", v: 0 },
+    ]);
+  });
 });
 
 describe("toConfHtml（`?k=` の 1 枚）", () => {
