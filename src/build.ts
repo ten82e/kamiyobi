@@ -274,8 +274,10 @@ const CSV_COLUMN_NOTES_JA: Record<string, string> = {
     "確定できなかった行（画面の札では「要確認」。理由は一つではない – 公式ページを自動で" +
     "見に行けない・候補が複数で一意に決まらない・本文が取れなかった、のいずれか）、" +
     "'parser-failed' は公式ページは取れたのに締切を読み取れなかった行（画面の札では" +
-    "「読み取り失敗」）、'pending' は次の確認に回した行。空欄は確認の記録がない行" +
-    "（上流の集約データの多くがこれで、**未確認とは別物**）。",
+    "「読み取り失敗」）、'pending' は次の確認に回した行。空欄は確認の記録がない行で、" +
+    "**未確認とは別物**。上流の集約行も確認の記録を伴って書き出す – 確かめきれていない行は" +
+    "空欄では無く 'manual-required'（確認元 'aggregator'）で並ぶ（実測 2026-12-17: " +
+    "5,325 行のうち空欄 325・'manual-required' 4,924。収録が増えればこの数も動く）。",
   verification_source_class:
     "確認の元の種類（`data.json` の `deadlines[].verification.source_class` と同じ値）。" +
     "'official-cfp' は公式の募集ページ、'publisher' は出版社、'aggregator' は集約サイト、" +
