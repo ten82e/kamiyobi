@@ -15,7 +15,9 @@ function 大きさ(道: string): number {
   for (const 項 of readdirSync(道, { withFileTypes: true, recursive: true })) {
     if (!項.isFile()) continue;
     try {
-      計 += statSync(join(道, 項.name)).size;
+      // recursive の name は素の名前なので、親は 項.parentPath から取る（道 を組み込むと
+      // サブディレクトリのファイルは ENOENT で無視され、約 0 MB と偽る – 2026-12-17 実測）
+      計 += statSync(join(項.parentPath, 項.name)).size;
     } catch {
       /* 無視 */
     }
