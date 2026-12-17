@@ -30,3 +30,27 @@ it("clean_tmp はサブディレクトリのファイルも数えて MB を報�
     rmSync(場, { recursive: true, force: true });
   }
 });
+
+/* `生きて居る` が PID から true を返す経路（`p<number>-` を名前に含む目録は
+ * mtime が古くても `if (状態 === true) continue;` で守られる）は、
+ * 上の検査が mtime を触らないので未踏だった（2026-12-17 実測）。 */
+it("clean_tmp は走っている検査の p<pid> 目録を古い mtime でも掃かない", () => {
+  const 場 = mkdtempSync(join(tmpdir(), "kamiyobi-clean-tmp-pid-"));
+  try {
+    // この検査自身の PID を載せた目録なので process.kill(pid, 0) は必ず true を返す。
+    const 目録 = join(場, `kamiyobi-p${process.pid}-live`);
+    mkdirSync(目録, { recursive: true });
+    writeFileSync(join(目録, "a.bin"), Buffer.alloc(1024));
+    const 昔 = new Date(Date.now() - 2 * 60 * 60 * 1000);
+    utimesSync(目録, 昔, 昔);
+    const 出力 = execFileSync(process.execPath, ["scripts/clean_tmp.ts", 場], {
+      cwd: REPO_ROOT,
+      encoding: "utf8",
+    });
+    expect(出力).toContain("古い目録 0 個を掃いた");
+    // 生きている目録は消えていない（消えていれば stat が投げる）。
+    expect(statSync(目録).isDirectory()).toBe(true);
+  } finally {
+    rmSync(場, { recursive: true, force: true });
+  }
+});
