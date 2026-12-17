@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 import type { DataRecord } from "../src/build.ts";
 import { buildConfIndex } from "../src/conf-index.ts";
 import { toConfHtml } from "../src/conf-page.ts";
+import type { Conference } from "../src/model.ts";
 
 const NOW = new Date("2026-08-09T00:00:00Z");
 
@@ -172,6 +173,42 @@ describe("buildConfIndex（1 会議を軽く開く）", () => {
     expect(idx.confs[0].e).toEqual([
       { y: 2026, p: "Beijing, China", s: "2026-10-01", x: "2026-10-05", v: 0 },
     ]);
+  });
+
+  test("締切も会期も無い会議は収録一覧で載る（`conf.html?k=` の空振り直し）", () => {
+    const idx = buildConfIndex([], NOW, [
+      {
+        key: "ieee-access",
+        title: "IEEE Access",
+        acronym: "IEEE Access",
+        link: "https://ieeeaccess.ieee.org/",
+        tags: ["niche", "journal"],
+        rank: {},
+      },
+    ] as unknown as Conference[]);
+    expect(idx.count).toBe(1);
+    /* 札は sort 済みで載り、会期 `e` と締切 `d` は持たない。 */
+    expect(idx.confs[0]).toEqual({
+      k: "ieee-access",
+      a: "IEEE Access",
+      n: "IEEE Access",
+      t: ["journal", "niche"],
+      l: "https://ieeeaccess.ieee.org/",
+    });
+  });
+
+  test("収録一覧に同じ key が有っても記録の会議は重複しない", () => {
+    const idx = buildConfIndex(
+      [rec({ conf: { key: "a", title: "A" }, start: new Date("2026-09-01T00:00:00Z") })],
+      NOW,
+      [
+        { key: "a", title: "A", link: "" },
+        { title: "key 無しは座席を作らない" },
+        null,
+      ] as unknown as Conference[],
+    );
+    expect(idx.count).toBe(1);
+    expect(idx.confs[0].d).toEqual([{ k: "締切", u: "2026-09-01" }]);
   });
 });
 
