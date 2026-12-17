@@ -4871,8 +4871,10 @@ export async function buildAll(
   /* 読み物（`guide.html`）の数字も同じ組から – 合同開催の塊と締切の山を訪ねる。 */
   const guide = buildGuide(records, nowUtc);
   write("guide.json", jsonCompact(guide));
-  /* 1 会議を軽く開くための索引。`index.html` の 244 KB を待たせない。 */
-  const confIndex = buildConfIndex(records, nowUtc);
+  /* 1 会議を軽く開くための索引。`index.html` の 244 KB を待たせない。
+   * 収録一覧も渡す – 締切も会期も無い会議（常時受付ジャーナルなど）は
+   * `records` に 1 行も残らないので、これが無いと索引から消える。 */
+  const confIndex = buildConfIndex(records, nowUtc, safeConfs);
   write("conf-index.json", jsonCompact(confIndex));
   write("deadlines.ics", icsCalendarText(icsRows, nowUtc));
 

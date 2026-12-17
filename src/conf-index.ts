@@ -1,7 +1,13 @@
 // 1 つの会議を開くのに `index.html`（gzip 244 KB）と `data.json`（同 619 KB）を
 // 待たなくて済むよう、会議ごとの軽い索引を作る。1 会議あたり数百バイト。
+// 載せるのは `records` に現れる会議だけではない。締切も会期も無い常時受付ジャーナル・
+// 研究会は `records` に 1 行も残らないので、収録一覧（`allConfs`）を渡されて初めて
+// 索引に入る。それが無いと `conf.html?k=` が `data.json` に在る key に対して
+// 「収録 N 会議にこの key はありません」と嘘を言い、推薦カードの「1枚で読む」が空振りする
+// （2026-12-17 実測 – 31 会議が抜けて 732 と出ていた）。
 
 import type { DataRecord } from "./build.ts";
+import type { Conference } from "./model.ts";
 import { countryFromPlace, VISA_FREE } from "./visa-free.ts";
 
 /** 1 つの版（会期）。 */
@@ -66,8 +72,15 @@ function rankSummary(rank: DataRecord["conf"]["rank"] | undefined): string {
   return bits.join("・");
 }
 
-/** `records` から会議ごとの軽い索引を組む。 */
-export function buildConfIndex(records: DataRecord[], nowUtc: Date): ConfIndex {
+/** `records` から会議ごとの軽い索引を組む。`allConfs`（収録一覧）を渡すと、
+ *  締切も会期も無く `records` に 1 行も残らない会議（常時受付ジャーナルなど）も
+ *  名・等級・札・公式リンクだけで索引に載る。載せないと `conf.html?k=` が
+ *  `data.json` に在る key を「収録に無い」と言い張る。 */
+export function buildConfIndex(
+  records: DataRecord[],
+  nowUtc: Date,
+  allConfs: readonly Conference[] = [],
+): ConfIndex {
   const today = jstDay(nowUtc);
   const byKey = new Map<
     string,
@@ -77,6 +90,14 @@ export function buildConfIndex(records: DataRecord[], nowUtc: Date): ConfIndex {
       dl: ConfDeadline[];
     }
   >();
+
+  /* 収録一覧を先に座席だけ置く。レコードを持つ会議は下のループで同じ座席を使う。 */
+  for (const conf of allConfs) {
+    if (!conf || typeof conf !== "object") continue;
+    const key = typeof conf.key === "string" ? conf.key : "";
+    if (!key || byKey.has(key)) continue;
+    byKey.set(key, { meta: conf, editions: new Map(), dl: [] });
+  }
 
   for (const rec of records) {
     const key = rec.conf.key;
