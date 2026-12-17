@@ -723,7 +723,7 @@ node --experimental-strip-types src/cli.ts evidence [verify|gc] [--dry-run]
 | `upcoming.html`             | 直近の締切と開催の静的な表                                                                                                                                                                                                               |
 | `404.html`                  | 存在しない URL から一覧へ戻る案内                                                                                                                                                                                                        |
 | `robots.txt`                | 機械が最初に読む 1 枚（RFC 9309）。`Allow: /` と `Sitemap:`、AI の索引 `llms.txt` の絶対 URL                                                                                                                                             |
-| `sitemap.xml`               | 人が開く口（`/`・`upcoming.html`・`upcoming.md`・`llms.txt`）の絶対 URL と `lastmod`                                                                                                                                                     |
+| `sitemap.xml`               | 人が開く口（`/`・`today.html`・`guide.html`・`conf.html`・`c-page/<key>.html`・`upcoming.html`・`upcoming.md`・`llms.txt`）の絶対 URL と `lastmod`                                                                                           |
 | `deadlines.ics`             | 今後の締切の購読用カレンダー（§4.2）                                                                                                                                                                                                     |
 | `index.html`                | 静的サイト（テンプレートに正規化データを埋め込む）                                                                                                                                                                                       |
 | `data.json`                 | 正規化データ全体（機械可読の正）。推定版も含む                                                                                                                                                                                           |
@@ -758,7 +758,8 @@ schema.org `Dataset`）。題と説明は雛形の `<title>` と `<meta name="de
 ビルドは止まる。中身は `</` を退避して頁を割らない。
 
 機械と AI の入口は三段にする。クローラは `robots.txt` を最初に読み、そこから `sitemap.xml` と
-AI の索引 `llms.txt` の絶対 URL を知る。`sitemap.xml` は人が開ける口（`/`・`upcoming.html`・
+AI の索引 `llms.txt` の絶対 URL を知る。`sitemap.xml` は人が開ける口（`/`・`today.html`・
+`guide.html`・`conf.html`・1 会議ぶんの静的頁 `c-page/<key>.html`・`upcoming.html`・
 `upcoming.md`・`llms.txt`）だけを並べ、データのファイルは索引が名指す – 頁でない物を
 site map に混ぜない。`lastmod` は生成した日（`--now` を固定したビルドではその日）にする。
 絶対 URL の正本は `site.base_url` で、`upcoming.html` の canonical と `404.html` の口と同じ値を向く。
