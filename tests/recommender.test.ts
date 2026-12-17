@@ -1042,6 +1042,18 @@ describe("分野の日本語表示名と検索語 (SPEC §7)", () => {
       );
       // 日本語の手法名も同じ。年を添えても効く。
       expect(R.searchMatcher("GNN 2027")(rows[0])).toBe(true);
+      // 語の間のハイフン・空白のどちらを打っても、寄せ（分野の語への折衷）と案内が揃う。
+      // `graph neural networks` の語間を `-` で結ぶと案内だけが黙る（2026-12-17 実測 –
+      // 折衷側は語間の空白を `-` でも許すのに、案内側は表の形を空白込みで正確に探す為）。
+      expect(R.searchMatcher("graph-neural-networks")(rows[0])).toBe(true);
+      expect(R.querySynonymNotes("graph-neural-networks").join(" ")).toContain(
+        "分野「機械学習」で探しています",
+      );
+      // 表側が `self-supervised` のようにハイフンを持つ形も、空白で打てば届く（同じ理由）。
+      expect(R.searchMatcher("self supervised learning")(rows[0])).toBe(true);
+      expect(R.querySynonymNotes("self supervised learning").join(" ")).toContain(
+        "分野「機械学習」で探しています",
+      );
     });
 
     it("英語の月名は、年が無ければ暦月として探す", () => {

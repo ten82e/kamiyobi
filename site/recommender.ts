@@ -14007,14 +14007,18 @@ const Recommender = (() => {
    * 収録は会議名・分野までで手法名を持たないため、そのまま探すと 0 件になる。元の語は
    * 件数欄の案内（`querySynonymNotes`）に出す（黙って語を変えない）。 */
   function methodFieldOf(query: unknown): { phrase: string; field: string; label: string } | null {
-    const text = kanaFold(String(query == null ? "" : query).normalize("NFKC"));
-    const words = ` ${text
+    /* 語の間の `-` と空白は同じものとして扱う（`graph-neural-networks` も `self supervised
+     * learning` も、折衷側の正規表現は通すのに、この側は表の形を空白込みで正確に探す為、
+     * 案内だけが黙っていた – 黙って語を変えない約束との揃え）。 */
+    const text = kanaFold(String(query == null ? "" : query).normalize("NFKC"))
       .replace(/[^a-z0-9.+-]+/g, " ")
+      .replace(/-/g, " ")
       .replace(/\s+/g, " ")
-      .trim()} `;
+      .trim();
+    const words = ` ${text} `;
     for (const [forms, field, label] of METHOD_FIELD_ALIASES) {
       for (const form of forms) {
-        const 形 = kanaFold(form);
+        const 形 = kanaFold(form).replace(/-/g, " ");
         if (/^[a-z0-9 .+-]+$/.test(形)) {
           if (words.indexOf(` ${形} `) >= 0) return { phrase: form, field, label };
         } else if (text.indexOf(形) >= 0) {
@@ -14031,7 +14035,9 @@ const Recommender = (() => {
     for (const [forms, field] of METHOD_FIELD_ALIASES) {
       for (const form of forms) {
         if (/^[a-z0-9 .+-]+$/i.test(form)) {
-          const escaped = form.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "[\\s-]+");
+          /* 表の形の `-` も語間の空白も、同じ `[\s-]+` として当てる（`methodFieldOf` の
+           * 案内と折衷の両側で、打ち手の `-`・空白のどちらでも届くように）。 */
+          const escaped = form.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[-\s]+/g, "[\\s-]+");
           out = out.replace(
             new RegExp(`(^|[^a-z0-9])${escaped}(?![a-z0-9])`, "gi"),
             (_m: string, head: string) => `${head}${field}`,
