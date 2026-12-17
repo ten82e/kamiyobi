@@ -495,7 +495,8 @@ const LLMS_OUTPUT_NOTES_JA: Record<string, string> = {
     "機械が最初に読む 1 枚（RFC 9309）。収録は全て公開なので `Allow: /` だけを書き、" +
     "同じ場所の `sitemap.xml` と、AI の索引 `llms.txt` の絶対 URL を添える。",
   "sitemap.xml":
-    "人が開く口（`/`・`upcoming.html`・`upcoming.md`・`llms.txt`）の絶対 URL と、" +
+    "人が開く口（`/`・`today.html`・`guide.html`・`conf.html`・1 会議ぶんの静的頁 " +
+    "`c-page/<key>.html`・`upcoming.html`・`upcoming.md`・`llms.txt`）の絶対 URL と、" +
     "生成した日を `lastmod` に書く。データのファイルは索引 `llms.txt` が名指す – " +
     "ここに並べるのは頁として開ける物だけにする。",
   "icon.svg": "ブラウザのタブとブックマークに出すアイコン（SVG）。",

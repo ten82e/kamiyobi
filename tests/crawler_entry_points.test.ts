@@ -37,7 +37,7 @@ describe("機械と AI の入口（robots.txt と sitemap.xml）", () => {
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     );
     const locs = [...text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    /* 人が開ける口（`index.html`・`today.html` …）に、1 会議ぶんの静的頁（`c/<k>.html`）を足す。
+    /* 人が開ける口（`index.html`・`today.html` …）に、1 会議ぶんの静的頁（`c-page/<key>.html`）を足す。
      * 固定の 7 口は減らさず、並べた口は全て実在する（下のループで確認）。 */
     expect(locs.length, "人が開ける口が 7 つ未満").toBeGreaterThanOrEqual(7);
     for (const loc of locs) {
@@ -49,6 +49,36 @@ describe("機械と AI の入口（robots.txt と sitemap.xml）", () => {
     for (const データ of ["data.json", "data.csv", "catalog.json", "deadlines.ics"])
       expect(text, `頁でない物を並べた: ${データ}`).not.toContain(`/${データ}<`);
     expect(text, "lastmod が無い").toMatch(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+  });
+
+  it("索引（llms.txt）が site map の中身を口の種類ごとに名指す", () => {
+    const out = builtSite();
+    const base = baseUrl(out);
+    /* 実在の site map から口の種類を分類する – 根 `/`、最上位ファイル名、
+     * 1 会議ぶんの静的頁の袋 `c-page/`。索引はこの種類をすべて名指さないと噓になる
+     * （2026-12-17 実測 – `today.html`・`guide.html`・`conf.html`・`c-page/` を足した
+     * 44a3140・5152102 の後も索引は `upcoming.md`・`llms.txt` の 4 口だけを並べていた）。 */
+    const 口 = new Set<string>(["/"]);
+    for (const m of readFileSync(join(out, "sitemap.xml"), "utf8").matchAll(
+      /<loc>([^<]+)<\/loc>/g,
+    )) {
+      const file = m[1].slice(base.length + 1);
+      if (!file) continue;
+      口.add(file.includes("/") ? `${file.slice(0, file.indexOf("/"))}/` : file);
+    }
+    /* site map が口を減らすと検査が空振りするので、静的な 4 口は必須として先に確かめる。 */
+    for (const 必要 of ["today.html", "guide.html", "conf.html", "c-page/"])
+      expect(口.has(必要), `site map に ${必要} が無い（前提が崩れた）`).toBe(true);
+    const line = readFileSync(join(out, "llms.txt"), "utf8")
+      .split("\n")
+      .find((l) => l.startsWith("- sitemap.xml："));
+    expect(line, "索引に sitemap.xml の行が無い").toBeDefined();
+    for (const 種類 of 口) {
+      /* 袋 `c-page/` は索引が `c-page/<key>.html` と名指すので、末尾のスラッシュを落として見る。 */
+      expect(line!, `索引の sitemap.xml の行が ${種類} を言っていない`).toContain(
+        種類.replace(/\/$/, ""),
+      );
+    }
   });
 
   it("どちらも health.json と publish.json の一覧に入る", () => {
