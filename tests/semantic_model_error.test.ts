@@ -49,3 +49,27 @@ it("distinguishes query inference failure from model loading", () => {
   expect(error.diagnostic.recovery_command).toBeNull();
   expect(error.message).toContain("入力と実行環境");
 });
+it("appends the requested language to the preparation command only when a file is missing", () => {
+  for (const language of ["en", "ja"] as const) {
+    const root = tempWork(`model-language-${language}-`);
+    const directory = ready(root);
+    writeFileSync(join(directory, "tokenizer.json"), "");
+    const error = new SemanticModelError(
+      root,
+      model,
+      revision,
+      "load",
+      new Error("missing"),
+      language,
+    );
+    expect(error.diagnostic.recovery_command).toBe(
+      `node src/prepare-models.ts --language ${language}`,
+    );
+    expect(error.message).toContain(`準備: node src/prepare-models.ts --language ${language}`);
+  }
+  const root = tempWork("model-language-both-");
+  const directory = ready(root);
+  writeFileSync(join(directory, "config.json"), "");
+  const error = new SemanticModelError(root, model, revision, "load", new Error("invalid"), "both");
+  expect(error.diagnostic.recovery_command).toBe("node src/prepare-models.ts");
+});
