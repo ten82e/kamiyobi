@@ -445,12 +445,12 @@ const LLMS_OUTPUT_NOTES_JA: Record<string, string> = {
   "upcoming.md":
     "直近の締切と開催の表。MCP の `list_upcoming` でも会期を取得できます。MCP の対象期間は `days` で指定します。購読カレンダー `deadlines.ics` は締切のみです。",
   "upcoming.html":
-    "`upcoming.md` と同じ表を、ブラウザでそのまま読める形にしたもの（第 263 回）。Markdown の" +
-    " 方は機械が読む用のまま残してある。",
+    "`upcoming.md` と同じ表を、ブラウザでそのまま読める形にしたもの（第 263 回）。" +
+    "Markdown の方は機械が読む用のまま残してある。",
   "today.html":
     "スマホで気軽に開く 1 枚。今日から 30 日先までの締切と会期だけを、日の近い順にカードで並べる。" +
     "`index.html`（gzip 239 KB）と `data.json`（同 570 KB）を待たず、この頁だけで中身を持って、" +
-    "4G の回線で 1 往復（gzip 約 9 KB）で描き終わる。`upcoming.html` が「表を全部読む」頁なのへ、" +
+    "4G の回線で 1 往復（gzip 約 9 KB）で描き終わる。`upcoming.html` が「表を全部読む」頁なのに対し、" +
     "こちらは「今日何をするか」だけを見る頁。",
   "feed.json":
     "`today.html` が抱えるのと同じ中身を、単独で読める形にしたもの（`generated_at`・`today`・" +
@@ -4559,8 +4559,8 @@ export function toLlmsTxt(
       "`order`（`deadline` で「投稿先を探す」の候補を締切の近い順に並べる。既定は論文との一致順。締切の一覧では効きません）・" +
       "`sort`（`rem`・`date`・`event`・`conf`・`rank`）・`dir=desc`・`help=1`・`row`（1 行の詳細を開く）・`venue`（会議の鍵。`sigmod` などで 1 会場の行だけに絞る。`mode=recommend` では候補を絞りません。行の詳細と推薦のカードの「この会議の締切を一覧で見る」が使う。`row` と同時に渡したときは `row`（1 行の詳細）が勝つ）。",
     "`row` の値は `<venue key>|<year>|<kind>|<ミリ秒>` で、ミリ秒は `data.json` のその締切の " +
-      "`utc`（時刻のある行）または `earliest_utc`（日付のみの行）です。同じ版で同じ種別・同じ年・同じ日時に " +
-      "重なる行には、末尾に `|slot=<…>` が付きます（重なる行がある会場だけです）。",
+      "`utc`（時刻のある行）または `earliest_utc`（日付のみの行）です。同じ版で同じ種別・同じ年・" +
+      "同じ日時に重なる行には、末尾に `|slot=<…>` が付きます（重なる行がある会場だけです）。",
     "",
     "## data.json のスキーマ要約",
     "",
