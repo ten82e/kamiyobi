@@ -35,7 +35,7 @@ export function toGuideHtml(guide: Guide, baseUrl: string): string {
 
   const peaks = guide.peaks.map((p) => {
     const names = p.names.map((n) => esc(n)).join("、");
-    const more = p.count > p.names.length ? `… 彼` : "";
+    const more = p.count > p.names.length ? `…ほか ${p.count - p.names.length} 件` : "";
     return `<li>
       <strong>${jaDay(p.day)}</strong>
       <span class="n">${p.count} 件</span>
