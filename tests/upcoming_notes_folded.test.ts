@@ -32,3 +32,23 @@ it("直近の一覧は生成時刻と対象期間だけを見せ、列の意味�
   // 畳みは表より前（列の意味は表のうえにある – 表の caption と同じ約束）。
   expect(html.indexOf("upcoming-notes")).toBeLessThan(html.indexOf('id="upcoming-table"'));
 });
+
+it("但し書きの強調は HTML に落として出し、表の等級 A* は星のまま残す", () => {
+  const md = [
+    "# 直近 180 日の締切と開催",
+    "",
+    "> 生成時刻: 2026-08-09T00:00:00Z",
+    "> 種別は日本語の名（『論文締切』など）。上流が同じ種別に**元の呼び名**を付けている行は、『論文締切: Paper submission』の様に後ろへ添える。",
+    "",
+    "| 日付 | 会議 | ランク |",
+    "| --- | --- | --- |",
+    "| 2026-08-10 | DEMO 2026 | CCF A・CORE A*・THCPL A |",
+  ].join("\n");
+  const html = toUpcomingHtml(md);
+  // 星の並びをそのまま読ませない（2026-12-18 実測 – 生成した upcoming.html の但し書きの 1 行が
+  // 生のマークダウンのまま出ていた）。
+  expect(html).toContain("<strong>元の呼び名</strong>");
+  expect(html.replace(/<style[\s\S]*?<\/style>/g, "")).not.toContain("**");
+  // 上流の等級 1 個の星は強調ではない – その侭出す。
+  expect(html).toContain("CCF A・CORE A*・THCPL A");
+});
