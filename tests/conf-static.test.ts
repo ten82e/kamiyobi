@@ -46,7 +46,9 @@ describe("confStaticPath / title / description", () => {
 });
 
 describe("toConfStaticHtml（fetch ゼロの 1 枚）", () => {
-  const html = toConfStaticHtml(e, 733, "https://kamiyobi.example/");
+  /* 会期を「これから」と「過去」に割る基準の日付（ビルドの時計相当）。 */
+  const 今日 = "2026-12-18";
+  const html = toConfStaticHtml(e, 733, 今日, "https://kamiyobi.example/");
 
   test("JS も fetch も無い – 開いた瞬間に読める", () => {
     expect(html).not.toContain("<script");
@@ -78,6 +80,69 @@ describe("toConfStaticHtml（fetch ゼロの 1 枚）", () => {
 
   test("HTML 特殊文字は整える", () => {
     const odd: ConfEntry = { ...e, n: "A & B <c>" };
-    expect(toConfStaticHtml(odd, 1, "")).toContain('<p class="sub">A &amp; B &lt;c&gt;</p>');
+    expect(toConfStaticHtml(odd, 1, 今日, "")).toContain('<p class="sub">A &amp; B &lt;c&gt;</p>');
+  });
+});
+
+/* 先の会期を「過去の会期」に載せていた回（2026-12-18 実測 – 固定時計のビルドで
+ * 763 頁のうち 569 頁・627 行が、まだ開かれていない会期を過去として掲げていた）。 */
+describe("toConfStaticHtml の会期（これからと過去を割る）", () => {
+  const 今日 = "2026-12-18";
+  const future: ConfEntry = {
+    ...e,
+    e: [
+      { y: 2024, p: "Santa Clara, CA, USA", s: "2024-05-08", x: "2024-05-10", v: 1 },
+      { y: 2025, p: "Boston, MA, USA", s: "2025-07-14", x: "2025-07-16", v: 1 },
+      { y: 2027, p: "Tokyo, Japan", s: "2027-07-12", x: "2027-07-14", v: 1 },
+    ],
+  };
+  const html = toConfStaticHtml(future, 733, 今日, "");
+
+  /** `<h2>名前</h2>` から次の `<h2>` までの塊を返す（塊が無ければ null）。 */
+  function 塊(name: string): string | null {
+    const tag = `<h2>${name}</h2>`;
+    const at = html.indexOf(tag);
+    if (at < 0) return null;
+    const rest = html.slice(at + tag.length);
+    const next = rest.search(/<h2\b|<footer/);
+    return next < 0 ? rest : rest.slice(0, next);
+  }
+
+  test("まだ開かれていない会期は「これからの会期」に掲げる", () => {
+    expect(html).toContain("<h2>これからの会期</h2>");
+    expect(塊("これからの会期")).toContain("2027年7月12日〜2027年7月14日");
+    expect(塊("これからの会期")).toContain("Tokyo, Japan");
+  });
+
+  test("過去の会期に先の日程を混ぜない", () => {
+    const 過去 = 塊("過去の会期");
+    expect(過去).not.toBeNull();
+    expect(過去).toContain("2025年7月14日〜2025年7月16日");
+    expect(過去).not.toContain("2027年");
+  });
+
+  test("これからの会期が無い頁は過去の会期だけを掲げる", () => {
+    const past = toConfStaticHtml(
+      { ...e, e: [{ y: 2025, s: "2025-07-14", x: "2025-07-16" }] },
+      9,
+      今日,
+      "",
+    );
+    expect(past).not.toContain("これからの会期");
+    expect(past).toContain("<h2>過去の会期</h2>");
+  });
+
+  test("会期の記録が全く無い頁は過去とも未来とも言わない", () => {
+    const none = toConfStaticHtml({ ...e, e: [] }, 9, 今日, "");
+    expect(none).toContain("<h2>会期</h2>");
+    expect(none).toContain("会期の記録はありません。");
+    expect(none).not.toContain("過去の会期");
+  });
+
+  test("割る基準の日付が無ければ過去の物として押し込まない", () => {
+    const unknown = toConfStaticHtml(future, 9, "", "");
+    expect(unknown).toContain("<h2>会期</h2>");
+    expect(unknown).not.toContain("過去の会期");
+    expect(unknown).toContain("2027年7月12日〜2027年7月14日");
   });
 });

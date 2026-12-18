@@ -466,7 +466,7 @@ const LLMS_OUTPUT_NOTES_JA: Record<string, string> = {
     "`staple_count` など）。採択率・参加費・ビザのような未収録の事は `not_recorded` に並べる。",
   "conf.html":
     "1 つの会議を軽く開くための 1 枚。`?k=` に `catalog.json` の `key`（例: `?k=icse`）を付けて" +
-    "開くと、その会議の近い締切と過去の会期だけを描く。`index.html`（gzip 239 KB）と " +
+    "開くと、その会議の近い締切と会期（これからの会期・過去の会期）だけを描く。`index.html`（gzip 239 KB）と " +
     "`data.json`（同 570 KB）を待たない（頁そのものは gzip 約 1.6 KB ＋ 索引 1 往復）。",
   "conf-index.json":
     "`conf.html` が読む軽い索引。収録した全会議を 1 件数百バイトで並べる（`k` キー・`a` 略称・" +
@@ -4985,10 +4985,12 @@ export async function buildAll(
     /* 1 会議を `?k=` で軽く開く頁。索引は `conf-index.json` を 1 往復。 */
     write("conf.html", toConfHtml(siteBaseUrl));
     /* 1 会議ぶんの静的頁（`c-page/<key>.html`）。`conf.html` は JS で 67 KB の索引を引くが、
-     * これは fetch ゼロで `<title>` と `og:` を実値で出す – 共有した瞬間に締切が見える。 */
+     * これは fetch ゼロで `<title>` と `og:` を実値で出す – 共有した瞬間に締切が見える。
+     * 会期を「これから」と「過去」に割るのはビルドの時計（JST の暦日）が正。 */
     mkdirSync(join(outdir, "c-page"), { recursive: true });
+    const confTodayJst = new Date(nowUtc.getTime() + 9 * 3_600_000).toISOString().slice(0, 10);
     for (const e of confIndex.confs)
-      write(confStaticPath(e.k), toConfStaticHtml(e, confIndex.count, siteBaseUrl));
+      write(confStaticPath(e.k), toConfStaticHtml(e, confIndex.count, confTodayJst, siteBaseUrl));
     // 無い場所を開いた人に日本語で口を渡す。画面の見た目のままにする。
     write("404.html", toNotFoundHtml(siteStyleBlock, siteBaseUrl));
     /* 機械が最初に読む 1 枚と、人が開く口の一覧。索引（`llms.txt`）への道を
