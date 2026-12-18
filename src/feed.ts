@@ -11,6 +11,7 @@
  * 二つあると、朝の日本で読む人がどちらを信じるか決められない。
  */
 
+import Recommender from "../site/recommender.ts";
 import type { DataRecord } from "./build.ts";
 
 /** カードに出す 1 件。鍵は短く保つ（同じ内容を二度書かない）。 */
@@ -111,7 +112,11 @@ export function buildFeed(records: DataRecord[] | null | undefined, now: Date, d
     if (gap < 0 || gap > span) continue;
     const link = ed.link || conf.link || "";
     const item: FeedItem = {
-      t: String(conf.title ?? conf.key ?? ""),
+      // 会議名は画面・CSV・upcoming.md・ICS と同じ組み立て式（年を添えた形）。
+      // ここだけ素の `conf.title` だと、固定時計ビルドの today.html で 157/262 件が
+      // `WACV`・`EDBT` のように年無しになり、同じ締切の upcoming.md `WACV 2027` と
+      // 食い違った（2026-12-18 実測。修正後は年をタイトルに持つ `HUST-26` ら 9 件だけ）。
+      t: Recommender.titleWithYearJa(String(conf.title ?? conf.key ?? ""), ed.year),
       u: String(link),
       d: day,
       n: gap,

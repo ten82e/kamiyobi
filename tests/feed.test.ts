@@ -131,6 +131,38 @@ describe("buildFeed", () => {
     expect(feed.items[0].p).toBe("京都");
   });
 
+  it("名前は upcoming.md・画面と同じ年付きの組み立て式", () => {
+    // ここだけ素の `conf.title` だと、固定時計ビルドの today.html で 157/262 件が
+    // `WACV` のように年無しになり、同じ締切の upcoming.md `WACV 2027` と食い違った
+    // （2026-12-18 実測）。既に年を持つ名前は二重に付けない。
+    const feed = buildFeed(
+      [
+        row({
+          conf: { key: "wacv", title: "WACV" } as unknown as DataRecord["conf"],
+          edition: {
+            key: "wacv-2027",
+            year: 2027,
+            rank: {},
+            editions: [],
+          } as unknown as DataRecord["edition"],
+          start: new Date(Date.UTC(2026, 7, 9)),
+        }),
+        row({
+          conf: { key: "hust", title: "HUST-26" } as unknown as DataRecord["conf"],
+          edition: {
+            key: "hust-2026",
+            year: 2026,
+            rank: {},
+            editions: [],
+          } as unknown as DataRecord["edition"],
+          start: new Date(Date.UTC(2026, 7, 9)),
+        }),
+      ],
+      NOW,
+    );
+    expect(feed.items.map((i) => i.t)).toEqual(["HUST-26", "WACV 2027"]);
+  });
+
   it("会期行（deadline:null・all_day:false）は end の日を読む", () => {
     // start が昨日でも end が今日なら `n` は 0 — 締切日でなく会期の終わりで測る。
     const feed = buildFeed(
