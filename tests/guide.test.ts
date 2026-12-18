@@ -219,35 +219,50 @@ describe("buildGuide（収録済みの数だけ）", () => {
     expect(g.generated_at).toBe("2026-08-09T00:00:00Z");
   });
 
-  test("塊の主催格は並ぶ会期のうち最初の非空の要約（CCF・CORE・THCPL）", () => {
-    const g = buildGuide(
-      [
-        rec({
-          type: "event",
-          conf: { key: "a", title: "A" }, // rank 無し（start 順で先頭）
-          edition: { place: "Atlanta, USA", year: 2027 },
-          start: new Date("2027-06-01T00:00:00Z"),
-          end: new Date("2027-06-04T00:00:00Z"),
-        }),
-        rec({
-          type: "event",
-          conf: { key: "b", title: "B", rank: { core: "A*", thcpl: "Tier 1" } },
-          edition: { place: "Atlanta, USA", year: 2027 },
-          start: new Date("2027-06-02T00:00:00Z"),
-          end: new Date("2027-06-06T00:00:00Z"),
-        }),
-        rec({
-          type: "event",
-          conf: { key: "c", title: "C", rank: { ccf: "A" } },
-          edition: { place: "Denver, USA", year: 2027 },
-          start: new Date("2027-06-02T00:00:00Z"),
-          end: new Date("2027-06-06T00:00:00Z"),
-        }),
-      ],
-      NOW,
-    );
-    expect(g.clusters[0].rank).toBe("CORE A*・THCPL Tier 1");
-    expect(g.conference_count).toBe(3);
+  test("塊の主催格はメンバーの各等級の最上位（並んだ順で無い）", () => {
+    const rows = (aStart: string, aEnd: string, cStart: string, cEnd: string): DataRecord[] => [
+      rec({
+        type: "event",
+        conf: { key: "a", title: "A" }, // rank 無し
+        edition: { place: "Atlanta, USA", year: 2027 },
+        start: new Date(`${aStart}T00:00:00Z`),
+        end: new Date(`${aEnd}T00:00:00Z`),
+      }),
+      rec({
+        type: "event",
+        conf: { key: "b", title: "B", rank: { core: "A*", thcpl: "Tier 1" } },
+        edition: { place: "Atlanta, USA", year: 2027 },
+        start: new Date("2027-06-03T00:00:00Z"),
+        end: new Date("2027-06-06T00:00:00Z"),
+      }),
+      rec({
+        type: "event",
+        conf: { key: "c", title: "C", rank: { ccf: "A" } },
+        edition: { place: "Atlanta, USA", year: 2027 },
+        start: new Date(`${cStart}T00:00:00Z`),
+        end: new Date(`${cEnd}T00:00:00Z`),
+      }),
+      rec({
+        type: "event",
+        conf: { key: "d", title: "D", rank: { ccf: "C" } },
+        edition: { place: "Denver, USA", year: 2027 },
+        start: new Date("2027-06-02T00:00:00Z"),
+        end: new Date("2027-06-06T00:00:00Z"),
+      }),
+    ];
+    /* 実測 2026-12-18（固定時計ビルド）: Haifa 2022・Atlanta 2027・Lisbon 2026 の
+     * 3 塊が、メンバーに CCF A / CORE A* を抱えるのに先頭行の等級だけを掲げていた。
+     * 要約は会期の並びに依存しない。 */
+    for (const [aStart, aEnd, cStart, cEnd] of [
+      ["2027-06-01", "2027-06-04", "2027-06-05", "2027-06-08"],
+      ["2027-06-05", "2027-06-08", "2027-06-01", "2027-06-04"],
+    ]) {
+      const g = buildGuide(rows(aStart, aEnd, cStart, cEnd), NOW);
+      expect(g.clusters.length).toBe(1);
+      expect(g.clusters[0].members.map((m) => m.k).sort()).toEqual(["a", "b", "c"]);
+      expect(g.clusters[0].rank).toBe("CCF A・CORE A*・THCPL Tier 1");
+      expect(g.conference_count).toBe(4);
+    }
   });
 
   test("Virtual・Online・TBD・Web の会期は渡航先の塊に混ぜない（大文字小文字を区別しない）", () => {

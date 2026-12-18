@@ -83,8 +83,27 @@ function splitPlace(place: string): { city: string; country: string } {
   return { city, country };
 }
 
-/** 等級の要約（`CCF A・CORE A*` の形）。 */
-function rankSummary(rank: DataRecord["conf"]["rank"] | undefined): string {
+/** 等級の順序（画面の「ランク」選択欄 `RANK_GRADE_ORDER_JA` と同じ並び。0 が最上位）。 */
+const GRADE_ORDER = ["A*", "A", "B", "C", "N"];
+
+/** 等級を 1 つに要約する。表に無い値（例 `Tier 1`）は既知の等級が無い時だけ残す。 */
+function bestGrade(grades: (string | undefined)[]): string | undefined {
+  let known: string | undefined;
+  let unknown: string | undefined;
+  for (const g of grades) {
+    if (!g) continue;
+    const i = GRADE_ORDER.indexOf(g);
+    if (i < 0) {
+      if (unknown === undefined) unknown = g;
+    } else if (known === undefined || i < GRADE_ORDER.indexOf(known)) {
+      known = g;
+    }
+  }
+  return known ?? unknown;
+}
+
+/** 等級の要約（`CCF A・CORE A*` の形）。値の無い等級は立てない。 */
+function rankSummary(rank: Partial<Record<"ccf" | "core" | "thcpl", string>> | undefined): string {
   if (!rank) return "";
   const bits: string[] = [];
   if (rank.ccf) bits.push(`CCF ${rank.ccf}`);
@@ -106,7 +125,7 @@ interface EventRow {
   country: string;
   s: number;
   t: number;
-  rank: string;
+  rank: DataRecord["conf"]["rank"] | undefined;
 }
 
 /** `records` から合同開催の塊を作る（同じ都市・日程が重なる者を連結）。 */
@@ -126,7 +145,7 @@ function collectClusters(records: DataRecord[]): CoLocationCluster[] {
       country,
       s: Date.parse(`${jstDay(rec.start)}T00:00:00Z`),
       t: Date.parse(`${jstDay(rec.end)}T00:00:00Z`),
-      rank: rankSummary(rec.conf.rank),
+      rank: rec.conf.rank,
     });
   }
 
@@ -177,7 +196,15 @@ function collectClusters(records: DataRecord[]): CoLocationCluster[] {
       start: new Date(start).toISOString().slice(0, 10),
       end: new Date(end).toISOString().slice(0, 10),
       members,
-      rank: list.map((r) => r.rank).find(Boolean) ?? "",
+      /* 主催格は並んだ順で最初の行ではなく、塊のメンバーの各等級の最上位。
+       * 実測 2026-12-18（固定時計ビルド）: 12 塊のうち Haifa 2022・Atlanta 2027・
+       * Lisbon 2026 の 3 塊が、メンバーに CCF A / CORE A* を抱えるのに先頭行の
+       * 「CCF B・CORE A・THCPL B」だけを掲げていた。 */
+      rank: rankSummary({
+        ccf: bestGrade(list.map((r) => r.rank?.ccf)),
+        core: bestGrade(list.map((r) => r.rank?.core)),
+        thcpl: bestGrade(list.map((r) => r.rank?.thcpl)),
+      }),
     });
   }
   clusters.sort((a, b) => b.members.length - a.members.length || a.start.localeCompare(b.start));
