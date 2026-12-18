@@ -44,7 +44,7 @@ footer{padding:1rem 0;color:var(--muted);font-size:.78rem;border-top:1px solid v
   <div id="meta"></div>
   <h2 id="dl-h">近い締切</h2>
   <ul id="dl"></ul>
-  <h2 id="ed-h">過去の会期</h2>
+  <h2 id="ed-h">会期</h2>
   <ul id="ed"></ul>
   <p class="hint" id="hint"></p>
 </main>

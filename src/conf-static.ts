@@ -2,7 +2,8 @@
 // `conf.html` はシェル（gzip 2.3 KB）＋ `conf-index.json`（gzip 67 KB）を JS で引くので、
 // 「開いた瞬間に読める」は実は fetch 待ちだった。静的頁はそれを 0 にする。
 //
-// 中身は `conf-page.ts` の JS が描く物と同じ姿。`<title>` と `og:` を実値で出すため、
+// 中身は `conf-page.ts` のシェルが受け取る入口と同じ姿（シェルはすぐここへ飛ぶ）。
+// `<title>` と `og:` を実値で出すため、
 // 共有（X / Slack / LINE）したときに「OSDI — 論文締切 2026年12月9日」が先に出る。
 
 import type { ConfDeadline, ConfEdition, ConfEntry } from "./conf-index.ts";
@@ -26,8 +27,10 @@ export function confStaticDescription(e: ConfEntry, count: number): string {
   return `${e.a}。${先}収録 ${count} 会議の 1 件を、締切・会期・ビザだけで開く。`;
 }
 
-/** `c-page/<key>.html` の自己完結 HTML（fetch なし・JS なし）。 */
-export function toConfStaticHtml(e: ConfEntry, count: number, baseUrl = ""): string {
+/** `c-page/<key>.html` の自己完結 HTML（fetch なし・JS なし）。
+ *  `today` は JST の暦日（`YYYY-MM-DD`）。会期を「これから」と「過去」に割る基準で、
+ *  ビルドの時計から渡す（頁の中で別の時計を読まない）。 */
+export function toConfStaticHtml(e: ConfEntry, count: number, today: string, baseUrl = ""): string {
   const base = baseUrl.replace(/\/+$/, "");
   const canonical = `${base}/c-page/${esc(e.k)}.html`;
   const desc = confStaticDescription(e, count);
@@ -62,8 +65,7 @@ export function toConfStaticHtml(e: ConfEntry, count: number, baseUrl = ""): str
   <div id="meta">${badges.join("")}</div>
   <h2>${dl.length ? `近い締切 ${dl.length} 件` : "近い締切"}</h2>
   <ul>${dlRows(dl) || `<li><span class="hint">今日以降の締切は載っていません。</span></li>`}</ul>
-  <h2>過去の会期</h2>
-  <ul>${edRows(ed) || `<li><span class="hint">会期の記録はありません。</span></li>`}</ul>
+  ${editionSections(ed, today)}
   <p class="hint">収録 ${count} 会議の 1 件。</p>
 </main>
 <footer><a href="${base}/index.html">表を全部読む</a> / <a href="${base}/today.html">近い締切だけ</a> / <a href="${base}/guide.html">読み物</a></footer>
@@ -78,6 +80,30 @@ function dlRows(dl: ConfDeadline[]): string {
       (x) => `<li><span class="d">${esc(x.k)} ${dayText(x.u)}</span><span class="p"></span></li>`,
     )
     .join("");
+}
+
+/** 会期が終る日（終わりの書けない版は始まり）。日付の無い版は空文字。 */
+function editionLastDay(x: ConfEdition): string {
+  return x.x ?? x.s ?? "";
+}
+
+const NO_EDITION = `<li><span class="hint">会期の記録はありません。</span></li>`;
+
+/** 会期を掲げる塊を組む。終わりが今日以降の版を「過去の会期」に混ぜると、
+ *  まだ開かれていない会期を過去のこととして読ませる
+ *  （2026-12-18 実測 – 固定時計のビルドで 763 頁のうち 569 頁・627 行が
+ *  先の会期を「過去の会期」に載せていた）。割る基準の日付が無い時は、
+ *  過去とも未来とも言える名前だけに落とす。 */
+function editionSections(ed: ConfEdition[], today: string): string {
+  const day = /^\d{4}-\d{2}-\d{2}$/.test(today) ? today : "";
+  if (!day) return `<h2>会期</h2>\n  <ul>${edRows(ed) || NO_EDITION}</ul>`;
+  const blocks: string[] = [];
+  const upcoming = ed.filter((x) => editionLastDay(x) >= day);
+  const past = ed.filter((x) => editionLastDay(x) < day);
+  if (upcoming.length) blocks.push(`<h2>これからの会期</h2>\n  <ul>${edRows(upcoming)}</ul>`);
+  if (past.length) blocks.push(`<h2>過去の会期</h2>\n  <ul>${edRows(past)}</ul>`);
+  if (!blocks.length) blocks.push(`<h2>会期</h2>\n  <ul>${NO_EDITION}</ul>`);
+  return blocks.join("\n  ");
 }
 
 /** 会期の行（`🛂` は外務省の査証免除リストで判定した値だけを出す）。 */
