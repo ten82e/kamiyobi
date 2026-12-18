@@ -4022,7 +4022,13 @@ export function toUpcomingHtml(markdown: string, styleBlock = "", baseUrl = ""):
         // 属性の引用符は念のため守る。
         return `<a href="${url.replace(/"/g, "%22")}" rel="noopener">${text}</a>`;
       })
-      .replace(/`([^`]+)`/g, "<code>$1</code>");
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      /* 強調（`**…**`）も同じ所で HTML に落とす。置き損ねると、読者は星の並びをそのまま
+       * 読む事になる（2026-12-18 実測 – 生成した upcoming.html の但し書きの 1 行
+       * （「…種別に**元の呼び名**を付けている行は…」）が生のマークダウンのまま出ていた）。
+       * 2 個並んだ星だけを置いているのは、上流の等級 `A*`（CORE）が 1 個で表の欄に
+       * 普通に出るため（実測 2026-12-18: 表の 1,247 行のうち 1 欄の星は多くて 1 個）。 */
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
 
   const out: string[] = [];
   let quote: string[] = [];
