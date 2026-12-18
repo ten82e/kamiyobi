@@ -18,9 +18,29 @@ function jaDay(day: string): string {
   return `${m[1]}年${Number(m[2])}月${Number(m[3])}日`;
 }
 
+const WEEKDAY_JA = ["日", "月", "火", "水", "木", "金", "土"];
+
+/** 生成時刻（UTC の `...Z`）を JST の暦日と壁時計に直す。
+ * `guide.ts` が塊と山の日付に使うのも JST の暦日で、他の頁も JST 基準。
+ * UTC のまま出すと 15:00Z 以降に作った頁の日が日本人には一日古く見える
+ * （`site/app.ts` の「データ生成」と同じ理由。2026-12-18 実測:
+ * `--now 2026-08-09T23:30:00Z` の guide.html だけが「2026年8月9日」と
+ * 「2026-08-09T23:30:00Z」を出し、upcoming.html は 08-10 を出していた）。
+ * 読めない表記は null にして、その場合は元の値をそのまま見せる。 */
+function jstStamp(iso: string): { day: string; clock: string } | null {
+  const at = Date.parse(iso);
+  if (!Number.isFinite(at)) return null;
+  const jst = new Date(at + 9 * 3_600_000);
+  const day = jst.toISOString().slice(0, 10);
+  const weekday = WEEKDAY_JA[jst.getUTCDay()] ?? "";
+  return { day, clock: `${day}(${weekday}) ${jst.toISOString().slice(11, 16)}` };
+}
+
 /** `guide` を自己完結 HTML の文字列にする。 */
 export function toGuideHtml(guide: Guide, baseUrl: string): string {
   const canonical = `${baseUrl.replace(/\/+$/, "")}/guide.html`;
+  const stamp = jstStamp(guide.generated_at);
+  const headerDay = stamp?.day ?? guide.generated_at.slice(0, 10);
   const clusters = guide.clusters.map((c) => {
     const span = c.start === c.end ? jaDay(c.start) : `${jaDay(c.start)}〜${jaDay(c.end)}`;
     const where = [c.city, c.country].filter(Boolean).join("、");
@@ -44,6 +64,9 @@ export function toGuideHtml(guide: Guide, baseUrl: string): string {
   });
 
   const missing = guide.not_recorded.map((x) => esc(x)).join("・");
+  const stampNote = stamp
+    ? `生成時刻: ${esc(guide.generated_at)}（JST では ${esc(stamp.clock)}）`
+    : `生成時刻: ${esc(guide.generated_at)}`;
 
   return `<!doctype html>
 <html lang="ja">
@@ -82,7 +105,7 @@ footer{padding:1rem;color:var(--muted);font-size:.78rem;border-top:1px solid var
 <body>
 <header>
   <h1>🐴 学会を選ぶ読み物</h1>
-  <p class="sub">${esc(jaDay(guide.generated_at.slice(0, 10)))} ・ 収録 ${guide.conference_count} 会議</p>
+  <p class="sub">${esc(jaDay(headerDay))} ・ 収録 ${guide.conference_count} 会議</p>
 </header>
 <main>
   <section>
@@ -115,7 +138,7 @@ footer{padding:1rem;color:var(--muted);font-size:.78rem;border-top:1px solid var
 
   <nav><a href="index.html">表を全部読む</a> / <a href="today.html">近い締切だけ</a></nav>
 </main>
-<footer>出典は各会議の公式ページ（<a href="data.json">data.json</a> に URL）。${esc(guide.generated_at)}</footer>
+<footer>出典は各会議の公式ページ（<a href="data.json">data.json</a> に URL）。${stampNote}</footer>
 </body>
 </html>`;
 }

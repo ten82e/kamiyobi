@@ -354,4 +354,22 @@ describe("toGuideHtml（自己完結 HTML）", () => {
     const html = toGuideHtml(g, "https://example.org/");
     expect(html).not.toContain("…ほか");
   });
+
+  test("頁に出す生成時刻は JST（実測 2026-12-18: guide.html だけ UTC の日付と ISO 時計だった）", () => {
+    // 2026-08-09T23:30:00Z は JST では 8 月 10 日の朝。`guide.ts` が塊と山の日に
+    // 使うのも JST の暦日で、この頁の日だけ一日古くなるのは見出しと脚注だけだった。
+    const evening = new Date("2026-08-09T23:30:00Z");
+    const g = buildGuide([rec({ conf: { key: "a", title: "A" } })], evening);
+    expect(g.generated_at).toBe("2026-08-09T23:30:00Z");
+    const html = toGuideHtml(g, "https://example.org/");
+    expect(html).toContain('<p class="sub">2026年8月10日 ・ 収録 1 会議</p>');
+    expect(html).toContain("生成時刻: 2026-08-09T23:30:00Z（JST では 2026-08-10(月) 08:30）");
+  });
+
+  test("生成時刻が読めない表記の頁は換算しない", () => {
+    const g = buildGuide([rec({ conf: { key: "a", title: "A" } })], NOW);
+    const html = toGuideHtml({ ...g, generated_at: "unknown" }, "https://example.org/");
+    expect(html).toContain("生成時刻: unknown");
+    expect(html).not.toContain("JST では");
+  });
 });
