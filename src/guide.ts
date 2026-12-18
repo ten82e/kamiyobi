@@ -3,6 +3,7 @@
 // ビザだけは外務省の公式な一覧で判定できる（`src/visa-free.ts`）。
 
 import type { DataRecord } from "./build.ts";
+import type { Conference } from "./model.ts";
 import { countryFromPlace, VISA_FREE } from "./visa-free.ts";
 
 /** 同じ都市で日程が重なる会議を 1 塊にまとめる（推移的に連結）。 */
@@ -203,24 +204,45 @@ function collectPeaks(records: DataRecord[]): DeadlinePeak[] {
     .slice(0, MAX_PEAKS);
 }
 
-/** `records` から読み物の数字を揃える。 */
-export function buildGuide(records: DataRecord[], nowUtc: Date): Guide {
+/** `records` から読み物の数字を揃える。`allConfs`（収録一覧）を渡すと、締切も会期も
+ *  無く `records` に 1 行も残らない会議（常時受付ジャーナルなど）も収録数・定番・
+ *  穴場・国内・論文誌に数える。載せないと `guide.html` の「収録 N 会議」が
+ *  `data.json` より 31 少ない 732 を指した（`conf-index.json` と同じ欠陥、2026-12-18 実測）。 */
+export function buildGuide(
+  records: DataRecord[],
+  nowUtc: Date,
+  allConfs: readonly Conference[] = [],
+): Guide {
   const yearsByConf = new Map<string, Set<number>>();
   const tagged = {
     niche: new Set<string>(),
     domestic: new Set<string>(),
     journal: new Set<string>(),
   };
+  const addTags = (key: string, tags: string[] | undefined): void => {
+    if (!tags) return;
+    if (tags.includes("niche")) tagged.niche.add(key);
+    if (tags.includes("domestic-jp")) tagged.domestic.add(key);
+    if (tags.includes("journal")) tagged.journal.add(key);
+  };
+  /* 収録一覧を先に座席だけ置く。レコードを持つ会議は下のループで同じ座席を使う。 */
+  for (const conf of allConfs) {
+    if (!conf || typeof conf !== "object") continue;
+    if (typeof conf.key !== "string" || !conf.key) continue;
+    const years = yearsByConf.get(conf.key) ?? new Set<number>();
+    for (const ed of conf.editions ?? []) {
+      if (typeof ed?.year === "number" && ed.year > 0) years.add(ed.year);
+    }
+    yearsByConf.set(conf.key, years);
+    addTags(conf.key, conf.tags);
+  }
   for (const rec of records) {
     const key = rec.conf.key;
     const years = yearsByConf.get(key) ?? new Set<number>();
     const year = rec.edition?.year;
     if (typeof year === "number" && year > 0) years.add(year);
     yearsByConf.set(key, years);
-    const tags = rec.conf.tags ?? [];
-    if (tags.includes("niche")) tagged.niche.add(key);
-    if (tags.includes("domestic-jp")) tagged.domestic.add(key);
-    if (tags.includes("journal")) tagged.journal.add(key);
+    addTags(key, rec.conf.tags);
   }
   let staple = 0;
   for (const years of yearsByConf.values()) if (years.size >= 5) staple++;

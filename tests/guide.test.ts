@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 import type { DataRecord } from "../src/build.ts";
 import { buildGuide } from "../src/guide.ts";
 import { toGuideHtml } from "../src/guide-page.ts";
+import type { Conference } from "../src/model.ts";
 
 const NOW = new Date("2026-08-09T00:00:00Z");
 
@@ -176,6 +177,41 @@ describe("buildGuide（収録済みの数だけ）", () => {
     expect(g.niche_count).toBe(1);
     expect(g.journal_count).toBe(1);
     expect(g.domestic_count).toBe(1);
+  });
+
+  test("1 行も残らない会議は収録一覧で数える（guide.html の「収録 732 会議」直し）", () => {
+    // 実測 2026-12-18: data.json は 763 会議なのに guide.html だけ 732 と数えた。
+    // 締切も会期も無い常時受付ジャーナル等が `records` に 1 行も残らないため。
+    const g = buildGuide([rec({ conf: { key: "a", title: "A" } })], NOW, [
+      { key: "a", title: "A", link: "" },
+      {
+        key: "ieee-access",
+        title: "IEEE Access",
+        link: "",
+        tags: ["niche", "journal"],
+        editions: [],
+      },
+      { key: "ipsj-sig", title: "IPSJ SIG", link: "", tags: ["domestic-jp"], editions: [] },
+      { title: "key 無しは座席を作らない" },
+      null,
+    ] as unknown as Conference[]);
+    expect(g.conference_count).toBe(3);
+    expect(g.niche_count).toBe(1);
+    expect(g.journal_count).toBe(1);
+    expect(g.domestic_count).toBe(1);
+  });
+
+  test("1 行も残らない会議も収録一覧の版年数なら定番に数える", () => {
+    const g = buildGuide([], NOW, [
+      {
+        key: "toit",
+        title: "ACM TOIT",
+        link: "",
+        editions: [2021, 2022, 2023, 2024, 2025].map((year) => ({ year })),
+      },
+    ] as unknown as Conference[]);
+    expect(g.staple_count).toBe(1);
+    expect(g.conference_count).toBe(1);
   });
 
   test("generated_at はミリ秒を落とした秒精度の UTC", () => {

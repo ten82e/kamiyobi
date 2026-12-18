@@ -4870,8 +4870,10 @@ export async function buildAll(
    * 30 日だけを数十 KB で出す（画面の 0.8 MB を埋め合わせに行かせない）。 */
   const feed = buildFeed(records, nowUtc, 30);
   write("feed.json", jsonCompact(feed));
-  /* 読み物（`guide.html`）の数字も同じ組から – 合同開催の塊と締切の山を訪ねる。 */
-  const guide = buildGuide(records, nowUtc);
+  /* 読み物（`guide.html`）の数字も同じ組から – 合同開催の塊と締切の山を訪ねる。
+   * 収録一覧も渡す – 締切も会期も無い会議は `records` に 1 行も残らないので、
+   * これが無いと「収録 N 会議」が `data.json`（`conf-index.json` と同じ直し、#1087）より減る。 */
+  const guide = buildGuide(records, nowUtc, safeConfs);
   write("guide.json", jsonCompact(guide));
   /* 1 会議を軽く開くための索引。`index.html` の 244 KB を待たせない。
    * 収録一覧も渡す – 締切も会期も無い会議（常時受付ジャーナルなど）は
