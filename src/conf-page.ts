@@ -1,10 +1,10 @@
-// `conf-index.json` を 1 往復して、`?k=` で指された 1 会議だけをその場で描く。
-// 頁のシェルは小さく、重い `index.html`（gzip 244 KB）を待たない。
+// `?k=` を 1 会議ぶんの静的頁 `c-page/<key>.html` へ飛ばす入口。
+// 頁のシェルは小さく、重い `index.html`（gzip 244 KB）も索引も先には引かない。
 
-/** `conf.html` の自己完結 HTML（`conf-index.json` を同じ場所に `fetch` する）。 */
+/** `conf.html` の自己完結 HTML（既定の道は `c-page/` への HEAD 1 往復だけ）。 */
 export function toConfHtml(baseUrl: string): string {
   const canonical = `${baseUrl.replace(/\/+$/, "")}/conf.html`;
-  /* 描画は最小の JS だけ。`esc` は文字列を HTML に混ぜる前に掛ける。 */
+  /* 描画は静的頁 `c-page/<key>.html` が済ませる。シェルがするのは飛び先の確認だけ。 */
   return `<!doctype html>
 <html lang="ja">
 <head>
@@ -50,30 +50,10 @@ footer{padding:1rem 0;color:var(--muted);font-size:.78rem;border-top:1px solid v
 </main>
 <footer><a href="index.html">表を全部読む</a> / <a href="today.html">近い締切だけ</a> / <a href="guide.html">読み物</a></footer>
 <script>
-/* 軽い索引を 1 往復して、\`?k=\` の会議だけを描く。 */
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-function day(ja){var m=/^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(ja);return m?(m[1]+"年"+(+m[2])+"月"+(+m[3])+"日"):ja;}
-function render(c,i){
-  document.title=c.a+" — 会議 1 件";
-  document.getElementById("a").textContent=c.a;
-  document.getElementById("sub").textContent=c.n;
-  var meta=[];
-  if(c.r)meta.push('<span class="badge">'+esc(c.r)+'</span>');
-  (c.t||[]).forEach(function(t){meta.push('<span class="tag">'+esc(t)+'</span>');});
-  if(c.l)meta.push(' <a href="'+esc(c.l)+'">公式</a>');
-  document.getElementById("meta").innerHTML=meta.join("");
-  var dl=c.d||[];
-  document.getElementById("dl-h").textContent=dl.length?("近い締切 "+dl.length+" 件"):"近い締切";
-  document.getElementById("dl").innerHTML=dl.map(function(x){
-    return '<li><span class="d">'+esc(x.k)+' '+day(x.u)+'</span><span class="p"></span></li>';
-  }).join("")||'<li><span class="hint">今日以降の締切は載っていません。</span></li>';
-  var ed=c.e||[];
-  document.getElementById("ed").innerHTML=ed.map(function(x){
-    return '<li><span class="d">'+x.y+'年</span><span class="p">'+esc(x.p||"")+(x.v===1?"　🛂 ビザなし":x.v===0?"　🛂 要ビザ":"")+(x.s?("　"+day(x.s)+"〜"+day(x.x||x.s)):"")+'</span></li>';
-  }).join("")||'<li><span class="hint">会期の記録はありません。</span></li>';
-  var known=i.confs.map(function(x){return x.k;});
-  document.getElementById("hint").textContent=known.indexOf(c.k)<0?"この key は見つかりませんでした。":"収録 "+i.count+" 会議の 1 件。";
-}
+/* 本体は静的頁 c-page/<key>.html（fetch ゼロ・gzip 1.7 KB）。シェルは入口だけ:
+   索引 67 KB を先に引かず、HEAD 1 往復で静的頁の有る無しだけを見て飛ぶ。
+   頁が無い時（打ち間違い・略称で指された時）だけ索引 conf-index.json を
+   1 往復引いて正しい key に引き直し、引けなければその場で告げる。 */
 function pick(idx){
   var q=new URLSearchParams(location.search).get("k")||"";
   var key=q.trim().toLowerCase();
@@ -84,12 +64,23 @@ function pick(idx){
     document.getElementById("hint").textContent="収録 "+idx.count+" 会議にこの key はありません。";
     return;
   }
-  /* 静的頁 c-page/<key>.html が本体（fetch ゼロ・gzip 1.7 KB）。シェルは入口だけ務める。 */
   location.replace("c-page/"+hit.k+".html");
 }
-fetch("conf-index.json").then(function(r){return r.json();}).then(pick).catch(function(){
-  document.getElementById("a").textContent="読み込めなかった";
-});
+function lookup(){
+  fetch("conf-index.json").then(function(r){return r.json();}).then(pick).catch(function(){
+    document.getElementById("a").textContent="読み込めなかった";
+  });
+}
+/* key の形（小英数で始まり . と - を挟める）の時だけ直接飛びを試し、
+   それ以外（略称・空白混じり）は索引へ回す。試して外れても lookup に落ちる。 */
+var key=(new URLSearchParams(location.search).get("k")||"").trim().toLowerCase();
+if(/^[a-z0-9][a-z0-9.-]*$/.test(key)){
+  fetch("c-page/"+key+".html",{method:"HEAD"}).then(function(r){
+    if(r.ok)location.replace("c-page/"+key+".html");else lookup();
+  },lookup);
+}else{
+  lookup();
+}
 </script>
 </body>
 </html>`;
