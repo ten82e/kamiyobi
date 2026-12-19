@@ -30,15 +30,15 @@ export interface DeadlinePeak {
   names: string[];
 }
 
-/** 読み物が並べる数字の全体。 */
+/** 読み物が並べる数字の全体。塊と山はビルドの時計以降（JST の暦日）だけを並べる。 */
 export interface Guide {
   /** 記事を作った UTC 時刻（ISO）。 */
   generated_at: string;
-  /** 合同開催の塊（大きい順、最高 N 塊）。 */
+  /** これから開かれる合同開催の塊（大きい順、最高 N 塊）。 */
   clusters: CoLocationCluster[];
   /** 1 回の渡航で参加できる最多の本数。 */
   trip_max: number;
-  /** 締切が重なった日の上位。 */
+  /** これからの締切で、重なった日の上位。 */
   peaks: DeadlinePeak[];
   /** 5 年以上収録が続く定番の件数。 */
   staple_count: number;
@@ -128,8 +128,13 @@ interface EventRow {
   rank: DataRecord["conf"]["rank"] | undefined;
 }
 
-/** `records` から合同開催の塊を作る（同じ都市・日程が重なる者を連結）。 */
-function collectClusters(records: DataRecord[]): CoLocationCluster[] {
+/** `records` から合同開催の塊を作る（同じ都市・日程が重なる者を連結）。
+ *  `today`（ビルド時計の JST の暦日）より前に終わった会期は落とす。この頁は
+ *  「1 回の渡航で何本聴けるか」という計画のための頁なので、既に終わった会期は
+ *  行き先として数えない（`c-page/<key>.html` の「これからの会期」と同じ基準日）。
+ *  実測 2026-12-19（固定時計ビルド）: 並んだ 12 塊のうち 8 塊がビルドの日より
+ *  前に終わっていた（Orlando 2023・Haifa 2022・Lisbon 2026 など）。 */
+function collectClusters(records: DataRecord[], today: string): CoLocationCluster[] {
   const rows: EventRow[] = [];
   for (const rec of records) {
     if (rec.type !== "event") continue;
@@ -138,13 +143,16 @@ function collectClusters(records: DataRecord[]): CoLocationCluster[] {
     const { city, country } = splitPlace(place);
     /* 「Virtual」「Online」「TBD」は渡航先ではないので、1 回の渡航の話に混ぜない。 */
     if (!city || /^(virtual|online|tbd|web)$/i.test(city)) continue;
+    const endDay = jstDay(rec.end);
+    /* 最後の日以来が経っている会期は、渡航先として並べない。 */
+    if (endDay < today) continue;
     rows.push({
       name: rec.conf.acronym || rec.conf.title,
       key: rec.conf.key,
       city: city.toLowerCase(),
       country,
       s: Date.parse(`${jstDay(rec.start)}T00:00:00Z`),
-      t: Date.parse(`${jstDay(rec.end)}T00:00:00Z`),
+      t: Date.parse(`${endDay}T00:00:00Z`),
       rank: rec.conf.rank,
     });
   }
@@ -211,12 +219,16 @@ function collectClusters(records: DataRecord[]): CoLocationCluster[] {
   return clusters.slice(0, MAX_CLUSTERS);
 }
 
-/** `records` の締切から、1 日に最も重なる日上位を作る。 */
-function collectPeaks(records: DataRecord[]): DeadlinePeak[] {
+/** `records` の締切から、1 日に最も重なる日上位を作る。
+ *  会期と同じく `today` より前の日は落とす – 過ぎた日は「これから」の修羅場では
+ *  無い（実測 2026-12-19 の固定時計ビルドでは上位 6 日が全て先の日だったので、
+ *  同じ規則で揃えるために落とす）。 */
+function collectPeaks(records: DataRecord[], today: string): DeadlinePeak[] {
   const byDay = new Map<string, Set<string>>();
   for (const rec of records) {
     if (rec.type !== "deadline") continue;
     const day = jstDay(rec.start);
+    if (day < today) continue;
     const set = byDay.get(day) ?? new Set<string>();
     set.add(rec.conf.acronym || rec.conf.title);
     byDay.set(day, set);
@@ -286,13 +298,16 @@ export function buildGuide(
     else visaRequired++;
   }
 
-  const clusters = collectClusters(records);
+  /* この頁の「これから」の基準日。塊と山はビルドの時計より前を並べない
+   * （`c-page/<key>.html` の「これからの会期」と同じ JST の暦日）。 */
+  const today = jstDay(nowUtc);
+  const clusters = collectClusters(records, today);
   const conferenceCount = yearsByConf.size || records.length;
   return {
     generated_at: nowUtc.toISOString().replace(/\.\d{3}Z$/, "Z"),
     clusters,
     trip_max: clusters.reduce((m, c) => Math.max(m, c.members.length), 0),
-    peaks: collectPeaks(records),
+    peaks: collectPeaks(records, today),
     staple_count: staple,
     niche_count: tagged.niche.size,
     domestic_count: tagged.domestic.size,

@@ -110,13 +110,13 @@ footer{padding:1rem;color:var(--muted);font-size:.78rem;border-top:1px solid var
 <main>
   <section>
     <h2><span class="n">${guide.trip_max}</span>本を、1 回の渡航で</h2>
-    <p class="lede">同じ街で日程が重なる会議は、行けば全部聴けます。高いのは往復の航空券だけで、中身は 1 回分出ます。</p>
+    <p class="lede">これから開かれる会期の中で、同じ街で日程が重なる会議は行けば全部聴けます。高いのは往復の航空券だけで、中身は 1 回分出ます。</p>
     <ul>${clusters.join("")}</ul>
   </section>
 
   <section>
     <h2><span class="n">${guide.peaks.length ? guide.peaks[0].count : 0}</span>件が、同じ日に締切る</h2>
-    <p class="lede">1 日に最も多くの締切が重なる日。この日は誰にとっても修羅場です。</p>
+    <p class="lede">これからの締切で、1 日に最も多く重なる日。この日は誰にとっても修羅場です。</p>
     <ul>${peaks.join("")}</ul>
   </section>
 
