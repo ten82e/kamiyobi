@@ -204,7 +204,7 @@ kamiyobi/
 │   ├── guide.ts                 # 合同開催の塊・締切の山・定番/穴場の数
 │   ├── guide-page.ts            # それを読む自己完結 HTML
 │   ├── conf-index.ts            # 1 会議を軽く開くための索引
-│   ├── conf-page.ts             # `?k=` で 1 件だけ描く頁
+│   ├── conf-page.ts             # `?k=` を静的頁 `c-page/` へ飛ばす入口
 │   ├── conf-static.ts           # 1 会議ぶんの静的頁（`c-page/<key>.html`・fetch ゼロ）
 │   ├── visa-free.ts             # 外務省の査証免除リストと国名の表記ゆれ
 │   ├── semantic-profile-cache.ts # MCPの推論入力別キャッシュ

@@ -466,8 +466,10 @@ const LLMS_OUTPUT_NOTES_JA: Record<string, string> = {
     "`staple_count` など）。採択率・参加費・ビザのような未収録の事は `not_recorded` に並べる。",
   "conf.html":
     "1 つの会議を軽く開くための 1 枚。`?k=` に `catalog.json` の `key`（例: `?k=icse`）を付けて" +
-    "開くと、その会議の近い締切と会期（これからの会期・過去の会期）だけを描く。`index.html`（gzip 239 KB）と " +
-    "`data.json`（同 570 KB）を待たない（頁そのものは gzip 約 1.6 KB ＋ 索引 1 往復）。",
+    "開くと、索引を引かずに静的頁 `c-page/<key>.html` へ飛ぶ（HEAD 1 往復だけ）。" +
+    "開く頁が無い時だけ索引 `conf-index.json` を 1 往復して略称や打ち間違いを key に引き直し、" +
+    "引けなければその場で告げる。`index.html`（gzip 239 KB）と `data.json`（同 570 KB）は" +
+    "待たない（頁そのものは gzip 約 2.1 KB）。",
   "conf-index.json":
     "`conf.html` が読む軽い索引。収録した全会議を 1 件数百バイトで並べる（`k` キー・`a` 略称・" +
     "`n` 正式名・`r` 等級・`t` 札・`e` 会期・`d` 今日以降の締切）。`data.json` の全部を運ばない。",
@@ -4988,10 +4990,11 @@ export async function buildAll(
     write("today.html", toTodayHtml(feed, siteBaseUrl));
     /* 合同開催・締切の山・定番/穴場を数える読み物。`index.html` とは別に 8 KB で読める。 */
     write("guide.html", toGuideHtml(guide, siteBaseUrl));
-    /* 1 会議を `?k=` で軽く開く頁。索引は `conf-index.json` を 1 往復。 */
+    /* 1 会議を `?k=` で軽く開く頁。既定の道は HEAD 1 往復で `c-page/` へ飛び、
+     * 索引 `conf-index.json` を引くのは飛び先が無く引き直しが必要な時だけ。 */
     write("conf.html", toConfHtml(siteBaseUrl));
-    /* 1 会議ぶんの静的頁（`c-page/<key>.html`）。`conf.html` は JS で 67 KB の索引を引くが、
-     * これは fetch ゼロで `<title>` と `og:` を実値で出す – 共有した瞬間に締切が見える。
+    /* 1 会議ぶんの静的頁（`c-page/<key>.html`）。`conf.html` は入口で HEAD を 1 往復
+     * するが、これは fetch ゼロで `<title>` と `og:` を実値で出す – 共有した瞬間に締切が見える。
      * 会期を「これから」と「過去」に割るのはビルドの時計（JST の暦日）が正。 */
     mkdirSync(join(outdir, "c-page"), { recursive: true });
     const confTodayJst = new Date(nowUtc.getTime() + 9 * 3_600_000).toISOString().slice(0, 10);

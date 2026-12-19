@@ -213,13 +213,23 @@ describe("buildConfIndex（1 会議を軽く開く）", () => {
 });
 
 describe("toConfHtml（`?k=` の 1 枚）", () => {
-  test("外部依存は `conf-index.json` の 1 往復だけ", () => {
+  test("`?k=` が key の形なら索引を引かず HEAD 1 往復で静的頁へ飛ぶ", () => {
     const html = toConfHtml("https://example.org/");
     expect(html).toContain('<html lang="ja">');
-    expect(html).toContain("conf-index.json");
-    expect(html).toContain("?k=");
+    /* 飛び方は HEAD へ変わったので `?k=` の字面はHTMLから消えた。
+       引数を読む口そのものを確かめる。 */
+    expect(html).toContain('get("k")');
     expect(html).not.toContain('fetch("data.json")');
-    expect(html.match(/fetch\(/g)?.length).toBe(1);
+    /* 既定の道は静的頁への HEAD 1 往復だけ。索引は引き直し関数の内側だけで引く
+       （2026-12-19 修正: それまで索引 67 KB を常に先に引いており、c-page の項の
+       「索引 67 KB を引かない」の申し合わせと両立てで噓になっていた）。 */
+    expect(html).toContain('fetch("c-page/"+key+".html",{method:"HEAD"})');
+    expect(html).toContain("if(r.ok)location.replace");
+    const lookupAt = html.indexOf("function lookup()");
+    const indexFetchAt = html.indexOf('fetch("conf-index.json")');
+    expect(lookupAt).toBeGreaterThan(-1);
+    expect(indexFetchAt).toBeGreaterThan(lookupAt);
+    expect(html.match(/fetch\(/g)?.length).toBe(2);
   });
 
   test("canonical は末尾スラッシュを畳んで `conf.html` を指す", () => {
