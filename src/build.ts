@@ -20,6 +20,7 @@ import {
 import { tmpdir } from "node:os";
 import { dirname, isAbsolute, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { gzipSync } from "node:zlib";
 import type { IcsCalendarMeta, IcsRow } from "../site/ics.ts";
 
 import {
@@ -403,6 +404,43 @@ export type LlmsSpans = {
   calendar?: IcsCalendarMeta | null;
 };
 
+/* 索引が申告する成果物の gzip 実測（KiB）。頁の大きさを定数で持つと次のビルドで噓になる
+   （2026-12-19 実測: `guide.html` は `約 8 KB` の申告に対し実測 4.0 KB、`today.html` は
+   `約 9 KB` に対し 10.9 KB、`index.html` は `239 KB` に対し 232 KB、`data.json` は
+   `570 KB` に対し 553 KB）。説明の本文には `{{index.html}}` の形の語彙を残し、
+   索引を書き出す段でビルドが実際に gzip した値へ換える。測れない時は括弧ごと落ちる
+   （古い数値は無い数値より害が大きい）。単位の KiB は #1098 の「頁そのものは gzip 約 2.1 KB」
+   （実測 2,111 B）と同じ組み方。 */
+export type LlmsGzipSizes = Partial<
+  Record<"index.html" | "data.json" | "today.html" | "guide.html" | "conf.html" | "c-page", number>
+>;
+
+function llmsKibJa(kib: number): string {
+  return kib >= 50 ? `${Math.round(kib)} KB` : `${kib.toFixed(1)} KB`;
+}
+
+/* 語彙 → 置き換える文。測れない語彙は空文字（説明その物を短くする）。 */
+function llmsSizeTextJa(token: string, sizes?: LlmsGzipSizes | null): string {
+  const value = sizes?.[token as keyof LlmsGzipSizes];
+  if (value === undefined || !Number.isFinite(value) || value <= 0) return "";
+  const size = llmsKibJa(value);
+  switch (token) {
+    case "index.html":
+      return `（gzip ${size}）`;
+    case "data.json":
+      return `（同 ${size}）`;
+    case "today.html":
+    case "guide.html":
+      return `（gzip 約 ${size}）`;
+    case "conf.html":
+      return `（頁そのものは gzip 約 ${size}）`;
+    case "c-page":
+      return ` gzip 約 ${size} で`;
+    default:
+      return "";
+  }
+}
+
 const LLMS_OUTPUT_NOTES_JA: Record<string, string> = {
   "index.html":
     "画面そのもの。`app.js` をモジュールとして読み、`app.js` の側が `recommender.js`・" +
@@ -449,8 +487,8 @@ const LLMS_OUTPUT_NOTES_JA: Record<string, string> = {
     "Markdown の方は機械が読む用のまま残してある。",
   "today.html":
     "スマホで気軽に開く 1 枚。今日から 30 日先までの締切と会期だけを、日の近い順にカードで並べる。" +
-    "`index.html`（gzip 239 KB）と `data.json`（同 570 KB）を待たず、この頁だけで中身を持って、" +
-    "4G の回線で 1 往復（gzip 約 9 KB）で描き終わる。`upcoming.html` が「表を全部読む」頁なのに対し、" +
+    "`index.html`{{index.html}}と `data.json`{{data.json}}を待たず、この頁だけで中身を持って、" +
+    "4G の回線で 1 往復{{today.html}}で描き終わる。`upcoming.html` が「表を全部読む」頁なのに対し、" +
     "こちらは「今日何をするか」だけを見る頁。",
   "feed.json":
     "`today.html` が抱えるのと同じ中身を、単独で読める形にしたもの（`generated_at`・`today`・" +
@@ -460,7 +498,7 @@ const LLMS_OUTPUT_NOTES_JA: Record<string, string> = {
   "guide.html":
     "会議を選ぶときに読む 1 枚。これから開かれる会期のうち、同じ週に同じ街で開かれる合同開催と " +
     "1 日に最も重なる締切、それに 5 年以上続く定番・穴場・国内・論文誌の件数を、収録済みの数だけで並べる。" +
-    "`index.html`（gzip 239 KB）を待たずに読める（gzip 約 8 KB）。",
+    "`index.html`{{index.html}}を待たずに読める{{guide.html}}。",
   "guide.json":
     "`guide.html` が抱えるのと同じ数字を、単独で読める形にしたもの（`clusters`・`peaks`・" +
     "`staple_count` など）。`clusters` と `peaks` はビルドの日（JST の暦日）より先だけ並べる – " +
@@ -469,13 +507,13 @@ const LLMS_OUTPUT_NOTES_JA: Record<string, string> = {
     "1 つの会議を軽く開くための 1 枚。`?k=` に `catalog.json` の `key`（例: `?k=icse`）を付けて" +
     "開くと、索引を引かずに静的頁 `c-page/<key>.html` へ飛ぶ（HEAD 1 往復だけ）。" +
     "開く頁が無い時だけ索引 `conf-index.json` を 1 往復して略称や打ち間違いを key に引き直し、" +
-    "引けなければその場で告げる。`index.html`（gzip 239 KB）と `data.json`（同 570 KB）は" +
-    "待たない（頁そのものは gzip 約 2.1 KB）。",
+    "引けなければその場で告げる。`index.html`{{index.html}}と `data.json`{{data.json}}は" +
+    "待たない{{conf.html}}。",
   "conf-index.json":
     "`conf.html` が読む軽い索引。収録した全会議を 1 件数百バイトで並べる（`k` キー・`a` 略称・" +
     "`n` 正式名・`r` 等級・`t` 札・`e` 会期・`d` 今日以降の締切）。`data.json` の全部を運ばない。",
   "c-page":
-    "1 会議ぶんの静的 HTML を収めた袋。`c-page/<key>.html`（例: `c-page/osdi.html`）は gzip 約 1.7 KB で、" +
+    "1 会議ぶんの静的 HTML を収めた袋。`c-page/<key>.html`（例: `c-page/osdi.html`）は{{c-page}}、" +
     "`fetch` も `<script>` も無く、締切・会期・ビザをその場で読むためのもの。`conf.html?k=` は" +
     "ここへ飛ぶ（索引 67 KB を引かない）。",
   "404.html":
@@ -4441,6 +4479,7 @@ export function toLlmsTxt(
   config: Record<string, unknown> | null | undefined,
   spans?: LlmsSpans | null,
   data?: Record<string, unknown> | null,
+  sizes?: LlmsGzipSizes | null,
 ): string {
   const safeConfig = config ?? {};
   const categories = (safeConfig.categories as Record<string, string> | null) ?? DEFAULT_CATEGORIES;
@@ -4505,7 +4544,12 @@ export function toLlmsTxt(
     "## 出力一覧",
     "",
     ...MANAGED_OUTPUT_FILES.map((name) => {
-      const note = LLMS_OUTPUT_NOTES_JA[name] ?? "";
+      /* `{{index.html}}` 形の語彙はビルドが gzip 実測へ換える（測れない時は括弧ごと落ちる）。
+       * 定数を本文に置いたままにすると、次のビルドで頁の大きさが動いた日に索引が噓をつく。 */
+      const note = (LLMS_OUTPUT_NOTES_JA[name] ?? "").replace(
+        /\{\{([\w.-]+)\}\}/g,
+        (_all, token: string) => llmsSizeTextJa(token, sizes),
+      );
       if (name === "upcoming.md") {
         return (
           `- ${name}：直近 ${String(
@@ -4811,10 +4855,14 @@ export async function buildAll(
     return sa[0] - sb[0] || cmpStr(sa[1], sb[1]);
   });
   const written: string[] = [];
+  /* 索引（`llms.txt`）が頁の大きさを申告するとき、自分の成果物を gzip して測る。
+   * 書き出し忘れを防ぐため、本文はこの map に 1 回だけ残す（`written` と同じ順で並ぶ）。 */
+  const writtenText = new Map<string, string>();
 
   const write = (name: string, text: string): void => {
     writeFileSync(join(outdir, name), text, "utf8");
     written.push(name);
+    writtenText.set(name, text);
   };
 
   const data = toJson(safeConfs, safeConfig, nowUtc, opts.venuePapers);
@@ -4922,19 +4970,8 @@ export async function buildAll(
     }
   }
 
-  write(
-    "llms.txt",
-    toLlmsTxt(
-      safeConfig,
-      {
-        all: deadlineSpan(data),
-        catalog: deadlineSpan(catalog),
-        horizonDays: upcomingDays使ふ,
-        calendar: icsMeta,
-      },
-      data as Record<string, unknown>,
-    ),
-  );
+  /* 索引（`llms.txt`）はここに書かない – 頁の大きさを測れるように、HTML 群の後
+   * （sitemap の直後）で書く。 */
   write("icon.svg", SITE_ICON_SVG);
   write(".nojekyll", "");
 
@@ -4989,7 +5026,8 @@ export async function buildAll(
     /* `feed.json` をその場で抱えた 1 枚。`fetch` を待たないので、4G のスマホでも
      * 1 往復で描き終わる（`index.html` の 0.8 MB とは別ルート）。 */
     write("today.html", toTodayHtml(feed, siteBaseUrl));
-    /* 合同開催・締切の山・定番/穴場を数える読み物。`index.html` とは別に 8 KB で読める。 */
+    /* 合同開催・締切の山・定番/穴場を数える読み物。`index.html` とは別の 1 往復で読める
+     * （頁の gzip 実測は索引 `llms.txt` が測って書く）。 */
     write("guide.html", toGuideHtml(guide, siteBaseUrl));
     /* 1 会議を `?k=` で軽く開く頁。既定の道は HEAD 1 往復で `c-page/` へ飛び、
      * 索引 `conf-index.json` を引くのは飛び先が無く引き直しが必要な時だけ。 */
@@ -5012,6 +5050,42 @@ export async function buildAll(
         siteBaseUrl,
         nowUtc.toISOString().slice(0, 10),
         confIndex.confs.map((e) => e.k),
+      ),
+    );
+    /* 機械が読む索引は最後に書く – 頁の大きさを測ってから申告するため、HTML 群の後が正
+     * （先に書いていた間は `239 KB` らの定数が実測と食い違った。2026-12-19 実測:
+     * `guide.html` 申告 約 8 KB / 実測 4.0 KB、`today.html` 約 9 KB / 10.9 KB）。
+     * gzip は node:zlib 既定水準、申告は KiB。`c-page` は全頁の中央値（代表 1 頁が
+     * たまたま大きい/小さいで噓にならないため）。 */
+    const gzipKibOf = (name: string): number | undefined => {
+      const text = writtenText.get(name);
+      return text === undefined ? undefined : gzipSync(Buffer.from(text, "utf8")).length / 1024;
+    };
+    const cPageKibs = written
+      .filter((name) => name.startsWith("c-page/"))
+      .map((name) => gzipKibOf(name))
+      .filter((kib): kib is number => kib !== undefined && kib > 0)
+      .sort((a, b) => a - b);
+    write(
+      "llms.txt",
+      toLlmsTxt(
+        safeConfig,
+        {
+          all: deadlineSpan(data),
+          catalog: deadlineSpan(catalog),
+          horizonDays: upcomingDays使ふ,
+          calendar: icsMeta,
+        },
+        data as Record<string, unknown>,
+        {
+          "index.html": gzipKibOf("index.html"),
+          "data.json": gzipKibOf("data.json"),
+          "today.html": gzipKibOf("today.html"),
+          "guide.html": gzipKibOf("guide.html"),
+          "conf.html": gzipKibOf("conf.html"),
+          "c-page":
+            cPageKibs.length > 0 ? cPageKibs[Math.floor((cPageKibs.length - 1) / 2)] : undefined,
+        },
       ),
     );
   } else {
