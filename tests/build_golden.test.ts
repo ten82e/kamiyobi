@@ -3968,6 +3968,20 @@ it("titleWithYear avoids duplicate short-year appending and handles missing year
   expect(titleWithYear("GeoAI'26", 2026)).toBe("GeoAI'26");
   expect(titleWithYear("CAIS'26", 2026)).toBe("CAIS'26");
   expect(titleWithYear("SC26", 2026)).toBe("SC26");
+  // 年が名前の途中に在る形は二重に付けない（実収録の 8 会議 – `(MEDES 2026) 2026` が
+  // 購読カレンダーと upcoming.md に出ていた。2026-12-19 実測）。
+  expect(
+    titleWithYear(
+      "The 18th International Conference on Management of Digital EcoSystems (MEDES 2026)",
+      2026,
+    ),
+  ).toBe("The 18th International Conference on Management of Digital EcoSystems (MEDES 2026)");
+  expect(
+    titleWithYear(
+      "24th International Conference on Service-Oriented Computing, ICSOC 2026 Lodz, Po",
+      2026,
+    ),
+  ).toBe("24th International Conference on Service-Oriented Computing, ICSOC 2026 Lodz, Po");
   expect(titleWithYear("SIGCOMM", 2026)).toBe("SIGCOMM 2026");
   expect(titleWithYear("IPSJ", 0)).toBe("IPSJ");
   expect(titleWithYear("IPSJ", null)).toBe("IPSJ");

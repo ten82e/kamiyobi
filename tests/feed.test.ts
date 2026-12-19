@@ -157,10 +157,31 @@ describe("buildFeed", () => {
           } as unknown as DataRecord["edition"],
           start: new Date(Date.UTC(2026, 7, 9)),
         }),
+        // 年が名前の**途中**に在る形（上流名そのものが年を持つ）。末尾検査だけでは
+        // 素通りして `MEDES 2026) 2026` の二重年になった（2026-12-19 実測 – 収録 8 会議、
+        // deadlines.ics の要約・upcoming.md・feed.json に出た）。
+        row({
+          conf: {
+            key: "the-18th-international-conference-on-management-of-digital-ecosystems-medes-2026",
+            title:
+              "The 18th International Conference on Management of Digital EcoSystems (MEDES 2026)",
+          } as unknown as DataRecord["conf"],
+          edition: {
+            key: "medes-2026",
+            year: 2026,
+            rank: {},
+            editions: [],
+          } as unknown as DataRecord["edition"],
+          start: new Date(Date.UTC(2026, 7, 9)),
+        }),
       ],
       NOW,
     );
-    expect(feed.items.map((i) => i.t)).toEqual(["HUST-26", "WACV 2027"]);
+    expect(feed.items.map((i) => i.t)).toEqual([
+      "HUST-26",
+      "The 18th International Conference on Management of Digital EcoSystems (MEDES 2026)",
+      "WACV 2027",
+    ]);
   });
 
   it("会期行（deadline:null・all_day:false）は end の日を読む", () => {

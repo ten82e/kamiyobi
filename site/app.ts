@@ -1142,7 +1142,9 @@ function semanticOutput(value: unknown): value is SemanticOutput {
     const hasYear =
       normT.endsWith(yStr) ||
       normT.endsWith(`'${yy}`) ||
-      (yy && new RegExp(`(?:20${yy}|['’]?${yy})$`).test(normT));
+      (yy && new RegExp(`(?:20${yy}|['’]?${yy})$`).test(normT)) ||
+      // 年が名前の途中に在る形は足さない（site/recommender.ts の正本と同じ式）。
+      normT.split(/[^0-9]+/).includes(yStr);
     if (hasYear) {
       return t;
     }
