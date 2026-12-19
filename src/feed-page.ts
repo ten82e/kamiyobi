@@ -27,6 +27,16 @@ function remaining(n: number): string {
   return `${n}日後`;
 }
 
+/** 種別の語だけ（上流の呼び名を落とした所）。
+ * `feed.ts` の `k` は `kind_label` をそのまま載せる為、同じ年・同じ種別が重なる行は
+ * 「論文締切: Paper submission」の様に上流の呼び名が `:` の後ろへ続く。上部の札と
+ * `data-kind` をこの長い形そのままの完全一致にすると、カードの語頭が「論文締切」で
+ * 同じでも「論文締切」の札がその行を取りこぼす（2026-12-19 固定時計ビルドで 4 件）。 */
+function kindBase(k: string): string {
+  const at = k.indexOf(":");
+  return (at > 0 ? k.slice(0, at) : k).trim();
+}
+
 function card(item: FeedItem): string {
   const marks: string[] = [];
   if (item.e) marks.push("推定");
@@ -45,11 +55,11 @@ function card(item: FeedItem): string {
   const tag = href
     ? `<a class="card" href="${href}" rel="noopener">${body}</a>`
     : `<div class="card">${body}</div>`;
-  return `    <li data-kind="${attr(item.k)}">${tag}</li>`;
+  return `    <li data-kind="${attr(kindBase(item.k))}">${tag}</li>`;
 }
 
 export function toTodayHtml(feed: Feed, baseUrl = ""): string {
-  const kinds = [...new Set(feed.items.map((i) => i.k))].filter(Boolean);
+  const kinds = [...new Set(feed.items.map((i) => kindBase(i.k)))].filter(Boolean);
   const chips = ["すべて", ...kinds]
     .map(
       (k, index) =>
