@@ -9074,7 +9074,12 @@ const Recommender = (() => {
     const hasYear =
       normT.endsWith(yStr) ||
       normT.endsWith(`'${yy}`) ||
-      (yy && new RegExp(`(?:20${yy}|['’]?${yy})$`).test(normT));
+      (yy && new RegExp(`(?:20${yy}|['’]?${yy})$`).test(normT)) ||
+      /* 年が名前の**途中**に在る形（`(MEDES 2026)`・`ICSOC 2026 Lodz, Po`）は末尾検査を
+       * 素通りして二重に付いていた（2026-12-19 実測: data.json の全 edition で 8 会議 –
+       * `deadlines.ics` の要約・`upcoming.md`・`feed.json` に `MEDES 2026) 2026` が出た）。
+       * 数字の固まりとして年と出会ったら足さない。 */
+      normT.split(/[^0-9]+/).includes(yStr);
     return hasYear ? t : `${t} ${y}`;
   }
 
