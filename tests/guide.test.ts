@@ -302,6 +302,102 @@ describe("buildGuide（収録済みの数だけ）", () => {
     expect(g.clusters).toEqual([]);
     expect(g.trip_max).toBe(0);
   });
+
+  test("既に終わった会期は「1 回の渡航」に数えない（実測 2026-12-19: guide.html の 12 塊のうち 8 塊がビルドの日より前だった）", () => {
+    const g = buildGuide(
+      [
+        /* 2023 年の Orlando – 3 本なので、落とさないと「1 回の渡航」の先頭になる */
+        rec({
+          type: "event",
+          conf: { key: "a", title: "A" },
+          edition: { place: "Orlando, USA", year: 2023 },
+          start: new Date("2023-06-17T00:00:00Z"),
+          end: new Date("2023-06-21T00:00:00Z"),
+        }),
+        rec({
+          type: "event",
+          conf: { key: "b", title: "B" },
+          edition: { place: "Orlando, USA", year: 2023 },
+          start: new Date("2023-06-18T00:00:00Z"),
+          end: new Date("2023-06-22T00:00:00Z"),
+        }),
+        rec({
+          type: "event",
+          conf: { key: "c", title: "C" },
+          edition: { place: "Orlando, USA", year: 2023 },
+          start: new Date("2023-06-19T00:00:00Z"),
+          end: new Date("2023-06-23T00:00:00Z"),
+        }),
+        /* これからの Orlando – 2 本 */
+        rec({
+          type: "event",
+          conf: { key: "d", title: "D" },
+          edition: { place: "Orlando, USA", year: 2026 },
+          start: new Date("2026-09-01T00:00:00Z"),
+          end: new Date("2026-09-05T00:00:00Z"),
+        }),
+        rec({
+          type: "event",
+          conf: { key: "e", title: "E" },
+          edition: { place: "Orlando, USA", year: 2026 },
+          start: new Date("2026-09-03T00:00:00Z"),
+          end: new Date("2026-09-07T00:00:00Z"),
+        }),
+      ],
+      NOW,
+    );
+    expect(g.clusters.map((c) => c.members.map((m) => m.n).sort())).toEqual([["D", "E"]]);
+    expect(g.trip_max).toBe(2);
+    /* 並んだ塊は全部、ビルドの日（JST）以降で開かれる */
+    for (const c of g.clusters) expect(c.end >= "2026-08-09").toBe(true);
+  });
+
+  test("塊の中で既に終わった会期だけを落とす（まだ開かれる物は残す）", () => {
+    const g = buildGuide(
+      [
+        rec({
+          type: "event",
+          conf: { key: "a", title: "A" },
+          edition: { place: "Kyoto, Japan", year: 2026 },
+          start: new Date("2026-08-01T00:00:00Z"),
+          end: new Date("2026-08-08T00:00:00Z"),
+        }),
+        rec({
+          type: "event",
+          conf: { key: "b", title: "B" },
+          edition: { place: "Kyoto, Japan", year: 2026 },
+          start: new Date("2026-08-05T00:00:00Z"),
+          end: new Date("2026-08-20T00:00:00Z"),
+        }),
+        rec({
+          type: "event",
+          conf: { key: "c", title: "C" },
+          edition: { place: "Kyoto, Japan", year: 2026 },
+          start: new Date("2026-08-18T00:00:00Z"),
+          end: new Date("2026-08-25T00:00:00Z"),
+        }),
+      ],
+      NOW,
+    );
+    /* A は昨日終わっているので塊から消え、B と C の 2 本だけが残る。
+     * 塊そのものを落とすなら 0 塊になるので、落としている行は確かめられる。 */
+    expect(g.clusters.length).toBe(1);
+    expect(g.clusters[0].members.map((m) => m.n).sort()).toEqual(["B", "C"]);
+  });
+
+  test("過ぎた日は締切の山に並ばない（同じ頁なので同じ規則）", () => {
+    const g = buildGuide(
+      [
+        rec({ conf: { key: "p1", title: "P1" }, start: new Date("2024-09-29T00:00:00Z") }),
+        rec({ conf: { key: "p2", title: "P2" }, start: new Date("2024-09-29T00:00:00Z") }),
+        rec({ conf: { key: "p3", title: "P3" }, start: new Date("2024-09-29T00:00:00Z") }),
+        rec({ conf: { key: "f1", title: "F1" }, start: new Date("2026-08-15T00:00:00Z") }),
+      ],
+      NOW,
+    );
+    expect(g.peaks.map((p) => p.day)).toEqual(["2026-08-15"]);
+    expect(g.peaks[0].count).toBe(1);
+  });
 });
 
 describe("toGuideHtml（自己完結 HTML）", () => {
