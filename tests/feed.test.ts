@@ -284,4 +284,32 @@ describe("toTodayHtml", () => {
     expect(html.match(/data-filter="/g)?.length).toBe(2);
     expect(html).toContain('<li data-kind="Paper Submission">');
   });
+
+  it("上流の呼び名が続く行も同じ種の札で絞れる（カードの表示は長い形のまま）", () => {
+    // `kind_label` は同じ年・同じ種別が重なる行だけ「論文締切: Paper submission」の様に
+    // 上流の呼び名を続ける。札が完全一致だと「論文締切」の札がこの行を取りこぼした
+    // （2026-12-19 固定時計ビルドで 4 件）。
+    const labeled = toTodayHtml(
+      buildFeed(
+        [
+          row({ kind_label: "論文締切", start: new Date(Date.UTC(2026, 7, 9)) }),
+          row({
+            kind_label: "論文締切: Paper submission",
+            start: new Date(Date.UTC(2026, 7, 10)),
+          }),
+        ],
+        NOW,
+      ),
+    );
+    // 札は語の種別だけ – 呼び名付きの札は立たない。
+    expect(labeled.match(/data-filter="/g)?.length).toBe(2);
+    expect(labeled).toContain(
+      '<button class="chip" data-filter="論文締切" type="button">論文締切</button>',
+    );
+    expect(labeled).not.toContain('data-filter="論文締切: Paper submission"');
+    // 両方のカードが同じ `data-kind` を指す – 1 つの札で 2 枚とも出る。
+    expect(labeled.match(/<li data-kind="論文締切">/g)?.length).toBe(2);
+    // 行の区別はカードの種別欄に残る。
+    expect(labeled).toContain("論文締切: Paper submission");
+  });
 });
