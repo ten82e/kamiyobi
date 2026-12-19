@@ -5,6 +5,7 @@ import {
   existsSync,
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   rmSync,
   symlinkSync,
@@ -12,6 +13,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { gzipSync } from "node:zlib";
 import { afterAll, describe, expect, it } from "vitest";
 import { RERANKER_ALGORITHM_REVISION, RERANKER_FEATURE_SCHEMA } from "../site/recommender.ts";
 import {
@@ -607,6 +609,71 @@ server.listen(0,'127.0.0.1',()=>{
         expect(md).toContain("https://example.org/near");
         expect(md.includes("https://example.org/far"), String(value)).toBe(expectedDays >= 32);
       }
+    });
+
+    it("申告する頁の大きさは書いた成果物自身の gzip 実測と一致する", () => {
+      /* 索引 `llms.txt` は頁の大きさを定数で申告しており、実測と食い違う日が来ていた
+       * （2026-12-19 実測: `guide.html` 申告「約 8 KB」に対し実測 4.0 KB、`today.html`
+       * 「約 9 KB」に対し 10.9 KB、`index.html`「239 KB」に対し 232 KB）。固定された
+       * 申告はフィクスチャの頁では当然にも実測と違うので、この検査は修正前に落ちる。 */
+      buildAndCheck(
+        [conference("A", [edition("single-day", true)])],
+        { ...zero, "single-day": 1 },
+        0,
+        0,
+      );
+      const llms = readFileSync(join(root, "out/llms.txt"), "utf8");
+      const noteOf = (name: string): string =>
+        llms.split("\n").find((line) => line.startsWith(`- ${name}：`)) ?? "";
+      const kibOf = (rel: string): number =>
+        gzipSync(readFileSync(join(root, "out", rel))).length / 1024;
+      const claim = (note: string, re: RegExp, what: string): number => {
+        const m = re.exec(note);
+        expect(m, `${what} の申告が無い`).not.toBeNull();
+        return Number(m![1]);
+      };
+      const near = (got: number, want: number, what: string): void => {
+        expect(
+          Math.abs(got - want),
+          `${what}: 申告 ${got} / 実測 ${want.toFixed(2)}`,
+        ).toBeLessThanOrEqual(0.5);
+      };
+      const todayNote = noteOf("today.html");
+      const confNote = noteOf("conf.html");
+      near(
+        claim(todayNote, /`index.html`（gzip ([\d.]+) KB）と/, "今日頁の索引申告"),
+        kibOf("index.html"),
+        "今日頁の索引申告",
+      );
+      near(
+        claim(todayNote, /`data.json`（同 ([\d.]+) KB）/, "今日頁の索引申告"),
+        kibOf("data.json"),
+        "今日頁の索引申告",
+      );
+      near(
+        claim(todayNote, /1 往復（gzip 約 ([\d.]+) KB）/, "今日頁自身の申告"),
+        kibOf("today.html"),
+        "今日頁自身の申告",
+      );
+      near(
+        claim(noteOf("guide.html"), /を待たずに読める（gzip 約 ([\d.]+) KB）/, "読み物の申告"),
+        kibOf("guide.html"),
+        "読み物の申告",
+      );
+      near(
+        claim(confNote, /待たない（頁そのものは gzip 約 ([\d.]+) KB）/, "会議頁の申告"),
+        kibOf("conf.html"),
+        "会議頁の申告",
+      );
+      const cPageKibs = readdirSync(join(root, "out", "c-page"))
+        .map((name) => kibOf(`c-page/${name}`))
+        .sort((a, b) => a - b);
+      expect(cPageKibs.length).toBeGreaterThan(0);
+      near(
+        claim(noteOf("c-page"), /）は gzip 約 ([\d.]+) KB で、/, "静的頁の申告"),
+        cPageKibs[Math.floor((cPageKibs.length - 1) / 2)],
+        "静的頁の申告",
+      );
     });
   }
 });
