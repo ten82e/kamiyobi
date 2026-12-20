@@ -412,7 +412,16 @@ export type LlmsSpans = {
    （古い数値は無い数値より害が大きい）。単位の KiB は #1098 の「頁そのものは gzip 約 2.1 KB」
    （実測 2,111 B）と同じ組み方。 */
 export type LlmsGzipSizes = Partial<
-  Record<"index.html" | "data.json" | "today.html" | "guide.html" | "conf.html" | "c-page", number>
+  Record<
+    | "index.html"
+    | "data.json"
+    | "today.html"
+    | "guide.html"
+    | "conf.html"
+    | "conf-index.json"
+    | "c-page",
+    number
+  >
 >;
 
 function llmsKibJa(kib: number): string {
@@ -434,6 +443,8 @@ function llmsSizeTextJa(token: string, sizes?: LlmsGzipSizes | null): string {
       return `（gzip 約 ${size}）`;
     case "conf.html":
       return `（頁そのものは gzip 約 ${size}）`;
+    case "conf-index.json":
+      return `（索引 ${size} を引かない）`;
     case "c-page":
       return ` gzip 約 ${size} で`;
     default:
@@ -515,7 +526,7 @@ const LLMS_OUTPUT_NOTES_JA: Record<string, string> = {
   "c-page":
     "1 会議ぶんの静的 HTML を収めた袋。`c-page/<key>.html`（例: `c-page/osdi.html`）は{{c-page}}、" +
     "`fetch` も `<script>` も無く、締切・会期・ビザをその場で読むためのもの。`conf.html?k=` は" +
-    "ここへ飛ぶ（索引 67 KB を引かない）。",
+    "ここへ飛ぶ{{conf-index.json}}。",
   "404.html":
     "見つけられなかった場所に対する日本語の案内（GitHub Pages がない場所に対して出すページ）。" +
     "画面・直近の一覧・カレンダー・機械可読のデータへの口を、サイトの絶対 URL で並べる" +
@@ -5090,6 +5101,7 @@ export async function buildAll(
           "today.html": gzipKibOf("today.html"),
           "guide.html": gzipKibOf("guide.html"),
           "conf.html": gzipKibOf("conf.html"),
+          "conf-index.json": gzipKibOf("conf-index.json"),
           "c-page":
             cPageKibs.length > 0 ? cPageKibs[Math.floor((cPageKibs.length - 1) / 2)] : undefined,
         },

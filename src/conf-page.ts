@@ -50,8 +50,8 @@ footer{padding:1rem 0;color:var(--muted);font-size:.78rem;border-top:1px solid v
 </main>
 <footer><a href="index.html">表を全部読む</a> / <a href="today.html">近い締切だけ</a> / <a href="guide.html">読み物</a></footer>
 <script>
-/* 本体は静的頁 c-page/<key>.html（fetch ゼロ・gzip 1.7 KB）。シェルは入口だけ:
-   索引 67 KB を先に引かず、HEAD 1 往復で静的頁の有る無しだけを見て飛ぶ。
+/* 本体は静的頁 c-page/<key>.html（fetch ゼロ）。シェルは入口だけ:
+   索引 conf-index.json を先に引かず、HEAD 1 往復で静的頁の有る無しだけを見て飛ぶ。
    頁が無い時（打ち間違い・略称で指された時）だけ索引 conf-index.json を
    1 往復引いて正しい key に引き直し、引けなければその場で告げる。 */
 function pick(idx){
