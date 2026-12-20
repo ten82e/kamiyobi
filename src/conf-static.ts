@@ -1,5 +1,5 @@
 // 1 会議ぶんの HTML を、ビルド時に組み立てる（`c-page/<key>.html`）。
-// `conf.html` はシェル（gzip 2.3 KB）＋ `conf-index.json`（gzip 67 KB）を JS で引くので、
+// `conf.html` はシェル＋ `conf-index.json` を JS で引くので（gzip 実測は `llms.txt` が書く）、
 // 「開いた瞬間に読める」は実は fetch 待ちだった。静的頁はそれを 0 にする。
 //
 // 中身は `conf-page.ts` のシェルが受け取る入口と同じ姿（シェルはすぐここへ飛ぶ）。
