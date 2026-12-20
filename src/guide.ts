@@ -312,13 +312,16 @@ export function buildGuide(
   let staple = 0;
   for (const years of yearsByConf.values()) if (years.size >= 5) staple++;
 
-  /* ビザは外務省の公式な一覧で判定する。国を特定できない会期は「不明」と数える。 */
+  /* ビザは外務省の公式な一覧で判定する。国を特定できない会期は「不明」と数える。
+   * 会場名その物が空の会期も「判定できず」に数える – 会場名が無くても国は決められないので、
+   * 「不明」から落として三区分の合計を収録会期より少なくしない（実測 2026-12-20: 会場名が
+   * 空の会期 6 件が素通りし、1858+302+450=2610 が収録会期 2616 と 6 件食い違っていた）。 */
   let visaFree = 0;
   let visaRequired = 0;
   let visaUnknown = 0;
   for (const rec of records) {
-    if (rec.type !== "event" || !rec.edition?.place) continue;
-    const country = countryFromPlace(rec.edition.place);
+    if (rec.type !== "event") continue;
+    const country = countryFromPlace(rec.edition?.place);
     if (!country) visaUnknown++;
     else if (country === "Japan" || VISA_FREE.includes(country)) visaFree++;
     else visaRequired++;
