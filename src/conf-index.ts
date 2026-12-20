@@ -6,6 +6,7 @@
 // 「収録 N 会議にこの key はありません」と嘘を言い、推薦カードの「1枚で読む」が空振りする
 // （2026-12-17 実測 – 31 会議が抜けて 732 と出ていた）。
 
+import Recommender from "../site/recommender.ts";
 import type { DataRecord } from "./build.ts";
 import type { Conference } from "./model.ts";
 import { countryFromPlace, VISA_FREE } from "./visa-free.ts";
@@ -62,13 +63,17 @@ function jstDay(d: Date): string {
   return new Date(d.getTime() + 9 * 3600_000).toISOString().slice(0, 10);
 }
 
-/** 等級の要約。 */
+/** 等級の要約（`CCF A・CORE A*`）。語は画面のランク列と同じ入口
+ *  （`Recommender.rankPairLabelJa`）から取る。上流の `N` は等級でなく「一覧に載って
+ *  いるが評価が無い」番兵なので、この頁の札は画面と同じ「評価なし」になる
+ *  （実測 2026-12-20 固定時計ビルド: `c-page/<key>.html` の札に `CCF N`・`THCPL N` が
+ *  184 頁 301 個そのまま出ていた）。値の無い等級は立てない。 */
 function rankSummary(rank: DataRecord["conf"]["rank"] | undefined): string {
   if (!rank) return "";
   const bits: string[] = [];
-  if (rank.ccf) bits.push(`CCF ${rank.ccf}`);
-  if (rank.core) bits.push(`CORE ${rank.core}`);
-  if (rank.thcpl) bits.push(`THCPL ${rank.thcpl}`);
+  if (rank.ccf) bits.push(Recommender.rankPairLabelJa(`ccf:${rank.ccf}`));
+  if (rank.core) bits.push(Recommender.rankPairLabelJa(`core:${rank.core}`));
+  if (rank.thcpl) bits.push(Recommender.rankPairLabelJa(`thcpl:${rank.thcpl}`));
   return bits.join("・");
 }
 

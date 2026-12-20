@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+import Recommender from "../site/recommender.ts";
 import type { DataRecord } from "../src/build.ts";
 import { buildConfIndex } from "../src/conf-index.ts";
 import { toConfHtml } from "../src/conf-page.ts";
@@ -44,6 +45,29 @@ describe("buildConfIndex（1 会議を軽く開く）", () => {
     expect(idx.confs[0].k).toBe("icse");
     expect(idx.confs[0].a).toBe("ICSE");
     expect(idx.confs[0].r).toBe("CCF A");
+  });
+
+  test("等級の番兵 `N` は索引でも画面と同じ「評価なし」（`c-page` の札の種）", () => {
+    /* 語は正本（`recommender.js`）から取る – ここに文字列を書くと画面と別々の語になる。 */
+    const unrated = Recommender.rankUnratedLabelJa();
+    const idx = buildConfIndex(
+      [
+        rec({
+          conf: {
+            key: "3dv",
+            title: "3DV",
+            acronym: "3DV",
+            rank: { ccf: "C", core: "N", thcpl: "N" },
+          },
+        }),
+      ],
+      NOW,
+    );
+    /* 実測 2026-12-20（固定時計ビルド）: この `r` を札に載せる `c-page/<key>.html` に
+     * `CCF N`・`CORE N`・`THCPL N` が 184 頁 301 個そのまま出ていた。`N` は等級でなく
+     * 「一覧に載っているが評価が無い」番兵なので、読み手には読めない。 */
+    expect(idx.confs[0].r).toBe(`CCF C・CORE ${unrated}・THCPL ${unrated}`);
+    expect(idx.confs[0].r).not.toContain("THCPL N");
   });
 
   test("今日より前の締切は載せない", () => {

@@ -2,6 +2,7 @@
 // 採択率・参加費のような未収録の情報は、ここで勝手に作らず「持っていない」と書く。
 // ビザだけは外務省の公式な一覧で判定できる（`src/visa-free.ts`）。
 
+import Recommender from "../site/recommender.ts";
 import type { DataRecord } from "./build.ts";
 import type { Conference } from "./model.ts";
 import { countryFromPlace, VISA_FREE } from "./visa-free.ts";
@@ -102,13 +103,16 @@ function bestGrade(grades: (string | undefined)[]): string | undefined {
   return known ?? unknown;
 }
 
-/** 等級の要約（`CCF A・CORE A*` の形）。値の無い等級は立てない。 */
+/** 等級の要約（`CCF A・CORE A*` の形）。値の無い等級は立てない。
+ *  語は画面のランク列と同じ入口（`Recommender.rankPairLabelJa`）から取る –
+ *  番兵 `N` は画面と同じ「評価なし」に換わる（`c-page` の札と同じ取り決め。
+ *  実測 2026-12-20 固定時計ビルド: guide.html に `CCF N`・`THCPL N` が 3 個出ていた）。 */
 function rankSummary(rank: Partial<Record<"ccf" | "core" | "thcpl", string>> | undefined): string {
   if (!rank) return "";
   const bits: string[] = [];
-  if (rank.ccf) bits.push(`CCF ${rank.ccf}`);
-  if (rank.core) bits.push(`CORE ${rank.core}`);
-  if (rank.thcpl) bits.push(`THCPL ${rank.thcpl}`);
+  if (rank.ccf) bits.push(Recommender.rankPairLabelJa(`ccf:${rank.ccf}`));
+  if (rank.core) bits.push(Recommender.rankPairLabelJa(`core:${rank.core}`));
+  if (rank.thcpl) bits.push(Recommender.rankPairLabelJa(`thcpl:${rank.thcpl}`));
   return bits.join("・");
 }
 
