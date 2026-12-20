@@ -126,6 +126,10 @@ it("healthReport separates future confirmed and estimated values", () => {
     "| 次回以降の確定した締切（`confirmed_deadlines`） | 1 |",
   );
   expect(healthMarkdown(report)).toContain("| data.json | 10 |");
+  // 生成時刻は UTC の値に JST の読みを添える（upcoming.md / guide.html と同じ形）。
+  expect(healthMarkdown(report)).toContain(
+    "生成時刻（`generated_at`）: 2026-08-09T00:00:00Z（JST では 2026-08-09(日) 09:00）",
+  );
 });
 
 it("healthReport preserves equivalent camelCase and snake_case evidence", () => {
