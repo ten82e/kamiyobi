@@ -165,6 +165,31 @@ describe("buildGuide（収録済みの数だけ）", () => {
     expect(g.visa_unknown_count).toBe(1); // TBD
   });
 
+  test("会場名が空の会期も「判定できず」に数える（実測 2026-12-20: 固定時計ビルドの収録会期 2616 件に対し三区分の合計が 2610 で、会場名が空の 6 件が三区分のどれにも入らなかった）", () => {
+    const events = [
+      rec({
+        type: "event",
+        conf: { key: "a", title: "A" },
+        edition: { place: "Boston, USA" },
+      }),
+      rec({
+        type: "event",
+        conf: { key: "b", title: "B" },
+        edition: { place: "" },
+      }),
+      rec({
+        type: "event",
+        conf: { key: "c", title: "C" },
+        edition: {},
+      }),
+      rec({ conf: { key: "d", title: "D" }, edition: { place: "" } }),
+    ];
+    const g = buildGuide(events, NOW);
+    // 締切行は数えない。会場名が空でも `edition.place` が無くても会期は消えない。
+    expect(g.visa_free_count + g.visa_required_count + g.visa_unknown_count).toBe(3);
+    expect(g.visa_unknown_count).toBe(2);
+  });
+
   test("niche・domestic-jp・journal タグは key で重複除去した件数", () => {
     const g = buildGuide(
       [
