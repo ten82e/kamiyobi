@@ -3248,10 +3248,17 @@ export function healthMarkdown(report: HealthReport, omittedOutputs: string[] = 
   const fallbackSources = Object.entries(report.source_status)
     .filter(([, status]) => status !== "fresh")
     .map(([source]) => source);
+  /* 生成時刻は人力の成果物では JST の読みを添える（upcoming.md と guide.html は同じ形に
+   * 揃えてある）。health.md だけ裸の UTC で、`…T23:30:00Z` が JST では翌朝 8 時に成る
+   * 窓を読者に誤読させた（guide.html #1097 と同じ欠陥、2026-12-20 実測）。 */
+  const generatedAt = new Date(String(report.generated_at ?? ""));
+  const jstReading = Number.isFinite(generatedAt.getTime())
+    ? `（JST では ${jstClock(generatedAt)}）`
+    : "";
   const lines = [
     "# ビルド健全性",
     "",
-    `生成時刻（\`generated_at\`）: ${report.generated_at}`,
+    `生成時刻（\`generated_at\`）: ${report.generated_at}${jstReading}`,
     "",
     "## まとめ",
     "",

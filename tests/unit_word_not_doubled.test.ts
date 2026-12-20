@@ -30,8 +30,8 @@ describe("同じ括弧の中に時間単位を二度書かない", () => {
       const text = visibleText(page);
       const parens = [...text.matchAll(/（[^（）]*?）/g)].map((m) => m[0]);
       /* 空振りの防止: 括弧が全く無ければこの検査は何も見ていない。JST を括弧に書くか
-       * はページごとに違う（`health.md` には 0 個 – 2026-09-24 実測）ので、まとめた数は
-       * 別の検査で見る。 */
+       * はページごとに違うので、まとめた数は別の検査で見る
+       * （health.md は生成時刻の 1 箇所だけ – 2026-12-20 実測）。 */
       expect(parens.length, `${page} に括弧が少ない（検査が空振りになる）`).toBeGreaterThanOrEqual(
         20,
       );
@@ -57,9 +57,10 @@ describe("同じ括弧の中に時間単位を二度書かない", () => {
   });
 
   it("生成時刻の行は、単位を括弧の外に一度だけ書く", () => {
+    /* `health.md` はキー名を併記するので `生成時刻（…）:` の形も通す。 */
     const FORM =
-      /生成時刻: \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z（JST では \d{4}-\d{2}-\d{2}\([月火水木金土日]\) \d{2}:\d{2}）/;
-    for (const page of ["upcoming.md", "upcoming.html"]) {
+      /生成時刻(?:（[^）]*）)?: \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z（JST では \d{4}-\d{2}-\d{2}\([月火水木金土日]\) \d{2}:\d{2}）/;
+    for (const page of ["upcoming.md", "upcoming.html", "health.md"]) {
       const text = visibleText(page);
       expect(text.replace(/\s+/g, " "), `${page} に生成時刻の行が有る`).toMatch(FORM);
       // 言い直し（中に単位が混ざる形）が戻っていないこと。
