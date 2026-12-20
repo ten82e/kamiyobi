@@ -5,7 +5,7 @@
 import Recommender from "../site/recommender.ts";
 import type { DataRecord } from "./build.ts";
 import type { Conference } from "./model.ts";
-import { countryFromPlace, VISA_FREE } from "./visa-free.ts";
+import { canonicalCountry, countryFromPlace, VISA_FREE } from "./visa-free.ts";
 
 /** 同じ都市で日程が重なる会議を 1 塊にまとめる（推移的に連結）。 */
 export interface CoLocationCluster {
@@ -71,16 +71,38 @@ function jstDay(d: Date): string {
   return new Date(ms).toISOString().slice(0, 10);
 }
 
-/** `place`（例: `Kyoto, Japan`）から市名と国名を分ける。 */
+/** 上流が会場の末尾に足す参加形式の語（対面/online の別）。地名ではないので
+ *  塊の街・国から落とす。実測 2026-12-20（固定時計ビルド）: `Mainz, Germany (hybrid)`
+ *  の塊が国に `Germany (hybrid)` を掲げ、`Madrid / Online` は国が `Online` に
+ *  なっていた（ビザ列が通す `countryFromPlace` だけが同じ後始末を持っていた）。
+ *  国内会場の `…（石川県）／オンライン` も同じ形なので、全角の区切りと語も扱う。 */
+const MODE_WORDS =
+  "(?:online[- ]only|virtual[- ]only|online only|online|virtual|hybrid|オンラインのみ|オンライン|ハイブリッド)";
+const MODE_STANDALONE = new RegExp(`^\\(?\\s*${MODE_WORDS}\\s*\\)?$`, "i");
+const MODE_TAIL_PAREN = new RegExp(`\\s*[（(]\\s*${MODE_WORDS}\\s*[)）]\\s*$`, "i");
+const MODE_TAIL_AND = new RegExp(`\\s+(?:and|&|／|/)\\s*${MODE_WORDS}\\s*$`, "i");
+
+/** 末尾に残る参加形式だけ落として国名に戻る形にする。 */
+function stripMode(part: string): string {
+  return part.replace(MODE_TAIL_PAREN, "").replace(MODE_TAIL_AND, "").trim();
+}
+
+/** `place`（例: `Kyoto, Japan`）から市名と国名を分ける。
+ *  `,` の他に `/`（全角を含む）と `;` も区切り（上流は `Sydney, Australia; Atlanta, USA`
+ *  のように複数会場や参加形式をこれらで並べる）。standalone の参加形式の語は捨てる。 */
 function splitPlace(place: string): { city: string; country: string } {
-  const parts = place
-    .split("/")
-    .flatMap((seg) => seg.split(","))
-    .map((s) => s.trim())
-    .filter(Boolean);
+  const parts: string[] = [];
+  for (const raw of place.split(/[/／,;]/)) {
+    const part = raw.trim();
+    if (part && !MODE_STANDALONE.test(part)) parts.push(part);
+  }
   if (!parts.length) return { city: "", country: "" };
-  const city = parts[0];
-  const country = parts.length > 1 ? parts[parts.length - 1] : "";
+  // 末尾要素に残った `(Hybrid)`・` and Online` も国ではなく参加形式。
+  // 国はビザ列と同じ入口（`canonicalCountry`）を通して正典の綴りに寄せる –
+  // 同じ頁の塊ごとに `United States` と `USA` が揺れていた。
+  const city = stripMode(parts[0]);
+  const raw = parts.length > 1 ? stripMode(parts[parts.length - 1]) : "";
+  const country = raw ? (canonicalCountry(raw) ?? raw) : "";
   return { city, country };
 }
 

@@ -296,6 +296,73 @@ describe("buildGuide（収録済みの数だけ）", () => {
     expect(toGuideHtml(g, "https://example.org/")).not.toContain("THCPL N");
   });
 
+  test("会期末尾の参加形式は街・国の表示に残さない（実測 2026-12-20 固定時計ビルド: guide.html の塊が国に `Germany (hybrid)` を掲げていた）", () => {
+    // 上流は `Mainz, Germany (hybrid)` のように会場の末尾へ参加形式を足す。
+    // これは地名でないので、塊の街・国から落とす（ビザ列の `countryFromPlace` は
+    // 同じ後始末を既に持っていて、同じ頁の中だけ `Online` が国として出ていた）。
+    const ev = (key: string, place: string, day: number): DataRecord =>
+      rec({
+        type: "event",
+        conf: { key, title: key.toUpperCase() },
+        edition: { place, year: 2027 },
+        start: new Date(`2027-06-0${day}T00:00:00Z`),
+        end: new Date(`2027-06-0${day + 1}T00:00:00Z`),
+      });
+    const g = buildGuide(
+      [
+        ev("a", "Mainz, Germany (hybrid)", 1),
+        ev("b", "Mainz, Germany", 2),
+        ev("c", "Madrid / Online", 1),
+        ev("d", "Madrid", 2),
+        ev("e", "Tokyo, Japan", 1),
+        ev("f", "Tokyo / Online", 2),
+      ],
+      NOW,
+    );
+    const byCity = new Map(g.clusters.map((c) => [c.city, c]));
+    // 参加形式の有無で塊が割れず、同じ街 1 塊になる。
+    expect([...byCity.keys()].sort()).toEqual(["Madrid", "Mainz", "Tokyo"]);
+    expect(
+      byCity
+        .get("Mainz")
+        ?.members.map((m) => m.k)
+        .sort(),
+    ).toEqual(["a", "b"]);
+    expect(byCity.get("Mainz")?.country).toBe("Germany");
+    expect(
+      byCity
+        .get("Madrid")
+        ?.members.map((m) => m.k)
+        .sort(),
+    ).toEqual(["c", "d"]);
+    // `Madrid / Online` の国は `Online` にならない（国が其它に無い時は空のまま）。
+    expect(byCity.get("Madrid")?.country).toBe("");
+    expect(byCity.get("Tokyo")?.country).toBe("Japan");
+  });
+
+  test("国の綴りはビザ列と同じ正典へ寄せる（同じ頁で United States と USA が揺れていた）", () => {
+    const g = buildGuide(
+      [
+        rec({
+          type: "event",
+          conf: { key: "a", title: "A" },
+          edition: { place: "Oakland, United States", year: 2026 },
+          start: new Date("2026-10-01T00:00:00Z"),
+          end: new Date("2026-10-04T00:00:00Z"),
+        }),
+        rec({
+          type: "event",
+          conf: { key: "b", title: "B" },
+          edition: { place: "Oakland, United States", year: 2026 },
+          start: new Date("2026-10-03T00:00:00Z"),
+          end: new Date("2026-10-06T00:00:00Z"),
+        }),
+      ],
+      NOW,
+    );
+    expect(g.clusters[0].country).toBe("USA");
+  });
+
   test("Virtual・Online・TBD・Web の会期は渡航先の塊に混ぜない（大文字小文字を区別しない）", () => {
     const g = buildGuide(
       [
