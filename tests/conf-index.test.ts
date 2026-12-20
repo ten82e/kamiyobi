@@ -47,6 +47,33 @@ describe("buildConfIndex（1 会議を軽く開く）", () => {
     expect(idx.confs[0].r).toBe("CCF A");
   });
 
+  test("`n` は正式名を載せる（`c-page` 全 763 頁が略称を二度掲げた不具合の再現）", () => {
+    /* 実測 2026-12-20（固定時計ビルド）: `n` が `title` を載せていたので h1 の
+     * `a`（acronym || title）と全く同じ文字列になり、`c-page/<key>.html` の
+     * `<p class="sub">` は略称の繰り返しだった。正式名 (`full_name`) は
+     * どの頁にも出ていなかった。 */
+    const idx = buildConfIndex(
+      [
+        rec({
+          conf: {
+            key: "icse",
+            title: "ICSE",
+            full_name: "International Conference on Software Engineering",
+            acronym: "ICSE",
+          },
+        }),
+        rec({ conf: { key: "btw", title: "BTW 2027", full_name: "" } }),
+      ],
+      NOW,
+    );
+    /* 出力は key 順（`btw` が先）なので名指す。 */
+    expect(idx.confs.find((c) => c.k === "icse")?.n).toBe(
+      "International Conference on Software Engineering",
+    );
+    /* 正式名が無い会議は `title` に落ちて空きを作らない。 */
+    expect(idx.confs.find((c) => c.k === "btw")?.n).toBe("BTW 2027");
+  });
+
   test("等級の番兵 `N` は索引でも画面と同じ「評価なし」（`c-page` の札の種）", () => {
     /* 語は正本（`recommender.js`）から取る – ここに文字列を書くと画面と別々の語になる。 */
     const unrated = Recommender.rankUnratedLabelJa();

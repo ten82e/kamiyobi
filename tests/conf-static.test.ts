@@ -82,6 +82,17 @@ describe("toConfStaticHtml（fetch ゼロの 1 枚）", () => {
     const odd: ConfEntry = { ...e, n: "A & B <c>" };
     expect(toConfStaticHtml(odd, 1, 今日, "")).toContain('<p class="sub">A &amp; B &lt;c&gt;</p>');
   });
+
+  test("略称と同じ正式名は載せない（`c-page` 全 763 頁が二度掲げた不具合の再現）", () => {
+    /* 実測 2026-12-20（固定時計ビルド）: 索引の `n` が `title` を載せていた為、
+     * 全 763 頁が h1 と `<p class="sub">` に同じ文字列を並べていた。 */
+    const same: ConfEntry = { ...e, n: e.a };
+    expect(toConfStaticHtml(same, 1, 今日, "")).not.toContain('<p class="sub">');
+    /* 正式名が略称と違う時は、従来通り h1 の下に出す。 */
+    expect(html).toContain(
+      '<p class="sub">USENIX Symposium on Operating Systems Design and Implementation</p>',
+    );
+  });
 });
 
 /* 先の会期を「過去の会期」に載せていた回（2026-12-18 実測 – 固定時計のビルドで

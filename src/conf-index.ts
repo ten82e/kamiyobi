@@ -134,7 +134,11 @@ export function buildConfIndex(
     const entry: ConfEntry = {
       k: key,
       a: slot.meta.acronym || slot.meta.title,
-      n: slot.meta.title,
+      /* 上の宣言も `llms.txt` の申告も `n` を正式名としているが、`title` を
+       * 入れていた実測（2026-12-20 固定時計ビルド）では `c-page/<key>.html` の
+       * 全 763 頁が h1 の略称をそのまま二度掲げ、正式名 (`full_name`) はどこにも
+       * 出ていなかった。正式名を載せ、無い時だけ `title` に落ちる。 */
+      n: slot.meta.full_name || slot.meta.title,
     };
     const rank = rankSummary(slot.meta.rank);
     if (rank) entry.r = rank;

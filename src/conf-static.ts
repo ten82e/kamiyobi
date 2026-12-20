@@ -59,7 +59,7 @@ export function toConfStaticHtml(e: ConfEntry, count: number, today: string, bas
 <body>
 <header>
   <h1><span class="a">${esc(e.a)}</span></h1>
-  <p class="sub">${esc(e.n)}</p>
+  ${e.n && e.n !== e.a ? `<p class="sub">${esc(e.n)}</p>` : ""}
 </header>
 <main>
   <div id="meta">${badges.join("")}</div>
