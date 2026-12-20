@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+import Recommender from "../site/recommender.ts";
 import type { DataRecord } from "../src/build.ts";
 import { buildGuide } from "../src/guide.ts";
 import { toGuideHtml } from "../src/guide-page.ts";
@@ -263,6 +264,36 @@ describe("buildGuide（収録済みの数だけ）", () => {
       expect(g.clusters[0].rank).toBe("CCF A・CORE A*・THCPL Tier 1");
       expect(g.conference_count).toBe(4);
     }
+  });
+
+  test("塊の等級の番兵 `N` は画面と同じ「評価なし」で掲げる", () => {
+    /* 語は正本（`recommender.js`）から取る – ここに文字列を書くと画面と別々の語になる。 */
+    const unrated = Recommender.rankUnratedLabelJa();
+    const g = buildGuide(
+      [
+        rec({
+          type: "event",
+          conf: { key: "3dv", title: "3DV", rank: { ccf: "C", core: "N", thcpl: "N" } },
+          edition: { place: "Paris, France", year: 2027 },
+          start: new Date("2027-06-01T00:00:00Z"),
+          end: new Date("2027-06-04T00:00:00Z"),
+        }),
+        rec({
+          type: "event",
+          conf: { key: "atmv", title: "ATMV" }, // rank 無しは塊の等級を立てない
+          edition: { place: "Paris, France", year: 2027 },
+          start: new Date("2027-06-03T00:00:00Z"),
+          end: new Date("2027-06-06T00:00:00Z"),
+        }),
+      ],
+      NOW,
+    );
+    /* 実測 2026-12-20（固定時計ビルド）: guide.html に `CCF N`・`THCPL N` が 3 個、
+     * `c-page/<key>.html` の札に 184 頁 301 個そのまま出ていた。`N` は等級でなく
+     * 「一覧に載っているが評価が無い」番兵なので、読み手には読めない。 */
+    expect(g.clusters[0].rank).toBe(`CCF C・CORE ${unrated}・THCPL ${unrated}`);
+    expect(g.clusters[0].rank).not.toContain("CORE N");
+    expect(toGuideHtml(g, "https://example.org/")).not.toContain("THCPL N");
   });
 
   test("Virtual・Online・TBD・Web の会期は渡航先の塊に混ぜない（大文字小文字を区別しない）", () => {
