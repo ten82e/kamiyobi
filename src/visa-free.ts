@@ -323,6 +323,12 @@ export function canonicalCountry(raw: string | undefined): string | null {
     .replace(/\s+(hybrid|online|virtual|only)\s*$/i, "")
     .trim();
   if (COUNTRY_ALIASES[key]) return COUNTRY_ALIASES[key];
+  /* 国名に文章の句点を貼り付けた上流入力を、その国と数える（実測 2026-12-20:
+   * `Las Vegas, USA.`・`Rotterdam, The Netherlands.`・`Vienna, Austria.`・
+   * `Jeju Island, South Korea.` の 4 会期が「判定できず」へ落ちていた）。
+   * 略称自身の終点（`u.s.a.`）は上の照合で既に拾えるので、落ちるのは二度目の照合だけ。 */
+  const unpunctuated = key.replace(/[.\u3002\uff0e]+$/, "");
+  if (unpunctuated && COUNTRY_ALIASES[unpunctuated]) return COUNTRY_ALIASES[unpunctuated];
   /* `Virtual`・`Online`・`TBD`・`未定` は渡航先ではない。 */
   if (/^(virtual|online|tbd|web|未定|online only)$/i.test(key)) return null;
   return japanFromJapanesePlace(raw.trim());
