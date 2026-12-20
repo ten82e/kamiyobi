@@ -87,6 +87,22 @@ describe("countryFromPlace", () => {
     expect(countryFromPlace("Boston，USA")).toBe("USA");
   });
 
+  it("国名に文章の句点が貼り付いた上流入力もその国と数える", () => {
+    // 実測 2026-12-20: この 4 とおりの会場名が「判定できず」へ落ち、
+    // c-page のビザ札と guide.html のビザ三区分から素通りしていた。
+    expect(countryFromPlace("Las Vegas, USA.")).toBe("USA");
+    expect(countryFromPlace("Rotterdam, The Netherlands.")).toBe("Netherlands");
+    expect(countryFromPlace("Vienna, Austria.")).toBe("Austria");
+    expect(countryFromPlace("Jeju Island, South Korea.")).toBe("South Korea");
+    // 略称自身の終点は従来どおり同一視（`U.S.A.` と `USA` は同じ国）。
+    expect(countryFromPlace("Los Angeles, U.S.A.")).toBe("USA");
+  });
+
+  it("句点だけを落としても国に寄らない綴りは null のまま（推測しない）", () => {
+    expect(countryFromPlace("Somehow.")).toBeNull();
+    expect(countryFromPlace("Undecided.")).toBeNull();
+  });
+
   it("空・未定義は null", () => {
     expect(countryFromPlace(undefined)).toBeNull();
     expect(countryFromPlace("")).toBeNull();
