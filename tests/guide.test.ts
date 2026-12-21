@@ -521,6 +521,39 @@ describe("buildGuide（収録済みの数だけ）", () => {
     expect(g.peaks.map((p) => p.day)).toEqual(["2026-08-15"]);
     expect(g.peaks[0].count).toBe(1);
   });
+
+  test("採否通知・公開日・rebuttal 開始日だけの日は山に数えない（見出しは「同じ日に締切る」）", () => {
+    // 実測 2026-12-21（固定時計ビルド）: 先頭 2026-09-29 の 19 件のうち 2 件
+    // （APSEC・HPCA）は採否通知だけで、締切るものに数えていなかった。
+    const g = buildGuide(
+      [
+        rec({
+          conf: { key: "d1", title: "D1" },
+          deadline: { kind: "paper" },
+          start: new Date("2026-08-15T00:00:00Z"),
+        }),
+        rec({
+          conf: { key: "n1", title: "N1" },
+          deadline: { kind: "notification" },
+          start: new Date("2026-08-15T00:00:00Z"),
+        }),
+        rec({
+          conf: { key: "n2", title: "N2" },
+          deadline: { kind: "review_release" },
+          start: new Date("2026-08-20T00:00:00Z"),
+        }),
+        rec({
+          conf: { key: "n3", title: "N3" },
+          deadline: { kind: "rebuttal_start" },
+          start: new Date("2026-08-20T00:00:00Z"),
+        }),
+      ],
+      NOW,
+    );
+    expect(g.peaks.map((p) => p.day)).toEqual(["2026-08-15"]);
+    expect(g.peaks[0].count).toBe(1);
+    expect(g.peaks[0].names).toEqual(["D1"]);
+  });
 });
 
 describe("toGuideHtml（自己完結 HTML）", () => {
