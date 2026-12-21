@@ -283,6 +283,24 @@ describe("toConfHtml（`?k=` の 1 枚）", () => {
     expect(html.match(/fetch\(/g)?.length).toBe(2);
   });
 
+  test("旧 key（legacy_key_redirects）は索引を引かずに現在の key の静的頁へ飛ぶ", () => {
+    /* data.json に載っている旧 key が「この key はありません」に落ちる不具合の再現
+       （2026-12-21 実測: acm-bdiot-2026 は索引にも c-page にも無く、立て替え表を
+       埋めるまで conf.html が首を横に振っていた）。 */
+    const html = toConfHtml("https://example.org/", {
+      "acm-bdiot-2026": "bdiot-2026",
+      "Bad Key": "nope",
+      evil: "</script>",
+    });
+    expect(html).toContain("'acm-bdiot-2026':'bdiot-2026'");
+    /* key の形で無い行は入れない（`</script>` のような値は打ち間違い・注入避けで落ちる）。 */
+    expect(html).not.toContain("Bad Key");
+    expect(html).not.toContain("evil");
+    /* 立て替えは HEAD・索引より前。fetch の往復数は変わらない（2 の侭）。 */
+    expect(html.indexOf("var LEGY=")).toBeLessThan(html.indexOf('fetch("c-page/"'));
+    expect(html.match(/fetch\(/g)?.length).toBe(2);
+  });
+
   test("canonical は末尾スラッシュを畳んで `conf.html` を指す", () => {
     for (const base of [
       "https://example.org",
