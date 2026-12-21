@@ -336,8 +336,8 @@ it("describes the event scope independently of deadline scope and follows the re
         const text = result.content[0].text;
         expect(text).toContain("会期は収録全体から指定期間に重なる開催を表示します");
         expect(text).toContain("upcoming.md の対象期間とは異なる場合があります");
-        expect(text).toContain("購読カレンダー deadlines.ics は締切のみです");
-        expect(text).not.toMatch(/同じ窓|画面の一覧とカレンダーには出ない/);
+        expect(text).toContain("購読カレンダー deadlines.ics は会期を並べません");
+        expect(text).not.toMatch(/同じ窓|画面の一覧とカレンダーには出ない|締切のみ/);
       }
     }
   } finally {

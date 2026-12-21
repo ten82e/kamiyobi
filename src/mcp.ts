@@ -29,7 +29,7 @@ const RECOMMENDATION_PATH = join(ROOT, "public", "recommendation-index.json");
 const SERVER_NAME = "kamiyobi";
 const SERVER_VERSION = "1.0.0";
 const EVENT_ONLY_NOTICE_JA =
-  "会期は収録にあります。全開催回の日程は venue_info で確認できます。直近一覧（list_upcoming / upcoming.md）は対象期間内の開催だけを扱います。購読カレンダー（deadlines.ics）は締切のみです。";
+  "会期は収録にあります。全開催回の日程は venue_info で確認できます。直近一覧（list_upcoming / upcoming.md）は対象期間内の開催だけを扱います。購読カレンダー（deadlines.ics）は会期を並べません。";
 const DEFAULT_PROTOCOL = "2025-06-18";
 /* 繋いだ AI へ一度に渡す手引き（MCP の `initialize` が返す `instructions`）。道具の説明は
  * 一つずつの持ち物なので、**横断の約束** – 推定と確定を混ぜない事・`date-only` に時刻を
@@ -43,7 +43,7 @@ const SERVER_INSTRUCTIONS_JA = [
   "- `estimated: true` は前年までの実績から機械的に置いた未確認の値です。確定した締切として案内しないでください（既定では返しません）。",
   "- `search_deadlines` の既定は今後の abstract / paper / journal で、過去と推定は除きます（`include_past`・`include_estimated` で足せます）。**kind の既定は画面の初期一覧より広く、常時受付（`journal`）も含みます** – 画面は概要と論文だけを出し、常時受付は「種別」で選んだ時に出します。件数を画面と比べるときは、この分だけ違います（`kinds` に `abstract` と `paper` を渡せば画面と同じ範囲になります）。`list_upcoming` の既定は種別で絞らず、推定も含みます。両者の件数を比べるなら、種別・推定・`scope` を揃えてください。",
   "- `scope` は `screen`（画面の初期一覧。期間は `catalog.json` の `window` に記載。ファイルがある時だけ）と `all`（**収録の元データ** `data/snapshot.json`）です。省いたときは `search_deadlines`・`explain_word` は `screen`、`list_upcoming`・`venue_info` は `all` です。**公開している `data.json` は重複をまとめた後**なので、`all` の行数はそれより多くなります（AI が件数を画面と比べるときは、この違いを見てください）。0 件のときは `scope_comparison` に収録全体での件数が出ます。",
-  "- 会期は締切ではありません。購読カレンダー（`deadlines.ics`）は締切だけを載せ、`list_upcoming` は締切と会期の両方を返します。",
+  "- 会期は締切ではありません。購読カレンダー（`deadlines.ics`）は会期を並べず、採否通知のように締切でない日も載せます。`list_upcoming` は締切と会期の両方を返します。",
   "- 投稿先の適合を判断するときは `venue_info` の `research_topics` で具体的な募集分野も確認してください。出典は `research_topic_sources` に返します。過去の募集ページも含むため、次回の募集や締切の確認済み根拠として扱わないでください。空配列は未収録、null はデータを読めない状態で、分野が不適合という意味ではありません。",
   "- 締切は動きます。投稿の判断の前に、行の公式ページで最新の募集要項を確かめるよう案内してください。",
   "- 検索語は日本語・英語のどちらでも書けます（例: `SIGCOMM 2027 deadline`・`CFP SIGCOMM`・`deadlines next month`・`graph neural networks`）。英語の冠詞・前置詞は、ほかの語があるときは絞り込みに使いません。手法の名は、その手法が載る分野の語（`graph neural networks` → `machine learning`）に直して探し、件数欄でそのことを言います。0 件のときは、語を 1 つ外す候補も返します。`search_deadlines` と `list_upcoming` は `workshop: true` でワークショップだけに絞れます（構造化結果の締切行にも `workshop` が入ります）。",
@@ -1332,7 +1332,7 @@ function eventAvailabilityNoticeJa(editions: unknown[]): string {
   });
   if (hasDates) return EVENT_ONLY_NOTICE_JA;
   if (records.some((ed) => ed.event_date_precision === "not-announced"))
-    return "会期は未発表です。開催日は公式案内で確認してください。購読カレンダー（deadlines.ics）は締切のみです。";
+    return "会期は未発表です。開催日は公式案内で確認してください。購読カレンダー（deadlines.ics）は会期を並べません。";
   return "会期も確認できていないため、開催日で絞る一覧には出ません。";
 }
 
@@ -2117,7 +2117,7 @@ function 開催の節(行: UpcomingEventRow[], page: UpcomingEventRow[], remaini
   const 日 = (ms: number): string => new Date(ms).toISOString().slice(0, 10);
   return [
     "",
-    `開催（会期の行）: ${行.length} 件（会期は収録全体から指定期間に重なる開催を表示します。upcoming.md の対象期間とは異なる場合があります。購読カレンダー deadlines.ics は締切のみです）`,
+    `開催（会期の行）: ${行.length} 件（会期は収録全体から指定期間に重なる開催を表示します。upcoming.md の対象期間とは異なる場合があります。購読カレンダー deadlines.ics は会期を並べません）`,
     ...page.flatMap((r) => {
       const span =
         Recommender.eventCellJa({
