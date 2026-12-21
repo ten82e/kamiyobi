@@ -248,11 +248,17 @@ function collectClusters(records: DataRecord[], today: string): CoLocationCluste
 /** `records` の締切から、1 日に最も重なる日上位を作る。
  *  会期と同じく `today` より前の日は落とす – 過ぎた日は「これから」の修羅場では
  *  無い（実測 2026-12-19 の固定時計ビルドでは上位 6 日が全て先の日だったので、
- *  同じ規則で揃えるために落とす）。 */
+ *  同じ規則で揃えるために落とす）。
+ *  見出しは「同じ日に締切る」なので、その日になにも提出しない日（採否通知・公開日・
+ *  rebuttal 開始日）は山に数えない – 基準の語は `data.csv` と同じ入口
+ *  （`Recommender.kindDateFieldJa`）。実測 2026-12-21（固定時計ビルド）: 先頭の
+ *  2026-09-29 は 19 件のうち 2 件（APSEC・HPCA）が採否通知だけで、`llms.txt` の
+ *  「1 日に最も重なる締切」の宣言と食い違っていた。 */
 function collectPeaks(records: DataRecord[], today: string): DeadlinePeak[] {
   const byDay = new Map<string, Set<string>>();
   for (const rec of records) {
     if (rec.type !== "deadline") continue;
+    if (Recommender.kindDateFieldJa(rec.deadline?.kind) !== "締切") continue;
     const day = jstDay(rec.start);
     if (day < today) continue;
     const set = byDay.get(day) ?? new Set<string>();

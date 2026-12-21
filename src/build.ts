@@ -513,7 +513,9 @@ const LLMS_OUTPUT_NOTES_JA: Record<string, string> = {
   "guide.json":
     "`guide.html` が抱えるのと同じ数字を、単独で読める形にしたもの（`clusters`・`peaks`・" +
     "`staple_count` など）。`clusters` と `peaks` はビルドの日（JST の暦日）より先だけ並べる – " +
-    "既に終わった会期と締切は数えない。採択率・参加費・ビザのような未収録の事は `not_recorded` に並べる。",
+    "既に終わった会期と締切は数えない。`peaks` に並べるのは提出の要る締切だけで、" +
+    "採否通知・公開日・rebuttal 開始日のようにその日になにも提出しない日は山に数えない。" +
+    "採択率・参加費・ビザのような未収録の事は `not_recorded` に並べる。",
   "conf.html":
     "1 つの会議を軽く開くための 1 枚。`?k=` に `catalog.json` の `key`（例: `?k=icse`）を付けて" +
     "開くと、索引を引かずに静的頁 `c-page/<key>.html` へ飛ぶ（HEAD 1 往復だけ）。" +
