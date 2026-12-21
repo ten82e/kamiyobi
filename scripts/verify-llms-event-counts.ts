@@ -38,6 +38,14 @@ const originals = new Map(
     readFileSync(join(root, path), "utf8"),
   ]),
 );
+/* 揃っていなければならない検査の本数は、本体へ写し取った定数ではなく、何も壊していない
+   baseline で測った数を受け取って確かめる。固定の 19 は、#1102 が
+   llms_build_counts.test.ts へ 1 本足した日を境に噓になり、20 本揃っているのに
+   「required tests missing」で変異を 1 本も試す前に落ちていた（2026-12-21 に実測）。
+   本数だけでは足りないので、2 ファイルが実際に走ったかも実行ごとに確かめる。
+   ファイルが在って検査を 1 本も運ばない日は vitest 自身が非 0 で落ち、
+   後の child.status の検査が拾う（本数だけを壊した写しで実測）。 */
+let requiredTests = 0;
 function run(label: string, broken: boolean) {
   for (const dir of ["data", "public", ".cache"])
     assert(!existsSync(join(root, dir)), `${label}: generated input present: ${dir}`);
@@ -56,7 +64,16 @@ function run(label: string, broken: boolean) {
   writeFileSync(join(root, `${label}.log`), `${child.stdout ?? ""}${child.stderr ?? ""}`);
   assert(!child.error, String(child.error));
   const report = JSON.parse(readFileSync(output, "utf8"));
-  assert.equal(report.numTotalTests, 19, `${label}: required tests missing`);
+  for (const suite of ["llms_build_counts.test.ts", "llms_event_counts.test.ts"])
+    assert(
+      report.testResults.some((found: { name: string }) => found.name.endsWith(`/${suite}`)),
+      `${label}: ${suite} did not run`,
+    );
+  if (label === "baseline") {
+    requiredTests = report.numTotalTests;
+    assert(requiredTests > 0, `${label}: no tests ran`);
+  }
+  assert.equal(report.numTotalTests, requiredTests, `${label}: required tests missing`);
   assert.equal(report.numPendingTests, 0, `${label}: tests skipped`);
   assert.equal(child.status === 0, !broken, `${label}: inspect ${root}`);
   if (broken) {
