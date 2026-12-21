@@ -212,7 +212,8 @@ it("sends event-only venues to the upcoming table without promising an ICS deadl
   ]) {
     expect(text).toContain("締切の行が 1 本もありません");
     expect(text).toContain("upcoming.md");
-    expect(text).toContain("購読カレンダー（deadlines.ics）は締切のみ");
+    expect(text).toContain("購読カレンダー（deadlines.ics）は会期を並べません");
+    expect(text).not.toContain("締切のみ");
     expect(text).not.toContain("「開催」として載ります");
   }
 });

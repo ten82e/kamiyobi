@@ -492,7 +492,7 @@ const LLMS_OUTPUT_NOTES_JA: Record<string, string> = {
   /* 出力一覧では `upcoming.md` だけ専用の組み立てが動的な日数（`site.upcoming_days`）で
    * 書くので、この註は使わない（同じ事を 2 箇所に書くと片方だけ古くなる）。 */
   "upcoming.md":
-    "直近の締切と開催の表。MCP の `list_upcoming` でも会期を取得できます。MCP の対象期間は `days` で指定します。購読カレンダー `deadlines.ics` は締切のみです。",
+    "直近の締切と開催の表。MCP の `list_upcoming` でも会期を取得できます。MCP の対象期間は `days` で指定します。購読カレンダー `deadlines.ics` は会期を並べず、採否通知のように締切でない日も載せます。",
   "upcoming.html":
     "`upcoming.md` と同じ表を、ブラウザでそのまま読める形にしたもの（第 263 回）。" +
     "Markdown の方は機械が読む用のまま残してある。",
@@ -4574,7 +4574,8 @@ export function toLlmsTxt(
             upcomingWindowDays((safeConfig.site as Record<string, unknown> | null)?.upcoming_days)
               .days,
           )} 日の締切と開催の表。MCP の \`list_upcoming\` でも会期を取得できます。` +
-          "MCP の対象期間は `days` で指定します。購読カレンダー `deadlines.ics` は締切のみです。"
+          "MCP の対象期間は `days` で指定します。購読カレンダー `deadlines.ics` は会期を並べず、" +
+          "採否通知のように締切でない日も載せます。"
         );
       }
 

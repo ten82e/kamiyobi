@@ -282,8 +282,10 @@ server.listen(0,'127.0.0.1',()=>{
     const upcomingNote = llmsText.split("\n").find((line) => line.startsWith("- upcoming.md："));
     expect(upcomingNote).toContain("MCP の `list_upcoming` でも会期を取得できます");
     expect(upcomingNote).toContain("MCP の対象期間は `days` で指定します");
-    expect(upcomingNote).toContain("購読カレンダー `deadlines.ics` は締切のみです");
-    expect(upcomingNote).not.toMatch(/この表にだけ|MCP.*締切の行だけ|同じ会期の行/);
+    expect(upcomingNote).toContain("購読カレンダー `deadlines.ics` は会期を並べず");
+    expect(upcomingNote).not.toMatch(
+      /この表にだけ|MCP.*締切の行だけ|同じ会期の行|締切のみ|締切だけ/,
+    );
     const lines = llmsText.split("\n").filter((line) => line.includes("- event_date_precision:"));
     expect(lines).toHaveLength(1);
     const matches = [...lines[0].matchAll(/'([^']+)'（[^）]*・([\d,]+) 版）/g)];
