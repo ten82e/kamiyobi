@@ -1,8 +1,22 @@
 // `?k=` を 1 会議ぶんの静的頁 `c-page/<key>.html` へ飛ばす入口。
-// 頁のシェルは小さく、重い `index.html`（gzip 244 KB）も索引も先には引かない。
+// 頁のシェルは小さく、重い `index.html` も索引も先には引かない。
+
+/** `data.json` の `legacy_key_redirects` と同じ形の旧 key → 現在の key。 */
+type LegacyKeys = Record<string, string>;
+
+const KEY_SHAPE = /^[a-z0-9][a-z0-9.-]*$/;
+
+/** 頁に埋める JS リテラル。key の形のやつだけ通す（注入・`</script>` 避け）。 */
+function redirectLiteral(legacyKeys: LegacyKeys): string {
+  return Object.entries(legacyKeys ?? {})
+    .filter(([from, to]) => KEY_SHAPE.test(from) && KEY_SHAPE.test(String(to)))
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+    .map(([from, to]) => `'${from}':'${String(to)}'`)
+    .join(",");
+}
 
 /** `conf.html` の自己完結 HTML（既定の道は `c-page/` への HEAD 1 往復だけ）。 */
-export function toConfHtml(baseUrl: string): string {
+export function toConfHtml(baseUrl: string, legacyKeys: LegacyKeys = {}): string {
   const canonical = `${baseUrl.replace(/\/+$/, "")}/conf.html`;
   /* 描画は静的頁 `c-page/<key>.html` が済ませる。シェルがするのは飛び先の確認だけ。 */
   return `<!doctype html>
@@ -71,10 +85,17 @@ function lookup(){
     document.getElementById("a").textContent="読み込めなかった";
   });
 }
+/* 旧 key → 現在の key の写像（data.json の legacy_key_redirects と同じ中身を
+   ビルドが埋める）。旧 key の静的頁は無いので、HEAD を吹く前にここで立て替える。
+   埋めなかった頃は data.json に載っている旧 key が「この key はありません」に
+   落ちていた（2026-12-21 実測: acm-bdiot-2026 → bdiot-2026 ら 14 件）。 */
+var LEGY={${redirectLiteral(legacyKeys)}};
+var key=(new URLSearchParams(location.search).get("k")||"").trim().toLowerCase();
+var leg=Object.prototype.hasOwnProperty.call(LEGY,key)?LEGY[key]:"";
+if(leg){location.replace("c-page/"+leg+".html");}
 /* key の形（小英数で始まり . と - を挟める）の時だけ直接飛びを試し、
    それ以外（略称・空白混じり）は索引へ回す。試して外れても lookup に落ちる。 */
-var key=(new URLSearchParams(location.search).get("k")||"").trim().toLowerCase();
-if(/^[a-z0-9][a-z0-9.-]*$/.test(key)){
+else if(/^[a-z0-9][a-z0-9.-]*$/.test(key)){
   fetch("c-page/"+key+".html",{method:"HEAD"}).then(function(r){
     if(r.ok)location.replace("c-page/"+key+".html");else lookup();
   },lookup);

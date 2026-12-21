@@ -5048,8 +5048,12 @@ export async function buildAll(
      * （頁の gzip 実測は索引 `llms.txt` が測って書く）。 */
     write("guide.html", toGuideHtml(guide, siteBaseUrl));
     /* 1 会議を `?k=` で軽く開く頁。既定の道は HEAD 1 往復で `c-page/` へ飛び、
-     * 索引 `conf-index.json` を引くのは飛び先が無く引き直しが必要な時だけ。 */
-    write("conf.html", toConfHtml(siteBaseUrl));
+     * 索引 `conf-index.json` を引くのは飛び先が無く引き直しが必要な時だけ。
+     * 旧 key の立て替え表は `data.json` と同じ中身を頁に埋める（索引を引かせない）。 */
+    write(
+      "conf.html",
+      toConfHtml(siteBaseUrl, data.legacy_key_redirects as Record<string, string>),
+    );
     /* 1 会議ぶんの静的頁（`c-page/<key>.html`）。`conf.html` は入口で HEAD を 1 往復
      * するが、これは fetch ゼロで `<title>` と `og:` を実値で出す – 共有した瞬間に締切が見える。
      * 会期を「これから」と「過去」に割るのはビルドの時計（JST の暦日）が正。 */
