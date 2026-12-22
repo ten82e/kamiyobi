@@ -102,6 +102,37 @@ describe("toConfStaticHtml（fetch ゼロの 1 枚）", () => {
     expect(html).toContain("収録 733 会議の 1 件。");
   });
 
+  test("推定の日は「推定」と添える – 頁だけ確定した締切として並べない（38 頁の実測の再現）", () => {
+    /* 実測 2026-12-22（固定時計ビルド）: 同じ日を `deadlines.ics` は SUMMARY の
+     * 「（推定）」、`upcoming.md` は「推定」列、`today.html`・`feed.json` は `e` で
+     * 推定と書いていたのに、`c-page` の 38 頁 58 行は札も但し書きも無く、
+     * `og:description` は提出の締切そのものとして掲げていた。 */
+    const 推定を混ぜた: ConfEntry = {
+      ...e,
+      d: [
+        { k: "概要締切", u: "2026-12-02", m: 1 },
+        { k: "論文締切", u: "2026-12-09" },
+      ],
+    };
+    expect(confStaticDescription(推定を混ぜた, 733)).toContain(
+      "次の締切は 概要締切 2026年12月2日（推定）。",
+    );
+    const 頁 = toConfStaticHtml(推定を混ぜた, 733, 今日, "");
+    expect(頁).toContain(`概要締切 2026年12月2日<span class="mk">推定</span>`);
+    /* 札の意味を、頁の中で完結して書く（`upcoming.md` の列の説明と同じ事）。 */
+    expect(頁).toContain("「推定」と書いた日は前年までの実績から機械的に置いた未確認の値");
+    /* 提出締切の無い頁が推定を指している時は、同じ事を括弧の中で続ける。 */
+    const 予定のみの推定: ConfEntry = {
+      ...e,
+      d: [{ k: "査読結果公開", u: "2026-09-01", o: 1, m: 1 }],
+    };
+    expect(confStaticDescription(予定のみの推定, 733)).toContain(
+      "（次の予定は 査読結果公開 2026年9月1日 – 推定）。",
+    );
+    /* 推定を 1 つも含まない頁（`html` そのもの）は何も足さない。 */
+    expect(html).not.toContain("推定");
+  });
+
   test("締切でない日が混じる塊は「近い締切 N 件」と数えず、行は減らさない", () => {
     /* 同じ頁の `og:description` が締切でない日を「次の締切」と言った実測（2026-12-22）と
      * 同じ組。塊の名前だけ直し、行はそのまますぐ下に出す（黙って減らさない）。 */
