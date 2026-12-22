@@ -309,6 +309,23 @@ export function isDateOnlyDeadline(deadline: Deadline): deadline is DateOnlyDead
   return deadline.precision === "date-only";
 }
 
+/** 日付のみ（時刻未確認）の締切が公式に出した暦日をそのまま返す。日付のみで無い時・
+ *  値が読めない時は空文字。
+ *
+ *  表示・索引・集計でこの値の代わりに `dateOnlyWindow(...).earliestPossibleUtc` を
+ *  JST の暦日へ換算すると、`deadlines.ics` の `DTSTART`・`upcoming.md` の日付列・
+ *  `data.csv` の `deadline_local_date` が並べる同じ日より 1 日早く見える（最早の
+ *  瞬間は UTC+14 側で日めくりした前日なので）。実測 2026-12-22（固定時計ビルド）:
+ *  `conf-index.json` の `d` 1058 件のうち 189 件（と、それを読む `c-page/<key>.html`
+ *  の `og:description`・`conf.html`）が 1 日早く、CODS 2026 は公式 2026-10-06 が
+ *  索引だけで 2026-10-05、CogFinTech 2026 の概要締切は公式 2026-08-15 が
+ *  2026-08-14 だった。`deadlineSpan` の `dayOf` と同じ決まり。 */
+export function dateOnlyDeadlineDay(deadline: Deadline | null | undefined): string {
+  if (!deadline || !isDateOnlyDeadline(deadline)) return "";
+  const local = deadline.local_date;
+  return typeof local === "string" && /^\d{4}-\d{2}-\d{2}$/.test(local) ? local : "";
+}
+
 export function isExactDeadline(deadline: Deadline): deadline is ExactDeadline {
   return !isDateOnlyDeadline(deadline);
 }

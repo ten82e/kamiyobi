@@ -9,6 +9,7 @@
 import Recommender from "../site/recommender.ts";
 import type { DataRecord } from "./build.ts";
 import type { Conference } from "./model.ts";
+import { dateOnlyDeadlineDay } from "./model.ts";
 import { countryFromPlace, VISA_FREE } from "./visa-free.ts";
 
 /** 1 つの版（会期）。 */
@@ -123,7 +124,11 @@ export function buildConfIndex(
       slot.editions.set(year, cur);
     }
     if (rec.type === "deadline" && rec.start) {
-      const day = jstDay(rec.start);
+      /* 日付のみの行は公式に出た日をそのまま掲げる。`rec.start` は不確実性区間の
+       * 最早で、JST に換算すると購読カレンダーや `upcoming.md` より 1 日早く見える
+       * （`dateOnlyDeadlineDay` の実測注記 – CODS は公式 2026-10-06 が索引だけで
+       * 2026-10-05 になっていた）。 */
+      const day = dateOnlyDeadlineDay(rec.deadline) || jstDay(rec.start);
       /* 過ぎた締切は「これから選ぶ」人には要らない。今日以降だけ残す。 */
       if (day >= today) {
         const item: ConfDeadline = { k: rec.kind_label || rec.kind_ja || "締切", u: day };
