@@ -115,6 +115,46 @@ describe("buildConfIndex（1 会議を軽く開く）", () => {
     expect(idx.confs.find((c) => c.k === "b")?.d).toEqual([{ k: "締切", u: "2026-09-01" }]);
   });
 
+  test("日付のみの締切は公式の暦日を掲げる（索引だけ 1 日早いの再現）", () => {
+    /* 実測 2026-12-22（固定時計ビルド）: `rec.start` は不確実性区間の最早
+     * （公式日の前日 10:00Z = UTC+14 側の暦日めくり）で、それを JST に換算した
+     * `d` が 1058 件のうち 189 件、`deadlines.ics` の `DTSTART` や
+     * `upcoming.md` の日付列より 1 日早く並んでいた。CODS 2026 は公式
+     * 2026-10-06 が索引だけで 2026-10-05、CogFinTech 2026 の概要締切は公式
+     * 2026-08-15 が 2026-08-14 で、`c-page/<key>.html` の `og:description` が
+     * それをそのまま「次の締切は …」と掲げた。 */
+    const idx = buildConfIndex(
+      [
+        rec({
+          conf: { key: "cods", title: "CODS" },
+          kind_label: "論文締切",
+          deadline: { precision: "date-only", local_date: "2026-10-06", kind: "paper" },
+          start: new Date("2026-10-05T10:00:00Z"),
+        }),
+        /* 公式日が今日なら UTC では前日でも残り、日付も公式の日が並ぶ。 */
+        rec({
+          conf: { key: "cogfintech", title: "CogFinTech" },
+          kind_label: "概要締切",
+          deadline: { precision: "date-only", local_date: "2026-08-09", kind: "abstract" },
+          start: new Date("2026-08-08T10:00:00Z"),
+        }),
+        /* 時刻が確定している締切は今まで通り JST の暦日。 */
+        rec({
+          conf: { key: "exact", title: "Exact" },
+          kind_label: "論文締切",
+          deadline: { precision: "exact", kind: "paper", at_utc: new Date("2026-09-01T20:00:00Z") },
+          start: new Date("2026-09-01T19:30:00Z"),
+        }),
+      ],
+      NOW,
+    );
+    expect(idx.confs.find((c) => c.k === "cods")?.d).toEqual([{ k: "論文締切", u: "2026-10-06" }]);
+    expect(idx.confs.find((c) => c.k === "cogfintech")?.d).toEqual([
+      { k: "概要締切", u: "2026-08-09" },
+    ]);
+    expect(idx.confs.find((c) => c.k === "exact")?.d).toEqual([{ k: "論文締切", u: "2026-09-02" }]);
+  });
+
   test("提出締切でない日にだけ `o` が立つ（語の正本と同じ判定）", () => {
     /* `c-page/<key>.html` は索引の `d` をそのまま「締切」として掲げる。採否通知・
      * 査読結果公開・反論期間開始のようにその日に出稿の要る日ではない日を
