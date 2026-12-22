@@ -13,6 +13,7 @@
 
 import Recommender from "../site/recommender.ts";
 import type { DataRecord } from "./build.ts";
+import { dateOnlyDeadlineDay } from "./model.ts";
 
 /** カードに出す 1 件。鍵は短く保つ（同じ内容を二度書かない）。 */
 export interface FeedItem {
@@ -20,7 +21,8 @@ export interface FeedItem {
   t: string;
   /** 行き先。 */
   u: string;
-  /** JST の暦日（`2026-08-09` の形）。 */
+  /** 暦日（`2026-08-09` の形）。時刻の分かる行は JST、日付のみの締切は公式の日その日
+   * （`deadlines.ics`・`upcoming.md` と同じ日）。 */
   d: string;
   /** 残り日数。今日は 0、過ぎた日は負。時刻を持たない行だけ日単位で丸める。 */
   n: number;
@@ -106,7 +108,15 @@ export function buildFeed(records: DataRecord[] | null | undefined, now: Date, d
     const { conf, edition: ed } = rec;
     if (!conf || !ed) continue;
     const at = rec.all_day ? rec.start : rec.deadline ? rec.start : rec.end;
-    const day = jstDay(at);
+    /* 日付のみの締切は rec.start が不確実窓の最早の瞬間（UTC+14 側で日めくりした前日
+     * 10:00Z）で、公式の暦日ではない。これを jstDay にかけていると、同じ締切の
+     * `deadlines.ics`・`upcoming.md`・`conf-index.json`（#1116 で修正済み）より 1 日
+     * 早く並ぶ（2026-12-22 実測 – 固定時計ビルドの 30 日窓の締切 66 行のうち 64 行が
+     * ics と別日で、CogFinTech 2026 の概要締切は公式 2026-08-15 が d=2026-08-14・
+     * n=5）。公式が書いた暦日をそのまま使う。窓の最早が昨日だった行（＝公式には今日
+     * 締切）は従来 `gap < 0` で落ちていて、**当日の締切が today.html から消える**
+     * のも同じ原因で、これでも直る。 */
+    const day = dateOnlyDeadlineDay(rec.deadline) || jstDay(at);
     const gap = dayGap(today, day);
     // 過ぎた日は出さない（今日から先だけ）。遠い日も切る。
     if (gap < 0 || gap > span) continue;
@@ -122,15 +132,21 @@ export function buildFeed(records: DataRecord[] | null | undefined, now: Date, d
       n: gap,
       k: String(rec.kind_label ?? rec.kind_ja ?? ""),
     };
-    if (rec.all_day) item.v = true;
+    /* `all_day` は日付のみの締切でも true なので、「会期そのもの」の印には使えない。
+     * この写し方では日付のみの締切 66 行が `v: true`（会期そのもの）と誤標された
+     * （2026-12-22 実測 – feed.json を読む機械が締切を会期として数える）。 */
+    if (rec.type === "event") item.v = true;
     if (rec.estimated) item.e = true;
     const rank = rankShort(conf.rank);
     if (rank) item.r = rank;
     const startDay = jstDay(rec.start);
     const endDay = jstDay(rec.end);
-    // 会期（all_day）の日付範囲はその会議の開かれている日そのものなので、カードの
-    // 「いつ」の本体。締切側も開始から終了まで幅がある行なら同じ欄に書く。
-    if (startDay !== endDay) item.s = `${startDay}〜${endDay}`;
+    /* 会期（event）の日付範囲はその会議の開かれている日そのものなので、カードの
+     * 「いつ」の本体。締切行の start〜end は不確実窓（公式日 ±1 日）で、期間では
+     * 無い。これを載せると「概要締切が 3 日続く」と誤読される（2026-12-22 実測 –
+     * CogFinTech 2026 が today.html で 2026-08-14〜2026-08-16、upcoming.md は
+     * 2026-08-15 の 1 日だけ）。 */
+    if (rec.type === "event" && startDay !== endDay) item.s = `${startDay}〜${endDay}`;
     const place = String(ed.place ?? "").trim();
     if (place) item.p = place;
     items.push(item);
@@ -140,7 +156,8 @@ export function buildFeed(records: DataRecord[] | null | undefined, now: Date, d
     generated_at: now.toISOString(),
     note:
       "今日から先の締切と会期だけを、日の近い順に並べた軽い口。" +
-      "日付は日本時間の暦日。残り（n）は今日を 0 とした日数。" +
+      "日付は日本時間の暦日で、時刻の出ていない締切は公式に出た日そのもの。" +
+      "残り（n）は今日を 0 とした日数。" +
       "同じ内容の全部版は data.json と upcoming.md にある。",
     days: span,
     today,

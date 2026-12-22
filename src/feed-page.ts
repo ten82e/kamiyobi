@@ -131,7 +131,7 @@ ${feed.items.map(card).join("\n")}
 </ul>
 <p class="empty" id="empty" hidden>この種類の予定は無い。</p>
 <footer>
-  今日から ${feed.days} 日先までの締切と会期。日付は日本時間の暦日。<br>
+  今日から ${feed.days} 日先までの締切と会期。日付は日本時間の暦日で、時刻の出ていない締切は公式に出た日そのもの。<br>
   全部を絞り込むなら <a href="index.html">一覧</a>、カレンダーに入れるなら
   <a href="deadlines.ics">購読</a>、機械が読むなら <a href="feed.json">feed.json</a>。
 </footer>
