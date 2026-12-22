@@ -43,6 +43,34 @@ describe("confStaticPath / title / description", () => {
     const empty: ConfEntry = { ...e, d: [] };
     expect(confStaticDescription(empty, 733)).toContain("今日以降の締切は載っていません。");
   });
+
+  test("次の締切を採否通知で言わない（`c-page` 25 頁の実測の再現）", () => {
+    /* 実測 2026-12-22（固定時計ビルド）: 索引の先頭が採否通知・査読結果公開・
+     * 反論期間開始である 25 頁の `og:description` が「次の締切は 採否通知 …」と
+     * 共有していた。その日に出稿で出す物は無いので、締切として案内するのは誤り。 */
+    const 通知が先: ConfEntry = {
+      ...e,
+      d: [
+        { k: "採否通知", u: "2026-08-09", o: 1 },
+        { k: "論文締切", u: "2026-12-09" },
+      ],
+    };
+    expect(confStaticDescription(通知が先, 733)).toContain("次の締切は 論文締切 2026年12月9日。");
+    expect(confStaticDescription(通知が先, 733)).not.toContain("次の締切は 採否通知");
+  });
+
+  test("提出締切の無い頁は予定として言い、締切は無いと告げる", () => {
+    const 予定のみ: ConfEntry = {
+      ...e,
+      d: [
+        { k: "査読結果公開", u: "2026-09-01", o: 1 },
+        { k: "反論期間開始", u: "2026-09-20", o: 1 },
+      ],
+    };
+    expect(confStaticDescription(予定のみ, 733)).toContain(
+      "今日以降に提出締切はありません（次の予定は 査読結果公開 2026年9月1日）。",
+    );
+  });
 });
 
 describe("toConfStaticHtml（fetch ゼロの 1 枚）", () => {
@@ -72,6 +100,24 @@ describe("toConfStaticHtml（fetch ゼロの 1 枚）", () => {
     expect(html).toContain("2025年");
     expect(html).toContain("🛂 ビザなし");
     expect(html).toContain("収録 733 会議の 1 件。");
+  });
+
+  test("締切でない日が混じる塊は「近い締切 N 件」と数えず、行は減らさない", () => {
+    /* 同じ頁の `og:description` が締切でない日を「次の締切」と言った実測（2026-12-22）と
+     * 同じ組。塊の名前だけ直し、行はそのまますぐ下に出す（黙って減らさない）。 */
+    const 混在: ConfEntry = {
+      ...e,
+      d: [
+        { k: "採否通知", u: "2026-08-09", o: 1 },
+        { k: "概要締切", u: "2026-12-02" },
+        { k: "論文締切", u: "2026-12-09" },
+      ],
+    };
+    const 頁 = toConfStaticHtml(混在, 733, 今日, "");
+    expect(頁).toContain("<h2>これからの日程 3 件</h2>");
+    expect(頁).not.toContain("近い締切 3 件");
+    expect(頁).toContain("採否通知 2026年8月9日");
+    expect(頁.match(/<li>/g)?.length).toBe(3 + 2 /* 会期 2 件 */);
   });
 
   test("公式リンクは nofollow（外部計測に渡さない）", () => {

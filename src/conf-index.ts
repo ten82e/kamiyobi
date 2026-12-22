@@ -25,6 +25,8 @@ export interface ConfEdition {
 export interface ConfDeadline {
   k: string;
   u: string;
+  /** 提出締切でない日（採否通知・査読結果公開・反論期間開始）に 1。無い日は提出の要る日。 */
+  o?: number;
 }
 
 /** 1 つの会議の軽い姿。 */
@@ -124,7 +126,13 @@ export function buildConfIndex(
       const day = jstDay(rec.start);
       /* 過ぎた締切は「これから選ぶ」人には要らない。今日以降だけ残す。 */
       if (day >= today) {
-        slot.dl.push({ k: rec.kind_label || rec.kind_ja || "締切", u: day });
+        const item: ConfDeadline = { k: rec.kind_label || rec.kind_ja || "締切", u: day };
+        /* その日を何と呼ぶかは語の正本が決める（`data.json` の `date_field` と同じ
+         * 呼び出し方）。採否通知・査読結果公開・反論期間開始のように、その日に出稿で
+         * 何もしない日を締切として数えない為の札。種別名の文字列照合にすると、
+         * 同じ年が重なった行の `採否通知: …` のような続き札で外れる。 */
+        if (Recommender.kindDateFieldJa(rec.deadline?.kind) !== "締切") item.o = 1;
+        slot.dl.push(item);
       }
     }
   }

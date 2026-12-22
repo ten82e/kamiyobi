@@ -523,8 +523,10 @@ const LLMS_OUTPUT_NOTES_JA: Record<string, string> = {
     "引けなければその場で告げる。`index.html`{{index.html}}と `data.json`{{data.json}}は" +
     "待たない{{conf.html}}。",
   "conf-index.json":
-    "`conf.html` が読む軽い索引。収録した全会議を 1 件数百バイトで並べる（`k` キー・`a` 略称・" +
-    "`n` 正式名・`r` 等級・`t` 札・`e` 会期・`d` 今日以降の締切）。`data.json` の全部を運ばない。",
+    "`conf.html` が読む軽い索引。収録した全会議を 1 件数百バイトで並べる" +
+    "（`k` キー・`a` 略称・`n` 正式名・`r` 等級・`t` 札・`e` 会期・`d` 今日以降の予定。" +
+    "`d` の `o` は提出締切でない日 – 採否通知・査読結果公開・反論期間開始 – に付く）。" +
+    "`data.json` の全部を運ばない。",
   "c-page":
     "1 会議ぶんの静的 HTML を収めた袋。`c-page/<key>.html`（例: `c-page/osdi.html`）は{{c-page}}、" +
     "`fetch` も `<script>` も無く、締切・会期・ビザをその場で読むためのもの。`conf.html?k=` は" +

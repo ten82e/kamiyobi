@@ -18,12 +18,20 @@ export function confStaticTitle(e: ConfEntry): string {
   return `${e.a} — 会議 1 件 | kamiyobi`;
 }
 
-/** `og:description` / `meta description` — 次の締切を先に言う。 */
+/** `og:description` / `meta description` — 次の**提出締切**を先に言う。 */
 export function confStaticDescription(e: ConfEntry, count: number): string {
-  const next = (e.d ?? [])[0];
-  const 先 = next
-    ? `次の締切は ${next.k} ${dayText(next.u)}。`
-    : "今日以降の締切は載っていません。";
+  const dl = e.d ?? [];
+  /* 次の「締切」を締切でない日で言うのは誤り（第 893 回に MCP の `venue_info` で直した
+   * 同じ誤りが静的頁に残っていた）。実測 2026-12-22 固定時計ビルド: `c-page` の
+   * 25 頁が `og:description` で「次の締切は 採否通知 …」と共有していた – 読み手には
+   * 「その日までに何を出す」という案内に読める。提出締切を先に言い、提出締切の無い
+   * 頁だけ次の予定として言う。 */
+  const 提出 = dl.find((x) => !x.o);
+  const 先 = 提出
+    ? `次の締切は ${提出.k} ${dayText(提出.u)}。`
+    : dl.length
+      ? `今日以降に提出締切はありません（次の予定は ${dl[0].k} ${dayText(dl[0].u)}）。`
+      : "今日以降の締切は載っていません。";
   return `${e.a}。${先}収録 ${count} 会議の 1 件を、締切・会期・ビザだけで開く。`;
 }
 
@@ -63,7 +71,7 @@ export function toConfStaticHtml(e: ConfEntry, count: number, today: string, bas
 </header>
 <main>
   <div id="meta">${badges.join("")}</div>
-  <h2>${dl.length ? `近い締切 ${dl.length} 件` : "近い締切"}</h2>
+  <h2>${dlHeading(dl)}</h2>
   <ul>${dlRows(dl) || `<li><span class="hint">今日以降の締切は載っていません。</span></li>`}</ul>
   ${editionSections(ed, today)}
   <p class="hint">収録 ${count} 会議の 1 件。</p>
@@ -71,6 +79,13 @@ export function toConfStaticHtml(e: ConfEntry, count: number, today: string, bas
 <footer><a href="${base}/index.html">表を全部読む</a> / <a href="${base}/today.html">近い締切だけ</a> / <a href="${base}/guide.html">読み物</a></footer>
 </body>
 </html>`;
+}
+
+/** 塊の名前。締切でない日が混じる塊を「近い締切 N 件」とは呼ばない
+ *  （採否通知・査読結果公開・反論期間開始は出稿の締切ではない）。 */
+function dlHeading(dl: ConfDeadline[]): string {
+  if (!dl.length) return "近い締切";
+  return dl.some((x) => x.o) ? `これからの日程 ${dl.length} 件` : `近い締切 ${dl.length} 件`;
 }
 
 /** 締切の行（`conf-page.ts` の JS と同じ並び・同じ整形）。 */

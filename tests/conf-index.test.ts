@@ -115,6 +115,58 @@ describe("buildConfIndex（1 会議を軽く開く）", () => {
     expect(idx.confs.find((c) => c.k === "b")?.d).toEqual([{ k: "締切", u: "2026-09-01" }]);
   });
 
+  test("提出締切でない日にだけ `o` が立つ（語の正本と同じ判定）", () => {
+    /* `c-page/<key>.html` は索引の `d` をそのまま「締切」として掲げる。採否通知・
+     * 査読結果公開・反論期間開始のようにその日に出稿の要る日ではない日を
+     * 締切として数えない為の札を、画面と同じ語の正本から立てる。 */
+    const idx = buildConfIndex(
+      [
+        rec({
+          conf: { key: "a", title: "A" },
+          kind_label: "論文締切",
+          deadline: { kind: "paper" },
+          start: new Date("2026-09-01T00:00:00Z"),
+        }),
+        rec({
+          conf: { key: "a", title: "A" },
+          kind_label: "採否通知: Early Research Achievements (ERA) author notification",
+          deadline: { kind: "notification" },
+          start: new Date("2026-09-20T00:00:00Z"),
+        }),
+        rec({
+          conf: { key: "a", title: "A" },
+          kind_label: "査読結果公開",
+          deadline: { kind: "review_release" },
+          start: new Date("2026-09-25T00:00:00Z"),
+        }),
+        rec({
+          conf: { key: "a", title: "A" },
+          kind_label: "反論期間開始",
+          deadline: { kind: "rebuttal_start" },
+          start: new Date("2026-09-26T00:00:00Z"),
+        }),
+        rec({
+          conf: { key: "a", title: "A" },
+          kind_label: "反論期間終了",
+          deadline: { kind: "rebuttal_end" },
+          start: new Date("2026-09-27T00:00:00Z"),
+        }),
+      ],
+      NOW,
+    );
+    expect(idx.confs[0].d).toEqual([
+      { k: "論文締切", u: "2026-09-01" },
+      {
+        k: "採否通知: Early Research Achievements (ERA) author notification",
+        u: "2026-09-20",
+        o: 1,
+      },
+      { k: "査読結果公開", u: "2026-09-25", o: 1 },
+      { k: "反論期間開始", u: "2026-09-26", o: 1 },
+      { k: "反論期間終了", u: "2026-09-27" },
+    ]);
+  });
+
   test("会期は年ごとに 1 件へ集約する", () => {
     const idx = buildConfIndex(
       [
