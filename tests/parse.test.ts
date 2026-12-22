@@ -1651,6 +1651,37 @@ tags: machine-learning
     }
   });
 
+  it("local parseFile collapses repeated spaces in titles (DRAS  2026 の空きが公開物に写る)", () => {
+    // data/manual.yaml の DRAS  2026 / Ei/Scopus-CCNML  2026 / EOCON  2026 が
+    // そのまま deadlines.ics・upcoming.md・c-page・data.csv に露出していた。
+    const tmp = join(tmpdir(), `local-title-collapse-${Date.now()}.yaml`);
+    writeFileSync(
+      tmp,
+      `conferences:
+  - title: "DRAS  2026"
+    key: dras-collapse
+    editions:
+      - year: 2026
+  - title: "  Full  Width　Space 2027  "
+    key: fullwidth-collapse
+    editions:
+      - year: 2027
+`,
+      "utf8",
+    );
+
+    try {
+      const confs = localParseFile(tmp);
+      expect(confs).toHaveLength(2);
+      expect(confs[0].title).toBe("DRAS 2026");
+      expect(confs[0].acronym).toBe("DRAS 2026");
+      expect(confs[0].full_name).toBe("DRAS 2026");
+      expect(confs[1].title).toBe("Full Width Space 2027");
+    } finally {
+      if (existsSync(tmp)) unlinkSync(tmp);
+    }
+  });
+
   it("addDays, dateOnly, cmpStr, fmtDate, fmtUTC, and slug handle null/undefined safely (#356)", () => {
     expect(fmtDate(null)).toBe("");
     expect(fmtDate(undefined)).toBe("");

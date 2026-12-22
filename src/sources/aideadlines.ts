@@ -246,7 +246,7 @@ export function editionOf(
   };
 }
 
-import { toStringArray } from "../util.ts";
+import { cleanTitle, toStringArray } from "../util.ts";
 
 /** Read `src/data/conferences/*.yml`; each item is one edition. */
 export function parseTree(conferencesDir: string | null | undefined): Conference[] {
@@ -275,7 +275,7 @@ export function parseTree(conferencesDir: string | null | undefined): Conference
     }
     for (const item of items) {
       const raw = item as Record<string, unknown>;
-      const title = String(raw.title ?? "").trim();
+      const title = cleanTitle(raw.title);
       if (!title) continue;
       const sourceId = path.replace(/\.ya?ml$/, "");
       const edition = editionOf(raw, sourceId);

@@ -2044,7 +2044,7 @@ export function roundOf(label: string | null | undefined, defaultRound = 1): num
 // --------------------------------------------------------------------------
 
 /** 配列・文字列両対応の string[] 正規化（sources 層と同じ挙動: trim・空要素除去）。 */
-import { toStringArray } from "./util.ts";
+import { cleanTitle, toStringArray } from "./util.ts";
 
 function deadlineEstimateOf(value: unknown): DeadlineEstimate | undefined {
   if (!value || typeof value !== "object") return undefined;
@@ -2507,7 +2507,7 @@ export function conferencesFromJson(
     const legacyKeys = toStringArray(conf.legacy_keys);
     out.push({
       key: String(conf.key ?? ""),
-      title: String(conf.title ?? ""),
+      title: cleanTitle(conf.title),
       full_name: String(conf.full_name ?? ""),
       ...(conf.scope !== undefined ? { scope: toStringArray(conf.scope) } : {}),
       ...(conf.official_scope !== undefined
