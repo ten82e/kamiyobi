@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { DataRecord } from "../src/build.ts";
 import { buildFeed } from "../src/feed.ts";
 import { toTodayHtml } from "../src/feed-page.ts";
+import { dateOnlyWindow } from "../src/model.ts";
 
 /** 検査用の 1 行。`DataRecord` の要らぬ欄を埋めず、必要な所だけ cast する。 */
 function row(over: Partial<DataRecord>): DataRecord {
@@ -35,6 +36,26 @@ function row(over: Partial<DataRecord>): DataRecord {
     end: new Date(Date.UTC(2026, 7, 9)),
     ...over,
   } as DataRecord;
+}
+
+/** 日付のみ（時刻未確認）の締切行。`recordsOf` と同じく start / end は不確実性区間の両端。 */
+function dateOnlyRow(localDate: string, over: Partial<DataRecord> = {}): DataRecord {
+  const win = dateOnlyWindow(localDate);
+  if (!win) throw new Error(`dateOnlyWindow(${localDate}) が引けない`);
+  return row({
+    all_day: true,
+    deadline: {
+      kind: "abstract",
+      label: "",
+      round: 0,
+      comment: null,
+      precision: "date-only",
+      local_date: localDate,
+    } as unknown as DataRecord["deadline"],
+    start: win.earliestPossibleUtc,
+    end: win.latestPossibleUtc,
+    ...over,
+  });
 }
 
 const NOW = new Date(Date.UTC(2026, 7, 9, 6, 0)); // JST では 2026-08-09 15:00
@@ -73,10 +94,12 @@ describe("buildFeed", () => {
     expect(wide.items.map((i) => i.n)).toEqual([31]);
   });
 
-  it("会期（all_day）は v、推定は e、範囲は s に書く", () => {
+  it("会期（type: event）は v、推定は e、範囲は s に書く", () => {
     const feed = buildFeed(
       [
         row({
+          type: "event",
+          deadline: null,
           all_day: true,
           estimated: true,
           start: new Date(Date.UTC(2026, 7, 10)),
@@ -86,6 +109,27 @@ describe("buildFeed", () => {
       NOW,
     );
     expect(feed.items[0]).toMatchObject({ n: 1, v: true, e: true, s: "2026-08-10〜2026-08-13" });
+  });
+
+  it("日付のみの締切は公式の暦日を並べ、会期の印・範囲を添えない", () => {
+    /* `rec.start` は不確実性区間の最早（UTC+14 側で日めくりした前日 10:00Z）で、公式の
+     * 暦日ではない。それを JST の暦日に換算すると、同じ締切の `deadlines.ics`・
+     * `upcoming.md` より 1 日早く並び、区間の最早が昨日の行（公式には今日締切）は `n` が
+     * 負になって **その日の欄から丸ごと消える**（2026-12-22 実測 – 固定時計ビルドの 30 日窓
+     * 220 行のうち 60 行が `deadlines.ics` と別日で、JST 2026-08-15 のビルドでは CogFinTech
+     * 2026 の概要締切など 5 件が「今日」から消えた）。`all_day` も同じ 60 行に立つので、
+     * `v`（会期そのもの）と `s`（区間を期間と誤解させる範囲）の誤標も出ていた。 */
+    const now = new Date(Date.UTC(2026, 7, 15, 6, 0)); // JST では 2026-08-15 15:00
+    const feed = buildFeed([dateOnlyRow("2026-08-15"), dateOnlyRow("2026-08-20")], now);
+    expect(feed.items.map((i) => [i.d, i.n])).toEqual([
+      ["2026-08-15", 0],
+      ["2026-08-20", 5],
+    ]);
+    // 締切の行なので「会議そのもの」の印は付かず、不確実性区間を範囲として写さない。
+    for (const item of feed.items) {
+      expect(item.v).toBeUndefined();
+      expect(item.s).toBeUndefined();
+    }
   });
 
   it("kind_label が無ければ kind_ja、両方無ければ空の種別", () => {
