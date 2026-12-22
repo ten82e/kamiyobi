@@ -155,6 +155,37 @@ describe("buildConfIndex（1 会議を軽く開く）", () => {
     expect(idx.confs.find((c) => c.k === "exact")?.d).toEqual([{ k: "論文締切", u: "2026-09-02" }]);
   });
 
+  test("`m` は上流が推定とした日にだけ立つ（`c-page` 38 頁 58 行の実測の再現）", () => {
+    /* 実測 2026-12-22（固定時計ビルド）: 同じ 58 件を `deadlines.ics` は SUMMARY の
+     * 「（推定）」、`upcoming.md` は「推定」列、`today.html`・`feed.json` は `e` で
+     * 推定と書いていたのに、索引だけ札を載せていなかった。その為、索引をそのまま
+     * 掲げる `c-page` の 38 頁が、公式で裏の取れていない日を確定した締切として
+     * （`og:description` でも）共有していた。 */
+    const idx = buildConfIndex(
+      [
+        rec({
+          conf: { key: "a", title: "A" },
+          kind_label: "論文締切",
+          deadline: { kind: "paper" },
+          estimated: true,
+          start: new Date("2026-09-08T00:00:00Z"),
+        }),
+        rec({
+          conf: { key: "a", title: "A" },
+          kind_label: "概要締切",
+          deadline: { kind: "abstract" },
+          estimated: false,
+          start: new Date("2026-10-01T00:00:00Z"),
+        }),
+      ],
+      NOW,
+    );
+    expect(idx.confs[0].d).toEqual([
+      { k: "論文締切", u: "2026-09-08", m: 1 },
+      { k: "概要締切", u: "2026-10-01" },
+    ]);
+  });
+
   test("提出締切でない日にだけ `o` が立つ（語の正本と同じ判定）", () => {
     /* `c-page/<key>.html` は索引の `d` をそのまま「締切」として掲げる。採否通知・
      * 査読結果公開・反論期間開始のようにその日に出稿の要る日ではない日を

@@ -28,6 +28,8 @@ export interface ConfDeadline {
   u: string;
   /** 提出締切でない日（採否通知・査読結果公開・反論期間開始）に 1。無い日は提出の要る日。 */
   o?: number;
+  /** 上流が推定とした日（前年までの実績から機械的に置いた未確認の値）に 1。 */
+  m?: number;
 }
 
 /** 1 つの会議の軽い姿。 */
@@ -137,6 +139,13 @@ export function buildConfIndex(
          * 何もしない日を締切として数えない為の札。種別名の文字列照合にすると、
          * 同じ年が重なった行の `採否通知: …` のような続き札で外れる。 */
         if (Recommender.kindDateFieldJa(rec.deadline?.kind) !== "締切") item.o = 1;
+        /* 上流が推定とした日は、その旨を一緒に運ぶ – 画面は既定で隠すが、この索引を
+         * 読む口（`c-page/<key>.html`）は隠さない。同じ日付を `deadlines.ics` は
+         * SUMMARY の「（推定）」、`upcoming.md` は「推定」列、`today.html` と
+         * `feed.json` は `e` で出す。実測 2026-12-22（固定時計ビルド）: 索引だけ札が
+         * 無い為、`c-page` の 38 頁 58 行とその `og:description` が推定を確定した
+         * 締切としてそのまま掲げていた。 */
+        if (rec.estimated) item.m = 1;
         slot.dl.push(item);
       }
     }
