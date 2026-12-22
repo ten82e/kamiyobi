@@ -278,7 +278,7 @@ export function editionOf(
   };
 }
 
-import { toStringArray } from "../util.ts";
+import { cleanTitle, toStringArray } from "../util.ts";
 
 /** Parse an extra.yaml file into conferences. */
 export function parseFile(path: string | null | undefined): Conference[] {
@@ -305,7 +305,7 @@ export function parseFile(path: string | null | undefined): Conference[] {
       throw new TypeError(`local source ${path}: conference entry ${index} must be an object`);
     }
     const raw = item as Record<string, unknown>;
-    const title = String(raw.title ?? "").trim();
+    const title = cleanTitle(raw.title);
     const key = String(raw.key ?? slug(title)).trim();
     if (!key) {
       throw new TypeError(`local source ${path}: conference entry ${index} needs key or title`);

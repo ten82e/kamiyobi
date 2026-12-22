@@ -21,7 +21,7 @@ import {
   slug,
   warn,
 } from "../model.ts";
-import { toStringArray } from "../util.ts";
+import { cleanTitle, toStringArray } from "../util.ts";
 import { fetchTarball } from "./base.ts";
 
 const REPO = "ccfddl/ccf-deadlines";
@@ -230,7 +230,7 @@ export function conferenceOf(
   sourceId = "",
 ): Conference | null {
   if (!raw || typeof raw !== "object") return null;
-  const title = String(raw.title ?? "").trim();
+  const title = cleanTitle(raw.title);
   if (!title) return null;
   const parentTz = String(raw.timezone ?? raw.tz ?? "");
   const venueSourceId = sourceId || String(raw.dblp ?? "").trim();
