@@ -3426,3 +3426,53 @@ conferences:
                   - round
                 confidence: official
         mode: merge-slots
+
+  # --- IJCB 2027: 上流の前倒し Apr 10 → Apr 9 を公式で確認（2026-12-23 取得）---
+  # 根拠: https://ijcb2027.ieee-biometrics.org/call-for-papers/ (2026-12-23 取得)
+  #   「Important Dates (all dates are 23:59 AoE) / Full paper submission deadline
+  #    April 9, 2027」。日程ページ (/important-dates/) も同じ。
+  #   上流 ccfddl は 2026-12-10 に Apr 9 へ訂正済み（#3467）。公開 baseline の Apr 10 からの
+  #   前倒しを公式証拠で承認させ、旧値を supersession 台帳に記録する。
+  ijcb:
+    editions:
+      ijcb2027:
+        year: 2027
+        deadlines:
+          - kind: paper
+            label: Paper submission
+            date: '2027-04-09 23:59:59'
+            tz: AoE
+            round: 1
+            evidence:
+              - source_name: IJCB 2027 official call for papers
+                source_url: https://ijcb2027.ieee-biometrics.org/call-for-papers/
+                sourceClass: official-cfp
+                observed_at: '2026-12-23T02:24:33Z'
+                retrievedAt: '2026-12-23T02:24:33Z'
+                verifiedAt: '2026-12-23T02:24:33Z'
+                contentHash: d2673bed94f9c7700f184e8c9daa0f92f2637606a59ffdd676c3bbbb9cd49ba2
+                evidenceRef: data/evidence/blobs/d2673bed94f9c7700f184e8c9daa0f92f2637606a59ffdd676c3bbbb9cd49ba2.body
+                rawExcerpt: 'Important Dates (all dates are 23:59 AoE); Full paper submission deadline April 9, 2027'
+                verifiedFields:
+                  - date
+                  - time
+                  - timezone
+                  - kind
+                  - round
+                confidence: official
+            superseded_deadlines:
+              - value: '2027-04-11T11:59:59Z'
+                precision: exact
+                source: https://ijcb2027.ieee-biometrics.org/call-for-papers/
+                evidenceRef: data/evidence/blobs/d2673bed94f9c7700f184e8c9daa0f92f2637606a59ffdd676c3bbbb9cd49ba2.body
+                status: superseded
+                supersededBy: ijcb|ijcb2027|paper|1|
+                reason: manual-resolution
+                supersededAt: '2026-12-23T02:24:33Z'
+        mode: merge-slots
+        remove:
+          - kind: paper
+            label: Paper submission
+            round: 1
+            values:
+              - '2027-04-11T11:59:59.000Z'
