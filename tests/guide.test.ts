@@ -366,6 +366,41 @@ describe("buildGuide（収録済みの数だけ）", () => {
     expect(byCity.get("Tokyo")?.country).toBe("Japan");
   });
 
+  test("塊の街の綴りは実物表記のまま（実測 2026-12-23 固定時計ビルド: guide.html が Salt Lake City の 4 本塊を「Salt lake city」と掲げていた）", () => {
+    // 照合の小文字化から語頭だけ大文字に戻すと、語の並ぶ街の名が途中で小文字のまま
+    // 残る。`Rio de Janeiro` は語頭以外を直さない綴りなので、再大文字化そのものが
+    // 許されない – 表示は `place` に書いてある通りの表記をそのまま使う。
+    const ev = (key: string, place: string, day: number): DataRecord =>
+      rec({
+        type: "event",
+        conf: { key, title: key.toUpperCase() },
+        edition: { place, year: 2027 },
+        start: new Date(`2027-06-0${day}T00:00:00Z`),
+        end: new Date(`2027-06-0${day + 2}T00:00:00Z`),
+      });
+    const g = buildGuide(
+      [
+        ev("a", "Salt Lake City, USA", 1),
+        ev("b", "salt lake city, USA", 2), // 綴りが違っても同じ街 1 塊に寄せる
+        ev("c", "Salt Lake City, USA", 3),
+        ev("d", "Rio de Janeiro, Brazil", 1),
+        ev("e", "Rio de Janeiro, Brazil", 2),
+      ],
+      NOW,
+    );
+    const cities = g.clusters.map((c) => c.city);
+    expect(cities).toContain("Salt Lake City");
+    expect(cities).toContain("Rio de Janeiro");
+    expect(cities).not.toContain("Salt lake city");
+    expect(cities).not.toContain("Rio de janeiro");
+    expect(
+      g.clusters
+        .find((c) => c.city === "Salt Lake City")
+        ?.members.map((m) => m.k)
+        .sort(),
+    ).toEqual(["a", "b", "c"]);
+  });
+
   test("国の綴りはビザ列と同じ正典へ寄せる（同じ頁で United States と USA が揺れていた）", () => {
     const g = buildGuide(
       [

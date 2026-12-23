@@ -9,10 +9,13 @@ import { canonicalCountry, countryFromPlace, VISA_FREE } from "./visa-free.ts";
 
 /** 同じ都市で日程が重なる会議を 1 塊にまとめる（推移的に連結）。 */
 export interface CoLocationCluster {
-  /** 会場の都市（`place` の末尾の市名）。 */
-  city: string;
   /** 国（`place` の末尾から 2 番目）。 */
   country: string;
+  /** 塊の街（`place` の末尾の市名）。綴りはメンバー多数の実物表記 –
+   *  照合用の小文字化を戻しに使うと `Salt Lake City` が「Salt lake city」に
+   *  化ける（実測 2026-12-23 固定時計ビルド: guide.html の 4 本塊がそう出ていた。
+   *  `Rio de Janeiro` の語頭でない語も同じ理的に損なう）。 */
+  city: string;
   /** 塊の最初の日は JST の暦日。 */
   start: string;
   /** 塊の最後の日は JST の暦日。 */
@@ -155,7 +158,10 @@ function overlaps(aS: number, aT: number, bS: number, bT: number): boolean {
 interface EventRow {
   name: string;
   key: string;
+  /** 照合用の小文字形（表示は `cityRaw` の多数決を使う）。 */
   city: string;
+  /** `place` に書いてある通りの市名。 */
+  cityRaw: string;
   country: string;
   s: number;
   t: number;
@@ -184,6 +190,7 @@ function collectClusters(records: DataRecord[], today: string): CoLocationCluste
       name: rec.conf.acronym || rec.conf.title,
       key: rec.conf.key,
       city: city.toLowerCase(),
+      cityRaw: city,
       country,
       s: Date.parse(`${jstDay(rec.start)}T00:00:00Z`),
       t: Date.parse(`${endDay}T00:00:00Z`),
@@ -227,13 +234,29 @@ function collectClusters(records: DataRecord[], today: string): CoLocationCluste
     const end = Math.max(...list.map((r) => r.t));
     const seen = new Set<string>();
     const members: { k: string; n: string }[] = [];
-    for (const r of list.sort((a, b) => a.s - b.s)) {
+    list.sort((a, b) => a.s - b.s);
+    for (const r of list) {
       if (seen.has(r.key)) continue;
       seen.add(r.key);
       members.push({ k: r.key, n: r.name });
     }
+    /* 表示の綴りはメンバーの多数決（同数なら会期の早い行）。照合用に小文字化した
+     * 形から語頭だけ戻すと、複数の語からなる街の名が途中で小文字のまま残る
+     * （`Salt Lake City` → 「Salt lake city」。`Rio de Janeiro` は語頭以外も直す
+     * 綴りなので、実物表記をそのまま使うのが唯一壊れない戻し方）。 */
+    const formCount = new Map<string, number>();
+    let displayCity = list[0].cityRaw;
+    let bestForm = 0;
+    for (const r of list) {
+      const n = (formCount.get(r.cityRaw) ?? 0) + 1;
+      formCount.set(r.cityRaw, n);
+      if (n > bestForm) {
+        bestForm = n;
+        displayCity = r.cityRaw;
+      }
+    }
     clusters.push({
-      city: list[0].city.replace(/^\w/, (c) => c.toUpperCase()),
+      city: displayCity,
       country: list[0].country,
       start: new Date(start).toISOString().slice(0, 10),
       end: new Date(end).toISOString().slice(0, 10),
