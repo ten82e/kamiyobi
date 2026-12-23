@@ -57,6 +57,14 @@ export interface Guide {
   visa_required_count: number;
   /** 会場名から国を判定できなかった会期の数。 */
   visa_unknown_count: number;
+  /** ビザなしの内数として、日本で開かれる会期の数。
+   * `Japan` は外務省の一覧に載らない（自国だから）ため、国内開催の会期は
+   * ビザなしに数えられている。実測 2026-12-23: 固定時計ビルドの guide.html は
+   * 「ビザなし 1909 件 … 56 件の国内開催も含みます」と書いていたが、56 は
+   * `domestic-jp` の**会議**数で、この文の周りが数えているのは**会期**だった
+   * （国内開催の会期は 133 で、国際会議の日本開催が 77 抜けていた）。
+   * `domestic_count` を使い回さないこと。 */
+  japan_hosted_count: number;
   /** 採択率・参加費のような、この表が持っていない事柄。 */
   not_recorded: string[];
 }
@@ -325,9 +333,11 @@ export function buildGuide(
   let visaFree = 0;
   let visaRequired = 0;
   let visaUnknown = 0;
+  let japanHosted = 0;
   for (const rec of records) {
     if (rec.type !== "event") continue;
     const country = countryFromPlace(rec.edition?.place);
+    if (country === "Japan") japanHosted++;
     if (!country) visaUnknown++;
     else if (country === "Japan" || VISA_FREE.includes(country)) visaFree++;
     else visaRequired++;
@@ -351,6 +361,7 @@ export function buildGuide(
     visa_free_count: visaFree,
     visa_required_count: visaRequired,
     visa_unknown_count: visaUnknown,
+    japan_hosted_count: japanHosted,
     not_recorded: ["採択率", "参加費", "学生・会員割引", "レセプション", "賞"],
   };
 }

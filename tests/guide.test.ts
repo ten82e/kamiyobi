@@ -163,6 +163,7 @@ describe("buildGuide（収録済みの数だけ）", () => {
     expect(g.visa_free_count).toBe(2); // USA と国内
     expect(g.visa_required_count).toBe(1); // China
     expect(g.visa_unknown_count).toBe(1); // TBD
+    expect(g.japan_hosted_count).toBe(1); // Kyoto（ビザなし 2 件の内数）
   });
 
   test("会場名が空の会期も「判定できず」に数える（実測 2026-12-20: 固定時計ビルドの収録会期 2616 件に対し三区分の合計が 2610 で、会場名が空の 6 件が三区分のどれにも入らなかった）", () => {
@@ -623,5 +624,36 @@ describe("toGuideHtml（自己完結 HTML）", () => {
     const html = toGuideHtml({ ...g, generated_at: "unknown" }, "https://example.org/");
     expect(html).toContain("生成時刻: unknown");
     expect(html).not.toContain("JST では");
+  });
+
+  test("ビザの頁の「国内開催」は会期を数える（実測 2026-12-23: 固定時計ビルドの guide.html は「ビザなし 1909 件 … 56 件の国内開催も含みます」と書き、国内開催の会期 133 のうち国際会議の日本開催 77 を落としていた。56 は domestic-jp の会議数で、この文の周りが数えているのとは単位が違う）", () => {
+    const g = buildGuide(
+      [
+        rec({
+          type: "event",
+          conf: { key: "ipsj-sig", title: "IPSJ SIG", tags: ["domestic-jp"] },
+          edition: { place: "Osaka, Japan" },
+        }),
+        rec({
+          type: "event",
+          conf: { key: "icde", title: "ICDE" },
+          edition: { place: "Kyoto, Japan" },
+        }),
+        rec({
+          type: "event",
+          conf: { key: "sigmod", title: "SIGMOD" },
+          edition: { place: "Boston, USA" },
+        }),
+      ],
+      NOW,
+    );
+    expect(g.domestic_count).toBe(1); // タグ付きの会議は 1
+    expect(g.japan_hosted_count).toBe(2); // 国内開催の会期は 2
+    expect(g.visa_free_count).toBe(3);
+    expect(g.japan_hosted_count).toBeLessThanOrEqual(g.visa_free_count);
+    const html = toGuideHtml(g, "https://example.org/");
+    expect(html).toContain("そのうち 2 件は国内開催");
+    expect(html).not.toContain("56 件の国内開催");
+    expect(html).not.toContain("1 件の国内開催");
   });
 });

@@ -127,7 +127,7 @@ footer{padding:1rem;color:var(--muted);font-size:.78rem;border-top:1px solid var
 
   <section>
     <h2>🛂 ビザなしで行けるか</h2>
-    <p class="lede">収録した会期のうち <strong>${guide.visa_free_count} 件</strong>は、日本の旅券ならビザなしで渡航できます（要ビザ ${guide.visa_required_count} 件、会場名から国を判定できず ${guide.visa_unknown_count} 件）。${guide.domestic_count} 件の国内開催も含みます。</p>
+    <p class="lede">収録した会期のうち <strong>${guide.visa_free_count} 件</strong>は、日本の旅券ならビザなしで渡航できます（要ビザ ${guide.visa_required_count} 件、会場名から国を判定できず ${guide.visa_unknown_count} 件）。そのうち ${guide.japan_hosted_count} 件は国内開催で、渡航そのものが要りません。</p>
     <p class="gap">出典: <a href="${esc(VISA_SOURCE.url)}">${esc(VISA_SOURCE.publisher)}「${esc(VISA_SOURCE.title)}」</a>（${esc(VISA_SOURCE.as_of)}）。一覧に載る国は短期滞在の上陸許可、インドネシア・タイ 15 日、ブルネイ・カタール 30 日、その他 90 日です。入国審査の可否や就労の可否はまた別の話。</p>
   </section>
 
