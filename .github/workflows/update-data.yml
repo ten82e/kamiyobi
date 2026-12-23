@@ -20,7 +20,7 @@ jobs:
       - name: Checkout update source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # Canary reads its selected ref; scheduled/PR-writing runs stay on main.
+          # Canary reads its selected ref; PR-writing runs stay on main.
           ref: ${{ inputs.dry_run && github.ref || 'main' }}
           fetch-depth: 0
           persist-credentials: false
@@ -54,7 +54,7 @@ jobs:
         # JSON が出た完走は warning に落とす。例外が 2 つ: (1) 統計すら出ない失敗
         # (クラッシュ・入力台帳の破損) は step 失敗。(2) 取得失敗 (unreachable+retryable)
         # が処理数の 9 割以上を占める夜は上流一斉障害・runner 網断の疑いが強く、全締切を
-        # unreachable として固定した台帳で data PR を出さないよう step 失敗にする。
+        # unreachable として固定した台帳を main や data PR に載せないよう step 失敗にする。
         # run 自身が書いた台帳の整合は次段 build の loadVerificationLedger が fail-closed に
         # 検査する。
         run: |
@@ -132,7 +132,7 @@ jobs:
           cp /tmp/kamiyobi-baseline/health.json /tmp/kamiyobi-update/baseline/health.json 2>/dev/null || true
           cp public/data.json /tmp/kamiyobi-update/current/data.json 2>/dev/null || true
           test -f /tmp/kamiyobi-update/health-violations.json || echo '{"ok":true,"reasons":[],"warnings":[],"baseline_available":false,"current_path":"public/health.json","previous_path":null}' > /tmp/kamiyobi-update/health-violations.json
-          # gate 通過後の観測状態を次回の observation baseline として data PR に載せる。
+          # gate 通過後の観測状態を次回の observation baseline として更新データに含める。
           node --input-type=module <<'NODE'
           import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
           const cur = JSON.parse(readFileSync("public/health.json", "utf8"));

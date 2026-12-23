@@ -4,7 +4,7 @@ HPC・ネットワーク・システム・AI 系会議の投稿締切と開催�
 収集・検査し、JSON / CSV / Markdown / 静的サイトとして公開する。
 手元の更新手順は `README.md` の「更新の仕組み」に定める。
 `.github/workflows/` の GitHub Actions は同じ検査を CI で実行し、main への push で
-Pages 配信とデータ更新 PR を扱える。
+Pages に配信する。毎日のデータ更新の起こし方は §6 に定める。
 実モデルの埋め込みの検査（CI の `real-embedding-models`、`npm run test:models`）は当面は必須にしない。
 量子化演算が環境で僅かに揺れ、正解が上位 5 件の境目にある事例で落ちるため（2026-10-17 決定）。
 結果は警告と実行概要に出し、境目の事例は意味検索の調査で扱う。
@@ -148,7 +148,7 @@ kamiyobi/
 │   ├── deploy.yml               # main の Pages 配信
 │   ├── nightly.yml             # 実論文ベンチと再確認マニフェスト
 │   ├── recommendation-bundle.yml # 埋め込み bundle の封印
-│   └── update-data.yml          # 上流取得とデータ更新 PR
+│   └── update-data.yml          # 上流取得とデータ更新の手順（起動は手動、定時は §6）
 ├── data/
 │   ├── extra.yaml               # 旧データからの移行入力
 │   ├── manual.yaml              # 手入力の local 正典
@@ -1194,7 +1194,11 @@ conferences:
 
 - `ci.yml` は typecheck、lint、テスト、offline build、データ検査、health、推薦回帰を実行する。
 - `deploy.yml` は main の現行 SHA だけを GitHub Pages に配信し、`publish.json` を証明する。
-- `update-data.yml` は上流取得と再確認の結果を data PR にする。
+- `update-data.yml` は手で起動する（`workflow_dispatch`）。既定の `dry_run` は診断 artifact の生成まで、
+  外すと上流取得と再確認の結果を data PR にする。
+- 毎日の定時更新は GitHub Actions では起こさない。保守者の手元の定時ジョブが `generate-data` の
+  `run` の段を `update-data.yml` から読んで順に走らせ、`ci.yml` の必須ジョブと同じ検査を通したときだけ
+  main に直接 push する。
 - `recommendation-bundle.yml` は埋め込み bundle を封印し、`nightly.yml` は実論文ベンチを残す。
 - `publish.json` の `workflow_run_id` はローカル実行では `null` になる。schema 4 の型は
   `string | null` のまま維持する。
@@ -1548,7 +1552,7 @@ paperVecs 適用条件は「1 分野に収まる + 語彙非衝突」の 2 条�
 
 ### 自動更新の入力と推薦検証
 
-自動更新では `data/source-snapshots/` を生成物とデータ更新 PR に含める。offline ビルドは統合済み snapshot より先にデータ源別 snapshot を復元し、古い集約データで上書きしない。
+自動更新では `data/source-snapshots/` を生成物に含め、main への commit（手動実行では data PR）に載せる。offline ビルドは統合済み snapshot より先にデータ源別 snapshot を復元し、古い集約データで上書きしない。
 
 実論文の品質検査では `--real-v2-feature-baseline` を指定し、固定された入力メタデータ（main の `c06b9ff`）から候補の特徴量と基礎スコアを再現する。その後、現在の投稿先候補について同じ意味検索の観測・検索範囲・負例・品質下限を評価する。特徴量の不一致は失敗とし、入力データの変化とスコア処理の不具合を区別する。
 

@@ -999,7 +999,7 @@ export function splitCandidateLifecycle(
 ): CandidateLifecycleSplit {
   const safeNow = Number.isNaN(now.getTime()) ? new Date() : now;
   // 判定が変わっていないレコードは前回の last_reviewed を温存する。毎回再スタンプすると
-  // 実行のたびに archive 全件が diff になり、夜間 data PR の実質変更が埋もれる。
+  // 実行のたびに archive 全件が diff になり、毎日のデータ更新の実質変更が埋もれる。
   const previousReviewed = new Map(
     (previousArchive ?? [])
       // 手で編集された archive.json の破損要素 (null 等) でクラッシュしない。

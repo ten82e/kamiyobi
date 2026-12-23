@@ -623,7 +623,7 @@ describe("discovery lifecycle split", () => {
 
   it("preserves last_reviewed for unchanged archive records across runs", () => {
     // 毎回再スタンプすると実行のたびに archive 全件が diff になり、
-    // 夜間 data PR の実質変更が埋もれる。判定が変わった記録だけ再スタンプする。
+    // 毎日のデータ更新の実質変更が埋もれる。判定が変わった記録だけ再スタンプする。
     const candidate: Candidate = {
       key: "scoped-out",
       title: "Scoped Out",
