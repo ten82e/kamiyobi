@@ -103,6 +103,25 @@ describe("countryFromPlace", () => {
     expect(countryFromPlace("Undecided.")).toBeNull();
   });
 
+  it("主権名の接尾 `X, China` が会場の地の入境制度を覆さない", () => {
+    // 実測 2026-12-23: 固定時計ビルドの c-page 45 頁が Hong Kong・Macau・Taiwan の
+    // 会期を 🛂 要ビザと掲げ、guide.html のビザ三区分も要ビザ側に数えていた
+    // （iccv 2027 `Hong Kong, China`・bigdata 2025 `Macau SAR, China`・
+    // icme 2022 `Taipei, Taiwan, China`・apbc 2026 `Hsinchu, Taiwan， China`）。
+    expect(countryFromPlace("Hong Kong, China")).toBe("Hong Kong");
+    expect(countryFromPlace("Hong Kong SAR, China")).toBe("Hong Kong");
+    expect(countryFromPlace("Macau SAR, China / Online")).toBe("Macau");
+    expect(countryFromPlace("Macau, China and Online")).toBe("Macau");
+    expect(countryFromPlace("Taipei, Taiwan, China")).toBe("Taiwan");
+    expect(countryFromPlace("Hsinchu, Taiwan， China")).toBe("Taiwan");
+    // 市名だけの行も同じ（`mexico city` と同じ前例で别名に台北を置く）。
+    expect(countryFromPlace("Taipei, China")).toBe("Taiwan");
+    expect(countryFromPlace("Taipei")).toBe("Taiwan");
+    // 本土だけの会場は今までどおり China（要ビザ側）へ広げない。
+    expect(countryFromPlace("Changsha, China")).toBe("China");
+    expect(countryFromPlace("Shanghai, China")).toBe("China");
+  });
+
   it("空・未定義は null", () => {
     expect(countryFromPlace(undefined)).toBeNull();
     expect(countryFromPlace("")).toBeNull();

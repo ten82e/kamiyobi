@@ -79,8 +79,14 @@ export const COUNTRY_ALIASES: Record<string, string> = {
   "republic of korea": "South Korea",
   taiwan: "Taiwan",
   "taiwan, china": "Taiwan",
+  /* 台北に渡って台湾側の入境制度を受けるのは確かなので、市名だけでも台湾に寄せる
+     （`mexico city` と同じ扱い。実測 2026-12-23: `Taipei, China`・`Taipei` が
+     それぞれ要ビザ・判定できずになっていた）。 */
+  taipei: "Taiwan",
   "hong kong": "Hong Kong",
+  "hong kong sar": "Hong Kong",
   macau: "Macau",
+  "macau sar": "Macau",
   malaysia: "Malaysia",
   thailand: "Thailand",
   indonesia: "Indonesia",
@@ -367,8 +373,26 @@ export function countryFromPlace(place: string | undefined): string | null {
   if (!place) return null;
   /* `canonicalCountry` と同じく全角コンマも区切りとして扱う。 */
   const parts = place.replace(/，/g, ",").split(",");
-  return canonicalCountry(parts[parts.length - 1]);
+  const last = canonicalCountry(parts[parts.length - 1]);
+  /* 上流は会場の領土名を主権名の接尾で書く（`Hong Kong, China`・`Macau SAR, China`、
+   * `Hsinchu, Taiwan， China`）。外務省の免除一覧は Hong Kong・Macau を国・地域として
+   * 単独に数え、台湾側の扱いは上の `taiwan, china` 别名で既に同じ方針。渡航先の入境
+   * 制度はこれらの地域が持つので、主権名だけの末尾に負けない（実測 2026-12-23:
+   * 固定時計ビルドの c-page 45 頁が `Hong Kong, China` らを 🛂 要ビザと掲げ、
+   * guide.html のビザ三区分も要ビザ側に数えていた）。本土だけの会場
+   * （`Changsha, China`）は今までどおり China。 */
+  if (last === "China") {
+    for (let i = parts.length - 2; i >= 0; i -= 1) {
+      const region = canonicalCountry(parts[i]);
+      if (region && OWN_BORDER_REGIME.includes(region)) return region;
+    }
+  }
+  return last;
 }
+
+/** 主権名の接尾に関わらず、入境の可否をその地域自身が持つと判じる名前
+ *  （外務省の免除一覧に国・地域として載るものだけ。`VISA_FREE` と二重に数えない）。 */
+const OWN_BORDER_REGIME: readonly string[] = ["Hong Kong", "Macau", "Taiwan"];
 
 /** 国の綴りからビザ免除かどうかを判定する。判定できない綴りは `null`。 */
 export function visaVerdict(raw: string | undefined): VisaVerdict | null {
