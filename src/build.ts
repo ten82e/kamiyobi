@@ -314,8 +314,8 @@ const CSV_COLUMN_NOTES_JA: Record<string, string> = {
     "`date_field` が「締切」以外の行では、この日は締切ではなくその他の予定日（第 302 回）。",
   deadline_utc:
     "その日の瞬間 'YYYY-MM-DDTHH:MM:SSZ'（UTC）。'date-only' の行では空欄（いつ始まるか終えるか分かっていないため書けない）。" +
-    /* 数は日付を添へて書く。*/
-    "`date_field` が「締切」以外（採否通知・査読結果公開・反論期間の開始）の行では、この日は**締切ではない** – 2026-10-06 の実測で 4,984 行のうち 311 行が該当する（収録が増えればこの数も動く。第 302 回）。",
+    /* 数の文はビルドが `data.csv` と同じ行選びで測る（測れない時は数の文だけ落ちる）。 */
+    "`date_field` が「締切」以外（採否通知・査読結果公開・反論期間の開始）の行では、この日は**締切ではない**（第 302 回）。{{csv.not_deadline_utc_note}}",
   deadline_aoe:
     "AoE（UTC-12）基準で読み替えた瞬間 'YYYY-MM-DD HH:MM:SS AoE'。'date-only' の行では空欄。" +
     "意味は `deadline_utc` と同じで、`date_field` が「締切」以外の行では締切ではない日に入る。",
@@ -454,6 +454,38 @@ function llmsSizeTextJa(token: string, sizes?: LlmsGzipSizes | null): string {
   }
 }
 
+/** `data.csv` に書く行の実測（索引の行数申告が定数で古くなるのを止める）。 */
+export type LlmsCsvRowCounts = { rows: number; notDeadline: number; notDeadlineUtc: number };
+
+/* 語彙 → 測った数の文。行数が測れない語彙（`toLlmsTxt` を単体で呼ぶ時など）は空文字で、
+ * 数の文だけが落ちる。索引に定数を置いた日は、同じ「2026-10-06 の実測」を名乗る 2 箇所が
+ * 4,984 行と 5,232 行を並べ、その日の実測（5,363 行・締切ではない日 314 行）のどちらとも
+ * 違う事を言っていた（2026-12-23 実測）。 */
+function llmsCsvNoteJa(token: string, csv?: LlmsCsvRowCounts | null): string {
+  if (!csv || !Number.isFinite(csv.rows) || csv.rows <= 0) return "";
+  const countJa = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const 行数 = countJa(csv.rows);
+  switch (token) {
+    case "csv.not_deadline_note":
+      return `ビルド時の実測では ${行数} 行のうち ${countJa(csv.notDeadline)} 行が締切ではない日で、締切として数えると間違える。`;
+    case "csv.not_deadline_utc_note":
+      return `ビルド時の実測では ${行数} 行のうち ${countJa(csv.notDeadline)} 行がそうで、うち ${countJa(csv.notDeadlineUtc)} 行はこの列に日を書いている。`;
+    default:
+      return "";
+  }
+}
+
+/* `{{…}}` 語彙をビルド実測へ換える（頁の大きさと行数で道を変える）。 */
+function llmsMeasureTextJa(
+  text: string,
+  sizes?: LlmsGzipSizes | null,
+  csv?: LlmsCsvRowCounts | null,
+): string {
+  return text.replace(/\{\{([\w.-]+)\}\}/g, (_all, token: string) =>
+    token.startsWith("csv.") ? llmsCsvNoteJa(token, csv) : llmsSizeTextJa(token, sizes),
+  );
+}
+
 const LLMS_OUTPUT_NOTES_JA: Record<string, string> = {
   "index.html":
     "画面そのもの。`app.js` をモジュールとして読み、`app.js` の側が `recommender.js`・" +
@@ -488,9 +520,9 @@ const LLMS_OUTPUT_NOTES_JA: Record<string, string> = {
     " UTF-8（画面のダウンロードボタンが書く CSV は Excel を助けるため BOM 付きで、別物）。" +
     "種別は英語のキー `kind` と、画面と同じ日本語の `kind_ja` を併記する（`label` は上流の" +
     "自由文で、つづりが揺れる – 'Paper submission' と 'Paper Submission' が同じ物として並ぶ）。" +
-    "日付の列が**締切の日を指すかその他の予定日かを区別する欄は `date_field`**（2026-10-06 の" +
-    "実測で 5,232 行のうち 314 行が締切ではない日 – 締切として数えると間違える。収録が増えれば" +
-    "この数も動く）。",
+    "日付の列が**締切の日を指すかその他の予定日かを区別する欄は `date_field`**（第 302 回）。" +
+    /* 数はこの表を書いた組みから測る（下の「data.csv の列」も同じ測り方）。*/
+    "{{csv.not_deadline_note}}",
   /* 出力一覧では `upcoming.md` だけ専用の組み立てが動的な日数（`site.upcoming_days`）で
    * 書くので、この註は使わない（同じ事を 2 箇所に書くと片方だけ古くなる）。 */
   "upcoming.md":
@@ -3564,6 +3596,25 @@ export function fillVerificationFromData(
   }
 }
 
+/* 索引（`llms.txt`）が申告する `data.csv` の行数。`toCsv` の行選びと**同じ目**で数える
+ * （別々に数えると、索引だけが増減しない – 2026-12-23 実測: 索引は 4,984 行と 5,232 行を
+ * 並べていたが、書いた表は 5,363 行だった）。 */
+export function csvRowCounts(records: DataRecord[] | null | undefined): LlmsCsvRowCounts {
+  const 数 = { rows: 0, notDeadline: 0, notDeadlineUtc: 0 };
+  for (const rec of records ?? []) {
+    if (!rec || typeof rec !== "object" || rec.type !== "deadline") continue;
+    const { conf, edition: ed, deadline: dl } = rec;
+    if (!conf || !ed || dl === null || dl === undefined) continue;
+    数.rows += 1;
+    // `toCsv` は空欄の行を「締切」として書く（下の date_field と同じ）。
+    const 欄 = String(rec.date_field ?? "").trim() || "締切";
+    if (欄 === "締切") continue;
+    数.notDeadline += 1;
+    if (isExactDeadline(dl)) 数.notDeadlineUtc += 1;
+  }
+  return 数;
+}
+
 export function toCsv(
   records: DataRecord[] | null | undefined,
   確認の寫?: Map<string, { status: string; source_class: string }>,
@@ -4508,6 +4559,7 @@ export function toLlmsTxt(
   spans?: LlmsSpans | null,
   data?: Record<string, unknown> | null,
   sizes?: LlmsGzipSizes | null,
+  csvRows?: LlmsCsvRowCounts | null,
 ): string {
   const safeConfig = config ?? {};
   const categories = (safeConfig.categories as Record<string, string> | null) ?? DEFAULT_CATEGORIES;
@@ -4574,10 +4626,7 @@ export function toLlmsTxt(
     ...MANAGED_OUTPUT_FILES.map((name) => {
       /* `{{index.html}}` 形の語彙はビルドが gzip 実測へ換える（測れない時は括弧ごと落ちる）。
        * 定数を本文に置いたままにすると、次のビルドで頁の大きさが動いた日に索引が噓をつく。 */
-      const note = (LLMS_OUTPUT_NOTES_JA[name] ?? "").replace(
-        /\{\{([\w.-]+)\}\}/g,
-        (_all, token: string) => llmsSizeTextJa(token, sizes),
-      );
+      const note = llmsMeasureTextJa(LLMS_OUTPUT_NOTES_JA[name] ?? "", sizes, csvRows);
       if (name === "upcoming.md") {
         return (
           `- ${name}：直近 ${String(
@@ -4781,7 +4830,9 @@ export function toLlmsTxt(
     "絞り込み・並べ替えに困る人がいるため、画面と同じ日本語を併記している（語の正本も画面と同じ表）。",
     `列はこの順で ${String(CSV_COLUMNS.length)} 本。`,
     "",
-    ...CSV_COLUMNS.map((name) => `- ${name}：${CSV_COLUMN_NOTES_JA[name] ?? ""}`),
+    ...CSV_COLUMNS.map(
+      (name) => `- ${name}：${llmsMeasureTextJa(CSV_COLUMN_NOTES_JA[name] ?? "", sizes, csvRows)}`,
+    ),
     "",
     "## 利用上の注意",
     "",
@@ -5120,6 +5171,8 @@ export async function buildAll(
           "c-page":
             cPageKibs.length > 0 ? cPageKibs[Math.floor((cPageKibs.length - 1) / 2)] : undefined,
         },
+        /* 索引が申告する `data.csv` の行数は、書いた表と同じ行選びで測る。 */
+        csvRowCounts(records),
       ),
     );
   } else {

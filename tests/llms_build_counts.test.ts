@@ -685,5 +685,54 @@ server.listen(0,'127.0.0.1',()=>{
         "静的頁の索引申告",
       );
     });
+
+    it("申告する `data.csv` の行数は書いた表自身から測る", () => {
+      /* 索引 `llms.txt` は `data.csv` の行数を「2026-10-06 の実測」の定数で 2 箇所に
+       * 持ち、同じビルドの中で 5,232 行（`- data.csv:`）と 4,984 行（`- deadline_utc:`）を
+       * 並べ、そのビルドが書いた data.csv（5,363 行・締切ではない日 314 行）のどちらとも
+       * 違う事を言っていた（2026-12-23 実測）。この検査は書いた表そのものから数え直すので、
+       * 定数を置いた修正前に落ちる。 */
+      const ed = edition("single-day", true);
+      // `data/manual.yaml` に書くので、raw の締切形（date/kind/tz）で渡す
+      // （CLI は src/sources/local.ts の manual ローダを通す）。
+      (ed.deadlines as unknown[]).push(
+        { kind: "paper", label: "paper", date: "2027-03-01 11:59:00", tz: "AoE" },
+        { kind: "notification", label: "noti", date: "2027-01-05 09:00:00", tz: "UTC" },
+        { kind: "notification", label: "noti2", precision: "date-only", date: "2027-02-01" },
+      );
+      buildAndCheck([conference("A", [ed])], { ...zero, "single-day": 1 }, 0, 0);
+      const csv = readFileSync(join(root, "out/data.csv"), "utf8").replace(/^\uFEFF/, "");
+      const lines = csv.trimEnd().split("\n");
+      const 列 = (line: string): string[] =>
+        line
+          .split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/)
+          .map((f) => f.replace(/^"|"$/g, "").replace(/""/g, '"'));
+      const header = 列(lines[0]);
+      const rows = lines.slice(1).map(列);
+      const 欄 = header.indexOf("date_field");
+      const utc = header.indexOf("deadline_utc");
+      expect(欄, "data.csv に date_field 列が無い").toBeGreaterThanOrEqual(0);
+      expect(utc, "data.csv に deadline_utc 列が無い").toBeGreaterThanOrEqual(0);
+      // `toCsv` は空欄の date_field を「締切」として書く（索引の行数申告と同じ目）。
+      const notDeadline = rows.filter((r) => (r[欄].trim() || "締切") !== "締切");
+      const withUtc = notDeadline.filter((r) => r[utc].trim() !== "");
+      expect(
+        [rows.length, notDeadline.length, withUtc.length],
+        "フィクスチャが締切ではない行を持つ前提",
+      ).toEqual([3, 2, 1]);
+      const llms = readFileSync(join(root, "out/llms.txt"), "utf8");
+      const noteOf = (name: string): string =>
+        llms.split("\n").find((line) => line.startsWith(`- ${name}：`)) ?? "";
+      const format = (n: number): string => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      expect(noteOf("data.csv"), "data.csv の項が書いた表の行数を実測で言っていない").toContain(
+        `ビルド時の実測では ${format(rows.length)} 行のうち ${format(notDeadline.length)} 行が締切ではない日で`,
+      );
+      expect(
+        noteOf("deadline_utc"),
+        "deadline_utc の列の辞書が書いた表の行数を実測で言っていない",
+      ).toContain(
+        `ビルド時の実測では ${format(rows.length)} 行のうち ${format(notDeadline.length)} 行がそうで、うち ${format(withUtc.length)} 行はこの列に日を書いている`,
+      );
+    });
   }
 });
