@@ -67,14 +67,26 @@ export function toGuideHtml(guide: Guide, baseUrl: string): string {
   const stampNote = stamp
     ? `生成時刻: ${esc(guide.generated_at)}（JST では ${esc(stamp.clock)}）`
     : `生成時刻: ${esc(guide.generated_at)}`;
+  /* `today.html` と同じ理由で共有プレビューの決まり事を添える（実測 2026-12-22 固定時計
+   * ビルド: og: は index/upcoming/c-page に有り、この頁だけ無かった）。 */
+  const pageTitle = "🐴 学会を選ぶ読み物 — 合同開催と締切の山";
+  const desc =
+    "同じ週に同じ街で開かれる会議、1 日に最も重なる締切、定番・穴場・国内・論文誌の件数、ビザなしで行ける会期。採択率・参加費はこの表が持っていません。";
 
   return `<!doctype html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>🐴 学会を選ぶ読み物 — 合同開催と締切の山</title>
-<meta name="description" content="同じ週に同じ街で開かれる会議、1 日に最も重なる締切、定番・穴場・国内・論文誌の件数、ビザなしで行ける会期。採択率・参加費はこの表が持っていません。">
+<title>${esc(pageTitle)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="kamiyobi">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="${esc(pageTitle)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${esc(canonical)}">
+<meta name="twitter:card" content="summary">
 <link rel="canonical" href="${esc(canonical)}">
 <style>
 :root{--fg:#1c1c1a;--muted:#6b6b66;--bg:#f8f8f6;--card:#fff;--line:#e4e4df;--accent:#2a7d5c;}

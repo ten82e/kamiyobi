@@ -71,13 +71,25 @@ export function toTodayHtml(feed: Feed, baseUrl = ""): string {
   const today = feed.today;
   const count = feed.items.length;
   const canonical = baseUrl ? `<link rel="canonical" href="${attr(baseUrl)}/today.html">` : "";
+  /* 共有プレビューの決まり事は `index.html`・`upcoming.html`・`c-page` が既に持つ。
+   * 「1 往復で読める」と案内して配るこの頁だけ持っておらず、共有時に題も説明も
+   * 出なかった（2026-12-22 固定時計ビルド実測: og: は index/upcoming/c-page に有り、
+   * today/guide に無し）。所在が知れない時だけ `og:url` を落とす（canonical と同じ決まり）。 */
+  const desc = `今日から ${feed.days} 日先までの学会・研究会の締切と会期を、日の近い順に読める軽い頁。`;
+  const ogUrl = baseUrl ? `\n<meta property="og:url" content="${attr(baseUrl)}/today.html">` : "";
   return `<!doctype html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>近い締切 — ${attr(today)}</title>
-<meta name="description" content="今日から ${feed.days} 日先までの学会・研究会の締切と会期を、日の近い順に読める軽い頁。">
+<meta name="description" content="${attr(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="kamiyobi">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="近い締切 — ${attr(today)}">
+<meta property="og:description" content="${attr(desc)}">${ogUrl}
+<meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#101418" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
 <meta name="apple-mobile-web-app-capable" content="yes">
