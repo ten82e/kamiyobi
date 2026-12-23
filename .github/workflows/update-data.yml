@@ -1,8 +1,8 @@
 name: update-data
 
 on:
-  schedule:
-    - cron: '17 20 * * *'
+  # 定時の更新はここでは起こさない。保守者の手元の定時ジョブが generate-data の run の段をこのファイルから
+  # 読んで順に走らせ、ci.yml と同じ検査を通したときだけ main に直接 push する (段を変えると向こうも変わる)。
   workflow_dispatch:
     # dry_run=true では PR を書かず、診断 artifact の生成までを検証する (canary)。
     inputs:

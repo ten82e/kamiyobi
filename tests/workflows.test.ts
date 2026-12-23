@@ -87,7 +87,8 @@ describe("workflow separation", () => {
     const generated = value.jobs?.["generate-data"];
     const writer = value.jobs?.["write-data-pr"];
     const fallback = value.jobs?.["trigger-fallback-ci"];
-    expect(text).toContain("schedule:");
+    // 定時の更新は手元の定時ジョブが起こす。ここにも置くと、同じ日に二重に更新する。
+    expect(text).not.toContain("schedule:");
     expect(text).toContain("workflow_dispatch:");
     // canary: workflow_dispatch は dry_run input を持ち、dry_run 時は writer job を skip する。
     expect(text).toContain("dry_run:");
