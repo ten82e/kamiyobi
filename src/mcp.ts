@@ -2744,7 +2744,9 @@ function explainWord(args: { word?: unknown; scope?: unknown }, now: number): st
   const 果て = 条件の案内が必要 && !窓の外.raw ? 果ての案内(word, list, 名) : "";
   const 日數 = 条件の案内が必要 ? 日數幅の案内(word, list, now, {}) : [];
   const 種別の報 = 条件の案内が必要 ? 種別の報べ(word, list, now, {}) : "";
-  const 語ごと = 条件の案内が必要 ? 語ごとの案號(word, list, now) : [];
+  const 語ごと = 条件の案内が必要
+    ? 語ごとの案號(word, list, now, 窓の外.raw > 0 ? allRows() : undefined)
+    : [];
   const URLの報 = 条件の案内が必要 ? URLの案内(word) : [];
   const 名簿 = 条件の案内が必要 ? 名乘りの案内(word, list, now) : [];
   const 手 = 条件の案内が必要 ? retypeTips(word, 畫面の既定(list, now, {}), now) : [];
