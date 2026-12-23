@@ -320,6 +320,27 @@ describe("toTodayHtml", () => {
     expect(html).toContain('<link rel="canonical" href="https://kamiyobi.example/today.html">');
   });
 
+  it("共有プレビューの決まり事（og: と twitter:）を持つ", () => {
+    // 2026-12-22 固定時計ビルド実測: og: は index/upcoming/c-page の head に有り、
+    // 「1 往復で読める」と配るこの頁だけ無かった（共有時に題も説明も出ない）。
+    for (const name of [
+      "og:type",
+      "og:site_name",
+      "og:locale",
+      "og:title",
+      "og:description",
+      "og:url",
+      "twitter:card",
+    ]) {
+      expect(html, `${name} が無い`).toMatch(
+        new RegExp(`(?:property|name)="${name}" content="[^"]+"`),
+      );
+    }
+    expect(/property="og:url" content="([^"]+)"/.exec(html)?.[1]).toBe(
+      "https://kamiyobi.example/today.html",
+    );
+  });
+
   it("上部の札は「すべて」と載っている種類だけ", () => {
     expect(html).toContain('<button class="chip on" data-filter="" type="button">すべて</button>');
     expect(html).toContain(

@@ -624,4 +624,25 @@ describe("toGuideHtml（自己完結 HTML）", () => {
     expect(html).toContain("生成時刻: unknown");
     expect(html).not.toContain("JST では");
   });
+
+  test("共有プレビューの決まり事（og: と twitter:）を持つ（実測 2026-12-22 固定時計ビルド: 欠けていた）", () => {
+    const g = buildGuide([rec({ conf: { key: "a", title: "A" } })], NOW);
+    const html = toGuideHtml(g, "https://example.org/");
+    for (const name of [
+      "og:type",
+      "og:site_name",
+      "og:locale",
+      "og:title",
+      "og:description",
+      "og:url",
+      "twitter:card",
+    ]) {
+      expect(html, `${name} が無い`).toMatch(
+        new RegExp(`(?:property|name)="${name}" content="[^"]+"`),
+      );
+    }
+    expect(/property="og:url" content="([^"]+)"/.exec(html)?.[1]).toBe(
+      "https://example.org/guide.html",
+    );
+  });
 });
