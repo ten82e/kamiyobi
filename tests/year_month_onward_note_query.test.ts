@@ -12,15 +12,25 @@ function 品書(): string[] {
     ) as unknown as Array<{ hay: string }>
   ).map((行) => String(行.hay));
 }
-const 全 = 品書();
+const 全 = 品書().map((行) => Recommender.kanaFold(行));
+/* 行は kanaFold で一度だけ寄せて持つ – 照合式は渡されたtargetを毎回寄せるが、
+ * kanaFold は畳み直しの幂等（幂等は下の 1 本で張る）なので同じ物が決まる。
+ * 列() は 2026-12-23 まで行ごとに searchMatcher を作り直しており（searchMatcher が
+ * hayMatches に勧める行ごとの検索語分解の直し直し）、データの増分でこの頁は
+ * 180 秒の検査上限を越えた（Gate の実行前検査が切れた）。 */
 function 列(文: string) {
-  return new Set(全.filter((行) => Recommender.searchMatcher(文, 基準)(行) === true));
+  const 照合 = Recommender.searchMatcher(文, 基準);
+  return new Set(全.filter((行) => 照合(行) === true));
 }
 function 日の案内(文: string) {
   return (Recommender.relativeDayNotes(文, 基準) || []).join("|");
 }
 
 describe("その年 ∧ その月以降で絞れている形は、その幅を名乗る（第 485 回）", () => {
+  it("事前寄せの前提 – 行を畳み直しても動かぬ（幂等）", () => {
+    /* この前提が崩れた日だけ、寄せ済み行を渡す速い道が噓をつく。全行で張る。 */
+    for (const 行 of 全) expect(Recommender.kanaFold(行)).toBe(行);
+  });
   it("その方の十六語から「絞り込まずにいます」が消えた", () => {
     const 噓: string[] = [];
     for (const 年 of ["今年", "来年", "去年", "2026年", "2027年"])
@@ -57,7 +67,8 @@ describe("その年 ∧ その月以降で絞れている形は、その幅を�
     expect(列("来年12月から").size).toBe(列("来年 12月から").size);
     expect(列("2027年3月から").size).toBe(104);
     /* その月以降はその年より広い幅にならぬ（今年1月以降 ⊇ 今年12月以降 – 行の包含関係）。*/
-    expect([...列("今年12月から")].every((行) => 列("今年1月から").has(行))).toBe(true);
+    const 今年一月から = 列("今年1月から");
+    expect([...列("今年12月から")].every((行) => 今年一月から.has(行))).toBe(true);
   });
 });
 

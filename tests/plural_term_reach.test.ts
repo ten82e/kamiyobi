@@ -18,36 +18,87 @@ function pluralStems(term: string): string[] {
   return out;
 }
 
-/* 品書 + 収録の行（重複は行の検索用文字列で畳む）。 */
-function corpora(): { label: string; rows: Row[] }[] {
+type 校語 = {
+  label: string;
+  rows: Row[];
+  /* kanaFold で寄せた行の検索用文字列（rows と同じ順）。旧来どおり hostHay は
+     照合に渡さない – 表面の hay だけを張る検査。 */
+  folded: string[];
+  語: Set<string>;
+  到達: Map<string, Set<Row>>;
+  表記: Map<string, Set<Row>>;
+};
+
+let 校語集: 校語[] | null = null;
+
+/* 品書 + 収録の行（重複は行の検索用文字列で畳む）。行は kanaFold で一度だけ寄せて
+ * 持つ – 照合式は渡されたtargetを毎回寄せるが、kanaFold は畳み直しの幂等（幂等は
+ * 下の 1 本目の検査で張る）ので、寄せ済み行を渡しても同じ物が決まる。語ごとに全行を
+ * 畳み直していたのが費用の首（2026-12-23 実測 – 収録 5,663 行の 1 掃き ≈ 313 ms、
+ * 約半分が畳み直し）で、データの増分に押されてこの頁は 180 秒の検査上限を越えた
+ * （Gate の実行前検査が切れた）。同じ語の掃きは 到達/表記 に覚えて検査間で使い回す。 */
+function corpora(): 校語[] {
+  if (校語集) return 校語集;
   const built = JSON.parse(readFileSync(join(builtSite(), "catalog.json"), "utf8"));
   const snapshot = JSON.parse(readFileSync(join(REPO_ROOT, "data", "snapshot.json"), "utf8"));
-  return [
-    { label: "品書", rows: Recommender.candidateRows(built) as Row[] },
-    { label: "収録", rows: Recommender.candidateRows(snapshot) as Row[] },
-  ];
+  校語集 = [
+    { label: "品書", source: built },
+    { label: "収録", source: snapshot },
+  ].map(({ label, source }) => {
+    const rows = Recommender.candidateRows(source) as Row[];
+    return {
+      label,
+      rows,
+      folded: rows.map((row) => Recommender.kanaFold(String(row.hay))),
+      語: new Set<string>(),
+      到達: new Map(),
+      表記: new Map(),
+    };
+  });
+  /* kanaFold は 12,000 件で畳み覚えを総とりする（本番の決まり事）。畳んでいない
+   * 行の分（6,700 件台）を覚えさせたままだと、掃きが寄せ済み行を畳み足す途中で
+   * 限度を越して、掃きごとに同じ畳みを繰り返す（実測 – 満たんの掃き 14 ms が
+   * 総とりの繰り返しの掃き 120〜300 ms になる）。ここで一度空にして、掃きで
+   * 積み上がる寄せ済み行の分（6,600 件台）だけで済ませ、掃きの最中に総とりが
+   * 起きないようにする。 */
+  (
+    Recommender.kanaFold as unknown as { kanaFoldCache?: Map<string, string> }
+  ).kanaFoldCache?.clear();
+  /* 品書の語集合 – queryTokens は行まるごと（平均 900 字超）を短い尋ね語の口へ
+   * 流すので 1 行 ≈ 20 ms、収録 5,663 行で 130 秒を超えて検査上限をデータの増分に
+   * 押した（2026-12-23 Gate の実行前検査で実測）。検査が実際に使う小文字の英字語
+   * だけ寄せてから拾う – queryTokens の出す複数形候補は品書・収録とも完全に含まれ、
+   * 増えるのは生産の語割りが出さない語（都市名など）だけと全数で確かめた。 */
+  for (const 照 of 校語集) {
+    for (const folded of 照.folded) {
+      const words = folded.match(/[a-z]+/g);
+      if (!words) continue;
+      for (const word of words) 照.語.add(word);
+    }
+  }
+  return 校語集;
 }
 
-/** 語の集合（行の検索用文字列を語に割ったもの）。 */
-function wordsOf(rows: Row[]): Set<string> {
-  const out = new Set<string>();
-  rows.forEach((row) => {
-    (Recommender.queryTokens(row.hay) as string[]).forEach((word) => {
-      out.add(word);
-    });
+/** 語が届く行（同じ語の掃きは覚え物 – 毎回の全行掃きと同じ決まり方）。 */
+function reaching(照: 校語, query: string): Set<Row> {
+  const 覚え = 照.到達.get(query);
+  if (覚え) return 覚え;
+  const match = Recommender.searchMatcher(query, AT);
+  const out = new Set<Row>();
+  照.folded.forEach((folded, i) => {
+    if (match(folded) === true) out.add(照.rows[i]);
   });
+  照.到達.set(query, out);
   return out;
 }
 
-function reaching(rows: Row[], query: string): Set<Row> {
-  const match = Recommender.searchMatcher(query, AT);
-  return new Set(rows.filter((row) => match(row.hay) === true));
-}
-
-/** 語が語頭（英数字の直前に来ない位置）で現れる行。 */
-function writing(rows: Row[], word: string): Set<Row> {
+/** 語が語頭（英数字の直前に来ない位置）で現れる行。畳んだ行は前の語が英字に
+ * 寄ることがある（全角 → 半角）ので、表面の文字どおりを張る畳んでいない行で数える。 */
+function writing(照: 校語, word: string): Set<Row> {
+  const 覚え = 照.表記.get(word);
+  if (覚え) return 覚え;
   const out = new Set<Row>();
-  rows.forEach((row) => {
+  照.rows.forEach((row) => {
     const text = String(row.hay).toLowerCase();
     let at = -1;
     for (;;) {
@@ -60,32 +111,41 @@ function writing(rows: Row[], word: string): Set<Row> {
       }
     }
   });
+  照.表記.set(word, out);
   return out;
 }
 
 describe("英字語の複数形で打った人", () => {
+  it("reaching が渡す事前寄せの前提 – 畳み直しても行は動かぬ（幂等）", () => {
+    /* この前提が崩れた日だけ、寄せ済み行を渡す速い道が噓をつく。全行で張る。 */
+    for (const 照 of corpora()) {
+      for (const folded of 照.folded) {
+        expect(Recommender.kanaFold(folded), `${照.label}の hay`).toBe(folded);
+      }
+    }
+  });
+
   it("単数形で当たる行は、複数形を打っても落ちない", () => {
     let 調べた語 = 0;
     let 救われた行 = 0;
-    for (const { label, rows } of corpora()) {
-      const 語 = wordsOf(rows);
-      const plurals = [...語].filter((word) => pluralStems(word).length > 0);
+    for (const 照 of corpora()) {
+      const plurals = [...照.語].filter((word) => pluralStems(word).length > 0);
       調べた語 += plurals.length;
       for (const plural of plurals) {
-        const 複数形 = reaching(rows, plural);
+        const 複数形 = reaching(照, plural);
         /* 単数形も行に現れる語だけを照らす – 現れない語の当たり集合は空で、
          * 検査は何も言わない（その語で全行を走らせる無駄も減らす）。 */
-        for (const stem of pluralStems(plural).filter((stem) => 語.has(stem))) {
-          for (const row of reaching(rows, stem)) {
+        for (const stem of pluralStems(plural).filter((s) => 照.語.has(s))) {
+          for (const row of reaching(照, stem)) {
             expect(
               複数形.has(row),
-              `${label}で「${plural}」を打つと「${stem}」で当たる行が落ちている`,
+              `${照.label}で「${plural}」を打つと「${stem}」で当たる行が落ちている`,
             ).toBe(true);
           }
         }
         /* 畳み方が効いていること – その綴りで行に当たる行だけでは足りない
            （畳まなかった rows を数えて、寄せが実際に働いている語を確認する）。 */
-        const 原綴り = writing(rows, plural);
+        const 原綴り = writing(照, plural);
         if (複数形.size > 原綴り.size) 救われた行 += 複数形.size - 原綴り.size;
       }
     }
@@ -94,19 +154,19 @@ describe("英字語の複数形で打った人", () => {
   });
 
   it("寄せは単数形と原綴りの外には広がらない", () => {
-    for (const { label, rows } of corpora()) {
-      const plurals = [...wordsOf(rows)].filter((word) => pluralStems(word).length > 0);
+    for (const 照 of corpora()) {
+      const plurals = [...照.語].filter((word) => pluralStems(word).length > 0);
       for (const plural of plurals) {
-        const 許す = writing(rows, plural);
+        const 許す = new Set(writing(照, plural));
         pluralStems(plural).forEach((stem) => {
-          reaching(rows, stem).forEach((row) => {
+          reaching(照, stem).forEach((row) => {
             許す.add(row);
           });
         });
-        for (const row of reaching(rows, plural)) {
+        for (const row of reaching(照, plural)) {
           expect(
             許す.has(row),
-            `${label}で「${plural}」が単数形にも其の綴りにも出ない行を拾っている`,
+            `${照.label}で「${plural}」が単数形にも其の綴りにも出ない行を拾っている`,
           ).toBe(true);
         }
       }
