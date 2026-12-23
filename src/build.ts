@@ -275,7 +275,9 @@ const CSV_COLUMN_NOTES_JA: Record<string, string> = {
     "確定できなかった行（画面の札では「要確認」。理由は一つではない – 公式ページを自動で" +
     "見に行けない・候補が複数で一意に決まらない・本文が取れなかった、のいずれか）、" +
     "'parser-failed' は公式ページは取れたのに締切を読み取れなかった行（画面の札では" +
-    "「読み取り失敗」）、'pending' は次の確認に回した行。空欄は確認の記録がない行で、" +
+    "「読み取り失敗」）、'source-unreachable' は公式ページを取れなかった行（同「公式ページ取得" +
+    "不能」）、'retryable' は取り直しを待つ行（同「再試行待ち」）、'changed' は公式ページで締切の" +
+    "変更を読み取った行（同「変更を検出」）、'pending' は次の確認に回した行。空欄は確認の記録がない行で、" +
     "**未確認とは別物**。上流の集約行も確認の記録を伴って書き出す – 確かめきれていない行は" +
     "空欄では無く 'manual-required'（確認元 'aggregator'）で並ぶ（実測 2026-12-17: " +
     "5,325 行のうち空欄 325・'manual-required' 4,924。収録が増えればこの数も動く）。",
@@ -4729,7 +4731,7 @@ export function toLlmsTxt(
     "      - round: integer：1 起点。複数投稿ラウンドを持つ会議がある。",
     "      - track: string：投稿のトラック（例 'research track'）。空の行が多い。",
     "      - ics_uid: string：この締切が配付のカレンダー（`deadlines.ics`）で使う UID。配付に載る締切だけが持つ（実測 2026-10-17: 締切 4,990 のうち 938 = 配付の予定数と同じ）。画面の書き出しもこれをそのまま使うので、同じ締切が購読と書き出しで同じ予定になる（画面は SHA-1 を持たず、自分では同じ UID を組めない）。",
-    "      - verification: object：公式 URL を確かめた記録。{official_url, last_attempt_at, last_verified_at, next_check_at, content_hash, status, source_class, source_name, provider_identity, label_signature, selector_or_field, adapter, promotion_ref}。**画面の札と「確認元」はここから出る** – `status` は 'verified'(35)|'manual-required'(4,435)|'parser-failed'(2)|'pending'(2)、`source_class` は 'official-cfp'(39)|'publisher'(3)|'aggregator'(4,097)|'unknown'(335)（実測 2026-10-16。'unknown' は確かめた元が分からない行で、値を推測しない）。**数は語の側に付ける** – 並びだけを書くと、語を並べ替えた日に数が別の語に付く。`provider_identity` は {provider, providerKey, strength} で、`provider` は 'easychair'|'openreview'|'hotcrp'|'github-pages'|'acm'|'ieee'|'dedicated-domain'|'unknown'、`strength` は 'explicit'|'provider-scoped'|'dedicated-domain'|'weak'。実測 2026-10-16: 締切 4,990 のうち 4,474 が持つ。",
+    "      - verification: object：公式 URL を確かめた記録。{official_url, last_attempt_at, last_verified_at, next_check_at, content_hash, status, source_class, source_name, provider_identity, label_signature, selector_or_field, adapter, promotion_ref}。**画面の札と「確認元」はここから出る** – `status` は 'verified'(35)|'manual-required'(4,435)|'parser-failed'(2)|'pending'(2)（ほかに 'source-unreachable'|'retryable'|'changed' が出る日もある）、`source_class` は 'official-cfp'(39)|'publisher'(3)|'aggregator'(4,097)|'unknown'(335)（実測 2026-10-16。'unknown' は確かめた元が分からない行で、値を推測しない）。**数は語の側に付ける** – 並びだけを書くと、語を並べ替えた日に数が別の語に付く。`provider_identity` は {provider, providerKey, strength} で、`provider` は 'easychair'|'openreview'|'hotcrp'|'github-pages'|'acm'|'ieee'|'dedicated-domain'|'unknown'、`strength` は 'explicit'|'provider-scoped'|'dedicated-domain'|'weak'。実測 2026-10-16: 締切 4,990 のうち 4,474 が持つ。",
     "      - superseded_deadlines: array：上書きされた古い締切の記録。{value, precision, source, supersededBy, reason, status, supersededAt, evidenceRef}。`reason` は 'manual-resolution'(36)|'official-extension'(2)、`status` は 'superseded'（実測 2026-10-16。締切 4,990 のうち 38 行）。",
     "      - promotion_ref: object：{batch, resolution}。公開した締切から、それを載せた判断（昇格）への参照。",
     `    - 項目ごとに記録の有無が異なります（ビルド時の実測: ${data ? 稀有な欄の實測(data) : "データがないため集計できません"}）。`,
