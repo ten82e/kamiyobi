@@ -25,13 +25,13 @@ candidates:
     status: discovered
     discovered_at: '2026-10-04T12:39:08.732Z'
     first_seen_at: '2026-10-04T12:39:08.732Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: 2027-icger-4th-smpm
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: 3d-metasurface-assisted-wireless-communications-from-model-based-designs-to-ai-driven-approaches-ieee-wireless-communications
     title: >-
@@ -58,13 +58,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-19T20:44:41.199Z'
     first_seen_at: '2026-08-19T20:44:41.199Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: comsoc
         source_item_id: 3d-metasurface-assisted-wireless-communications-from-model-based-designs-to-ai-driven-approaches-ieee-wireless-communications
         source_url: https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: 4th-smpm
     title: 4th SMPM
@@ -118,13 +118,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-20T20:45:37.898Z'
     first_seen_at: '2026-08-20T20:45:37.898Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: 6gctt-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: aaac-2027
     title: AAAC 2027
@@ -148,13 +148,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-14T23:58:12.809Z'
     first_seen_at: '2026-11-14T23:58:12.809Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: aaac-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: aaim2027
     title: AAIM2027
@@ -180,13 +180,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: aaim2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: aamas-dc-27
     title: AAMAS-DC'27
@@ -212,13 +212,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: aamas-dc-27
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: acg-2027
     title: ACG 2027
@@ -242,13 +242,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-12T01:56:09.307Z'
     first_seen_at: '2026-11-12T01:56:09.307Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: acg-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: acm-sat-cps2027
     title: ACM SaT-CPS2027
@@ -272,13 +272,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-25T03:34:46.183Z'
     first_seen_at: '2026-11-25T03:34:46.183Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: acm-sat-cps2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: acmme-2027
     title: ACMME 2027
@@ -332,13 +332,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-20T20:45:37.898Z'
     first_seen_at: '2026-08-20T20:45:37.898Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2026
     evidence:
       - source: easychair
         source_item_id: acse2026
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: aeees2027
     title: AEEES2027
@@ -362,13 +362,13 @@ candidates:
     status: discovered
     discovered_at: '2026-10-04T12:39:08.732Z'
     first_seen_at: '2026-10-04T12:39:08.732Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: aeees2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: aees2027
     title: AEES2027
@@ -394,13 +394,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-02T16:14:44.136Z'
     first_seen_at: '2026-12-02T16:14:44.136Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: aees2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: agent-gateways-enabling-secure-scalable-and-autonomous-interoperability-in-agentic-ai-environment-ieee-communications-magazine
     title: >-
@@ -427,13 +427,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: comsoc
         source_item_id: agent-gateways-enabling-secure-scalable-and-autonomous-interoperability-in-agentic-ai-environment-ieee-communications-magazine
         source_url: https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: ai-driven-robust-and-trustworthy-v2x-systems-over-6g-networks-ieee-network
     title: >-
@@ -460,13 +460,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-02T16:14:44.136Z'
     first_seen_at: '2026-12-02T16:14:44.136Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: comsoc
         source_item_id: ai-driven-robust-and-trustworthy-v2x-systems-over-6g-networks-ieee-network
         source_url: https://www.comsoc.org/publications/magazines/ieee-network/cfp
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: ai-el-pl-2027
     title: AI & EL/PL 2027
@@ -474,7 +474,8 @@ candidates:
       3rd Workshop on Artificial Intelligence and Easy and Plain Language in
       Institutional Contexts
     link: https://easychair.org/cfp/aielpl2027
-    categories: []
+    categories:
+      - ai
     tags:
       - niche
       - easychair
@@ -492,13 +493,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: ai-el-pl-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: ai-hcd-2027
     title: AI-HCD 2027
@@ -525,13 +526,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-20T20:45:37.898Z'
     first_seen_at: '2026-08-20T20:45:37.898Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: ai-hcd-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: aibec2027
     title: AIBEC2027
@@ -555,13 +556,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: aibec2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: aiddo-2027
     title: AIDDO 2027
@@ -587,13 +588,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-02T16:14:44.136Z'
     first_seen_at: '2026-12-02T16:14:44.136Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: aiddo-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: aied2027
     title: AIED2027
@@ -618,13 +619,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-07T01:55:39.848Z'
     first_seen_at: '2026-12-07T01:55:39.848Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: aied2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: aiesc-2027
     title: AIESC 2027
@@ -651,13 +652,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-20T20:45:37.898Z'
     first_seen_at: '2026-08-20T20:45:37.898Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: aiesc-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: aime-2027
     title: AIME 2027
@@ -682,13 +683,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: aime-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: aimh-2027
     title: AiMH' 2027
@@ -712,13 +713,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-20T20:45:37.898Z'
     first_seen_at: '2026-08-20T20:45:37.898Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: aimh-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: aither-2027
     title: AITHER 2027
@@ -745,13 +746,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-14T23:58:12.809Z'
     first_seen_at: '2026-11-14T23:58:12.809Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: aither-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: aivc2027
     title: AIVC2027
@@ -775,13 +776,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-07T01:55:39.848Z'
     first_seen_at: '2026-12-07T01:55:39.848Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: aivc2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: aix2027
     title: AIX2027
@@ -808,13 +809,13 @@ candidates:
     status: discovered
     discovered_at: '2026-10-04T12:39:08.732Z'
     first_seen_at: '2026-10-04T12:39:08.732Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: aix2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: alleget-27
     title: ALLEGET-27
@@ -841,13 +842,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-07T01:55:39.848Z'
     first_seen_at: '2026-12-07T01:55:39.848Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: alleget-27
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: apccas-2027
     title: APCCAS 2027
@@ -871,19 +872,20 @@ candidates:
     status: discovered
     discovered_at: '2026-11-12T01:56:09.307Z'
     first_seen_at: '2026-11-12T01:56:09.307Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: apccas-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: apf27
     title: APF27
     full_name: Annual Privacy Conference 2027
     link: https://easychair.org/cfp/APF27
-    categories: []
+    categories:
+      - security
     tags:
       - niche
       - easychair
@@ -901,13 +903,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: apf27
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: aqti-2027
     title: AQTI' 2027
@@ -933,13 +935,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-30T13:30:12.117Z'
     first_seen_at: '2026-08-30T13:30:12.117Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: aqti-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: asc-2027-phd
     title: ASC 2027 - PhD
@@ -963,13 +965,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: asc-2027-phd
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: asiajcis-2027
     title: AsiaJCIS 2027
@@ -1026,13 +1028,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-20T20:45:37.898Z'
     first_seen_at: '2026-08-20T20:45:37.898Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: aspai-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: atomic-to-network-quantum-radio-front-ends-for-6g-wireless-communications-and-sensing-ieee-wireless-communications
     title: >-
@@ -1059,13 +1061,13 @@ candidates:
     status: discovered
     discovered_at: '2026-10-04T12:39:08.732Z'
     first_seen_at: '2026-10-04T12:39:08.732Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: comsoc
         source_item_id: atomic-to-network-quantum-radio-front-ends-for-6g-wireless-communications-and-sensing-ieee-wireless-communications
         source_url: https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: automation-2027
     title: automation 2027
@@ -1089,13 +1091,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-14T23:58:12.809Z'
     first_seen_at: '2026-11-14T23:58:12.809Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: automation-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: axis-2027
     title: AXIS 2027
@@ -1119,13 +1121,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-25T03:34:46.183Z'
     first_seen_at: '2026-11-25T03:34:46.183Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: axis-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: baltic-hlt-2027
     title: Baltic HLT 2027
@@ -1151,13 +1153,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: baltic-hlt-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: bcra2027
     title: BCRA2027
@@ -1181,13 +1183,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: bcra2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: beacon-2027
     title: BEACON 2027
@@ -1211,13 +1213,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-20T20:45:37.898Z'
     first_seen_at: '2026-08-20T20:45:37.898Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: beacon-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: bigdataservice-2027
     title: BigDataService 2027
@@ -1245,13 +1247,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-25T03:34:46.183Z'
     first_seen_at: '2026-11-25T03:34:46.183Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: bigdataservice-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: biocuration2027
     title: BioCuration2027
@@ -1277,13 +1279,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: biocuration2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: ca2re-2027
     title: CA2RE 2027
@@ -1307,13 +1309,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-02T16:14:44.136Z'
     first_seen_at: '2026-12-02T16:14:44.136Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: ca2re-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: cait-2027
     title: CAIT 2027
@@ -1321,7 +1323,8 @@ candidates:
       2027 IEEE 8th International Conference on Computers and Artificial
       Intelligence Technology
     link: https://easychair.org/cfp/CAIT2027
-    categories: []
+    categories:
+      - ai
     tags:
       - niche
       - easychair
@@ -1339,13 +1342,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: cait-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: camos-2027
     title: CAMoS 2027
@@ -1435,13 +1438,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-20T20:45:37.898Z'
     first_seen_at: '2026-08-20T20:45:37.898Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: ccai2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: ceege-2027
     title: CEEGE 2027
@@ -1467,13 +1470,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-20T20:45:37.898Z'
     first_seen_at: '2026-08-20T20:45:37.898Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: ceege-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: ceepe2027
     title: CEEPE2027
@@ -1499,13 +1502,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-20T20:45:37.898Z'
     first_seen_at: '2026-08-20T20:45:37.898Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: ceepe2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: cerc-2027
     title: CERC 2027
@@ -1531,13 +1534,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: cerc-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: cibse-2027
     title: CIBSE 2027
@@ -1561,13 +1564,13 @@ candidates:
     status: discovered
     discovered_at: '2026-10-04T12:39:08.732Z'
     first_seen_at: '2026-10-04T12:39:08.732Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: cibse-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: cimegs-ic-2027
     title: CIMEGS-IC 2027
@@ -1593,13 +1596,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-02T16:14:44.136Z'
     first_seen_at: '2026-12-02T16:14:44.136Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: cimegs-ic-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: circh2027
     title: CIRCH2027
@@ -1623,13 +1626,13 @@ candidates:
     status: discovered
     discovered_at: '2026-10-04T12:39:08.732Z'
     first_seen_at: '2026-10-04T12:39:08.732Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: circh2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: ciredii-2027
     title: CIREDII 2027
@@ -1653,13 +1656,13 @@ candidates:
     status: discovered
     discovered_at: '2026-10-04T12:39:08.732Z'
     first_seen_at: '2026-10-04T12:39:08.732Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: ciredii-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: claramas-2027
     title: CLaRAMAS-2027
@@ -1685,13 +1688,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: claramas-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: coordination27
     title: Coordination27
@@ -1715,13 +1718,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: coordination27
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: cpese-2027
     title: CPESE 2027
@@ -1747,13 +1750,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-07T01:55:39.848Z'
     first_seen_at: '2026-12-07T01:55:39.848Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: cpese-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: crie-2027
     title: CRIE 2027
@@ -1777,13 +1780,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-02T16:14:44.136Z'
     first_seen_at: '2026-12-02T16:14:44.136Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: crie-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: cste2027
     title: CSTE2027
@@ -1809,13 +1812,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-20T20:45:37.898Z'
     first_seen_at: '2026-08-20T20:45:37.898Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: cste2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: ctst-2027
     title: CTST 2027
@@ -1839,13 +1842,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: ctst-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: cypsy30
     title: CYPSY30
@@ -1871,13 +1874,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-25T03:34:46.183Z'
     first_seen_at: '2026-11-25T03:34:46.183Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: cypsy30
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: daus-2027
     title: DAUS' 2027
@@ -1901,13 +1904,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-20T20:45:37.898Z'
     first_seen_at: '2026-08-20T20:45:37.898Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: daus-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: dg-o-2027
     title: dg.o 2027
@@ -1933,13 +1936,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: dg-o-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: digisoc2027-rn
     title: DIGISOC2027-RN
@@ -1963,13 +1966,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-25T03:34:46.183Z'
     first_seen_at: '2026-11-25T03:34:46.183Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: digisoc2027-rn
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: distributed-intelligence-and-collaborative-inference-for-foundation-models-over-wireless-edge-ieee-network
     title: >-
@@ -1996,13 +1999,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-19T20:44:41.199Z'
     first_seen_at: '2026-08-19T20:44:41.199Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2026
     evidence:
       - source: comsoc
         source_item_id: distributed-intelligence-and-collaborative-inference-for-foundation-models-over-wireless-edge-ieee-network
         source_url: https://www.comsoc.org/publications/magazines/ieee-network/cfp
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: ditrare-symposium-2027
     title: DiTraRe Symposium 2027
@@ -2028,13 +2031,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-07T01:55:39.848Z'
     first_seen_at: '2026-12-07T01:55:39.848Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: ditrare-symposium-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: dl-2027
     title: DL 2027
@@ -2058,13 +2061,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-14T23:58:12.809Z'
     first_seen_at: '2026-11-14T23:58:12.809Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: dl-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: dmhw-2027
     title: DMHW-2027
@@ -2088,13 +2091,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-02T16:14:44.136Z'
     first_seen_at: '2026-12-02T16:14:44.136Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: dmhw-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: eai-goodtechs-2027
     title: EAI GOODTECHS 2027
@@ -2120,13 +2123,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-14T23:58:12.809Z'
     first_seen_at: '2026-11-14T23:58:12.809Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: eai-goodtechs-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: eai-mobicase-2027
     title: EAI MobiCase 2027
@@ -2134,7 +2137,8 @@ candidates:
       17th EAI International Conference on Mobile Computing, Applications and
       Services
     link: https://easychair.org/cfp/mobicase27
-    categories: []
+    categories:
+      - networking
     tags:
       - niche
       - easychair
@@ -2152,13 +2156,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: eai-mobicase-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: eai-securecomm-2027
     title: EAI SecureComm 2027
@@ -2215,13 +2219,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: eamcon-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: edcc-2027
     title: EDCC 2027
@@ -2278,13 +2282,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-30T13:30:12.117Z'
     first_seen_at: '2026-08-30T13:30:12.117Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: comsoc
         source_item_id: edge-and-in-network-computing-for-underwater-communication-ieee-communications-magazine
         source_url: https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: educonf14
     title: educonf14
@@ -2310,13 +2314,13 @@ candidates:
     status: discovered
     discovered_at: '2026-10-04T12:39:08.732Z'
     first_seen_at: '2026-10-04T12:39:08.732Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: educonf14
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: eems-2027
     title: EEMS 2027
@@ -2342,13 +2346,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-14T23:58:12.809Z'
     first_seen_at: '2026-11-14T23:58:12.809Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: eems-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: eia-nordic-2027
     title: EIA Nordic 2027
@@ -2372,13 +2376,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: eia-nordic-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: eign-2027
     title: EIGN-2027
@@ -2402,13 +2406,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: eign-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: emc2
     title: EMC2
@@ -2468,13 +2472,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-02T16:14:44.136Z'
     first_seen_at: '2026-12-02T16:14:44.136Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2026
     evidence:
       - source: easychair
         source_item_id: emc2
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: emisa-2027
     title: EMISA 2027
@@ -2500,13 +2504,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-07T01:55:39.848Z'
     first_seen_at: '2026-12-07T01:55:39.848Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: emisa-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: emsicc-2027
     title: EMSICC 2027
@@ -2533,13 +2537,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: emsicc-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: eva-london-2027
     title: EVA London 2027
@@ -2563,13 +2567,13 @@ candidates:
     status: discovered
     discovered_at: '2026-09-05T22:05:16.108Z'
     first_seen_at: '2026-09-05T22:05:16.108Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: eva-london-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: evolveir-2027
     title: EvolveIR 2027
@@ -2577,7 +2581,8 @@ candidates:
       1st International Workshop on Evolving Information Retrieval and
       Recommendation Systems
     link: https://easychair.org/cfp/EvolveIR-2027
-    categories: []
+    categories:
+      - db
     tags:
       - niche
       - easychair
@@ -2595,13 +2600,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: evolveir-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: faim2027
     title: FAIM2027
@@ -2627,13 +2632,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: faim2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: fes2027
     title: FES2027
@@ -2657,13 +2662,13 @@ candidates:
     status: discovered
     discovered_at: '2026-10-04T12:39:08.732Z'
     first_seen_at: '2026-10-04T12:39:08.732Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: fes2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: ffl2027
     title: FFL2027
@@ -2687,13 +2692,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-20T20:45:37.898Z'
     first_seen_at: '2026-08-20T20:45:37.898Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: ffl2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: fisee-2027
     title: FISEE-2027
@@ -2717,13 +2722,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: fisee-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: fityr2027
     title: FITYR2027
@@ -2749,13 +2754,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-25T03:34:46.183Z'
     first_seen_at: '2026-11-25T03:34:46.183Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: fityr2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: fmf-ai-2027
     title: FMF-AI 2027
@@ -2763,7 +2768,9 @@ candidates:
       3rd International Conference on Formal Methods and Foundations of
       Artificial Intelligence
     link: https://easychair.org/cfp/fmfai-2027
-    categories: []
+    categories:
+      - ai
+      - theory
     tags:
       - niche
       - easychair
@@ -2781,13 +2788,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: fmf-ai-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: gccce-2027
     title: GCCCE 2027
@@ -2811,13 +2818,13 @@ candidates:
     status: discovered
     discovered_at: '2026-10-04T12:39:08.732Z'
     first_seen_at: '2026-10-04T12:39:08.732Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: gccce-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: glecc2027
     title: GLECC2027
@@ -2843,13 +2850,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: glecc2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: haisys-2027
     title: HAISys 2027
@@ -2906,13 +2913,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2026
     evidence:
       - source: easychair
         source_item_id: hint2026
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: i3cts
     title: I3CTS
@@ -2938,13 +2945,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-25T03:34:46.183Z'
     first_seen_at: '2026-11-25T03:34:46.183Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: i3cts
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: i4cs-2027
     title: I4CS 2027
@@ -2968,13 +2975,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: i4cs-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: iai2027
     title: IAI2027
@@ -2998,13 +3005,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-30T13:30:12.117Z'
     first_seen_at: '2026-08-30T13:30:12.117Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: iai2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: iasrd-2027
     title: IASRD 2027
@@ -3030,13 +3037,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-14T23:58:12.809Z'
     first_seen_at: '2026-11-14T23:58:12.809Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: iasrd-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: ic4e-2027
     title: IC4e 2027
@@ -3062,13 +3069,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-20T20:45:37.898Z'
     first_seen_at: '2026-08-20T20:45:37.898Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: ic4e-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: icacte-2027
     title: ICACTE 2027
@@ -3095,13 +3102,13 @@ candidates:
     status: discovered
     discovered_at: '2026-10-04T12:39:08.732Z'
     first_seen_at: '2026-10-04T12:39:08.732Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: icacte-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: icaiep2027
     title: ICAIEP2027
@@ -3128,13 +3135,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: icaiep2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: icaimt2027
     title: ICAIMT2027
@@ -3159,13 +3166,13 @@ candidates:
     status: discovered
     discovered_at: '2026-10-04T12:39:08.732Z'
     first_seen_at: '2026-10-04T12:39:08.732Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: icaimt2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: icams-2027
     title: ICAMS 2027
@@ -3189,13 +3196,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: icams-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: icatipsh27
     title: ICATIPSH27
@@ -3221,13 +3228,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-30T13:30:12.117Z'
     first_seen_at: '2026-08-30T13:30:12.117Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2047
     evidence:
       - source: easychair
         source_item_id: icatipsh27
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: iccad-27
     title: ICCAD'27
@@ -3316,13 +3323,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-30T13:30:12.117Z'
     first_seen_at: '2026-08-30T13:30:12.117Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: iccaua2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: iccc-2027
     title: ICCC 2027
@@ -3346,13 +3353,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-14T23:58:12.809Z'
     first_seen_at: '2026-11-14T23:58:12.809Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: iccc-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: iccc-27
     title: ICCC'27
@@ -3376,13 +3383,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-25T03:34:46.183Z'
     first_seen_at: '2026-11-25T03:34:46.183Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: iccc-27
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: icccas2027
     title: ICCCAS2027
@@ -3413,36 +3420,6 @@ candidates:
     evidence:
       - source: easychair
         source_item_id: icccas2027
-        source_url: https://easychair.org/cfp/
-        observed_at: '2026-11-07T18:30:51.935Z'
-    evidence_url: https://easychair.org/cfp/
-  - key: iccci-2027
-    title: ICCCI 2027
-    full_name: 19th International Conference on Computational Collective Intelligence
-    link: https://easychair.org/cfp/iccci2027
-    categories: []
-    tags:
-      - niche
-      - easychair
-    submission_deadline_text: Feb 1, 2027
-    editions:
-      - year: 2027
-        id: iccci27
-        link: https://easychair.org/cfp/iccci2027
-        place: Cadiz, Spain
-        date_text: Sep 15, 2027
-        deadlines: []
-    id: candidate-abffe93a6eebd79e56c3a1e8
-    source: easychair
-    source_item_id: iccci-2027
-    status: discovered
-    discovered_at: '2026-11-07T18:28:57.417Z'
-    first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-11-07T18:30:51.935Z'
-    target_year: 2027
-    evidence:
-      - source: easychair
-        source_item_id: iccci-2027
         source_url: https://easychair.org/cfp/
         observed_at: '2026-11-07T18:30:51.935Z'
     evidence_url: https://easychair.org/cfp/
@@ -3499,13 +3476,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-20T20:45:37.898Z'
     first_seen_at: '2026-08-20T20:45:37.898Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: iccms-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: iccrt-2027
     title: ICCRT 2027
@@ -3559,13 +3536,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: iccs-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: iccsn-2027
     title: ICCSN 2027
@@ -3623,13 +3600,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-07T01:55:39.848Z'
     first_seen_at: '2026-12-07T01:55:39.848Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: icctira-27
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: icdcm-2027
     title: ICDCM 2027
@@ -3653,13 +3630,13 @@ candidates:
     status: discovered
     discovered_at: '2026-09-05T22:05:16.108Z'
     first_seen_at: '2026-09-05T22:05:16.108Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: icdcm-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: iceasre-2027
     title: ICEASRE-2027
@@ -3685,13 +3662,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-30T13:30:12.117Z'
     first_seen_at: '2026-08-30T13:30:12.117Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: iceasre-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: icecrf-2027
     title: ICECRF-2027
@@ -3717,13 +3694,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-02T16:14:44.136Z'
     first_seen_at: '2026-12-02T16:14:44.136Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: icecrf-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: iceee-2027
     title: ICEEE 2027
@@ -3749,13 +3726,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-20T20:45:37.898Z'
     first_seen_at: '2026-08-20T20:45:37.898Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: iceee-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: iceit-2027
     title: ICEIT 2027
@@ -3781,13 +3758,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-20T20:45:37.898Z'
     first_seen_at: '2026-08-20T20:45:37.898Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: iceit-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: icet-2027
     title: ICET 2027
@@ -3811,13 +3788,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: icet-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: icetm-2027
     title: ICETM 2027
@@ -3841,13 +3818,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-07T01:55:39.848Z'
     first_seen_at: '2026-12-07T01:55:39.848Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: icetm-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: ichsr-2027
     title: ICHSR 2027
@@ -3871,13 +3848,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: ichsr-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: icicn-2027
     title: ICICN 2027
@@ -3903,13 +3880,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-14T23:58:12.809Z'
     first_seen_at: '2026-11-14T23:58:12.809Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: icicn-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: icicsp-2027
     title: ICICSP 2027
@@ -3935,13 +3912,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: icicsp-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: iciea-2027
     title: ICIEA 2027
@@ -3967,13 +3944,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-20T20:45:37.898Z'
     first_seen_at: '2026-08-20T20:45:37.898Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: iciea-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: icieam-2027
     title: ICIEAM 2027
@@ -3999,13 +3976,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-12T01:56:09.307Z'
     first_seen_at: '2026-11-12T01:56:09.307Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: icieam-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: icil-2027
     title: ICIL 2027
@@ -4029,13 +4006,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: icil-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: icilom-2027
     title: ICILOM 2027
@@ -4061,13 +4038,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-14T23:58:12.809Z'
     first_seen_at: '2026-11-14T23:58:12.809Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: icilom-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: icirad-2027
     title: ICIRAD 2027
@@ -4092,13 +4069,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-14T23:58:12.809Z'
     first_seen_at: '2026-11-14T23:58:12.809Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: icirad-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: icist2027
     title: ICIST2027
@@ -4122,13 +4099,13 @@ candidates:
     status: discovered
     discovered_at: '2026-10-04T12:39:08.732Z'
     first_seen_at: '2026-10-04T12:39:08.732Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: icist2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: icladis-2027
     title: ICLADIS 2027
@@ -4185,13 +4162,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-02T16:14:44.136Z'
     first_seen_at: '2026-12-02T16:14:44.136Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: icmae2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: icmerr-2027
     title: ICMERR 2027
@@ -4218,13 +4195,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: icmerr-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: icmlai-2027
     title: ICMLAI-2027
@@ -4251,13 +4228,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-20T20:45:37.898Z'
     first_seen_at: '2026-08-20T20:45:37.898Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: icmlai-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: icoaims-2027
     title: ICoAIMS 2027
@@ -4283,13 +4260,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-21T20:40:09.565Z'
     first_seen_at: '2026-08-21T20:40:09.565Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: icoaims-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: icoias2027
     title: ICoIAS2027
@@ -4313,13 +4290,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: icoias2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: icpadm-2027
     title: ICPADM 2027
@@ -4345,13 +4322,13 @@ candidates:
     status: discovered
     discovered_at: '2026-10-04T12:39:08.732Z'
     first_seen_at: '2026-10-04T12:39:08.732Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: icpadm-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: icpet-2027
     title: ICPET 2027
@@ -4375,13 +4352,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: icpet-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: icpies-2027
     title: ICPIES 2027
@@ -4407,13 +4384,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-20T20:45:37.898Z'
     first_seen_at: '2026-08-20T20:45:37.898Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: icpies-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: icsip-2027
     title: ICSIP 2027
@@ -4470,13 +4447,13 @@ candidates:
     status: discovered
     discovered_at: '2026-09-05T22:05:16.108Z'
     first_seen_at: '2026-09-05T22:05:16.108Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: icsmmai-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: icsps-2027
     title: ICSPS 2027
@@ -4530,13 +4507,13 @@ candidates:
     status: discovered
     discovered_at: '2026-10-04T12:39:08.732Z'
     first_seen_at: '2026-10-04T12:39:08.732Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: icsss2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: icwe-2027
     title: ICWE 2027
@@ -4560,13 +4537,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-07T01:55:39.848Z'
     first_seen_at: '2026-12-07T01:55:39.848Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: icwe-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: ieecsc-2027
     title: IEECSC 2027
@@ -4592,13 +4569,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-14T23:58:12.809Z'
     first_seen_at: '2026-11-14T23:58:12.809Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: ieecsc-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: ieee-acis-sera-2027
     title: IEEE/ACIS SERA 2027
@@ -4624,13 +4601,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-14T23:58:12.809Z'
     first_seen_at: '2026-11-14T23:58:12.809Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: ieee-acis-sera-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: ieee-amcai-2027
     title: IEEE AMCAI 2027
@@ -4655,13 +4632,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-02T16:14:44.136Z'
     first_seen_at: '2026-12-02T16:14:44.136Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: ieee-amcai-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: ieee-mmsp-2027
     title: IEEE MMSP 2027
@@ -4686,13 +4663,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-12T01:56:09.307Z'
     first_seen_at: '2026-11-12T01:56:09.307Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: ieee-mmsp-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: ifsa-eusflat-2027
     title: IFSA-EUSFLAT 2027
@@ -4718,13 +4695,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-14T23:58:12.809Z'
     first_seen_at: '2026-11-14T23:58:12.809Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: ifsa-eusflat-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: igame-2027
     title: iGAME 2027
@@ -4748,13 +4725,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-20T20:45:37.898Z'
     first_seen_at: '2026-08-20T20:45:37.898Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: igame-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: igs-2027
     title: IGS 2027
@@ -4778,13 +4755,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: igs-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: iikssdtt27
     title: IIKSSDTT27
@@ -4810,13 +4787,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-30T13:30:12.117Z'
     first_seen_at: '2026-08-30T13:30:12.117Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: iikssdtt27
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: imbsa-2027
     title: IMBSA 2027
@@ -4870,13 +4847,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-14T23:58:12.809Z'
     first_seen_at: '2026-11-14T23:58:12.809Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: inbes-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: innrf-2027
     title: INNRF 2027
@@ -4900,13 +4877,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-20T20:45:37.898Z'
     first_seen_at: '2026-08-20T20:45:37.898Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: innrf-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: intelligent-electromagnetic-environments-and-adaptive-transceiver-design-for-6g-and-beyond-ieee-communications-magazine
     title: >-
@@ -4933,13 +4910,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-25T03:34:46.183Z'
     first_seen_at: '2026-11-25T03:34:46.183Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: comsoc
         source_item_id: intelligent-electromagnetic-environments-and-adaptive-transceiver-design-for-6g-and-beyond-ieee-communications-magazine
         source_url: https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: intellisecai-2027
     title: IntelliSecAI-2027
@@ -4966,13 +4943,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-14T23:58:12.809Z'
     first_seen_at: '2026-11-14T23:58:12.809Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: intellisecai-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: internet-of-agents-for-communications-and-networking-architectures-protocols-and-orchestration-ieee-communications-magazine
     title: >-
@@ -4999,13 +4976,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-19T20:44:41.199Z'
     first_seen_at: '2026-08-19T20:44:41.199Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: comsoc
         source_item_id: internet-of-agents-for-communications-and-networking-architectures-protocols-and-orchestration-ieee-communications-magazine
         source_url: https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: introb-27
     title: IntRob'27
@@ -5030,13 +5007,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: introb-27
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: ipsj-27-t
     title: エンタテインメントコンピューティング（IPSJ 論文誌 特集号）
@@ -5059,13 +5036,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: ipsj
         source_item_id: ipsj-27-t
         source_url: https://www.ipsj.or.jp/journal/cfp/27-T.html
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: ipsj-28-c
     title: 人文科学とコンピュータ（IPSJ 論文誌 特集号）
@@ -5088,13 +5065,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: ipsj
         source_item_id: ipsj-28-c
         source_url: https://www.ipsj.or.jp/journal/cfp/28-C.html
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: ipsj-28-d
     title: 伝わらなさを越えるコラボレーション技術とネットワークサービス（IPSJ 論文誌 特集号）
@@ -5117,13 +5094,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-02T16:14:44.136Z'
     first_seen_at: '2026-12-02T16:14:44.136Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: ipsj
         source_item_id: ipsj-28-d
         source_url: https://www.ipsj.or.jp/journal/cfp/28-D.html
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: irce2027
     title: IRCE2027
@@ -5150,13 +5127,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-02T16:14:44.136Z'
     first_seen_at: '2026-12-02T16:14:44.136Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: irce2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: iscmi-2027
     title: ISCMI 2027
@@ -5182,13 +5159,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-07T01:55:39.848Z'
     first_seen_at: '2026-12-07T01:55:39.848Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: iscmi-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: isd2027
     title: ISD2027
@@ -5212,13 +5189,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: isd2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: ismsi-2027
     title: ISMSI 2027
@@ -5244,13 +5221,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-20T20:45:37.898Z'
     first_seen_at: '2026-08-20T20:45:37.898Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: ismsi-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: its2027
     title: ITS2027
@@ -5274,13 +5251,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-14T23:58:12.809Z'
     first_seen_at: '2026-11-14T23:58:12.809Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: its2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: ivpai-2027
     title: IVPAI 2027
@@ -5288,7 +5265,8 @@ candidates:
       The 9th International Conference on Image, Video Processing and Artificial
       Intelligence
     link: https://easychair.org/cfp/IVPAI2027
-    categories: []
+    categories:
+      - ai
     tags:
       - niche
       - easychair
@@ -5306,13 +5284,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: ivpai-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: iwbbio2027
     title: IWBBIO2027
@@ -5336,13 +5314,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: iwbbio2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: iwcn-2027
     title: IWCN 2027
@@ -5366,13 +5344,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: iwcn-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: iwocl-2027
     title: IWOCL 2027
@@ -5396,13 +5374,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-14T23:58:12.809Z'
     first_seen_at: '2026-11-14T23:58:12.809Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: iwocl-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: iwpe2027
     title: IWPE2027
@@ -5427,13 +5405,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-07T01:55:39.848Z'
     first_seen_at: '2026-12-07T01:55:39.848Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: iwpe2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: jfsma-2027
     title: JFSMA 2027
@@ -5457,13 +5435,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: jfsma-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: kgmlaaai2027
     title: kgmlaaai2027
@@ -5487,13 +5465,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-07T01:55:39.848Z'
     first_seen_at: '2026-12-07T01:55:39.848Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: kgmlaaai2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: langsec27
     title: langsec27
@@ -5518,13 +5496,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-25T03:34:46.183Z'
     first_seen_at: '2026-11-25T03:34:46.183Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: langsec27
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: magics2027
     title: MAgiCS2027
@@ -5548,13 +5526,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: magics2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: maresec-2027
     title: MARESEC 2027
@@ -5578,13 +5556,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: maresec-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: mea-27
     title: MEA'27
@@ -5608,13 +5586,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: mea-27
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: memory-poisoning-across-networked-learning-enabled-agents-threats-detection-and-defense-ieee-communications-magazine
     title: >-
@@ -5641,13 +5619,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: comsoc
         source_item_id: memory-poisoning-across-networked-learning-enabled-agents-threats-detection-and-defense-ieee-communications-magazine
         source_url: https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: mhr2027
     title: MHR2027
@@ -5671,13 +5649,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: mhr2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: ml4cps-2027
     title: ML4CPS 2027
@@ -5702,13 +5680,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-20T20:45:37.898Z'
     first_seen_at: '2026-08-20T20:45:37.898Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: ml4cps-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: mlet-2027
     title: MLET 2027
@@ -5767,13 +5745,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: mostart-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: native-satellite-ai-networking-architectures-for-ai-native-in-network-computing-ieee-network
     title: >-
@@ -5800,13 +5778,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-14T23:58:12.809Z'
     first_seen_at: '2026-11-14T23:58:12.809Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: comsoc
         source_item_id: native-satellite-ai-networking-architectures-for-ai-native-in-network-computing-ieee-network
         source_url: https://www.comsoc.org/publications/magazines/ieee-network/cfp
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: ncaimlia2027
     title: NCAIMLIA2027
@@ -5830,13 +5808,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: ncaimlia2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: netapps2027
     title: NETAPPS2027
@@ -5862,13 +5840,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: netapps2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: nicoint2027
     title: NICOInt2027
@@ -5892,13 +5870,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: nicoint2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: oc-ddc-2027
     title: OC-DDC 2027
@@ -5924,13 +5902,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: oc-ddc-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: ocian27
     title: OCIAN27
@@ -5956,13 +5934,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: ocian27
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: ofbc-2027
     title: OFBC-2027
@@ -5987,13 +5965,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: ofbc-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: oid2027
     title: OID2027
@@ -6017,13 +5995,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: oid2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: ombee27
     title: OMBEE27
@@ -6047,13 +6025,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-14T23:58:12.809Z'
     first_seen_at: '2026-11-14T23:58:12.809Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: ombee27
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: patentsemtech2027
     title: PatentSemTech2027
@@ -6077,13 +6055,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: patentsemtech2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: pesa-2027
     title: PESA 2027
@@ -6109,13 +6087,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-07T01:55:39.848Z'
     first_seen_at: '2026-12-07T01:55:39.848Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: pesa-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: post-quantum-cryptography-for-real-world-deployment-ieee-communications-magazine
     title: >-
@@ -6143,13 +6121,13 @@ candidates:
     status: discovered
     discovered_at: '2026-10-04T12:39:08.732Z'
     first_seen_at: '2026-10-04T12:39:08.732Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: comsoc
         source_item_id: post-quantum-cryptography-for-real-world-deployment-ieee-communications-magazine
         source_url: https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: prai-2027
     title: PRAI 2027
@@ -6206,13 +6184,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: pramaan-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: psce-2027
     title: PSCE 2027
@@ -6236,13 +6214,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-20T20:45:37.898Z'
     first_seen_at: '2026-08-20T20:45:37.898Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: psce-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: psycon-2027
     title: PsyCon 2027
@@ -6250,7 +6228,8 @@ candidates:
       National Conference of Psychology 2027: Bridging Theory and Practice -
       Exploring Human Cognition
     link: https://easychair.org/cfp/PsyCon2027
-    categories: []
+    categories:
+      - theory
     tags:
       - niche
       - easychair
@@ -6268,13 +6247,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: psycon-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: qce27
     title: QCE27
@@ -6298,13 +6277,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: qce27
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: qsys2027
     title: QSys2027
@@ -6330,13 +6309,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-02T16:14:44.136Z'
     first_seen_at: '2026-12-02T16:14:44.136Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: qsys2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: radio-environment-intelligence-for-autonomous-spectrum-operations-in-6g-from-perception-to-closed-loop-adaptation-ieee-wireless-communications
     title: >-
@@ -6365,13 +6344,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-07T01:55:39.848Z'
     first_seen_at: '2026-12-07T01:55:39.848Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: comsoc
         source_item_id: radio-environment-intelligence-for-autonomous-spectrum-operations-in-6g-from-perception-to-closed-loop-adaptation-ieee-wireless-communications
         source_url: https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: rcae2027
     title: RCAE2027
@@ -6398,13 +6377,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-02T16:14:44.136Z'
     first_seen_at: '2026-12-02T16:14:44.136Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: rcae2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: reqai-27
     title: REQAI'27
@@ -6430,13 +6409,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-02T16:14:44.136Z'
     first_seen_at: '2026-12-02T16:14:44.136Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: reqai-27
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: rev-ai-2027
     title: Rev-AI 2027
@@ -6463,13 +6442,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-12T01:56:09.307Z'
     first_seen_at: '2026-11-12T01:56:09.307Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: rev-ai-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: rssrail2027
     title: RSSRAIL2027
@@ -6495,13 +6474,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-07T01:55:39.848Z'
     first_seen_at: '2026-12-07T01:55:39.848Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: rssrail2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: rtd-roams-2027
     title: RTD Roams 2027
@@ -6525,13 +6504,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: rtd-roams-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: sa4aw-2027
     title: SA4AW 2027
@@ -6555,13 +6534,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: sa4aw-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: saa-aisb-27
     title: SAA@AISB'27
@@ -6585,13 +6564,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: saa-aisb-27
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: safe-ml-2027
     title: SAFE-ML 2027
@@ -6618,13 +6597,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-07T01:55:39.848Z'
     first_seen_at: '2026-12-07T01:55:39.848Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: safe-ml-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: sajbe-01-26
     title: SAJBE 01/26
@@ -6648,13 +6627,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-20T20:45:37.898Z'
     first_seen_at: '2026-08-20T20:45:37.898Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2026
     evidence:
       - source: easychair
         source_item_id: sajbe-01-26
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: saxsim2027
     title: SAXSIM2027
@@ -6678,13 +6657,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: saxsim2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: security-and-privacy-of-multimodal-embodied-iot-ieee-communications-magazine
     title: >-
@@ -6694,7 +6673,8 @@ candidates:
       Security and Privacy of Multimodal Embodied IoT（IEEE Communications
       Magazine 特集号）
     link: https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp
-    categories: []
+    categories:
+      - security
     tags:
       - niche
       - special-issue
@@ -6711,13 +6691,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: comsoc
         source_item_id: security-and-privacy-of-multimodal-embodied-iot-ieee-communications-magazine
         source_url: https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: secute-2027
     title: SECUTE 2027
@@ -6741,13 +6721,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-25T03:34:46.183Z'
     first_seen_at: '2026-11-25T03:34:46.183Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: secute-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: secweb3
     title: SecWeb3
@@ -6771,13 +6751,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: secweb3
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: sege-2027
     title: SEGE 2027
@@ -6803,13 +6783,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: sege-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: selac-27
     title: SELAC-27
@@ -6836,13 +6816,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2026
     evidence:
       - source: easychair
         source_item_id: selac-27
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: set-iv-2027
     title: SET-IV-2027
@@ -6868,13 +6848,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-20T20:45:37.898Z'
     first_seen_at: '2026-08-20T20:45:37.898Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: set-iv-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: setn-2027
     title: SETN 2027
@@ -6899,13 +6879,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: setn-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: shodh-shikhar-2027
     title: Shodh Shikhar 2027
@@ -6931,13 +6911,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: shodh-shikhar-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: siibc-2027
     title: SIIBC 2027
@@ -6961,13 +6941,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: siibc-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: simhydro-2027
     title: SimHydro 2027
@@ -6991,13 +6971,13 @@ candidates:
     status: discovered
     discovered_at: '2026-10-04T12:39:08.732Z'
     first_seen_at: '2026-10-04T12:39:08.732Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: simhydro-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: simla-27
     title: SiMLA'27
@@ -7024,13 +7004,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: simla-27
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: sip-2027
     title: SIP 2027
@@ -7084,13 +7064,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: smartcomp-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: smdc-27
     title: SMDC-27
@@ -7114,13 +7094,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-12T01:56:09.307Z'
     first_seen_at: '2026-11-12T01:56:09.307Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: smdc-27
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: smsif2027
     title: SMSIF2027
@@ -7144,13 +7124,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: smsif2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: sosy-2027
     title: SoSy 2027
@@ -7174,13 +7154,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: sosy-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: sovereign-ai-for-6g-networks-ieee-communications-magazine
     title: Sovereign AI for 6G Networks（IEEE Communications Magazine 特集号）
@@ -7203,13 +7183,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: comsoc
         source_item_id: sovereign-ai-for-6g-networks-ieee-communications-magazine
         source_url: https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: special-cluster-in-emerging-communication-technologies-in-conjunction-with-main-topics-of-ieice-icetc-2026-comex
     title: >-
@@ -7236,13 +7216,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: ieice
         source_item_id: special-cluster-in-emerging-communication-technologies-in-conjunction-with-main-topics-of-ieice-icetc-2026-comex
         source_url: https://www.ieice.org/eng_r/information/schedule/journals.php
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: special-section-on-cryptography-and-information-security-ieice-trans-fundamentals
     title: >-
@@ -7270,13 +7250,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: ieice
         source_item_id: special-section-on-cryptography-and-information-security-ieice-trans-fundamentals
         source_url: https://www.ieice.org/eng_r/information/schedule/journals.php
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: special-section-on-digital-twin-multimedia-processing-nolta
     title: Special Section on Digital Twin & Multimedia Processing（NOLTA 特集号）
@@ -7300,13 +7280,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: ieice
         source_item_id: special-section-on-digital-twin-multimedia-processing-nolta
         source_url: https://www.ieice.org/eng_r/information/schedule/journals.php
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: special-section-on-electronic-displays-ieice-trans-electron
     title: Special Section on Electronic Displays（IEICE Trans. Electron. 特集号）
@@ -7329,13 +7309,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: ieice
         source_item_id: special-section-on-electronic-displays-ieice-trans-electron
         source_url: https://www.ieice.org/eng_r/information/schedule/journals.php
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: special-section-on-emerging-communication-technologies-in-conjunction-with-main-topics-of-icetc-2026-ieice-trans-commun
     title: >-
@@ -7362,13 +7342,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: ieice
         source_item_id: special-section-on-emerging-communication-technologies-in-conjunction-with-main-topics-of-icetc-2026-ieice-trans-commun
         source_url: https://www.ieice.org/eng_r/information/schedule/journals.php
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: special-section-on-forefront-computing-ieice-trans-inf-syst
     title: Special Section on Forefront Computing（IEICE Trans. Inf. & Syst. 特集号）
@@ -7391,13 +7371,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: ieice
         source_item_id: special-section-on-forefront-computing-ieice-trans-inf-syst
         source_url: https://www.ieice.org/eng_r/information/schedule/journals.php
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: special-section-on-foundations-of-computer-science-recent-trends-in-theoretical-computer-science-ieice-trans-inf-syst
     title: >-
@@ -7407,7 +7387,8 @@ candidates:
       Special Section on Foundations of Computer Science - Recent Trends in
       Theoretical Computer Science -（IEICE Trans. Inf. & Syst. 特集号）
     link: https://www.ieice.org/eng_r/information/schedule/journals.php
-    categories: []
+    categories:
+      - theory
     tags:
       - niche
       - special-issue
@@ -7424,13 +7405,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: ieice
         source_item_id: special-section-on-foundations-of-computer-science-recent-trends-in-theoretical-computer-science-ieice-trans-inf-syst
         source_url: https://www.ieice.org/eng_r/information/schedule/journals.php
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: special-section-on-information-theory-and-its-applications-ieice-trans-fundamentals
     title: >-
@@ -7440,7 +7421,8 @@ candidates:
       Special Section on Information Theory and Its Applications（IEICE Trans.
       Fundamentals 特集号）
     link: https://www.ieice.org/eng_r/information/schedule/journals.php
-    categories: []
+    categories:
+      - theory
     tags:
       - niche
       - special-issue
@@ -7457,13 +7439,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: ieice
         source_item_id: special-section-on-information-theory-and-its-applications-ieice-trans-fundamentals
         source_url: https://www.ieice.org/eng_r/information/schedule/journals.php
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: special-section-on-mathematical-systems-science-and-its-applications-ieice-trans-fundamentals
     title: >-
@@ -7490,13 +7472,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: ieice
         source_item_id: special-section-on-mathematical-systems-science-and-its-applications-ieice-trans-fundamentals
         source_url: https://www.ieice.org/eng_r/information/schedule/journals.php
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: special-section-on-picture-coding-and-image-media-processing-ieice-trans-inf-syst
     title: >-
@@ -7523,13 +7505,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: ieice
         source_item_id: special-section-on-picture-coding-and-image-media-processing-ieice-trans-inf-syst
         source_url: https://www.ieice.org/eng_r/information/schedule/journals.php
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: special-section-on-recent-development-of-electro-mechanical-devices-ieice-trans-electron
     title: >-
@@ -7556,13 +7538,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: ieice
         source_item_id: special-section-on-recent-development-of-electro-mechanical-devices-ieice-trans-electron
         source_url: https://www.ieice.org/eng_r/information/schedule/journals.php
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: special-section-on-recent-progress-in-electromagnetic-theory-and-its-application-ieice-trans-electron
     title: >-
@@ -7572,7 +7554,8 @@ candidates:
       Special Section on Recent Progress in Electromagnetic Theory and Its
       Application（IEICE Trans. Electron. 特集号）
     link: https://www.ieice.org/eng_r/information/schedule/journals.php
-    categories: []
+    categories:
+      - theory
     tags:
       - niche
       - special-issue
@@ -7589,13 +7572,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: ieice
         source_item_id: special-section-on-recent-progress-in-electromagnetic-theory-and-its-application-ieice-trans-electron
         source_url: https://www.ieice.org/eng_r/information/schedule/journals.php
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: special-section-on-recent-progress-in-nonlinear-theory-and-its-applications-nolta
     title: >-
@@ -7623,13 +7606,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-31T11:34:08.592Z'
     first_seen_at: '2026-08-31T11:34:08.592Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: ieice
         source_item_id: special-section-on-recent-progress-in-nonlinear-theory-and-its-applications-nolta
         source_url: https://www.ieice.org/eng_r/information/schedule/journals.php
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: special-section-on-vlsi-design-and-cad-algorithms-ieice-trans-fundamentals
     title: >-
@@ -7639,7 +7622,8 @@ candidates:
       Special Section on VLSI Design and CAD Algorithms（IEICE Trans.
       Fundamentals 特集号）
     link: https://www.ieice.org/eng_r/information/schedule/journals.php
-    categories: []
+    categories:
+      - theory
     tags:
       - niche
       - special-issue
@@ -7656,13 +7640,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: ieice
         source_item_id: special-section-on-vlsi-design-and-cad-algorithms-ieice-trans-fundamentals
         source_url: https://www.ieice.org/eng_r/information/schedule/journals.php
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: special-section-on-wired-and-wireless-network-system-technologies-in-beyond-5g-6g-ieice-trans-commun
     title: >-
@@ -7689,13 +7673,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: ieice
         source_item_id: special-section-on-wired-and-wireless-network-system-technologies-in-beyond-5g-6g-ieice-trans-commun
         source_url: https://www.ieice.org/eng_r/information/schedule/journals.php
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: spice-2027
     title: SPICE 2027
@@ -7721,13 +7705,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-12T01:56:09.307Z'
     first_seen_at: '2026-11-12T01:56:09.307Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: spice-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: srai-2027
     title: SRAI-2027
@@ -7751,13 +7735,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: srai-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: ssdbm-2027
     title: SSDBM 2027
@@ -7782,13 +7766,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-07T01:55:39.848Z'
     first_seen_at: '2026-12-07T01:55:39.848Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: ssdbm-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: tark-2027
     title: TARK 2027
@@ -7813,13 +7797,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: tark-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: the-upper-mid-band-fr3-for-6g-technologies-systems-and-deployment-ieee-communications-magazine
     title: >-
@@ -7846,13 +7830,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: comsoc
         source_item_id: the-upper-mid-band-fr3-for-6g-technologies-systems-and-deployment-ieee-communications-magazine
         source_url: https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: tis-roma-2027
     title: TIS Roma 2027
@@ -7879,13 +7863,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: tis-roma-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: tisec-2027
     title: TISEC 2027
@@ -7941,13 +7925,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: transcode-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: trustclaw-agentic-security-and-scheduling-mechanisms-for-satellite-terrestrial-integrated-networks-ieee-network
     title: >-
@@ -7974,13 +7958,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-14T23:58:12.809Z'
     first_seen_at: '2026-11-14T23:58:12.809Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: comsoc
         source_item_id: trustclaw-agentic-security-and-scheduling-mechanisms-for-satellite-terrestrial-integrated-networks-ieee-network
         source_url: https://www.comsoc.org/publications/magazines/ieee-network/cfp
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: ''
   - key: ttra-conference-europe-tourism-2040
     title: 'TTRA Conference Europe: Tourism 2040'
@@ -8004,13 +7988,13 @@ candidates:
     status: discovered
     discovered_at: '2026-08-20T20:45:37.898Z'
     first_seen_at: '2026-08-20T20:45:37.898Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2040
     evidence:
       - source: easychair
         source_item_id: ttra-conference-europe-tourism-2040
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: viperc-2027
     title: VIPERC-2027
@@ -8036,13 +8020,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: viperc-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: vision-conf-2027
     title: Vision-Conf 2027
@@ -8069,13 +8053,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-12T01:56:09.307Z'
     first_seen_at: '2026-11-12T01:56:09.307Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: vision-conf-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: wcse-2027
     title: WCSE 2027
@@ -8099,13 +8083,13 @@ candidates:
     status: discovered
     discovered_at: '2026-11-07T18:28:57.417Z'
     first_seen_at: '2026-11-07T18:28:57.417Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: wcse-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: weis-2027
     title: WEIS 2027
@@ -8129,19 +8113,20 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: weis-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: wistp-2027
     title: WISTP 2027
     full_name: 15th International Conference on Information Security Theory and Practice
     link: https://easychair.org/cfp/WISTP2027
-    categories: []
+    categories:
+      - theory
     tags:
       - niche
       - easychair
@@ -8159,13 +8144,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-23T06:09:22.687Z'
     first_seen_at: '2026-12-23T06:09:22.687Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: wistp-2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: wordic-27
     title: WorDic 27
@@ -8189,13 +8174,13 @@ candidates:
     status: discovered
     discovered_at: '2026-12-07T01:55:39.848Z'
     first_seen_at: '2026-12-07T01:55:39.848Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: wordic-27
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/
   - key: xrm2027
     title: XRM2027
@@ -8219,11 +8204,11 @@ candidates:
     status: discovered
     discovered_at: '2026-10-04T12:39:08.732Z'
     first_seen_at: '2026-10-04T12:39:08.732Z'
-    last_seen_at: '2026-12-23T06:13:45.091Z'
+    last_seen_at: '2026-12-23T20:22:07.517Z'
     target_year: 2027
     evidence:
       - source: easychair
         source_item_id: xrm2027
         source_url: https://easychair.org/cfp/
-        observed_at: '2026-12-23T06:13:45.091Z'
+        observed_at: '2026-12-23T20:22:07.517Z'
     evidence_url: https://easychair.org/cfp/

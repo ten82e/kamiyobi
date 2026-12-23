@@ -107,10 +107,10 @@ conferences:
             adapter: easychair-v1
             structured: true
             sourceUrl: https://easychair.org/cfp/flowchallenge2
-            sourceRevision: 7355e89d694f340a63e6b1529230c09c5257da6626a84a597b115471f2957425
-            contentHash: 7355e89d694f340a63e6b1529230c09c5257da6626a84a597b115471f2957425
-            retrievedAt: '2026-12-23T06:09:18.722Z'
-            verifiedAt: '2026-12-23T06:09:18.722Z'
+            sourceRevision: 782b056408d7a5a1a004e6fd27fc8816d57706dfdc678c4a8bcbb97b1df745c9
+            contentHash: 782b056408d7a5a1a004e6fd27fc8816d57706dfdc678c4a8bcbb97b1df745c9
+            retrievedAt: '2026-12-23T20:17:31.309Z'
+            verifiedAt: '2026-12-23T20:17:31.309Z'
           - kind: paper
             label: Paper submission
             date: '2026-09-19'
@@ -119,10 +119,10 @@ conferences:
             adapter: easychair-v1
             structured: true
             sourceUrl: https://easychair.org/cfp/flowchallenge2
-            sourceRevision: 7355e89d694f340a63e6b1529230c09c5257da6626a84a597b115471f2957425
-            contentHash: 7355e89d694f340a63e6b1529230c09c5257da6626a84a597b115471f2957425
-            retrievedAt: '2026-12-23T06:09:18.722Z'
-            verifiedAt: '2026-12-23T06:09:18.722Z'
+            sourceRevision: 782b056408d7a5a1a004e6fd27fc8816d57706dfdc678c4a8bcbb97b1df745c9
+            contentHash: 782b056408d7a5a1a004e6fd27fc8816d57706dfdc678c4a8bcbb97b1df745c9
+            retrievedAt: '2026-12-23T20:17:31.309Z'
+            verifiedAt: '2026-12-23T20:17:31.309Z'
     _comment: 一次ソース (https://easychair.org/cfp/flowchallenge2) から自動抽出 (2026-12-23)
   polds-2026:
     editions:
@@ -138,10 +138,10 @@ conferences:
             structured: false
             selectorOrField: deadline-text-window
             sourceUrl: https://iharp.umbc.edu/polds26/
-            sourceRevision: b6df4ddd071f95c3708b6974b65c790fd838dbf58408f8462d1d6050ac697f9e
-            contentHash: b6df4ddd071f95c3708b6974b65c790fd838dbf58408f8462d1d6050ac697f9e
-            retrievedAt: '2026-12-23T06:09:19.392Z'
-            verifiedAt: '2026-12-23T06:09:19.392Z'
+            sourceRevision: fe4906c51a71a4c0db70c996cf4fa96224871ed9c5ffcbbf8d4dd27eae357c9c
+            contentHash: fe4906c51a71a4c0db70c996cf4fa96224871ed9c5ffcbbf8d4dd27eae357c9c
+            retrievedAt: '2026-12-23T20:17:31.836Z'
+            verifiedAt: '2026-12-23T20:17:31.836Z'
     _comment: 一次ソース (https://iharp.umbc.edu/polds26/) から自動抽出 (2026-12-23)
   setta:
     editions:
@@ -155,10 +155,10 @@ conferences:
             adapter: easychair-v1
             structured: true
             sourceUrl: https://easychair.org/cfp/SETTA2026
-            sourceRevision: 07ffa36cf1752a6439d3e7ceec249c14885dcb16537082b1dcea07e4f4282ac4
-            contentHash: 07ffa36cf1752a6439d3e7ceec249c14885dcb16537082b1dcea07e4f4282ac4
-            retrievedAt: '2026-12-23T06:09:20.197Z'
-            verifiedAt: '2026-12-23T06:09:20.197Z'
+            sourceRevision: bb7dfd36596492ed61b4a062cdc9fe6db3a99ba4fabbca4cf43c85dda302100d
+            contentHash: bb7dfd36596492ed61b4a062cdc9fe6db3a99ba4fabbca4cf43c85dda302100d
+            retrievedAt: '2026-12-23T20:17:32.959Z'
+            verifiedAt: '2026-12-23T20:17:32.959Z'
         link: https://www.setta2026.sg
         place: Singapore
         date_text: December 2-4, 2026
