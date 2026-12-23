@@ -1305,18 +1305,17 @@ it("窓の外にだけある締切を「ない」と言わない（第 869 回�
   const 全行 = displayCandidates(snap);
   const 窓行 = displayCandidates(JSON.parse(readFileSync(品書, "utf8")) as never);
   const now = Date.now();
-  /* 窓の果てより後の年を探す（収録の全体にだけある語）。 */
-  const 最晚年 = Math.max(...全行.map((r) => new Date(r.t).getUTCFullYear()));
-  const 語 = `${最晚年}年`;
-  const 照合 = Recommender.searchMatcher(Recommender.expandRelativeMonths(語, now), now);
-  expect(
-    全行.filter((r) => 照合(r.hay) === true).length,
-    "この検査の前提（収録の全体に当たる年）が崩れた",
-  ).toBeGreaterThan(0);
-  expect(
-    窓行.filter((r) => 照合(r.hay) === true).length,
-    `此の檢査の前提（窓の外の年）が崩れた: ${語}`,
-  ).toBe(0);
+  /* 収録の全体にだけある語を、遠い締切の年月から探す。年だけでは足りない – 開催年が同じ
+   * 会議の近い締切が窓に入る（2026-12-23 実測: SIGMOD 2028 の締切は 2027 年 1 月から）。 */
+  const 当たり = (rows: typeof 全行, 語: string): number => {
+    const 照合 = Recommender.searchMatcher(Recommender.expandRelativeMonths(語, now), now);
+    return rows.filter((r) => 照合(r.hay) === true).length;
+  };
+  const 年月 = [...全行]
+    .sort((a, b) => b.t - a.t)
+    .map((r) => `${new Date(r.t).getUTCFullYear()}年${new Date(r.t).getUTCMonth() + 1}月`);
+  const 語 = [...new Set(年月)].find((w) => 当たり(全行, w) > 0 && 当たり(窓行, w) === 0) ?? "";
+  expect(語, "この検査の前提（収録の全体にだけある年月）が崩れた").not.toBe("");
   const text = await call("search_deadlines", { query: 語, limit: 1 });
   expect(text, "窓の外を「ない」と言つた").toContain("収録の全体には");
   expect(text, "scope: all を敎へていない").toContain('scope: "all"');
