@@ -348,16 +348,20 @@ it("上流が差し替へた締切も札で言う（第 1037 回）", async () =
     conferences: Array<Record<string, any>>;
   };
   const 會議 = new Set<string>();
+  let 收錄の行 = 0;
   for (const c of 收錄.conferences) {
     for (const e of c.editions ?? []) {
       for (const dl of e.deadlines ?? []) {
         if (Array.isArray(dl.superseded_deadlines) && dl.superseded_deadlines.length) {
           會議.add(String(c.key ?? ""));
+          收錄の行 += 1;
         }
       }
     }
   }
   expect(會議.size, "上書きを持つ会議が読めない").toBeGreaterThan(20);
+  /* 記録は夜間の更新で増える。減つたら収録から消えて居る。 */
+  expect(收錄の行, "差し替への記録が収録から減つた").toBeGreaterThanOrEqual(35);
   let 行の合計 = 0;
   for (const key of 會議) {
     const 答 = await call("venue_info", { key, scope: "all" });
@@ -367,7 +371,7 @@ it("上流が差し替へた締切も札で言う（第 1037 回）", async () =
     expect(n, `${key} が差し替へを言つて居ない`).toBeGreaterThan(0);
     行の合計 += n;
   }
-  expect(行の合計, "差し替への行が収録と合はない").toBe(35);
+  expect(行の合計, "差し替への行が収録と合はない").toBe(收錄の行);
 
   /* 差し替への**無い**行は從つて通り（札を足さない）。 */
   const wsdm = await call("venue_info", { key: "wsdm", scope: "all" });
