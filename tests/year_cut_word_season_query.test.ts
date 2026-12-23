@@ -89,12 +89,12 @@ describe("残した差と守り（第 466 回・第 491 回）", () => {
   });
   it("第 470 回〜第 491 回の実測はこの回で変へて居ない", () => {
     expect(列("年末").size).toBe(96);
-    expect(列("年初").size).toBe(40);
+    expect(列("年初").size).toBe(41);
     expect(列("年度末").size).toBe(32);
-    expect(列("年始").size).toBe(40);
-    expect(列("来年").size).toBe(150);
+    expect(列("年始").size).toBe(41);
+    expect(列("来年").size).toBe(151);
     expect(列("今年").size).toBe(456);
-    expect(列("来年度").size).toBe(75);
+    expect(列("来年度").size).toBe(76);
     expect(列("年末 末").size).toBe(0);
     expect(列("来月 末日").size).toBe(178);
     expect(列("来年 末").size).toBe(30);
@@ -106,7 +106,7 @@ describe("残した差と守り（第 466 回・第 491 回）", () => {
     expect(列("今年1月から").size).toBe(456);
     expect(列("週 末").size).toBe(162);
     expect(列("ml から").size).toBe(0);
-    expect(列("締切時刻").size).toBe(181);
+    expect(列("締切時刻").size).toBe(182);
   });
 });
 

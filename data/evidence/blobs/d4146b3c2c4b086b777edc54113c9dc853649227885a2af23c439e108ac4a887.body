@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="profile" href="http://gmpg.org/xfn/11" />
+<link rel="pingback" href="https://www.ecrts.org/xmlrpc.php" />
+<title>Submission instructions &#8211; ECRTS 2027 &#8211; 39th European Conference on Real-Time Systems</title>
+<meta name='robots' content='max-image-preview:large' />
+<link rel="alternate" type="application/rss+xml" title="ECRTS 2027 - 39th European Conference on Real-Time Systems &raquo; Feed" href="https://www.ecrts.org/feed/" />
+<link rel="alternate" type="application/rss+xml" title="ECRTS 2027 - 39th European Conference on Real-Time Systems &raquo; Comments Feed" href="https://www.ecrts.org/comments/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://www.ecrts.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.ecrts.org%2Fsubmission-instructions%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://www.ecrts.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.ecrts.org%2Fsubmission-instructions%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="wp-block-heading-inline-css">
+h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-background,h3:where(.wp-block-heading).has-background,h4:where(.wp-block-heading).has-background,h5:where(.wp-block-heading).has-background,h6:where(.wp-block-heading).has-background{padding:var(--wp--style--block-background-padding,1.25em 2.375em)}h1.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h1.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h2.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h2.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h3.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h3.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h4.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h4.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h5.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h5.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h6.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]){rotate:180deg}
+/*# sourceURL=https://www.ecrts.org/wp-includes/blocks/heading/style.min.css */
+</style>
+<style id="wp-block-latest-posts-inline-css">
+.wp-block-latest-posts{box-sizing:border-box}.wp-block-latest-posts.alignleft{margin-right:2em}.wp-block-latest-posts.alignright{margin-left:2em}.wp-block-latest-posts.wp-block-latest-posts__list{list-style:none}.wp-block-latest-posts.wp-block-latest-posts__list li{clear:both;overflow-wrap:break-word}.wp-block-latest-posts.is-grid:not(.is-layout-grid){display:flex;flex-wrap:wrap}.wp-block-latest-posts.is-grid:not(.is-layout-grid) li{margin:0 1.25em 1.25em 0;width:100%}@media (min-width:600px){.wp-block-latest-posts.columns-2:not(.is-layout-grid) li{width:calc(50% - .625em)}.wp-block-latest-posts.columns-2:not(.is-layout-grid) li:nth-child(2n){margin-right:0}.wp-block-latest-posts.columns-3:not(.is-layout-grid) li{width:calc(33.33333% - .83333em)}.wp-block-latest-posts.columns-3:not(.is-layout-grid) li:nth-child(3n){margin-right:0}.wp-block-latest-posts.columns-4:not(.is-layout-grid) li{width:calc(25% - .9375em)}.wp-block-latest-posts.columns-4:not(.is-layout-grid) li:nth-child(4n){margin-right:0}.wp-block-latest-posts.columns-5:not(.is-layout-grid) li{width:calc(20% - 1em)}.wp-block-latest-posts.columns-5:not(.is-layout-grid) li:nth-child(5n){margin-right:0}.wp-block-latest-posts.columns-6:not(.is-layout-grid) li{width:calc(16.66667% - 1.04167em)}.wp-block-latest-posts.columns-6:not(.is-layout-grid) li:nth-child(6n){margin-right:0}}@media (max-width:600px){.wp-block-latest-posts-is-layout-grid[class*=columns-]:not(.has-native-responsive-grid){grid-template-columns:1fr}}:root :where(.wp-block-latest-posts.is-grid){padding:0}:root :where(.wp-block-latest-posts.wp-block-latest-posts__list){padding-left:0}.wp-block-latest-posts__post-author,.wp-block-latest-posts__post-date{display:block;font-size:.8125em}.wp-block-latest-posts__post-excerpt,.wp-block-latest-posts__post-full-content{margin-bottom:1em;margin-top:.5em}.wp-block-latest-posts__featured-image a{display:inline-block}.wp-block-latest-posts__featured-image img{height:auto;max-width:100%;width:auto}.wp-block-latest-posts__featured-image.alignleft{float:left;margin-right:1em}.wp-block-latest-posts__featured-image.alignright{float:right;margin-left:1em}.wp-block-latest-posts__featured-image.aligncenter{margin-bottom:1em;text-align:center}
+/*# sourceURL=https://www.ecrts.org/wp-includes/blocks/latest-posts/style.min.css */
+</style>
+<style id="wp-block-list-inline-css">
+ol,ul{box-sizing:border-box}:root :where(.wp-block-list.has-background){padding:var(--wp--style--block-background-padding,1.25em 2.375em)}
+/*# sourceURL=https://www.ecrts.org/wp-includes/blocks/list/style.min.css */
+</style>
+<style id="wp-block-paragraph-inline-css">
+.is-small-text{font-size:.875em}.is-regular-text{font-size:1em}.is-large-text{font-size:2.25em}.is-larger-text{font-size:3em}.has-drop-cap:not(:focus):first-letter{float:left;font-size:8.4em;font-style:normal;font-weight:100;line-height:.68;margin:.05em .1em 0 0;text-transform:uppercase}body.rtl .has-drop-cap:not(:focus):first-letter{float:none;margin-left:.1em}p.has-drop-cap.has-background{overflow:hidden}:root :where(p.has-background){padding:var(--wp--style--block-background-padding,1.25em 2.375em)}:where(p.has-text-color:not(.has-link-color)) a{color:inherit}p.has-text-align-left[style*="writing-mode:vertical-lr"],p.has-text-align-right[style*="writing-mode:vertical-rl"]{rotate:180deg}
+/*# sourceURL=https://www.ecrts.org/wp-includes/blocks/paragraph/style.min.css */
+</style>
+<style id="wp-block-group-inline-css">
+.wp-block-group{box-sizing:border-box}:where(.wp-block-group.wp-block-group-is-layout-constrained){position:relative}
+/*# sourceURL=https://www.ecrts.org/wp-includes/blocks/group/style.min.css */
+</style>
+<style id="wp-block-separator-inline-css">
+@charset "UTF-8";.wp-block-separator{border:none;border-top:2px solid}:root :where(.wp-block-separator.is-style-dots){height:auto;line-height:1;text-align:center}:root :where(.wp-block-separator.is-style-dots):before{color:currentColor;content:"···";font-family:serif;font-size:1.5em;letter-spacing:2em;padding-left:2em}.wp-block-separator.is-style-dots{background:none!important;border:none!important}
+/*# sourceURL=https://www.ecrts.org/wp-includes/blocks/separator/style.min.css */
+</style>
+
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+:where(.wp-block-latest-posts.is-layout-flex){gap: 1.25em;}:where(.wp-block-latest-posts.is-layout-grid){gap: 1.25em;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='smart-tabs-shared-fontawesome-css-css' href='https://www.ecrts.org/wp-content/plugins/wp-expand-tabs-free/src/Shared/Assets/font-awesome.min.css?ver=3.2.1' media='all' />
+<link rel='stylesheet' id='tempera-fonts-css' href='https://www.ecrts.org/wp-content/themes/tempera/fonts/fontfaces.css?ver=1.8.0' media='all' />
+<link rel='stylesheet' id='tempera-style-css' href='https://www.ecrts.org/wp-content/themes/tempera/style.css?ver=1.8.0' media='all' />
+<style id="tempera-style-inline-css">
+#header, #main, #topbar-inner { max-width: 1200px; } #container.one-column { } #container.two-columns-right #secondary { width:310px; float:right; } #container.two-columns-right #content { width:calc(100% - 350px); float:left; } #container.two-columns-left #primary { width:310px; float:left; } #container.two-columns-left #content { width:calc(100% - 350px); float:right; } #container.three-columns-right .sidey { width:155px; float:left; } #container.three-columns-right #primary { margin-left:20px; margin-right:20px; } #container.three-columns-right #content { width: calc(100% - 350px); float:left;} #container.three-columns-left .sidey { width:155px; float:left; } #container.three-columns-left #secondary {margin-left:20px; margin-right:20px; } #container.three-columns-left #content { width: calc(100% - 350px); float:right; } #container.three-columns-sided .sidey { width:155px; float:left; } #container.three-columns-sided #secondary { float:right; } #container.three-columns-sided #content { width: calc(100% - 390px); float:right; margin: 0 195px 0 -1200px; } body { font-family: "Yanone Kaffeesatz Light"; } #content h1.entry-title a, #content h2.entry-title a, #content h1.entry-title , #content h2.entry-title { font-family: "Yanone Kaffeesatz Light"; } .widget-title, .widget-title a { font-family: "Yanone Kaffeesatz Light"; } .entry-content h1, .entry-content h2, .entry-content h3, .entry-content h4, .entry-content h5, .entry-content h6, #comments #reply-title, .nivo-caption h2, #front-text1 h2, #front-text2 h2, .column-header-image, .column-header-noimage { font-family: "Yanone Kaffeesatz Regular"; } #site-title span a { font-family: "Yanone Kaffeesatz Light"; }; } #access ul li a, #access ul li a span { font-family: "Yanone Kaffeesatz Regular"; } body { color: #666666; background-color: #171717 } a { color: #1693A5; } a:hover,.entry-meta span a:hover, .comments-link a:hover { color: #D6341D; } #header { ; } #site-title span a { color:#1693A5; } #site-description { color:#999999; } .socials a { background-color: #1693A5; } .socials .socials-hover { background-color: #D6341D; } /* Main menu top level */ #access a, #nav-toggle span, li.menu-main-search .searchform input[type="search"] { color: #333333; } li.menu-main-search .searchform input[type="search"] { background-color: #ffffff; border-left-color: #e1e1e1; } #access, #nav-toggle {background-color: #ffffff; } #access > .menu > ul > li > a > span { border-color: #e1e1e1; -webkit-box-shadow: 1px 0 0 #ffffff; box-shadow: 1px 0 0 #ffffff; } /*.rtl #access > .menu > ul > li > a > span { -webkit-box-shadow: -1px 0 0 #ffffff; box-shadow: -1px 0 0 #ffffff; } */ #access a:hover {background-color: #ffffff; } #access ul li.current_page_item > a, #access ul li.current-menu-item > a, #access ul li.current_page_ancestor > a, #access ul li.current-menu-ancestor > a { background-color: #ffffff; } /* Main menu Submenus */ #access > .menu > ul > li > ul:before {border-bottom-color:#f3f3f3;} #access ul ul ul li:first-child:before { border-right-color:#f3f3f3;} #access ul ul li { background-color:#f3f3f3; border-top-color:#ffffff; border-bottom-color:#e8e8e8} #access ul ul li a{color:#333333} #access ul ul li a:hover{background:#ffffff} #access ul ul li.current_page_item > a, #access ul ul li.current-menu-item > a, #access ul ul li.current_page_ancestor > a, #access ul ul li.current-menu-ancestor > a { background-color:#ffffff; } #topbar { background-color: #000000;border-bottom-color:#282828; box-shadow:3px 0 3px #000000; } .topmenu ul li a, .topmenu .searchsubmit { color: #CCCCCC; } .topmenu ul li a:hover, .topmenu .searchform input[type="search"] { color: #EEEEEE; border-bottom-color: rgba( 22,147,165, 0.5); } #main { background-color: #FFFFFF; } #author-info, #entry-author-info, #content .page-title { border-color: #1693A5; background: #F7F7F7; } #entry-author-info #author-avatar, #author-info #author-avatar { border-color: #EEEEEE; } .sidey .widget-container { color: #333333; ; } .sidey .widget-title { color: #EEEEEE; background-color: #444444;border-color:#1c1c1c;} .sidey .widget-container a {} .sidey .widget-container a:hover {} .entry-content h1, .entry-content h2, .entry-content h3, .entry-content h4, .entry-content h5, .entry-content h6 { color: #444444; } .sticky .entry-header {border-color:#1693A5 } .entry-title, .entry-title a { color: #444444; } .entry-title a:hover { color: #000000; } #content span.entry-format { color: #333333; background-color: #ffffff; } #footer { color: #AAAAAA; ; } #footer2 { color: #AAAAAA; background-color: #F7F7F7; } #footer a { ; } #footer a:hover { ; } #footer2 a, .footermenu ul li:after { ; } #footer2 a:hover { ; } #footer .widget-container { color: #333333; ; } #footer .widget-title { color: #EEEEEE; background-color: #444444;border-color:#1c1c1c } a.continue-reading-link, #cryout_ajax_more_trigger { color:#333333; background:#ffffff; border-bottom-color:#1693A5; } a.continue-reading-link:hover { border-bottom-color:#D6341D; } a.continue-reading-link i.crycon-right-dir {color:#1693A5} a.continue-reading-link:hover i.crycon-right-dir {color:#D6341D} .page-link a, .page-link > span > em {border-color:#CCCCCC} .columnmore a {background:#1693A5;color:#F7F7F7} .columnmore a:hover {background:#D6341D;} .button, #respond .form-submit input#submit, input[type="submit"], input[type="reset"] { background-color: #1693A5; } .button:hover, #respond .form-submit input#submit:hover { background-color: #D6341D; } .entry-content tr th, .entry-content thead th { color: #444444; } .entry-content table, .entry-content fieldset, .entry-content tr td, .entry-content tr th, .entry-content thead th { border-color: #CCCCCC; } .entry-content tr.even td { background-color: #F7F7F7 !important; } hr { border-color: #CCCCCC; } input[type="text"], input[type="password"], input[type="email"], textarea, select, input[type="color"],input[type="date"],input[type="datetime"],input[type="datetime-local"],input[type="month"],input[type="number"],input[type="range"], input[type="search"],input[type="tel"],input[type="time"],input[type="url"],input[type="week"] { background-color: #F7F7F7; border-color: #CCCCCC #EEEEEE #EEEEEE #CCCCCC; color: #666666; } input[type="submit"], input[type="reset"] { color: #FFFFFF; background-color: #1693A5; } input[type="text"]:hover, input[type="password"]:hover, input[type="email"]:hover, textarea:hover, input[type="color"]:hover, input[type="date"]:hover, input[type="datetime"]:hover, input[type="datetime-local"]:hover, input[type="month"]:hover, input[type="number"]:hover, input[type="range"]:hover, input[type="search"]:hover, input[type="tel"]:hover, input[type="time"]:hover, input[type="url"]:hover, input[type="week"]:hover { background-color: rgba(247,247,247,0.4); } .entry-content pre { border-color: #CCCCCC; border-bottom-color:#1693A5;} .entry-content code { background-color:#F7F7F7;} .entry-content blockquote { border-color: #EEEEEE; } abbr, acronym { border-color: #666666; } .comment-meta a { color: #666666; } #respond .form-allowed-tags { color: #999999; } .entry-meta .crycon-metas:before {color:#CCCCCC;} .entry-meta span a, .comments-link a, .entry-meta {color:#999999;} .entry-meta span a:hover, .comments-link a:hover {color:#666666;} .nav-next a:hover {} .nav-previous a:hover { } .pagination { border-color:#ededed;} .pagination span, .pagination a { background:#F7F7F7; border-left-color:#dddddd; border-right-color:#ffffff; } .pagination a:hover { background: #ffffff; } #searchform input[type="text"] {color:#999999;} .caption-accented .wp-caption { background-color:rgba(22,147,165,0.8); color:#FFFFFF} .tempera-image-one .entry-content img[class*='align'], .tempera-image-one .entry-summary img[class*='align'], .tempera-image-two .entry-content img[class*='align'], .tempera-image-two .entry-summary img[class*='align'], .tempera-image-one .entry-content [class*='wp-block'][class*='align'] img, .tempera-image-one .entry-summary [class*='wp-block'][class*='align'] img, .tempera-image-two .entry-content [class*='wp-block'][class*='align'] img, .tempera-image-two .entry-summary [class*='wp-block'][class*='align'] img { border-color:#1693A5;} html { font-size:20px; line-height:1.7; } .entry-content, .entry-summary, #frontpage blockquote { text-align:inherit; } .entry-content, .entry-summary, .widget-area { ; } #content h1.entry-title, #content h2.entry-title { font-size:34px ;} .widget-title, .widget-title a { font-size:16px ;} h1 { font-size: 2.526em; } h2 { font-size: 2.202em; } h3 { font-size: 1.878em; } h4 { font-size: 1.554em; } h5 { font-size: 1.23em; } h6 { font-size: 0.906em; } #site-title { font-size:38px ;} #access ul li a, li.menu-main-search .searchform input[type="search"] { font-size:20px ;} .nocomments, .nocomments2 {display:none;} #header-container > div { margin:40px 0 0 0px;} .entry-content p, .entry-content ul, .entry-content ol, .entry-content dd, .entry-content pre, .entry-content hr, .commentlist p { margin-bottom: 1.0em; } header.entry-header > .entry-meta { display: none; } #toTop {background:#FFFFFF;margin-left:1350px;} #toTop:hover .crycon-back2top:before {color:#D6341D;} #main {margin-top:15px; } #forbottom {margin-left: 40px; margin-right: 40px;} #header-widget-area { width: 33%; } #branding { height:140px; } @media (max-width: 1920px) {#branding, #bg_image { display: block; height:auto; max-width:100%; min-height:inherit !important; display: block; } } 
+/* Tempera Custom CSS */
+/*# sourceURL=tempera-style-inline-css */
+</style>
+<link rel='stylesheet' id='nirvana-mobile-css' href='https://www.ecrts.org/wp-content/themes/tempera/styles/style-mobile.css?ver=1.8.0' media='all' />
+<link rel='stylesheet' id='tablepress-default-css' href='https://www.ecrts.org/wp-content/plugins/tablepress/css/build/default.css?ver=3.4.1' media='all' />
+<script id="jquery-core-js" src="https://www.ecrts.org/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://www.ecrts.org/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.6.0"></script>
+<link rel="https://api.w.org/" href="https://www.ecrts.org/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://www.ecrts.org/wp-json/wp/v2/pages/29" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.ecrts.org/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.2" />
+<link rel="canonical" href="https://www.ecrts.org/submission-instructions/" />
+<link rel='shortlink' href='https://www.ecrts.org/?p=29' />
+<style id="custom-background-css">
+body.custom-background { background-color: #ffffff; }
+</style>
+<link rel="icon" href="https://www.ecrts.org/wp-content/uploads/2026/03/cropped-ecrts_logo_larger-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://www.ecrts.org/wp-content/uploads/2026/03/cropped-ecrts_logo_larger-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://www.ecrts.org/wp-content/uploads/2026/03/cropped-ecrts_logo_larger-180x180.png" />
+<meta name="msapplication-TileImage" content="https://www.ecrts.org/wp-content/uploads/2026/03/cropped-ecrts_logo_larger-270x270.png" />
+	<!--[if lt IE 9]>
+	<script>
+	document.createElement('header');
+	document.createElement('nav');
+	document.createElement('section');
+	document.createElement('article');
+	document.createElement('aside');
+	document.createElement('footer');
+	</script>
+	<![endif]-->
+	<style id="wp-custom-css">
+ul {
+    list-style-type: disc !important;
+}
+
+ol {
+    list-style-type: decimal !important;
+}
+</style>
+</head>
+<body class="wp-singular page-template-default page page-id-29 custom-background wp-theme-tempera tempera-image-one caption-dark tempera-comment-placeholders tempera-menu-left">
+
+	<a class="skip-link screen-reader-text" href="#main" title="Skip to content"> Skip to content </a>
+	
+<div id="wrapper" class="hfeed">
+<div id="topbar" ><div id="topbar-inner">  </div></div>
+
+<div id="header-full">
+	<header id="header">
+		<div id="masthead">
+			<div id="branding" role="banner" >
+				<img id="bg_image" alt="ECRTS 2027 - 39th European Conference on Real-Time Systems" title="ECRTS 2027 - 39th European Conference on Real-Time Systems" src="https://www.ecrts.org/wp-content/uploads/2026/10/cropped-cropped-ecrts-header-prague.png"  />	<div id="header-container">
+	</div>								<div style="clear:both;"></div>
+			</div><!-- #branding -->
+			<button id="nav-toggle"><span>&nbsp;</span></button>
+			<nav id="access" class="jssafe" role="navigation">
+					<div class="skip-link screen-reader-text"><a href="#content" title="Skip to content">
+		Skip to content	</a></div>
+	<div class="menu"><ul id="prime_nav" class="menu"><li id="menu-item-45" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-45"><a href="http://ecrts.org"><span>Home</span></a></li>
+<li id="menu-item-84" class="unclickable menu-item menu-item-type-custom menu-item-object-custom current-menu-ancestor menu-item-has-children menu-item-84"><a><span>Author information</span></a>
+<ul class="sub-menu">
+	<li id="menu-item-65" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-65"><a href="https://www.ecrts.org/call-for-papers/"><span>Call for Papers</span></a></li>
+	<li id="menu-item-4929" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-ancestor current-menu-parent menu-item-has-children menu-item-4929"><a><span>Submission</span></a>
+	<ul class="sub-menu">
+		<li id="menu-item-67" class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-29 current_page_item menu-item-67"><a href="https://www.ecrts.org/submission-instructions/" aria-current="page"><span>Submission instructions</span></a></li>
+		<li id="menu-item-69" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-69"><a href="https://www.ecrts.org/double-blind-submission/"><span>Double-blind submission</span></a></li>
+	</ul>
+</li>
+	<li id="menu-item-4930" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-4930"><a><span>Review</span></a>
+	<ul class="sub-menu">
+		<li id="menu-item-1554" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1554"><a href="https://www.ecrts.org/review-process/"><span>Review Process</span></a></li>
+		<li id="menu-item-66" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-66"><a href="https://www.ecrts.org/evaluation-criteria/"><span>Evaluation criteria</span></a></li>
+	</ul>
+</li>
+	<li id="menu-item-70" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-70"><a href="https://www.ecrts.org/artifact-evaluation/"><span>Artifact Evaluation</span></a></li>
+	<li id="menu-item-71" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-71"><a href="https://www.ecrts.org/open-access/"><span>Open access</span></a></li>
+</ul>
+</li>
+<li id="menu-item-4137" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4137"><a href="https://www.ecrts.org/workshops/"><span>Workshops</span></a></li>
+<li id="menu-item-85" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-85"><a><span>Program</span></a>
+<ul class="sub-menu">
+	<li id="menu-item-72" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-72"><a href="https://www.ecrts.org/conference-program/"><span>Technical program (coming soon)</span></a></li>
+	<li id="menu-item-4587" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4587"><a href="https://www.ecrts.org/proceedings/"><span>Proceedings (coming soon)</span></a></li>
+	<li id="menu-item-562" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-562"><a href="https://www.ecrts.org/first-timer-reception/"><span>First-timer reception</span></a></li>
+	<li id="menu-item-1135" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1135"><a href="https://www.ecrts.org/industrial-challenge/"><span>Industrial Challenge</span></a></li>
+	<li id="menu-item-257" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-257"><a href="https://www.ecrts.org/real-time-pitches/"><span>Real-time pitches / Work in Progress</span></a></li>
+</ul>
+</li>
+<li id="menu-item-86" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-86"><a><span>Logistics</span></a>
+<ul class="sub-menu">
+	<li id="menu-item-74" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-74"><a href="https://www.ecrts.org/local-information/"><span>Local information (coming soon)</span></a></li>
+	<li id="menu-item-3497" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3497"><a href="https://www.ecrts.org/social-program/"><span>Social Event</span></a></li>
+</ul>
+</li>
+<li id="menu-item-76" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-76"><a href="https://www.ecrts.org/organizers/"><span>Organizers</span></a></li>
+<li id="menu-item-87" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-87"><a><span>About ECRTS</span></a>
+<ul class="sub-menu">
+	<li id="menu-item-110" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-110"><a href="https://www.ecrts.org/about-ecrts/"><span>General information</span></a></li>
+	<li id="menu-item-707" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-707"><a href="https://www.ecrts.org/ecrts-in-social-media/"><span>ECRTS in social media</span></a></li>
+	<li id="menu-item-4935" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4935"><a href="https://www.ecrts.org/mailing-lists/"><span>Mailing Lists</span></a></li>
+	<li id="menu-item-252" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-252"><a href="http://archives.ecrts.org/index4da6.html?id=org"><span>ECRTS archive</span></a></li>
+	<li id="menu-item-670" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-670"><a href="https://www.ecrts.org/ecrts-awards/"><span>ECRTS awards</span></a></li>
+</ul>
+</li>
+</ul></div>			</nav><!-- #access -->
+		</div><!-- #masthead -->
+	</header><!-- #header -->
+</div><!-- #header-full -->
+
+<div style="clear:both;height:0;"> </div>
+
+<div id="main" class="main">
+		<div id="toTop"><i class="crycon-back2top"></i> </div>	<div  id="forbottom" >
+		
+		<div style="clear:both;"> </div>
+
+				<section id="container" class="two-columns-right">
+
+			<div id="content" role="main">
+			<div class="breadcrumbs"><a href="https://www.ecrts.org"><i class="crycon-homebread"></i><span class="screen-reader-text">Home</span></a><i class="crycon-angle-right"></i> <span class="current">Submission instructions</span></div><!--breadcrumbs-->
+				
+			<div id="post-29" class="post-29 page type-page status-publish hentry">
+									<h1 class="entry-title">Submission instructions</h1>
+				
+				<div class="entry-content">
+					
+<h4 id="scope-and-deadline" class="wp-block-heading">Scope and Deadline</h4>
+
+
+
+<p class="wp-block-paragraph">To be in scope, papers must present <strong>novel work</strong> and address some form of <strong>timing requirement</strong>, broadly construed, as elaborated in the <a href="https://www.ecrts.org/call-for-papers/">call for papers</a>. The conference&#8217;s language is English.</p>
+
+
+
+<p class="wp-block-paragraph">The paper submission deadline is Feb 26, 2027 23:59 (anywhere on Earth). </p>
+
+
+
+<h4 id="paper-preparation" class="wp-block-heading">Paper Preparation</h4>
+
+
+
+<p class="wp-block-paragraph">To be considered for review, submissions to ECRTS’27 must fully comply with the below instructions and the <a href="https://www.ecrts.org/double-blind-submission/">double-blind submission policy</a>. It is furthermore strongly recommended that authors use <strong>gender-neutral language.</strong></p>
+
+
+
+<h5 id="formatting-instructions" class="wp-block-heading">Formatting Instructions</h5>
+
+
+
+<ol class="wp-block-list">
+<li>Use the <a href="https://submission.dagstuhl.de/documentation/authors#lipics">LIPIcs LaTeX style</a>.
+<ul class="wp-block-list">
+<li>Submissions must <strong>not</strong> modify the default LIPIcs style in any way, either directly or via LaTeX packages.</li>
+
+
+
+<li>In particular, do <strong>not</strong> change any fonts, font sizes, line spacing, margins, etc.</li>
+</ul>
+</li>
+
+
+
+<li>Carefully consult and follow the <a href="https://submission.dagstuhl.de/styles/instructions/50">LIPIcs style guide</a>.
+<ul class="wp-block-list">
+<li>In particular, do <strong>not</strong> use custom paragraph labels or nonstandard sectioning commands.&nbsp;</li>
+</ul>
+</li>
+
+
+
+<li>Use the&nbsp;<code>anonymous</code>&nbsp;option of the LIPIcs LaTeX document class in compliance with the <a href="https://www.ecrts.org/double-blind-submission/" data-type="page" data-id="31">double-blind submission policy</a>.<br>Example: \documentclass[anonymous]{lipics-v2021}</li>
+</ol>
+
+
+
+<h5 id="supplemental-materials" class="wp-block-heading">Page Limit</h5>
+
+
+
+<p class="wp-block-paragraph">Submitted manuscripts are limited to 20 pages of technical content, including the title page and any appendices but excluding the bibliography. There is no <em>minimum</em> page length; authors are encouraged to be concise, and <a href="https://www.ecrts.org/evaluation-criteria/">contribution</a> is not judged based on paper length.</p>
+
+
+
+<p class="wp-block-paragraph">All accepted manuscripts will be automatically granted one extra page in the camera-ready version to address reviewers’ comments, add acknowledgements, etc. The program committee might additionally suggest or request authors (e.g., as part of the <a href="https://www.ecrts.org/review-process/#shepherding">shepherding process</a>) to include material in the camera ready in excess of one page.</p>
+
+
+
+<h5 id="supplemental-materials" class="wp-block-heading">Supplemental Materials</h5>
+
+
+
+<p class="wp-block-paragraph">Any supplemental materials referenced in a submitted paper (and that reviewers hence should have access to), such as extended online tech reports, demo videos, etc., must be submitted in <strong>suitably blinded form</strong> along with the paper (see the <a href="https://www.ecrts.org/double-blind-submission/" data-type="page" data-id="31">double-blind policy</a> for details).&nbsp;Please use the submission site&#8217;s upload facilities for uploading this material. </p>
+
+
+
+<p class="wp-block-paragraph">Note that while reviewers might consult the supplemental materials to clarify technical doubts, the submitted paper must be self-contained. Moving key technical contributions of the work to supplemental materials is not acceptable.</p>
+
+
+
+<h5 class="wp-block-heading">Conflicts of Interest (COIs)</h5>
+
+
+
+<p class="wp-block-paragraph">Authors are asked to declare COIs with the program committee members in the submission form. We also recommend authors to declare COIs with potential external reviewers that might be asked to provide additional comments on the manuscript.&nbsp;</p>
+
+
+
+<h5 class="wp-block-heading">Generative AI</h5>
+
+
+
+<p class="wp-block-paragraph">ECRTS is a conference by humans for humans. To that end, we mandate the following guiding principles on the responsible use of AI:</p>
+
+
+
+<ol start="1" class="wp-block-list">
+<li>Human authors must make a substantial intellectual contribution to the papers they submit and the work they describe in them;</li>
+
+
+
+<li>Human authors retain full responsibility for the accuracy, originality, and integrity of the submitted paper and all research artifacts. This applies in particular to hallucinations, fabrication of research results, omissions, plagiarism, and falsification irrespective whether humans or AI performed such misconducts; and</li>
+
+
+
+<li>As a European Conference, the AI Act applies, which requires serious human editorial validation and the disclosure of AI use within the page limit.</li>
+</ol>
+
+
+
+<h4 id="presentation-requirement" class="wp-block-heading">Presentation Requirement</h4>
+
+
+
+<p class="wp-block-paragraph">To appear in the proceedings, each accepted paper must be presented by one of the authors at the conference. By submitting to ECRTS, authors implicitly agree that for each accepted paper at least one author will register for the conference.</p>
+
+
+
+<h4 class="wp-block-heading">Re-submissions</h4>
+
+
+
+<p class="wp-block-paragraph">Most reviewers make an effort to suggest necessary improvements to bring papers to acceptable format. ECRTS would like to acknowledge this effort and ask authors submitting to ECRTS to as well honor the time reviewers have spent. We therefore require authors to make a sincere effort to address reviewers&#8217; concerns prior to resubmitting their work. Resubmission of a paper rejected from a prior conference or journal submission that is essentially unchanged is not acceptable and might lead to rejection without review. Authors, which believe submitting a paper unchanged is appropriate, must contact the Program Chair prior to the submission deadline.</p>
+					<div style="clear:both;"></div>
+														</div><!-- .entry-content -->
+			</div><!-- #post-## -->
+
+	 <div id="comments" class="hideme"> 	<p class="nocomments">Comments are closed.</p>
+	</div><!-- #comments -->
+
+						</div><!-- #content -->
+					<div id="secondary" class="widget-area sidey" role="complementary">
+		
+			<ul class="xoxo">
+								<li id="block-3" class="widget-container widget_block">
+<div class="wp-block-group"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h5 class="wp-block-heading"><strong>Main conference important dates</strong></h5>
+
+
+
+<p class="wp-block-paragraph">Submission deadline: <strong>February 26th, 2027</strong></p>
+
+
+
+<p class="wp-block-paragraph">Submission website: tba<br>Notification: tba<br>Camera-ready deadline: tba<br><em>Deadlines are UTC-12 (Anywhere on Earth)</em></p>
+
+
+
+<p class="wp-block-paragraph">Conference: <strong>July 13 - 16, 2027</strong></p>
+
+
+
+<hr class="wp-block-separator has-css-opacity is-style-wide"/>
+
+
+
+<h5 class="wp-block-heading"><strong>Latest news</strong></h5>
+
+
+<ul class="wp-block-latest-posts__list has-dates wp-block-latest-posts is-layout-flow wp-block-latest-posts-is-layout-flow"></ul></div></div>
+</li>			</ul>
+
+			
+		</div>
+		</section><!-- #container -->
+
+
+	<div style="clear:both;"></div>
+	</div> <!-- #forbottom -->
+
+
+	<footer id="footer" role="contentinfo">
+		<div id="colophon">
+		
+			
+
+			<div id="footer-widget-area"  role="complementary"  class="footerone" >
+
+				<div id="first" class="widget-area">
+					<ul class="xoxo">
+						<li id="block-6" class="widget-container widget_block">
+<div class="wp-block-group"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow"></div></div>
+</li><li id="block-5" class="widget-container widget_block">
+<div class="wp-block-group"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow"></div></div>
+</li>					</ul>
+				</div><!-- #first .widget-area -->
+
+
+
+			</div><!-- #footer-widget-area -->
+			
+		</div><!-- #colophon -->
+
+		<div id="footer2">
+		
+			<div id="site-copyright"><a href="https://www.ecrts.org/privacy-policy/">ECRTS Privacy Policy</a><br><hr>
+Please report issues to <a href="mailto:\\webmaster@ecrts.org">webmaster@ecrts.org</a></div>	<span style="display:block;float:right;text-align:right;padding:0 20px 5px;font-size:.9em;">
+	Powered by <a target="_blank" href="http://www.cryoutcreations.eu" title="Tempera Theme by Cryout Creations">Tempera</a> &amp; <a target="_blank" href="http://wordpress.org/"
+			title="Semantic Personal Publishing Platform">  WordPress.		</a>
+	</span><!-- #site-info -->
+				
+		</div><!-- #footer2 -->
+
+	</footer><!-- #footer -->
+
+	</div><!-- #main -->
+</div><!-- #wrapper -->
+
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/tempera/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="tempera-frontend-js-extra">
+var tempera_settings = {"mobile":"1","fitvids":"1","contentwidth":"890"};
+//# sourceURL=tempera-frontend-js-extra
+</script>
+<script id="tempera-frontend-js" src="https://www.ecrts.org/wp-content/themes/tempera/js/frontend.js?ver=1.8.0"></script>
+<script async data-wp-strategy="async" fetchpriority="low" id="comment-reply-js" src="https://www.ecrts.org/wp-includes/js/comment-reply.min.js?ver=7.2"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://www.ecrts.org/wp-includes/js/wp-emoji-release.min.js?ver=7.2"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const o=JSON.parse(t.text),s=(window._wpemojiSettings=o,"wpEmojiSettingsSupports"),i=["flag","emoji"];function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function f(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\udec8")}}function l(e,t,n,r){let a;if(!(a=("undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0})))throw new Error("Unable to obtain a 2D context for the emoji support tests.");a.textBaseline="top",a.font="600 32px Arial";const o={};return e.forEach(e=>{o[e]=t(a,e,n,r)}),o}function g(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}o.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{var e=function(){try{var e=sessionStorage.getItem(s);if(null===e)return null;var t=JSON.parse(e);if("object"==typeof t&&"number"==typeof t.timestamp&&(new Date).valueOf()<t.timestamp+604800&&"object"==typeof t.supportTests)return t.supportTests}catch(e){}return null}();if(e)t(e);else{if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&"function"==typeof URL.createObjectURL&&"undefined"!=typeof Blob)try{var n="postMessage("+l.toString()+"("+[JSON.stringify(i),u.toString(),p.toString(),f.toString()].join(",")+"));",r=new Blob([n],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{c(e.data),a.terminate(),t(e.data)})}catch(e){}e=l(i,u,p,f);c(e),t(e)}}).then(e=>{for(const a in e){var t=a,n=e[t];o.supports[t]=n,o.supports.everything=o.supports.everything&&n,"flag"!==t&&(o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&n)}var r;o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&!o.supports.flag,o.supports.everything||((r=o.source||{}).concatemoji?g(r.concatemoji):r.wpemoji&&r.twemoji&&(g(r.twemoji),g(r.wpemoji)))});
+//# sourceURL=https://www.ecrts.org/wp-includes/js/wp-emoji-loader.min.js
+</script>
+	<script type="text/javascript">
+	var cryout_global_content_width = 890;
+	var cryout_toTop_offset = 1200;
+			</script> 
+</body>
+</html>

@@ -149,6 +149,9 @@ taxonomy:
       - noms          # Network Operations and Management Symposium (同上)
       - ieice-rcs     # 電子情報通信学会 無線通信システム研究会 (RCS)
       - internet-conference  # インターネットコンファレンス (Internet Conference, 国内)
+      - iccci         # International Conference on Computer Communication and the Internet
+      - wfcs          # IEEE Factory Communication Systems (TSN・産業用通信)
+      - etfa          # IEEE Emerging Technologies and Factory Automation (TSN)
 
   # ---- Systems ------------------------------------------------------------
   # SE 全体(PL 寄りも 2026-10-26 から収録) + DS のうち hpc に入れなかった残り。

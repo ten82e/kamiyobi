@@ -5046,6 +5046,8 @@ it("「未確認」と出した行はそのまま検索できる（SPEC §7）",
     if (!String(r.ed.event_start || "").trim()) gaps.push("会期");
     if (!String(r.ed.place || "").trim()) gaps.push("開催地");
     if (!r.rankPairs.length) gaps.push("ランク");
+    // 日付のみの締切は残りの欄が揃っていても「時刻未確認」と出る（rtss27 で初めて現れた）。
+    if (r.dl?.precision === "date-only") gaps.push("時刻");
     return gaps;
   };
   const shownSet = new Set(

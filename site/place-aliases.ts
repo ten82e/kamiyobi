@@ -7,6 +7,8 @@
  * `tests/place_spelling_variants.test.ts`、`tests/place_query_alias.test.ts`）。
  */
 export const PLACE_QUERY_ALIASES_JA: string[][] = [
+  // LCN 2027 2026-12-23: a city that reached five recorded rows.
+  ["デイトナビーチ", "daytona beach"],
   // Published-data refresh 2026-12-07: cities that reached five recorded rows.
   ["合肥", "hefei"],
   ["ホーフェイ", "hefei"],

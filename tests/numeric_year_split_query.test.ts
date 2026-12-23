@@ -81,7 +81,7 @@ describe("数字で書いた先の年の形が、離した形と同じ行に出�
     expect(日の案内("2026年1月から")).toContain("その年の締切が収録に無ければ何も出ません");
   });
   it("第 470 回〜第 494 回の実測はこの回で変へて居ない", () => {
-    expect(列("2027年3月から").size).toBe(103);
+    expect(列("2027年3月から").size).toBe(104);
     expect(列("2026年12月から").size).toBe(96);
     expect(列("2026年1月から").size).toBe(456);
     expect(列("来年12月から").size).toBe(30);
@@ -93,7 +93,7 @@ describe("数字で書いた先の年の形が、離した形と同じ行に出�
     expect(列("来月 末日").size).toBe(178);
     expect(列("週 末").size).toBe(162);
     expect(列("ml から").size).toBe(0);
-    expect(列("締切時刻").size).toBe(181);
+    expect(列("締切時刻").size).toBe(182);
     expect(列("半 年後").size).toBe(3);
   });
 });

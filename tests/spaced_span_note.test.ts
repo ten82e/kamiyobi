@@ -109,7 +109,7 @@ describe("空格を交えた幅の打ち方", () => {
     [
       "180 日以内",
       "180日以内",
-      474,
+      475,
       ["hpc 2026年8月9日 deadline", "hpc 2027年2月5日 deadline"],
       ["hpc 2027年2月6日 deadline", "hpc 2026年8月8日 deadline"],
     ],

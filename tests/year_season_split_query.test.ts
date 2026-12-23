@@ -106,7 +106,7 @@ describe("年の語に旬を直に繋いだ形がその年 × その旬に解れ
     expect(列("明日以降").size).toBe(452);
     expect(列("来 上旬").size).toBe(68);
     expect(列("来月上旬").size).toBe(68);
-    expect(列("締切時刻").size).toBe(181);
+    expect(列("締切時刻").size).toBe(182);
     expect(列("半 年後").size).toBe(3);
     expect(列("一 週間後").size).toBe(13);
     expect(列("ml から").size).toBe(0);

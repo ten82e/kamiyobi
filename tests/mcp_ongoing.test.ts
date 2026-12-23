@@ -428,7 +428,7 @@ import {load} from "js-yaml";
 import {freshFullVenuePool} from ${JSON.stringify(join(repo, "tests/full_venue_pool.ts"))};
 import {setRoot,buildAll} from "./src/build.ts";
 const pool=freshFullVenuePool();
-if(pool.conferences.length!==749)throw new Error("full venue pool changed");
+if(pool.conferences.length!==752)throw new Error("full venue pool changed");
 setRoot(import.meta.dirname);
 globalThis.fetch=async()=>{throw new Error("network forbidden")};
 const config=load(fs.readFileSync(${JSON.stringify(join(repo, "config.yaml"))},"utf8"));
@@ -506,8 +506,9 @@ fs.rmSync(pool.raw,{recursive:true,force:true});
       });
     }
     for (const [query, kind, venueKey, count, raw] of [
-      ["ネットワーク", "registration", "percom", 1, 454],
-      ["分散システム", "registration", "percom", 1, 1701],
+      // ICCCI 2027 の参加登録締切が画面の期間に入り、ネットワーク単独は 0 件でなくなった。
+      ["percom ネットワーク", "registration", "percom", 1, 15],
+      ["分散システム", "registration", "percom", 1, 1709],
       ["3DV", "paper", "3dv", 6, 12],
       ["3DV", "abstract", "3dv", 3, 12],
       ["AAAI", "abstract", "aaai", 11, 53],

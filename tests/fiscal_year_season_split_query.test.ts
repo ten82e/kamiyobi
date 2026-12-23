@@ -67,7 +67,7 @@ describe("年度の語に旬を直に繋いだ形がその年度 × その旬に
   });
   it("第 470 回〜第 487 回の実測はこの回で変へて居ない", () => {
     expect(列("来年度末").size).toBe(4);
-    expect(列("来年度中").size).toBe(75);
+    expect(列("来年度中").size).toBe(76);
     expect(列("来年度 3月").size).toBe(4);
     expect(列("来年度3月").size).toBe(4);
     expect(列("来月初め").size).toBe(0);
@@ -76,7 +76,7 @@ describe("年度の語に旬を直に繋いだ形がその年度 × その旬に
     expect(列("週 末").size).toBe(162);
     expect(列("明日以降").size).toBe(452);
     expect(列("来 上旬").size).toBe(68);
-    expect(列("締切時刻").size).toBe(181);
+    expect(列("締切時刻").size).toBe(182);
     expect(列("半 年後").size).toBe(3);
     expect(列("一 週間後").size).toBe(13);
     expect(列("ml から").size).toBe(0);

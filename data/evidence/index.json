@@ -40,6 +40,15 @@
         "data/verification-ledger.json"
       ]
     },
+    "05bf370a9ccfb3930fbd625dd3e235c0fe9cee83e27b1713899a041506f554d1": {
+      "bytes": 644712,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/reverification-resolutions.json",
+        "data/snapshot.json",
+        "data/verification-ledger.json"
+      ]
+    },
     "07c39722e2187fca7dfce689ae338119476343eb548eb8c1ed7ee60e0fc2201a": {
       "bytes": 11606,
       "content_type": "application/octet-stream",
@@ -124,6 +133,14 @@
         "data/snapshot.json"
       ]
     },
+    "141840502422ecd7bc2f88405891929a0c74ad7c4587dcb4b0015cee1e29bf70": {
+      "bytes": 33078,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/manual.yaml",
+        "data/snapshot.json"
+      ]
+    },
     "14e1aa1beb01ee493b50387163f1204673c109022511c97bf4fb40eb52ce8781": {
       "bytes": 9355,
       "content_type": "application/octet-stream",
@@ -137,10 +154,7 @@
     "161808b5fae7c7fb2bee7278bbd0311071e4acb31d6cf19f99ed7fc0b09a1af8": {
       "bytes": 35384,
       "content_type": "application/octet-stream",
-      "references": [
-        "data/snapshot.json",
-        "data/verification-ledger.json"
-      ]
+      "references": []
     },
     "167b83f305574bbf2805825f3299923c9caf6ef0c5012d93e37788bc40cc5672": {
       "bytes": 9800,
@@ -162,11 +176,7 @@
     "19bcbe58c7f7e601b66e83baabcdda2969a9ad451fc60cb0cca51c1a50f77d0c": {
       "bytes": 11992,
       "content_type": "application/octet-stream",
-      "references": [
-        "data/reverification-resolutions.json",
-        "data/snapshot.json",
-        "data/verification-ledger.json"
-      ]
+      "references": []
     },
     "1a700cee7927bc493f1014287f434a94993a03170331c6b9dd5cfe27e8ffc5de": {
       "bytes": 4769,
@@ -183,6 +193,15 @@
         "data/curated.generated.yaml",
         "data/snapshot.json",
         "data/source-snapshots/local.json"
+      ]
+    },
+    "210123ee08b4b227527c3f9ce792059103adbc9a2e6c8657cff77689174a949f": {
+      "bytes": 50575,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/reverification-resolutions.json",
+        "data/snapshot.json",
+        "data/verification-ledger.json"
       ]
     },
     "225bafa0a9cdda28bcfc05f4403ac1085b3eeff4f8936509c4a41e1c1dd46ae8": {
@@ -267,6 +286,14 @@
         "data/verification-ledger.json"
       ]
     },
+    "2b6379cb4436d4c6b1e046cf9057d16d946a1fd15bb1b31d96d54212f3f1945b": {
+      "bytes": 213816,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/snapshot.json",
+        "data/verification-ledger.json"
+      ]
+    },
     "2c3b6f97366c13af5de782b6b6073432984770c9f0f576557732ed84fe0915b5": {
       "bytes": 23264,
       "content_type": "application/octet-stream",
@@ -338,6 +365,15 @@
         "data/verification-ledger.json"
       ]
     },
+    "3afc16837be12fde68285f2b86b47d8ab4f0a643d40dde614952bde6a27a5b7c": {
+      "bytes": 12808,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/reverification-resolutions.json",
+        "data/snapshot.json",
+        "data/verification-ledger.json"
+      ]
+    },
     "3df25f395b304760d846a06aebf4a3f726bfda1edf0398a6ceccf3be771538b0": {
       "bytes": 73027,
       "content_type": "application/octet-stream",
@@ -383,11 +419,7 @@
     "44c193dc7ad4ec6acbbad65496a693e628498960ca65592f93d5c387291a954c": {
       "bytes": 171708,
       "content_type": "application/octet-stream",
-      "references": [
-        "data/reverification-resolutions.json",
-        "data/snapshot.json",
-        "data/verification-ledger.json"
-      ]
+      "references": []
     },
     "461f26731d76116911c5f7cb1a1b842123a711b8cbb5a3a5451725e90768f254": {
       "bytes": 72106,
@@ -466,6 +498,15 @@
         "data/verification-ledger.json"
       ]
     },
+    "5236be55ceab03706d3dded4fc65acad42a4ca7d4fdb035cdb32117574a01022": {
+      "bytes": 9528,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/reverification-resolutions.json",
+        "data/snapshot.json",
+        "data/verification-ledger.json"
+      ]
+    },
     "53f80427fd3e7935279eb3387d15be2da7dba3d2db1979c7de1c1065965e9fa0": {
       "bytes": 11784,
       "content_type": "application/octet-stream",
@@ -482,6 +523,15 @@
         "data/curated.generated.yaml",
         "data/snapshot.json",
         "data/source-snapshots/local.json",
+        "data/verification-ledger.json"
+      ]
+    },
+    "584560eb8fba9b6b7ee8d82fb18db2d8d06099964a1cb7e29cbda3f52f67bf8f": {
+      "bytes": 172297,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/reverification-resolutions.json",
+        "data/snapshot.json",
         "data/verification-ledger.json"
       ]
     },
@@ -532,19 +582,12 @@
     "5fe95b8c53c3559fe539bc8cb31faaf378f970b20f0290089a310bfd319651ce": {
       "bytes": 213655,
       "content_type": "application/octet-stream",
-      "references": [
-        "data/snapshot.json",
-        "data/verification-ledger.json"
-      ]
+      "references": []
     },
     "6199e997dece26ed7f0e369e73923b865ba1cac9390fba2e9a3c4a534aa0e053": {
       "bytes": 9528,
       "content_type": "application/octet-stream",
-      "references": [
-        "data/reverification-resolutions.json",
-        "data/snapshot.json",
-        "data/verification-ledger.json"
-      ]
+      "references": []
     },
     "65830f6a656d7fa9d2c49539befbbe05769395d3a7b0cbfe01349d207b6688a9": {
       "bytes": 18306,
@@ -587,19 +630,12 @@
     "695f58cb04680f7b08f1ce08c81719466cbe39bd73131c75703055d842a574d7": {
       "bytes": 25349,
       "content_type": "application/octet-stream",
-      "references": [
-        "data/reverification-resolutions.json",
-        "data/snapshot.json",
-        "data/verification-ledger.json"
-      ]
+      "references": []
     },
     "6a54603c9dd8ed7446f65d6019ac7f490f1b42bf11d48f4a47aea4e8d1087b62": {
       "bytes": 20309,
       "content_type": "application/octet-stream",
-      "references": [
-        "data/snapshot.json",
-        "data/verification-ledger.json"
-      ]
+      "references": []
     },
     "6c94db3b66fd1b4e3ffaa52819dca36d770b039e01dbfdbb8d614197bac34ab5": {
       "bytes": 14221,
@@ -720,14 +756,18 @@
         "data/snapshot.json"
       ]
     },
-    "84f09ef0f326fb11d83236def28057bb56b28245506dbf43c20d6be838aea93e": {
-      "bytes": 652653,
+    "834eaf27928ba8c285b2a2ed3bc5db0dc2d508039166e503c63b32f9f61af243": {
+      "bytes": 23563,
       "content_type": "application/octet-stream",
       "references": [
-        "data/reverification-resolutions.json",
         "data/snapshot.json",
         "data/verification-ledger.json"
       ]
+    },
+    "84f09ef0f326fb11d83236def28057bb56b28245506dbf43c20d6be838aea93e": {
+      "bytes": 652653,
+      "content_type": "application/octet-stream",
+      "references": []
     },
     "8646e62b7b863709f586c7d12b76ce187fcdf1845049828bc421da61e6c389c7": {
       "bytes": 384948,
@@ -772,6 +812,14 @@
       "references": [
         "data/snapshot.json",
         "data/verification-ledger.json"
+      ]
+    },
+    "8f748d0b1a9f11a15da929ae3d81c97443b0f6c5a5eba16f78247e430bff97b4": {
+      "bytes": 9752,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/overrides.yaml",
+        "data/snapshot.json"
       ]
     },
     "94d638e1df49fddab0e7dab40641699f0649e0cc2a88eb574261fddee1561dcc": {
@@ -821,6 +869,14 @@
         "data/source-snapshots/local.json"
       ]
     },
+    "9dade51bc4c52ab813b9723fb3bc074ead4a4d92936d6e196e3971d9615e8e5e": {
+      "bytes": 6450,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/overrides.yaml",
+        "data/snapshot.json"
+      ]
+    },
     "9fa0ec2dc4e5a161e31f2e34a9f9738e80d2ce7ac80f885dd1f47c17464a1294": {
       "bytes": 653177,
       "content_type": "application/octet-stream",
@@ -836,6 +892,14 @@
       "references": [
         "data/overrides.yaml",
         "data/snapshot.json"
+      ]
+    },
+    "a328f122c5e2b2f503c3c2ed5347342677e443888cc44fc24aba59571d35cdbf": {
+      "bytes": 100693,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/snapshot.json",
+        "data/verification-ledger.json"
       ]
     },
     "aa2fc624a192b7a9cce8b6ad707d6c02a45f4c6b726ff5c9327d24da327ed0b3": {
@@ -893,6 +957,14 @@
         "data/verification-ledger.json"
       ]
     },
+    "b7342ba3bd06a1c92d2899e31810dd7a796997618b4ead690a18af0181f83619": {
+      "bytes": 15844,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/snapshot.json",
+        "data/verification-ledger.json"
+      ]
+    },
     "b8eaad25f2fd07862684f630e200c51d94564ba54e0658905bed0456748de3dc": {
       "bytes": 33593,
       "content_type": "application/octet-stream",
@@ -926,8 +998,32 @@
         "data/verification-ledger.json"
       ]
     },
+    "bdece7079fe925a24095c53cc1dd93ace1403153fd3856108167bcc955b7bcba": {
+      "bytes": 35385,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/snapshot.json",
+        "data/verification-ledger.json"
+      ]
+    },
+    "be012e94fc9f33aeba044be0fb6fb05f1bb5caab0a8196bc0a3db24d69677cc6": {
+      "bytes": 35230,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/manual.yaml",
+        "data/snapshot.json"
+      ]
+    },
     "bf4ea3e190a3f5f473388e2b772a4d32306f8634aacac85be4d5851410fbe35e": {
       "bytes": 9284,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/snapshot.json",
+        "data/verification-ledger.json"
+      ]
+    },
+    "c04fcd6f1443fbc5445e079348c50d61a182af4e93ef157fa8577fcbcd29ba03": {
+      "bytes": 10152,
       "content_type": "application/octet-stream",
       "references": [
         "data/snapshot.json",
@@ -967,6 +1063,14 @@
       "content_type": "application/octet-stream",
       "references": [
         "data/evidence/reviews/recovered-captures-20261004.json",
+        "data/snapshot.json",
+        "data/verification-ledger.json"
+      ]
+    },
+    "cbf268ebb68992eb91acd667e860f2b46591fdfdd64320b82667ee8e7801cc85": {
+      "bytes": 20310,
+      "content_type": "application/octet-stream",
+      "references": [
         "data/snapshot.json",
         "data/verification-ledger.json"
       ]
@@ -1023,17 +1127,30 @@
       "bytes": 92129,
       "content_type": "application/octet-stream",
       "references": [
-        "data/overrides.yaml"
+        "data/overrides.yaml",
+        "data/snapshot.json"
+      ]
+    },
+    "d4146b3c2c4b086b777edc54113c9dc853649227885a2af23c439e108ac4a887": {
+      "bytes": 55865,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/manual.yaml",
+        "data/snapshot.json"
+      ]
+    },
+    "d48a76c91b4983e6832a5b0310c0227aaf9339f3762a2a34cebe657da6ce073b": {
+      "bytes": 557848,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/manual.yaml",
+        "data/snapshot.json"
       ]
     },
     "d60dc0ed350998b1a879efc0a6cc6dec0d359307c9e5d8c970dff5c672a3e09c": {
       "bytes": 49253,
       "content_type": "application/octet-stream",
-      "references": [
-        "data/reverification-resolutions.json",
-        "data/snapshot.json",
-        "data/verification-ledger.json"
-      ]
+      "references": []
     },
     "d654fae08ca0415ef7d0b7d34c50fc123f16a415e89d04a0b6e37c0c4e5282dd": {
       "bytes": 211759,
@@ -1088,8 +1205,7 @@
       "references": [
         "data/curated.generated.yaml",
         "data/snapshot.json",
-        "data/source-snapshots/local.json",
-        "data/verification-ledger.json"
+        "data/source-snapshots/local.json"
       ]
     },
     "e36a837b58b55e998aa952e7e15a50a502e2c7dbb122ac881e6e63989e0bdc30": {
@@ -1118,23 +1234,28 @@
         "data/verification-ledger.json"
       ]
     },
+    "e576d9a1ec640de5221eabb972a3a343bad82f95e6ce33f43e065647aa33901b": {
+      "bytes": 8196,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/reverification-resolutions.json",
+        "data/snapshot.json",
+        "data/verification-ledger.json"
+      ]
+    },
     "e5c1fae3d33f06e34560a4c3f9d7d1ad2a7bd1ce0ca97a4266694b2cd09ac90f": {
       "bytes": 8196,
       "content_type": "application/octet-stream",
       "references": [
         "data/curated.generated.yaml",
         "data/snapshot.json",
-        "data/source-snapshots/local.json",
-        "data/verification-ledger.json"
+        "data/source-snapshots/local.json"
       ]
     },
     "e748570e25b2ddd1171959893cfaa5df1bce564cf02bd51be8968318c808f9fa": {
       "bytes": 23261,
       "content_type": "application/octet-stream",
-      "references": [
-        "data/snapshot.json",
-        "data/verification-ledger.json"
-      ]
+      "references": []
     },
     "e8a071d8c5ca8ddb3b0e086082b0d6b61c04e8255ddcfb1b0fa6db77e7bb7b7a": {
       "bytes": 13154,
@@ -1158,8 +1279,7 @@
       "references": [
         "data/curated.generated.yaml",
         "data/snapshot.json",
-        "data/source-snapshots/local.json",
-        "data/verification-ledger.json"
+        "data/source-snapshots/local.json"
       ]
     },
     "eb9b0aed70393198a0a3c3d80ecbcf121854c6fc9f6a6c6af97c5e929dacbb92": {
@@ -1198,7 +1318,6 @@
       "content_type": "application/octet-stream",
       "references": [
         "data/reverification-resolutions.json",
-        "data/snapshot.json",
         "data/verification-ledger.json"
       ]
     },
@@ -1268,6 +1387,15 @@
       "bytes": 16741,
       "content_type": "application/octet-stream",
       "references": [
+        "data/snapshot.json",
+        "data/verification-ledger.json"
+      ]
+    },
+    "ff0e373a85439f0f566e1e42456e70d0c39c3bfcfd661c73733bd0dedc77e22e": {
+      "bytes": 27199,
+      "content_type": "application/octet-stream",
+      "references": [
+        "data/reverification-resolutions.json",
         "data/snapshot.json",
         "data/verification-ledger.json"
       ]

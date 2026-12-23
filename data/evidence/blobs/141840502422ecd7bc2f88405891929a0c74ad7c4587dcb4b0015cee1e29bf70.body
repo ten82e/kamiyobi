@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.121.2">
+    <meta name="generator" content="Relearn 5.23.2+tip">
+    <meta name="description" content="23rd IEEE International Conference on Factory Communication Systems (WFCS 2027), April 20-23, 2027, Bilbao, Spain">
+    <meta name="author" content="WFCS 2027 Organizing Committee">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://wfcs2027.ieee-ies.org/images/slideshow/Banner_Bottom_WFCS_2.png">
+    <meta name="twitter:title" content="Calls &amp; Dates :: IEEE WFCS 2027">
+    <meta name="twitter:description" content="23rd IEEE International Conference on Factory Communication Systems (WFCS 2027), April 20-23, 2027, Bilbao, Spain">
+    <meta property="og:title" content="Calls &amp; Dates :: IEEE WFCS 2027">
+    <meta property="og:description" content="23rd IEEE International Conference on Factory Communication Systems (WFCS 2027), April 20-23, 2027, Bilbao, Spain">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://wfcs2027.ieee-ies.org/calls_and_dates/index.html">
+    <meta property="og:image" content="https://wfcs2027.ieee-ies.org/images/slideshow/Banner_Bottom_WFCS_2.png">
+    <meta property="og:site_name" content="IEEE WFCS 2027">
+    <title>Calls &amp; Dates :: IEEE WFCS 2027</title>
+    <link href="../calls_and_dates/index.xml" rel="alternate" type="application/rss+xml" title="Calls &amp; Dates :: IEEE WFCS 2027">
+    <link href="../calls_and_dates/sitemap.xml" rel="sitemap" type="application/xml" title="Calls &amp; Dates :: IEEE WFCS 2027">
+    <link href="../images/favicon.png?1796918049" rel="icon" type="image/png">
+    <!-- https://github.com/filamentgroup/loadCSS/blob/master/README.md#how-to-use -->
+    <link href="../css/fontawesome-all.min.css?1796918049" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../css/fontawesome-all.min.css?1796918049" rel="stylesheet"></noscript>
+    <link href="../css/nucleus.css?1796918049" rel="stylesheet">
+    <link href="../css/auto-complete.css?1796918049" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../css/auto-complete.css?1796918049" rel="stylesheet"></noscript>
+    <link href="../css/perfect-scrollbar.min.css?1796918049" rel="stylesheet">
+    <link href="../css/fonts.css?1796918049" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../css/fonts.css?1796918049" rel="stylesheet"></noscript>
+    <link href="../css/theme.css?1796918049" rel="stylesheet">
+    <link href="../css/theme-zen-light.css?1796918049" rel="stylesheet" id="R-variant-style">
+    <link href="../css/chroma-relearn-light.css?1796918049" rel="stylesheet" id="R-variant-chroma-style">
+    <link href="../css/variant.css?1796918049" rel="stylesheet">
+    <link href="../css/print.css?1796918049" rel="stylesheet" media="print">
+    <link href="../css/ie.css?1796918049" rel="stylesheet">
+    <script src="../js/url.js?1796918049"></script>
+    <script src="../js/variant.js?1796918049"></script>
+    <script>
+      // hack to let hugo tell us how to get to the root when using relativeURLs, it needs to be called *url= for it to do its magic:
+      // https://github.com/gohugoio/hugo/blob/145b3fcce35fbac25c7033c91c1b7ae6d1179da8/transform/urlreplacers/absurlreplacer.go#L72
+      window.index_js_url="../index.search.js";
+      var root_url="../";
+      var baseUri=root_url.replace(/\/$/, '');
+      window.relearn = window.relearn || {};
+      window.relearn.baseUriFull='https:\/\/wfcs2027.ieee-ies.org/';
+      // variant stuff
+      window.relearn.themeVariantModifier='';
+      window.variants && variants.init( [ 'zen-light' ] );
+      // translations
+      window.T_Copy_to_clipboard = `Copy to clipboard`;
+      window.T_Copied_to_clipboard = `Copied to clipboard!`;
+      window.T_Copy_link_to_clipboard = `Copy link to clipboard`;
+      window.T_Link_copied_to_clipboard = `Copied link to clipboard!`;
+      window.T_Reset_view = `Reset view`;
+      window.T_View_reset = `View reset!`;
+      window.T_No_results_found = `No results found for "{0}"`;
+      window.T_N_results_found = `{1} results found for "{0}"`;
+    </script>
+  </head>
+  <body class="mobile-support html disableInlineCopyToClipboard" data-url="../calls_and_dates/index.html">
+        <div id="R-body" class="default-animation">
+          <div id="R-body-overlay"></div>
+          <nav id="R-topbar">
+            <div class="topbar-wrapper">
+              <div class="topbar-area topbar-area-start" data-area="start">
+            <div class="topbar-button topbar-button-sidebar" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide"><button class="topbar-control" onclick="toggleNav()" type="button" title="Menu (CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button>
+            </div>
+              </div>
+              <span class="topbar-breadcrumbs highlightable">
+                Calls &amp; Dates
+              </span>   
+
+
+<div class="navbar">
+   
+   <ul class="nav navbar-nav nav-flex-icons ml-auto">
+     <li class="nav-item">
+       <a href="http://www.ieee-ies.org/" target="_blank" rel="noopener" class="navbar-brand">
+         <img src="../images/ies.png" height="40" alt="" class="nav-image">
+       </a>
+     </li>
+     <li class="nav-item">
+       <a href="https://www.ieee.org/" target="_blank" rel="noopener" class="navbar-brand">
+         <img src="../images/ieee.png" height="40" alt="" style="margin-right: 1.4em;" class="nav-image">
+       </a>
+     </li>
+   </ul>
+</div>
+
+ <style>
+   .navbar {
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+       padding: 10px;
+   }
+
+   .nav {
+        list-style-type: none;  
+        padding: 0;  
+        margin: 0;  
+        display: flex;  
+    }
+    
+    
+   .nav-flex-icons {
+       display: flex;
+       align-items: center;
+       justify-content: flex-end;  
+   }
+
+   .nav-item {
+       margin-left: 10px;  
+   }
+
+   .nav-item img {
+       height: 50px; 
+       width: auto;  
+       max-height: 50px;  
+   }
+
+    
+   @media (max-width: 768px) {
+       .nav-flex-icons {
+           justify-content: center;  
+       }
+
+       .nav-item img {
+           max-height: 40px;  
+       }
+
+   }
+
+   @media (max-width: 576px) {
+      .nav-item {
+           margin-left: 5px;  
+       }
+
+       .nav-item:first-child img {
+       margin-right: 10px;  
+      }
+
+       .nav-item img {
+           max-height: 30px;  
+       }
+    }
+
+    @media (max-width: 370px) {
+
+      .nav-item:first-child img {
+       margin-right: 10px;  
+   }
+
+       .nav-item img {
+           max-height: 20px;  
+       }
+
+    }
+</style>
+
+              <div class="topbar-area topbar-area-end" data-area="end">
+            <div class="topbar-button topbar-button-more" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show"><button class="topbar-control" onclick="toggleTopbarFlyout(this)" type="button" title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+                  <div class="topbar-area topbar-area-more" data-area="more">
+                  </div>
+                </div>
+              </div>
+            </div>
+              </div>
+            </div>
+          </nav>
+          <div id="R-main-overlay"></div>
+          <main id="R-body-inner" class="highlightable default" tabindex="-1">
+            <div class="flex-block-wrapper">
+          <article class="default">
+            <header class="headline">
+            </header>
+<h1></h1>
+
+<h2 id="wfcs-2027-call-for-papers">WFCS 2027 Call for Papers</h2>
+<p>Follow the Link: <a href="../pdf_files/WFCS2027-CFP.pdf"><strong>WFCS2027-CFP.pdf</strong></a></p>
+<h2 id="specific-tracks-and-dates">Specific Tracks and Dates</h2>
+<p>Regular, Special Session and Work-in-Progress papers must be submitted through the IEEE IES Conference Management System at <a href="https://confcomm.ieee-ies.org/app/general/conferences/WFCS27/initial-submission" target="_blank"><strong>ConfComm</strong></a>. Authors must first register in the system; once an account has been created, manuscripts can be submitted to WFCS 2027. During the submission process, authors will be asked to select the track to which the manuscript is submitted: <strong>Regular Track</strong>, <strong>Work-in-Progress</strong>, or one of the <strong>Special Sessions (SS01 to SS06)</strong>. Demonstration papers and tutorial proposals follow their own procedures (see <a href="#call-for-demonstration-papers">Call for Demonstration Papers</a> and <a href="#call-for-tutorials">Call for Tutorials</a>).</p>
+<table>
+<thead>
+<tr>
+<th><a href="#call-for-regular-and-special-session-papers"><strong>Call for Special Session Papers</strong></a></th>
+<th>Day</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deadline  (All Special Sessions)</td>
+<td>Mon</td>
+<td>January 11, 2027</td>
+</tr>
+<tr>
+<td>Notification (All Special Sessions)</td>
+<td>Mon</td>
+<td>February 22, 2027</td>
+</tr>
+<tr>
+<td>Final Paper (All Special Sessions)</td>
+<td>Wed</td>
+<td>March 3, 2027</td>
+</tr>
+<tr>
+<td><strong>SS01:</strong> Interoperability in Industrial Communication System <a href="../pdf_files/WFCS2027-CFP-SS01-Interoperability%20in%20Industrial%20Communication%20Systems.pdf">SS01 CFP</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>SS02:</strong> Cybersecure Industrial Networks for the AI and 6G Era <a href="../pdf_files/WFCS2027-CFP-SS02-Cybersecure%20Industrial%20Networks%20for%20the%20AI%20and%206G.pdf">SS02 CFP</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>SS03:</strong> Wireless Industrial Testbeds, Digital Twins, Datasets, and Experimental Evaluations <a href="../pdf_files/WFCS2027-CFP-SS03-Wireless%20Industrial%20Testbeds%20-%20Digital%20Twins%20-%20Datasets%20-%20Experiments.pdf">SS03 CFP</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>SS04:</strong> AI-Native Wi-Fi and Unlicensed Spectrum Technologies for Industrial 6G Networks of Networks <a href="../pdf_files/WFCS2027-CFP-SS04-AI-Native%20Wi-Fi%20and%20Unlicensed%20Spectrum%20Technologies%20for%20Industrial%206G.pdf">SS04 CFP</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>SS05:</strong> Explainable AI and Intelligent Edge-Cloud Computing for Energy-Efficient Industrial IoT and Distributed Systems <a href="../pdf_files/WFCS2027-CFP-SS05-Explainable%20AI%20and%20Intelligent%20Edge-Cloud%20Computing.pdf">SS05 CFP</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>SS06:</strong> Predictable Industrial Communication based on TSN, 5G, Wi-Fi and their Hybrids <a href="../pdf_files/WFCS2027-CFP-SS06-Predictable%20Industrial%20Communication.pdf">SS06 CFP</a></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th><a href="#call-for-regular-and-special-session-papers"><strong>Call for Regular Papers</strong></a></th>
+<th>Day</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deadline</td>
+<td>Mon</td>
+<td>January 11, 2027</td>
+</tr>
+<tr>
+<td>Notification</td>
+<td>Mon</td>
+<td>February 22, 2027</td>
+</tr>
+<tr>
+<td>Final Paper</td>
+<td>Wed</td>
+<td>March 3, 2027</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th><a href="#call-for-work-in-progress-wip-papers"><strong>Call for Work-in-Progress</strong></a> and <a href="#call-for-demonstration-papers"><strong>Demonstration Papers</strong></a></th>
+<th>Day</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deadline</td>
+<td>Mon</td>
+<td>February 22, 2027</td>
+</tr>
+<tr>
+<td>Notification</td>
+<td>Thu</td>
+<td>March 18, 2027</td>
+</tr>
+<tr>
+<td>Final Paper</td>
+<td>Fri</td>
+<td>April 2, 2027</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th><a href="#call-for-tutorials"><strong>Call for Tutorials</strong></a></th>
+<th>Day</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deadline</td>
+<td>Fri</td>
+<td>January 29, 2027</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="registration">Registration</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Day</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Early Bird</td>
+<td>Fri</td>
+<td>March 19, 2027</td>
+</tr>
+<tr>
+<td>Standard</td>
+<td>Fri</td>
+<td>April 9, 2027</td>
+</tr>
+</tbody>
+</table>
+<div style="margin-top: 3rem;"></div>
+
+<!--
+## SPECIAL SESSION PROPOSALS SUBMISSION SUMMARY
+
+Special Session Proposal: strictly following the [**IEEE conference template**](https://www.ieee.org/conferences/publishing/templates.html)
+-->
+<hr>
+<h2 id="paper-submission-summary">Paper Submission Summary</h2>
+<p>Regular and Special Session Papers: up to 8 double-column pages, following the <a href="https://www.ieee.org/conferences/publishing/templates.html" target="_blank"><strong>IEEE conference template</strong></a>.</p>
+<p>Work-in-Progress (WiP) Papers: up to 4 double-column pages, following the <a href="https://www.ieee.org/conferences/publishing/templates.html" target="_blank"><strong>IEEE conference template</strong></a>.</p>
+<p>Demonstration Papers: 2–3 double-column pages, following the <a href="https://www.ieee.org/conferences/publishing/templates.html" target="_blank"><strong>IEEE conference template</strong></a>.</p>
+<p>All accepted regular, special session, WiP, and demonstration papers that are presented at the conference will be published in the IEEE proceedings and submitted for inclusion in <a href="https://ieeexplore.ieee.org/" target="_blank"><strong>IEEE Xplore</strong></a>.</p>
+<hr>
+<h2 id="call-for-regular-and-special-session-papers">Call for Regular and Special Session Papers</h2>
+<!Initial Author Instructions – Full Paper Preparation for Regular and Special Session Papers!>
+<p>Authors are invited to submit full papers reporting original research through the IEEE IES Conference Management System at <a href="https://confcomm.ieee-ies.org/app/general/conferences/WFCS27/initial-submission" target="_blank"><strong>ConfComm</strong></a>. The working language of the conference is English. Regular papers are typically 6–8 pages long, with a maximum of eight (8) pages; papers shorter than 5 pages may be automatically rejected.</p>
+<p>The draft version of the paper must be submitted for review before the submission deadline (<a href="#specific-tracks-and-dates"><strong>link to important dates</strong></a>). Authors of accepted papers must submit the final version by its deadline, register for the conference, and present their paper(s) in person. Final papers are limited to 8 pages without exception.</p>
+<p>IEEE is strict about PDF requirements for inclusion in IEEE Xplore®. Please use the IEEE <a href="https://www.ieee.org/conferences/publishing/templates.html" target="_blank"><strong>TEMPLATES IN MS Word and LaTeX</strong></a> without modifying the style or format under any circumstances. A4 page size is preferred, but letter size is also accepted. More information on formatting papers for IEEE IES conferences is available on this <a href="https://www.ieee-ies.org/conferences/paper-format-for-conferences" target="_blank"><strong>page</strong></a>. PDF compliance will be checked internally.</p>
+<p>Only original work that has not been previously published or copyrighted may be submitted. Originality will be verified with the Crossref Similarity Check service against a large database of published articles. Papers that violate IEEE&rsquo;s publication principles may be summarily rejected, and severe violations may lead to disciplinary action by IEEE.</p>
+<hr>
+<h2 id="call-for-work-in-progress-wip-papers">Call for Work-in-Progress (WiP) Papers</h2>
+<p>Work-in-Progress (WiP) papers describe research that has not yet produced the results required for a regular paper but that, due to its novelty and potential impact, deserves to be shared with the community at an early stage. WiP papers follow the same guidelines as regular papers (including IEEE templates and PDF requirements), but are limited to four (4) pages, including references. Submit WiP papers through the IEEE IES Conference Management System at <a href="https://confcomm.ieee-ies.org/app/general/conferences/WFCS27/initial-submission" target="_blank"><strong>ConfComm</strong></a>.</p>
+<p>Each WiP paper will be presented by one of the authors in a short 5-minute oral presentation, without discussion, in its session. Authors must also prepare a poster for the discussion forum that follows the presentations.</p>
+<p>Accepted and presented papers will be copyrighted to IEEE and published in the conference proceedings and in the IEEE Xplore® Digital Library.</p>
+<hr>
+<h2 id="call-for-demonstration-papers">Call for Demonstration Papers</h2>
+<p>Follow the Link: <a href="../pdf_files/WFCS2027-Call-for-Demos.pdf"><strong>WFCS2027-Call-for-Demos.pdf</strong></a></p>
+<p>Demo proposals take the form of a 2–3-page paper, written in English using the standard IEEE two-column conference template, including an architecture description and an illustration of the elements to be demonstrated. Authors are encouraged to include a link to a short 5–10-minute video of the demonstration. A separate PDF document should describe the set-up details and requirements (e.g., electricity, internet access).</p>
+<p><strong>How to submit (deadline: February 22, 2027):</strong> upload both the demo paper and the requirements document via the <a href="https://unibox.uni-rostock.de/preparefilelink?folderID=2Qc9LGRb9tZiXvYB4SXDD" target="_blank"><strong>demo upload form</strong></a> (password: <strong>WFCS</strong>) and send an email to <a href="mailto:demos.wfcs2027@ehu.eus">demos.wfcs2027@ehu.eus</a>.</p>
+<p>Proposals will be reviewed by the IEEE WFCS 2027 program committee and approved based on available demo space and the following criteria:</p>
+<ul>
+<li>Significance and originality of the contribution or demonstrated best practice</li>
+<li>Expected impact and interest for conference attendees</li>
+<li>Quality, maturity, and technical depth of the implementation</li>
+</ul>
+<p>Accepted demo papers will be included in the conference proceedings. At least one author of each accepted demo must register at the full rate, give a short introductory presentation, and present the demonstration during the conference. Demonstrations may include live presentations, remote connections to laboratory setups, prerecorded videos, posters, or a combination of these.</p>
+<hr>
+<h2 id="call-for-tutorials">Call for Tutorials</h2>
+<p>Follow the Link: <a href="../pdf_files/WFCS2027-Call-for-Tutorials.pdf"><strong>WFCS2027-Call-for-Tutorials.pdf</strong></a></p>
+<p>The WFCS 2027 Tutorials Committee invites experts from academia and industry to present a tutorial on Agentic AI, Joint Communication and Sensing (JCAS/ISAC), or Security for Factory Communication Systems. Tutorials should bring the audience up to speed, combining fundamentals with practical insight and hands-on elements, and openly discuss the potential and limitations of these technologies.</p>
+<p>Tutorials will take place on April 20, 2027, together with the demonstration sessions, at Bizkaia Aretoa (EHU), Bilbao. The program will include 1–2 topics with 1–2 sessions each.</p>
+<p>To submit, email a short proposal with the authors&rsquo; bios and the tutorial abstract to the Tutorials Co-Chairs at <a href="mailto:tutorial.wfcs2027@ehu.eus">tutorial.wfcs2027@ehu.eus</a> by <strong>January 29, 2027</strong>. If the proposal is accepted, the final title and abstract, the names, affiliations, short biographies and photos of all speakers, and the technical requirements for the session (equipment, connectivity, demonstration needs) will be requested.</p>
+<p>Tutorials are selected by the Tutorials Committee in coordination with the Technical Program Committee and the General Chairs.</p>
+<hr>
+<h3 id="sponsors">Sponsors</h3>
+<div style="display:flex; justify-content:center; gap:1.25rem;">
+      <a href="https://www.ieee-ies.org/">
+  <img src="../images/IES_IEEE_2.png" style="width:743px; height:140px; object-fit:contain;">
+          </a>
+   <a href="https://www.ehu.eus/en/en-home">
+  <img src="../images/EHU_logotipo_positiboa_BAXUA.png" style="width:325px; height:140px; object-fit:contain;">
+       </a>
+    <a href="https://www.uni-rostock.de/en/">
+  <img src="../images/rostock_logo.png" style="width:446px; height:140px; object-fit:contain;">
+       </a>
+   <a href="https://www.mdu.se/en/malardalen-university">
+  <img src="../images/MDU.PNG" style="width:226px; height:140px; object-fit:contain;">
+       </a>
+         <a href="https://www.cnr.it/en">
+  <img src="../images/CNR-Logo.png" style="width:157px; height:140px; object-fit:contain;">
+             </a>
+</div>
+<div style="margin-top: 15rem;"></div>
+
+
+            <footer class="footline">
+
+
+
+
+
+
+            </footer>
+          </article>
+        </div><footer>
+  <div id="R-homelinks" class="default-animation homelinks">
+    <hr class="padding">
+  </div>
+  <div class="footer-content">
+      
+      
+      <div class="footer-section">
+        <p> Powered by the Web & Information Committee of the IEEE Industrial Electronics Society</p>
+      </div>
+      
+      <div class="footer-section social-section">
+          <a href="https://www.facebook.com/IndustrialElectronicsSociety/" target="_blank" class="social-icon">
+              <img src="https://www.ieee-ies.org/modules/mod_ieeesocialmedia/icons/facebook.png" alt="Facebook">
+          </a>
+          <a href="https://twitter.com/ieee_ies" target="_blank" class="social-icon">
+              <img src="https://www.ieee-ies.org/modules/mod_ieeesocialmedia/icons/twitter.png" alt="Twitter">
+          </a>
+          <a href="https://www.linkedin.com/groups/3124640" target="_blank" class="social-icon">
+              <img src="https://www.ieee-ies.org/modules/mod_ieeesocialmedia/icons/linkedin.png" alt="LinkedIn">
+          </a>
+          <a href="https://www.youtube.com/channel/UCKg8GNii0Q-ieXE56AXosGg/featured" target="_blank" class="social-icon">
+              <img src="https://www.ieee-ies.org/modules/mod_ieeesocialmedia/icons/youtube.png" alt="YouTube">
+          </a>
+          <a class="btn btn-primary" href="https://www.ieee-ies.org/index.php?option=com_content&view=article&id=356" target="_blank">Invitation to join IEEE IES</a>
+      </div>
+
+      
+      <div class="footer-section">
+          <p class="sitename">IEEE Industrial Electronics Society</p>
+          <p>&copy; Copyright 2026 IEEE - All rights reserved. A not-for-profit organization, IEEE is the world's largest technical professional organization dedicated to advancing technology for the benefit of humanity.</p>
+      </div>
+  </div>
+</footer>
+
+
+
+<style>
+footer .wic-section {
+    display: flex;
+    justify-content: flex-start;  
+    width: 100%;
+}
+
+footer .wic-section .logo {
+    display: block;
+    margin-left: 0 !important;  
+    margin-right: auto;
+
+    width: auto;  
+    max-height: 170px;  
+    text-align: left;
+}
+
+ 
+footer .wic-section {
+    align-items: center;
+    justify-content: flex-start !important;  
+}
+
+.social-section {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.social-icon {
+    margin-right: 15px;
+    width: 34px;
+    height: 34px;
+}
+
+.social-icon img {
+    width: 100%;
+    height: auto;
+}
+
+.btn-primary {
+    background-color: #ec8c00;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background-color: #ec8c00;
+}
+
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    .social-icon, .btn-primary {
+        margin-bottom: 10px;
+    }
+}
+
+
+</style>
+
+      </main>
+    </div>
+    <aside id="R-sidebar" class="default-animation">
+      <div id="R-header-topbar" class="default-animation"></div>
+      <div id="R-header-wrapper" class="default-animation">
+        <div id="R-header" class="default-animation">
+          <style>
+            #R-logo svg,
+            #R-logo svg * {
+              color: #282828;
+              color: var(--MENU-SECTIONS-BG-color);
+              fill: #282828 !important;
+              fill: var(--MENU-SECTIONS-BG-color) !important;
+              opacity: .945;
+            }
+            a#R-logo {
+              color: #282828;
+              color: var(--MENU-SECTIONS-BG-color);
+              font-family: 'Work Sans', 'Helvetica', 'Tahoma', 'Geneva', 'Arial', sans-serif;
+              font-size: 1.875rem;
+              font-weight: 300;
+              margin-top: -.8125rem;
+              max-width: 60%;
+              text-transform: uppercase;
+              width: 14.125rem;
+              white-space: nowrap;
+            }
+            a#R-logo:hover {
+              color: #282828;
+              color: var(--MENU-SECTIONS-BG-color);
+            }
+            #R-logo svg {
+              margin-bottom: -1.25rem;
+              margin-inline-start: -1.47rem;
+              margin-inline-end: .5rem;
+              width: 40.5%;
+            }
+            @media only all and (max-width: 59.999rem) {
+              a#R-logo {
+                font-size: 1.5625rem;
+                margin-top: -.1875rem;
+              }
+              #R-logo svg {
+                margin-bottom: -.75rem;
+                margin-inline-start: -1.47rem;
+                margin-inline-end: .5rem;
+              }
+            }
+            @media all and (-ms-high-contrast:none) {
+              /* IE11s understanding of positioning is weird at best */
+              a#R-logo {
+                margin-top: -3.625rem;
+              }
+              #R-logo svg {
+                margin-bottom: -3.875rem;
+                margin-left: -1.47rem;
+                margin-right: .5rem;
+              }
+            }
+            @media only all and (-ms-high-contrast:none) and (max-width: 59.999rem) {
+              #R-logo svg {
+                margin-left: -1.47rem;
+                margin-right: .5rem;
+              }
+            }
+          </style>
+          <a id="R-logo" href="../index.html">
+            <img src="../images/logo.png" alt="Site Logo">
+          </a>
+        </div>
+        
+      </div>
+       
+      <div id="R-homelinks" class="default-animation homelinks">
+        
+        <hr class="padding">
+      </div>
+      <div id="R-content-wrapper" class="highlightable">
+        <div id="R-topics">
+          <ul class="enlarge morespace collapsible-menu">
+              <li data-nav-id="/index.html" class=""><a class="padding" href="../index.html">Home</a></li>
+      
+          
+          
+          <li data-nav-id="/news_and_updates/index.html" class=""><a class="padding" href="../news_and_updates/index.html">News and Updates</a></li>
+      
+          
+          
+          <li data-nav-id="/committee/index.html" class=""><a class="padding" href="../committee/index.html">Committees</a></li>
+      
+          
+          
+          <li data-nav-id="/calls_and_dates/index.html" class="active"><a class="padding" href="../calls_and_dates/index.html">Calls &amp; Dates</a></li>
+      
+          
+          
+          <li data-nav-id="/industry_forum/index.html" class=""><a class="padding" href="../industry_forum/index.html">Industry Forum</a></li>
+      
+          
+          
+          <li data-nav-id="/accommodation/index.html" class=""><a class="padding" href="../accommodation/index.html">Accommodation</a></li>
+      
+          
+          
+          <li data-nav-id="/travel/index.html" class=""><a class="padding" href="../travel/index.html">Travel Information</a></li>
+      
+          
+          
+          <li data-nav-id="/program/index.html" class=""><a class="padding" href="../program/index.html">Program</a></li>
+      
+      
+          
+          
+          <li data-nav-id="/submissions/index.html" class=""><a class="padding" href="../submissions/index.html">Submission</a></li>
+      
+          </ul>
+          <div class="seararea">
+                  <form action="../search.html" method="get"><div class="searchbox default-animation">
+          <button class="search-detail" type="submit" title="Search (CTRL+ALT+f)"><i class="fas fa-search"></i></button>
+          <label class="a11y-only" for="R-search-by">Search</label>
+          <input data-search-input id="R-search-by" name="search-by" class="search-by" type="search" placeholder="Search...">
+          <button class="search-clear" type="button" data-search-clear="" title="Clear search"><i class="fas fa-times" title="Clear search"></i></button>
+        </div></form>
+        <script>
+          var contentLangs=['en'];
+        </script>
+        <script src="../js/auto-complete.js?1796918049" defer></script>
+        <script src="../js/lunr/lunr.min.js?1796918049" defer></script>
+        <script src="../js/lunr/lunr.stemmer.support.min.js?1796918049" defer></script>
+        <script src="../js/lunr/lunr.multi.min.js?1796918049" defer></script>
+        <script src="../js/lunr/lunr.en.min.js?1796918049" defer></script>
+        <script src="../js/search.js?1796918049" defer></script>
+          </div>
+        </div>
+        <div class="padding footermargin footerLangSwitch footerVariantSwitch footerVisitedLinks footerFooter showFooter"></div>
+        <div id="R-menu-footer">
+          <hr class="padding default-animation footerLangSwitch footerVariantSwitch footerVisitedLinks footerFooter showFooter">
+          <div id="R-prefooter" class="footerLangSwitch footerVariantSwitch footerVisitedLinks">
+            <ul>
+              <li id="R-select-language-container" class="footerLangSwitch">
+                <div class="padding menu-control">
+                  <i class="fas fa-language fa-fw"></i>
+                  <span>&nbsp;</span>
+                  <div class="control-style">
+                    <label class="a11y-only" for="R-select-language">Language</label>
+                    <select id="R-select-language" onchange="location = baseUri + this.value;">
+                    </select>
+                  </div>
+                  <div class="clear"></div>
+                </div>
+              </li>
+              <li id="R-select-variant-container" class="footerVariantSwitch">
+                <div class="padding menu-control">
+                  <i class="fas fa-paint-brush fa-fw"></i>
+                  <span>&nbsp;</span>
+                  <div class="control-style">
+                    <label class="a11y-only" for="R-select-variant">Theme</label>
+                    <select id="R-select-variant" onchange="window.variants && variants.changeVariant( this.value );">
+                      <option id="R-zen-light" value="zen-light" selected>Zen Light</option>
+                    </select>
+                  </div>
+                  <div class="clear"></div>
+                </div>
+                <script>window.variants && variants.markSelectedVariant();</script>
+              </li>
+              <li class="footerVisitedLinks">
+                <div class="padding menu-control">
+                  <i class="fas fa-history fa-fw"></i>
+                  <span>&nbsp;</span>
+                  <div class="control-style">
+                    <button onclick="clearHistory();">Clear History</button>
+                  </div>
+                  <div class="clear"></div>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div id="R-footer" class="footerFooter showFooter"><div class="menu-footer-class">
+    <a href="https://www.ieee.org" target="_blank">
+        <img src="../images/ieee.png" alt="IEEE Logo" style="height: 50px; display: block; margin-bottom: 10px;">
+    </a>
+    <a href="https://www.ieee-ies.org" target="_blank">
+        <img src="../images/ies.png" alt="IEEE IES Logo" style="height: 50px; display: block;">
+    </a>
+</div>
+
+<style>
+
+.menu-footer-class a img {
+    display: block; 
+    margin: auto; 
+    height: 50px; 
+    margin-bottom: 10px; 
+}
+
+.menu-footer-class a:last-of-type img {
+    margin-bottom: 0; 
+}
+</style>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      
+      document.querySelectorAll(".page-toc").forEach(function(tocContainer) {
+        
+        var baseURL = tocContainer.getAttribute('data-page-url');
+        
+        if (baseURL) {
+          
+          tocContainer.querySelectorAll("a").forEach(function(link) {
+            var currentHref = link.getAttribute("href");
+            if (currentHref.startsWith("#")) {
+              link.setAttribute("href", baseURL + currentHref);
+            }
+          });
+        }
+      });
+    });
+    </script>
+    <script src="../js/clipboard.min.js?1796918049" defer></script>
+    <script src="../js/perfect-scrollbar.min.js?1796918049" defer></script>
+    <script src="../js/theme.js?1796918049" defer></script>
+  </body>
+</html>

@@ -3476,3 +3476,143 @@ conferences:
             round: 1
             values:
               - '2027-04-11T11:59:59.000Z'
+
+  # --- RTSS 2027 / LCN 2027: 上流 ccfddl に 2027 年版がまだ無い（2026-12-23）---
+  # 原因: 上流に次の版が無い会議は rollforward が前回の日付をずらして推定版を作り、
+  #   次の版の公式ページを見に行く段は無い。推定は RTSS 5/21・5/26、LCN 5/4 になり、
+  #   公式（RTSS 5/24・5/27、LCN 4/25・5/2）と食い違ったまま毎日作り直されていた。
+  #   公式ページは時刻帯を書いていないので日付のみで入れる。
+  # 撤去条件: ccfddl が rtss27 / lcn27 を公式と同じ日付で載せたら、その会議の項を消す
+  #   （残すと上流の時刻帯と延長がこの値で隠れる）。公式が延長したらここを直す。
+  rtss:
+    editions:
+      rtss27:
+        year: 2027
+        link: https://2027.rtss.org/
+        place: "Naples, Italy"
+        date_text: "November 30 - December 3, 2027"
+        event_start: '2027-11-30'
+        event_end: '2027-12-03'
+        deadlines:
+          - kind: abstract
+            label: "Abstract submission"
+            date: '2027-05-24'
+            precision: date-only
+            evidence:
+              - source_name: "IEEE RTSS 2027 official website"
+                source_url: "https://2027.rtss.org/"
+                sourceClass: "official-cfp"
+                observed_at: "2026-12-23T15:36:25Z"
+                retrievedAt: "2026-12-23T15:36:25Z"
+                verifiedAt: "2026-12-23T15:36:25Z"
+                contentHash: "9dade51bc4c52ab813b9723fb3bc074ead4a4d92936d6e196e3971d9615e8e5e"
+                evidenceRef: "data/evidence/blobs/9dade51bc4c52ab813b9723fb3bc074ead4a4d92936d6e196e3971d9615e8e5e.body"
+                rawExcerpt: "Abstract Submission Deadline Monday, May 24, 2027"
+                verifiedFields: ["date", "kind"]
+                confidence: "official"
+          - kind: paper
+            label: "Paper submission"
+            date: '2027-05-27'
+            precision: date-only
+            evidence:
+              - source_name: "IEEE RTSS 2027 official website"
+                source_url: "https://2027.rtss.org/"
+                sourceClass: "official-cfp"
+                observed_at: "2026-12-23T15:36:25Z"
+                retrievedAt: "2026-12-23T15:36:25Z"
+                verifiedAt: "2026-12-23T15:36:25Z"
+                contentHash: "9dade51bc4c52ab813b9723fb3bc074ead4a4d92936d6e196e3971d9615e8e5e"
+                evidenceRef: "data/evidence/blobs/9dade51bc4c52ab813b9723fb3bc074ead4a4d92936d6e196e3971d9615e8e5e.body"
+                rawExcerpt: "Paper Submission Deadline Thursday, May 27, 2027"
+                verifiedFields: ["date", "kind"]
+                confidence: "official"
+          - kind: notification
+            label: "Notification"
+            date: '2027-07-30'
+            precision: date-only
+            evidence:
+              - source_name: "IEEE RTSS 2027 official website"
+                source_url: "https://2027.rtss.org/"
+                sourceClass: "official-cfp"
+                observed_at: "2026-12-23T15:36:25Z"
+                retrievedAt: "2026-12-23T15:36:25Z"
+                verifiedAt: "2026-12-23T15:36:25Z"
+                contentHash: "9dade51bc4c52ab813b9723fb3bc074ead4a4d92936d6e196e3971d9615e8e5e"
+                evidenceRef: "data/evidence/blobs/9dade51bc4c52ab813b9723fb3bc074ead4a4d92936d6e196e3971d9615e8e5e.body"
+                rawExcerpt: "Notification Friday, July 30, 2027"
+                verifiedFields: ["date", "kind"]
+                confidence: "official"
+  lcn:
+    editions:
+      lcn27:
+        year: 2027
+        link: https://www.ieeelcn.org/
+        place: "Daytona Beach, Florida, USA"
+        date_text: "October 18-21, 2027"
+        event_start: '2027-10-18'
+        event_end: '2027-10-21'
+        deadlines:
+          - kind: abstract
+            label: "Abstract submission"
+            date: '2027-04-25'
+            precision: date-only
+            evidence:
+              - source_name: "IEEE LCN 2027 official call for papers"
+                source_url: "https://www.ieeelcn.org/Author_CfP.html"
+                sourceClass: "official-cfp"
+                observed_at: "2026-12-23T15:36:26Z"
+                retrievedAt: "2026-12-23T15:36:26Z"
+                verifiedAt: "2026-12-23T15:36:26Z"
+                contentHash: "8f748d0b1a9f11a15da929ae3d81c97443b0f6c5a5eba16f78247e430bff97b4"
+                evidenceRef: "data/evidence/blobs/8f748d0b1a9f11a15da929ae3d81c97443b0f6c5a5eba16f78247e430bff97b4.body"
+                rawExcerpt: "Paper Registration: April 25, 2027"
+                verifiedFields: ["date", "kind"]
+                confidence: "official"
+          - kind: paper
+            label: "Paper submission"
+            date: '2027-05-02'
+            precision: date-only
+            evidence:
+              - source_name: "IEEE LCN 2027 official call for papers"
+                source_url: "https://www.ieeelcn.org/Author_CfP.html"
+                sourceClass: "official-cfp"
+                observed_at: "2026-12-23T15:36:26Z"
+                retrievedAt: "2026-12-23T15:36:26Z"
+                verifiedAt: "2026-12-23T15:36:26Z"
+                contentHash: "8f748d0b1a9f11a15da929ae3d81c97443b0f6c5a5eba16f78247e430bff97b4"
+                evidenceRef: "data/evidence/blobs/8f748d0b1a9f11a15da929ae3d81c97443b0f6c5a5eba16f78247e430bff97b4.body"
+                rawExcerpt: "Paper Submission: May 2, 2027"
+                verifiedFields: ["date", "kind"]
+                confidence: "official"
+          - kind: notification
+            label: "Notification"
+            date: '2027-07-11'
+            precision: date-only
+            evidence:
+              - source_name: "IEEE LCN 2027 official call for papers"
+                source_url: "https://www.ieeelcn.org/Author_CfP.html"
+                sourceClass: "official-cfp"
+                observed_at: "2026-12-23T15:36:26Z"
+                retrievedAt: "2026-12-23T15:36:26Z"
+                verifiedAt: "2026-12-23T15:36:26Z"
+                contentHash: "8f748d0b1a9f11a15da929ae3d81c97443b0f6c5a5eba16f78247e430bff97b4"
+                evidenceRef: "data/evidence/blobs/8f748d0b1a9f11a15da929ae3d81c97443b0f6c5a5eba16f78247e430bff97b4.body"
+                rawExcerpt: "Paper Acceptance Notification: July 11, 2027"
+                verifiedFields: ["date", "kind"]
+                confidence: "official"
+          - kind: camera_ready
+            label: "Camera-ready"
+            date: '2027-08-08'
+            precision: date-only
+            evidence:
+              - source_name: "IEEE LCN 2027 official call for papers"
+                source_url: "https://www.ieeelcn.org/Author_CfP.html"
+                sourceClass: "official-cfp"
+                observed_at: "2026-12-23T15:36:26Z"
+                retrievedAt: "2026-12-23T15:36:26Z"
+                verifiedAt: "2026-12-23T15:36:26Z"
+                contentHash: "8f748d0b1a9f11a15da929ae3d81c97443b0f6c5a5eba16f78247e430bff97b4"
+                evidenceRef: "data/evidence/blobs/8f748d0b1a9f11a15da929ae3d81c97443b0f6c5a5eba16f78247e430bff97b4.body"
+                rawExcerpt: "Camera-ready Paper Due: August 8, 2027"
+                verifiedFields: ["date", "kind"]
+                confidence: "official"

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IEEE RTSS 2027 · The 48th IEEE Real-Time Systems Symposium</title>
+    
+    <meta name="description" content="Conference overview, announcements, and important dates for IEEE RTSS 2027.">
+    <link rel="canonical" href="https://2027.rtss.org/">
+
+    
+    <link rel="stylesheet" href="/style.css?h=9159eb0344a257675d26">
+    <link rel="stylesheet" href="https://cdn.mpi-klsb.mpg.de/mpi-external-links/css/mpi-external-links.css">
+    <script defer src="/navigation.js"></script>
+    <script defer src="https://cdn.mpi-klsb.mpg.de/mpi-external-links/js/mpi-external-links.js"></script>
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+        <div class="masthead masthead-home">
+            
+            <img class="panorama" src="/images/naples-piazza-del-plebiscito.webp" alt="Piazza del Plebiscito in Naples, with the bay and the hillside beyond." width="820" height="467">
+            
+            <div class="wrap">
+                <a class="site-title" href="/">RTSS 2027</a>
+                <p>The 48th IEEE Real-Time Systems Symposium</p>
+                
+                <p class="conference-dates"><time datetime="2027-11-30">November 30</time> – <time datetime="2027-12-03">December 3, 2027</time> · Naples, Italy</p>
+                
+            </div>
+        </div>
+        <nav aria-label="Main navigation">
+            <div class="wrap nav-links">
+                <a href="/" aria-current="page">Home</a>
+                
+                
+                
+                    
+                    <a href="/organizers/">Organizers</a>
+                    
+                    
+                
+                    
+                    <a href="/author-info/">Author Info</a>
+                    
+                    
+                
+                    
+                    <details class="nav-group" name="main-navigation">
+                        <summary>Attend</summary>
+                        <div class="nav-children">
+                            
+                            
+                            
+                            
+                            
+                            
+                            <a href="/travel-and-venue/">Travel and Venue</a>
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                        </div>
+                    </details>
+                    
+                    
+                
+                    
+                    <details class="nav-group" name="main-navigation">
+                        <summary>Policies</summary>
+                        <div class="nav-children">
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            <a href="/code-of-conduct/">Code of Conduct</a>
+                            
+                            
+                            
+                            <a href="/transparency/">Transparency</a>
+                            
+                            
+                            
+                            
+                        </div>
+                    </details>
+                    
+                    
+                
+                    
+                    
+                
+                    
+                    <a href="/archive/">Archive</a>
+                    
+                    
+                
+            </div>
+        </nav>
+    </header>
+    <main class="wrap" id="main" tabindex="-1">
+    <article class="home-content">
+        <h1>About RTSS</h1>
+        <p>The 48th IEEE Real-Time Systems Symposium (RTSS) is a leading international conference on real-time systems. Researchers and practitioners present advances in time-predictable computing, from theoretical foundations and system design to implementation, verification, and experimental evaluation. The symposium also welcomes reports of practical experience and research on emerging applications of real-time systems.</p>
+<h2 id="announcements">Announcements</h2>
+<p><time datetime="2026-12-01">December 1, 2026</time> — The IEEE RTSS 2027 conference website is now available.</p>
+<h2 id="important-dates">Important Dates</h2>
+<dl class="important-dates">
+    <dt>Abstract Submission Deadline</dt>
+    <dd><time datetime="2027-05-24">Monday, May 24, 2027</time></dd>
+    <dt>Paper Submission Deadline</dt>
+    <dd><time datetime="2027-05-27">Thursday, May 27, 2027</time></dd>
+    <dt>Author Response Period</dt>
+    <dd><time datetime="2027-07-19">Monday, July 19</time> – <time datetime="2027-07-22">Thursday, July 22, 2027</time></dd>
+    <dt>Notification</dt>
+    <dd><time datetime="2027-07-30">Friday, July 30, 2027</time></dd>
+    <!--
+    <dt>Camera-ready deadline</dt>
+    <dd>TBD</dd>
+    <dt>Early registration deadline</dt>
+    <dd>TBD</dd>
+    -->
+    <dt>Hot Topic Day</dt>
+    <dd><time datetime="2027-11-30">Tuesday, November 30, 2027</time></dd>
+    <dt>Main Conference</dt>
+    <dd><time datetime="2027-12-01">Wednesday, December 1</time> – <time datetime="2027-12-03">Friday, December 3, 2027</time></dd>
+</dl>
+<h2 id="code-of-conduct">Code of Conduct</h2>
+<p>Read the <a href="/code-of-conduct/">Code of Conduct</a> for the conference’s conduct standards and how to report misconduct.</p>
+
+        <section aria-labelledby="institutional-support">
+            <h2 id="institutional-support">Institutional Support</h2>
+            <img class="support-logo" src="/images/ieee-institutional-support.png" width="940" height="293" alt="IEEE, IEEE Computer Society, and the Technical Community on Real-Time Systems">
+        </section>
+    </article>
+</main>
+    <footer>
+        <div class="wrap footer-inner">
+            <div>IEEE RTSS 2027</div>
+            <div class="legal">
+                <a href="https://imprint.mpi-klsb.mpg.de/sws/2027.rtss.org">Imprint</a>
+                <a href="https://data-protection.mpi-klsb.mpg.de/sws/2027.rtss.org">Data Protection</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -130,7 +130,9 @@ describe("local source data integrity", () => {
     // 残る（data/overrides.yaml の訂正 – 公式ページは旧値を "was" として併記する）。
     // 195 -> 196: EvoMUSART 2027 の延長（1 Nov -> 16 Nov）で旧値 2 件が superseded に
     // なり、abstract の新値が date-only で加わる。
-    expect(rows.filter((row) => row.precision === "date-only")).toHaveLength(197);
+    // 197 -> 216: RTSS 2027・LCN 2027 の訂正（overrides 7 件）と ICCCI・WFCS・ETFA 2027
+    // （manual 12 件）。公式ページは時刻帯を書いていないので日付のみ（2026-12-23）。
+    expect(rows.filter((row) => row.precision === "date-only")).toHaveLength(216);
 
     for (const row of rows) {
       if (row.precision === "date-only") {

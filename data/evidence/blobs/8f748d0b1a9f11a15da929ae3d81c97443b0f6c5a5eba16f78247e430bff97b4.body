@@ -1,0 +1,234 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+<title>LCN Call for Papers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<style>
+img {
+    max-width: 100%;
+    height: auto;
+}
+</style>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link rel="shortcut icon" href="LCN.ico" />
+	<link rel="stylesheet" href="css/styles.css" type="text/css" />
+	<!--[if IE 7]>
+	<link type="text/css" rel="stylesheet" href="css/ie7.css" media="screen,tv" />
+	<![endif]-->
+	<!--[if lte IE 6]>
+	<link type="text/css" rel="stylesheet" href="css/ie6.css" media="screen,tv" />
+	<![endif]-->
+
+	<!-- global javascript functions -->
+	<script language="JavaScript" type="text/javascript" src="scripts/global.js"></script>
+	<style type="text/css">
+.style1 {
+	color: #FFFFFF;
+	font-family: Arial, Helvetica, sans-serif;
+}
+.style2 {
+	font-size: small;
+}
+</style>
+
+<!-- Google Analytics Script -->
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-98439001-4', 'auto');
+  ga('send', 'pageview');
+</script>
+</head>
+<body>
+
+<!-- Page Container -->
+<div id="wedge"></div>
+<div id="container">
+
+<!--#INCLUDE inc_SiteLogo.txt -->
+<!-- Site Logo -->
+<div id="logos">
+<div class="left">
+<img alt="" src="images/2027_banner.png" width="940" height="228" />
+</div>
+</div>
+
+<!--#EOI -->
+
+<!--#INCLUDE inc_SiteNav.txt -->
+<!-- Site Navigation -->
+<div id="navbar">
+<div id="navigation">
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="Author.html">Author</a></li>
+<li><a href="Attendee.html">Attendee</a></li>
+<li><a href="Program.html">Program</a></li>
+<li><a href="Patrons.html">Patrons</a></li>
+<li><a href="Committees.html">Committees</a></li>
+<li><a href="Annals.html">LCN Annals</a></li>
+</ul>
+</div>
+</div>
+<!--#EOI -->
+
+	<div class="clear"></div>
+
+<!--#INCLUDE inc_header.txt -->
+<!-- Sub Page Container -->
+<div id="sub-container-bar" class="style1"><strong class="style2">The 52nd IEEE Conference on Local Computer Networks (LCN), October 18-21, 2027 in Daytona Beach, Florida, USA</strong></div>
+<!--#EOI -->
+
+	<div id="sub-container" class="border">	
+		
+<!-- Left Navigation Menu -->
+<div id="leftnav">
+<!-- Section title -->
+<h4 class="header border">Author</h4>
+<ul>
+<li><div id="nav1"  class="control"></div>
+<a href="Author_CfP.html"> <strong>Call for Papers</strong></a></li>
+<!--
+<li><div id="nav1A"  class="control"></div>
+<a href="Author_SpecialTracks.html"> Special Tracks</a></li>
+<li><div id="nav2"  class="control"></div>
+<a href="Author_Information.html"> Information for Authors</a></li>
+<li><div id="nav2final"  class="control"></div>
+<a href="Author_Instructions_Final.html"> Author Instructions (Final Camera Ready Submissions)</a></li>
+<li><div id="nav2A"  class="control"></div>
+<a href="Author_Presenter.html"> Presenter and Session Chair Instructions</a></li>
+<li><div id="nav3"  class="control"></div>
+<a href="Author_CfD.html"> Call for Demos</a></li>
+-->
+<li><div id="nav4"  class="control"></div>
+<a href="Author_NoShow.html"> No-Show Policy</a></li>
+<!--
+<li><div id="nav5" class="control"></div>
+<a href="Author_Student.html"> Student Participation Grants</a></li>
+<li><div id="nav7" class="control"></div>
+<a href="Author_N2Women.html"> N<sup>2</sup> Women Fellowship</a></li>
+-->
+</ul>
+			
+			<!-- Promo area -->
+		</div>
+	
+		<!-- Page Content Area -->	
+		<div id="content">
+		
+			<!-- Page breadcrumb -->
+			<div id="breadcrumb">
+				<a href="index.html">Home</a> 
+				&gt;  <a href="Author.html">Author</a> 
+				&gt; Call For Papers</div>		
+
+			<!-- Page header -->
+			<h1 class="header border">Call For Papers</h1>
+			<!-- Content -->
+<br>
+<table>
+<tr>
+<td align="left"><img src="images/IEEE_LCN_Logo_1200dpi.png" width=167 height=84></td>
+<td align="center"><h1><i>Call for Papers</i></h1></td>
+<td align="right"><img src="images/ieee-tccc_orange_transparent.png" width=167 height=58></td>
+</tr>
+</table>
+
+<h2 align="center">
+52nd Annual IEEE Conference on Local Computer Networks<br><br>
+Daytona Beach, Florida, USA<br>
+October 18-21, 2027<br>
+<a href="https://www.ieeelcn.org" target="x">https://www.ieeelcn.org</a></h2>
+<hr>
+<p>
+The IEEE LCN 2027 conference seeks papers presenting significant research contributions in theoretical and practical aspects of computer networking. LCN is a highly interactive conference that enables an effective exchange of research outcomes and ideas among academics, research students, and industry. For the past 51 years, major developments from network protocols and sensor networks to AI-supported networking and emerging areas like quantum networking have been reported at this conference. LCN welcomes submissions on a wide range of computer networking research, including but not limited to the following:</p>
+
+<table>
+<tr>
+<td valign="top">
+<ul>
+<li>AI-enabled networking and adaptive applications</li>
+<li>Cloud, edge, data center and distributed computing networks</li>
+<li>Cognitive radio and opportunistic networking</li>
+<li>Cyber-physical, embedded, and IoT systems</li>
+<li>Decentralized systems and blockchain networks</li>
+<li>SDN, NFV, network programmability</li>
+<li>Green and sustainable networking</li>
+<li>Mobile and ubiquitous networking</li>
+<li>Network resilience and dependability</li>
+</ul></td>
+<td valign="top">
+<ul>
+<li>Multimedia networking and immersive applications</li>
+<li>Network orchestration and management</li>
+<li>Satellite and non-terrestrial networks (NTN)</li>
+<li>Network security, privacy and trust</li>
+<li>Network performance evaluation, measurements and digital twins</li>
+<li>Generative AI, LLMs, agentic AI and autonomous networking</li>
+<li>Quantum communication and networking</li>
+<li>Semantic and goal-oriented networking</li>
+<li>Vehicular networking</li>
+</ul></td></tr>
+</table>
+
+<p>
+Authors are invited to submit papers via <!--a href="http://edas.info/N34893" target="x"--> EDAS</a> (link TBD) describing original, previously unpublished work, not currently under review by another conference, workshop, or journal. All papers are published in the IEEE LCN proceedings and IEEE Xplore. IEEE reserves the right to remove papers from IEEE Xplore that are not presented at the conference.</p>
+<p>
+There are a number of tracks that are designed to improve interactions of experts over different stages in research development.</p>
+<ul>
+<li><i>Full Regular papers</i> (maximum 8 pages plus references and appendices, 10 pt font in IEEE format) should present novel perspectives within the general scope of the conference.</li>
+<li><i>Short papers</i> (maximum 6 pages plus references and appendices, 10 pt font in IEEE format) are an opportunity to present preliminary or interim results on hot topics in a poster session.</li>
+</ul>
+<p>
+LCN considers in-person meetings indispensable for personal exchanges, discussions, and networking opportunities. Recognizing the evolving landscape 
+of academic conferences and the need for flexibility, LCN offers a <b>Remote Presentation Option</b> for an additional registration fee. The additional fee for remote presentations may be waived under specific conditions.</p>
+<p>
+<b>LCN Awards</b> will include a Best Paper Award, Best Demo Award, a limited number of Student Travel Grants, and N<sup>2</sup>Women Young Researcher Fellowships.</p>
+
+<strong>Important Dates:</strong><br>
+<ul>
+<li> Paper Registration: <!--del style="text-decoration-style: double;"-->April 25<!--/del> May 4-->, 2027 <!--font color="red">NEW</font--></li>
+<li> Paper Submission: May 2, 2027</li>
+<li> Paper Acceptance Notification: July 11, 2027</li>
+<li> Camera-ready Paper Due: August 8, 2027</li>
+</ul>
+<p align="center">
+<a href="LCN2027-CfP.pdf" target="x">Click here to download the PDF version of the Call for Papers</a></p>
+<hr>
+<table>
+<tr>
+<td align="center"><a href="Committees_Org.html" target="x">Organizing Committee</a></td>
+<td align="center"><a href="Committees_TPC.html" target="x">Technical Program Committee</a></td>
+<td align="center"><a href="Committees_Steering.html" target="x">Steering Committee</a></td></tr>
+</table>
+
+</div>
+<div class="clear"></div>
+</div>
+	<div class="clear"></div>
+
+<!-- Footer -->
+<div id="footer">
+<div class="content-bg">
+
+<!--#INCLUDE inc_copyright.txt -->
+<p>
+<a href="index.html">Home</a> | <a href="Committees_Org.html">Contact & Support</a> | <a href="https://www.ieee.org/accessibility_statement.html" target="_blank">Accessibility</a> | <a href="https://www.ieee.org/about/corporate/governance/p9-26.html" target="_blank">Nondiscrimination Policy</a> | <a href="https://secure.ethicspoint.com/domain/media/en/gui/20410/index.html" target="_blank">IEEE Ethics Reporting</a> | <a href="https://www.ieee.org/security_privacy.html" target="_blank">IEEE Privacy Policy</a> | <a href="https://www.ieee.org/about/help/site-terms-conditions.html" target="_blank">Terms</a> | <a href="mailto:webmaster@ieeelcn.org?Subject=LCN Web site">Feedback</a></p>
+<p>
+&copy; Copyright <script>document.write(new Date().getFullYear())</script> IEEE - All Rights Reserved.<br>
+A not-for-profit organization, IEEE is the world's largest technical professional organization dedicated to advancing technology for the benefit of humanity.</p>
+<br>
+<!--#EOI -->
+
+</div>
+</div>
+
+<!-- End of footer -->
+
+</div>
+</body>
+</html>

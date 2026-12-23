@@ -701,6 +701,31 @@ conferences:
         link: https://www.ecrts.org/
         place: Lund, Sweden
         year: 2026
+      # ECRTS はこの手入力だけが情報源で、次の版を足すまで推定版が出続ける（2026-12-23 に追加）。
+      - date_text: July 13-16, 2027
+        deadlines:
+          - kind: paper
+            label: "Submission deadline"
+            date: '2027-02-26 23:59:00'
+            tz: AoE
+            evidence:
+              - source_name: "ECRTS 2027 submission instructions"
+                source_url: "https://www.ecrts.org/submission-instructions/"
+                sourceClass: "official-cfp"
+                observed_at: "2026-12-23T15:36:28Z"
+                retrievedAt: "2026-12-23T15:36:28Z"
+                verifiedAt: "2026-12-23T15:36:28Z"
+                contentHash: "d4146b3c2c4b086b777edc54113c9dc853649227885a2af23c439e108ac4a887"
+                evidenceRef: "data/evidence/blobs/d4146b3c2c4b086b777edc54113c9dc853649227885a2af23c439e108ac4a887.body"
+                rawExcerpt: "The paper submission deadline is Feb 26, 2027 23:59 (anywhere on Earth)."
+                verifiedFields: ["date", "time", "timezone", "kind"]
+                confidence: "official"
+        event_end: '2027-07-16'
+        event_start: '2027-07-13'
+        id: ecrts27
+        link: https://www.ecrts.org/
+        place: Prague, Czech Republic
+        year: 2027
     full_name: European Conference on Real-Time Systems
     key: ecrts
     link: https://www.ecrts.org/
@@ -7073,6 +7098,248 @@ conferences:
         date_text: Apr 23, 2027
         deadlines:
           - {kind: paper, label: Submission deadline, date: '2026-12-05', precision: date-only}
+  # --- ICCCI / WFCS / ETFA: 上流（ccfddl・ai-deadlines）に無い会議（公式ページ 2026-12-23 取得）---
+  # 時刻帯の記載が無いので日付のみ。撤去条件: 上流が同じ会議を載せたら config.yaml の
+  # venue_identities で結ぶか、ここを消す。
+  - categories:
+      - networking
+    editions:
+      - date_text: June 25-27, 2027
+        deadlines:
+          - kind: paper
+            label: "Paper submission"
+            date: '2027-02-20'
+            precision: date-only
+            evidence:
+              - source_name: "ICCCI 2027 official website"
+                source_url: "https://www.iccci.org/"
+                sourceClass: "official-cfp"
+                observed_at: "2026-12-23T15:36:30Z"
+                retrievedAt: "2026-12-23T15:36:30Z"
+                verifiedAt: "2026-12-23T15:36:30Z"
+                contentHash: "be012e94fc9f33aeba044be0fb6fb05f1bb5caab0a8196bc0a3db24d69677cc6"
+                evidenceRef: "data/evidence/blobs/be012e94fc9f33aeba044be0fb6fb05f1bb5caab0a8196bc0a3db24d69677cc6.body"
+                rawExcerpt: "Submission Deadline February 20, 2027"
+                verifiedFields: ["date", "kind"]
+                confidence: "official"
+          - kind: notification
+            label: "Notification"
+            date: '2027-03-20'
+            precision: date-only
+            evidence:
+              - source_name: "ICCCI 2027 official website"
+                source_url: "https://www.iccci.org/"
+                sourceClass: "official-cfp"
+                observed_at: "2026-12-23T15:36:30Z"
+                retrievedAt: "2026-12-23T15:36:30Z"
+                verifiedAt: "2026-12-23T15:36:30Z"
+                contentHash: "be012e94fc9f33aeba044be0fb6fb05f1bb5caab0a8196bc0a3db24d69677cc6"
+                evidenceRef: "data/evidence/blobs/be012e94fc9f33aeba044be0fb6fb05f1bb5caab0a8196bc0a3db24d69677cc6.body"
+                rawExcerpt: "Notification Date March 20, 2027"
+                verifiedFields: ["date", "kind"]
+                confidence: "official"
+          - kind: registration
+            label: "Registration"
+            date: '2027-04-10'
+            precision: date-only
+            evidence:
+              - source_name: "ICCCI 2027 official website"
+                source_url: "https://www.iccci.org/"
+                sourceClass: "official-cfp"
+                observed_at: "2026-12-23T15:36:30Z"
+                retrievedAt: "2026-12-23T15:36:30Z"
+                verifiedAt: "2026-12-23T15:36:30Z"
+                contentHash: "be012e94fc9f33aeba044be0fb6fb05f1bb5caab0a8196bc0a3db24d69677cc6"
+                evidenceRef: "data/evidence/blobs/be012e94fc9f33aeba044be0fb6fb05f1bb5caab0a8196bc0a3db24d69677cc6.body"
+                rawExcerpt: "Registration Deadline April 10, 2027"
+                verifiedFields: ["date", "kind"]
+                confidence: "official"
+          - kind: camera_ready
+            label: "Camera-ready"
+            date: '2027-05-25'
+            precision: date-only
+            evidence:
+              - source_name: "ICCCI 2027 official website"
+                source_url: "https://www.iccci.org/"
+                sourceClass: "official-cfp"
+                observed_at: "2026-12-23T15:36:30Z"
+                retrievedAt: "2026-12-23T15:36:30Z"
+                verifiedAt: "2026-12-23T15:36:30Z"
+                contentHash: "be012e94fc9f33aeba044be0fb6fb05f1bb5caab0a8196bc0a3db24d69677cc6"
+                evidenceRef: "data/evidence/blobs/be012e94fc9f33aeba044be0fb6fb05f1bb5caab0a8196bc0a3db24d69677cc6.body"
+                rawExcerpt: "Camera Ready May 25, 2027"
+                verifiedFields: ["date", "kind"]
+                confidence: "official"
+        event_end: '2027-06-27'
+        event_start: '2027-06-25'
+        id: iccci27
+        link: https://www.iccci.org/
+        place: Tokyo, Japan
+        year: 2027
+    full_name: International Conference on Computer Communication and the Internet
+    key: iccci
+    link: https://www.iccci.org/
+    title: ICCCI
+  - categories:
+      - networking
+    editions:
+      - date_text: April 20-23, 2027
+        deadlines:
+          - kind: paper
+            label: "Regular and special session paper submission"
+            date: '2027-01-11'
+            precision: date-only
+            evidence:
+              - source_name: "IEEE WFCS 2027 calls and dates"
+                source_url: "https://wfcs2027.ieee-ies.org/calls_and_dates/index.html"
+                sourceClass: "official-cfp"
+                observed_at: "2026-12-23T15:36:30Z"
+                retrievedAt: "2026-12-23T15:36:30Z"
+                verifiedAt: "2026-12-23T15:36:30Z"
+                contentHash: "141840502422ecd7bc2f88405891929a0c74ad7c4587dcb4b0015cee1e29bf70"
+                evidenceRef: "data/evidence/blobs/141840502422ecd7bc2f88405891929a0c74ad7c4587dcb4b0015cee1e29bf70.body"
+                rawExcerpt: "Call for Regular Papers: Deadline Mon January 11, 2027"
+                verifiedFields: ["date", "kind"]
+                confidence: "official"
+          - kind: paper
+            label: "Work-in-progress and demonstration paper submission"
+            date: '2027-02-22'
+            precision: date-only
+            track: work-in-progress
+            evidence:
+              - source_name: "IEEE WFCS 2027 calls and dates"
+                source_url: "https://wfcs2027.ieee-ies.org/calls_and_dates/index.html"
+                sourceClass: "official-cfp"
+                observed_at: "2026-12-23T15:36:30Z"
+                retrievedAt: "2026-12-23T15:36:30Z"
+                verifiedAt: "2026-12-23T15:36:30Z"
+                contentHash: "141840502422ecd7bc2f88405891929a0c74ad7c4587dcb4b0015cee1e29bf70"
+                evidenceRef: "data/evidence/blobs/141840502422ecd7bc2f88405891929a0c74ad7c4587dcb4b0015cee1e29bf70.body"
+                rawExcerpt: "Call for Work-in-Progress and Demonstration Papers: Deadline Mon February 22, 2027"
+                verifiedFields: ["date", "kind"]
+                confidence: "official"
+          - kind: notification
+            label: "Notification"
+            date: '2027-02-22'
+            precision: date-only
+            evidence:
+              - source_name: "IEEE WFCS 2027 calls and dates"
+                source_url: "https://wfcs2027.ieee-ies.org/calls_and_dates/index.html"
+                sourceClass: "official-cfp"
+                observed_at: "2026-12-23T15:36:30Z"
+                retrievedAt: "2026-12-23T15:36:30Z"
+                verifiedAt: "2026-12-23T15:36:30Z"
+                contentHash: "141840502422ecd7bc2f88405891929a0c74ad7c4587dcb4b0015cee1e29bf70"
+                evidenceRef: "data/evidence/blobs/141840502422ecd7bc2f88405891929a0c74ad7c4587dcb4b0015cee1e29bf70.body"
+                rawExcerpt: "Notification Mon February 22, 2027"
+                verifiedFields: ["date", "kind"]
+                confidence: "official"
+          - kind: camera_ready
+            label: "Camera-ready"
+            date: '2027-03-03'
+            precision: date-only
+            evidence:
+              - source_name: "IEEE WFCS 2027 calls and dates"
+                source_url: "https://wfcs2027.ieee-ies.org/calls_and_dates/index.html"
+                sourceClass: "official-cfp"
+                observed_at: "2026-12-23T15:36:30Z"
+                retrievedAt: "2026-12-23T15:36:30Z"
+                verifiedAt: "2026-12-23T15:36:30Z"
+                contentHash: "141840502422ecd7bc2f88405891929a0c74ad7c4587dcb4b0015cee1e29bf70"
+                evidenceRef: "data/evidence/blobs/141840502422ecd7bc2f88405891929a0c74ad7c4587dcb4b0015cee1e29bf70.body"
+                rawExcerpt: "Final Paper Wed March 3, 2027"
+                verifiedFields: ["date", "kind"]
+                confidence: "official"
+        event_end: '2027-04-23'
+        event_start: '2027-04-20'
+        id: wfcs27
+        link: https://wfcs2027.ieee-ies.org/
+        place: Bilbao, Spain
+        year: 2027
+    full_name: IEEE International Conference on Factory Communication Systems
+    key: wfcs
+    link: https://wfcs2027.ieee-ies.org/
+    title: WFCS
+  - categories:
+      - networking
+    editions:
+      - date_text: September 7-10, 2027
+        deadlines:
+          - kind: paper
+            label: "Regular and special session paper submission"
+            date: '2027-04-18'
+            precision: date-only
+            evidence:
+              - source_name: "IEEE ETFA 2027 official call for papers"
+                source_url: "https://etfa2027.ieee-ies.org/files/ETFA2027_CfP.pdf"
+                sourceClass: "official-cfp"
+                observed_at: "2026-12-23T15:36:30Z"
+                retrievedAt: "2026-12-23T15:36:30Z"
+                verifiedAt: "2026-12-23T15:36:30Z"
+                contentHash: "d48a76c91b4983e6832a5b0310c0227aaf9339f3762a2a34cebe657da6ce073b"
+                evidenceRef: "data/evidence/blobs/d48a76c91b4983e6832a5b0310c0227aaf9339f3762a2a34cebe657da6ce073b.body"
+                rawExcerpt: "Regular and special sessions papers: Submission deadline April 18"
+                verifiedFields: ["date", "kind"]
+                confidence: "official"
+          - kind: paper
+            label: "Work-in-progress and industry practice paper submission"
+            date: '2027-05-30'
+            precision: date-only
+            track: work-in-progress
+            evidence:
+              - source_name: "IEEE ETFA 2027 official call for papers"
+                source_url: "https://etfa2027.ieee-ies.org/files/ETFA2027_CfP.pdf"
+                sourceClass: "official-cfp"
+                observed_at: "2026-12-23T15:36:30Z"
+                retrievedAt: "2026-12-23T15:36:30Z"
+                verifiedAt: "2026-12-23T15:36:30Z"
+                contentHash: "d48a76c91b4983e6832a5b0310c0227aaf9339f3762a2a34cebe657da6ce073b"
+                evidenceRef: "data/evidence/blobs/d48a76c91b4983e6832a5b0310c0227aaf9339f3762a2a34cebe657da6ce073b.body"
+                rawExcerpt: "Work-in-progress/Industry practice papers: Submission deadline May 30"
+                verifiedFields: ["date", "kind"]
+                confidence: "official"
+          - kind: notification
+            label: "Notification"
+            date: '2027-05-24'
+            precision: date-only
+            evidence:
+              - source_name: "IEEE ETFA 2027 official call for papers"
+                source_url: "https://etfa2027.ieee-ies.org/files/ETFA2027_CfP.pdf"
+                sourceClass: "official-cfp"
+                observed_at: "2026-12-23T15:36:30Z"
+                retrievedAt: "2026-12-23T15:36:30Z"
+                verifiedAt: "2026-12-23T15:36:30Z"
+                contentHash: "d48a76c91b4983e6832a5b0310c0227aaf9339f3762a2a34cebe657da6ce073b"
+                evidenceRef: "data/evidence/blobs/d48a76c91b4983e6832a5b0310c0227aaf9339f3762a2a34cebe657da6ce073b.body"
+                rawExcerpt: "Regular and special sessions papers: Acceptance notification May 24"
+                verifiedFields: ["date", "kind"]
+                confidence: "official"
+          - kind: camera_ready
+            label: "Camera-ready"
+            date: '2027-07-04'
+            precision: date-only
+            evidence:
+              - source_name: "IEEE ETFA 2027 official call for papers"
+                source_url: "https://etfa2027.ieee-ies.org/files/ETFA2027_CfP.pdf"
+                sourceClass: "official-cfp"
+                observed_at: "2026-12-23T15:36:30Z"
+                retrievedAt: "2026-12-23T15:36:30Z"
+                verifiedAt: "2026-12-23T15:36:30Z"
+                contentHash: "d48a76c91b4983e6832a5b0310c0227aaf9339f3762a2a34cebe657da6ce073b"
+                evidenceRef: "data/evidence/blobs/d48a76c91b4983e6832a5b0310c0227aaf9339f3762a2a34cebe657da6ce073b.body"
+                rawExcerpt: "Deadline for final manuscripts July 4"
+                verifiedFields: ["date", "kind"]
+                confidence: "official"
+        event_end: '2027-09-10'
+        event_start: '2027-09-07'
+        id: etfa27
+        link: https://etfa2027.ieee-ies.org/
+        place: Pisa, Italy
+        year: 2027
+    full_name: IEEE International Conference on Emerging Technologies and Factory Automation
+    key: etfa
+    link: https://etfa2027.ieee-ies.org/
+    title: ETFA
 
 
 

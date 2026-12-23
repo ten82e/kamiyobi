@@ -122,7 +122,7 @@ describe("訪ねて打つ形がその群の打ち直し方を出す（第 510 �
     expect(件("再来週内")).toBe(18);
     expect(件("来月 末日")).toBe(178);
     expect(件("週 末")).toBe(162);
-    expect(件("締切時刻")).toBe(181);
+    expect(件("締切時刻")).toBe(182);
     expect(件("ml から")).toBe(0);
   });
 });

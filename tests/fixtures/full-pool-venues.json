@@ -714,6 +714,7 @@
     "edt",
     "eehpcsop",
     "etaps",
+    "etfa",
     "fm",
     "hmds",
     "icabcd",
@@ -723,6 +724,7 @@
     "iccad27",
     "icccas",
     "icccbda-2027",
+    "iccci",
     "icccm",
     "icccs",
     "icfem",
@@ -750,6 +752,7 @@
     "umap",
     "urgecc",
     "vmcai",
-    "websci"
+    "websci",
+    "wfcs"
   ]
 }

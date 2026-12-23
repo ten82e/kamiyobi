@@ -160,7 +160,7 @@ describe("その他の機械と前の回の実測は動かして居ない", () =
     expect(列("来月 終わり").size).toBe(178);
     expect(列("週 末").size).toBe(162);
     expect(列("明日以降").size).toBe(452);
-    expect(列("締切時刻").size).toBe(181);
+    expect(列("締切時刻").size).toBe(182);
     expect(列("一 月 五 日").size).toBe(6);
     expect(列("半 年後").size).toBe(3);
     expect(列("一 週間後").size).toBe(13);

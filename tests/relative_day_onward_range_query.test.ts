@@ -44,10 +44,10 @@ describe("それより後の語を日の語に続けた形がその初日から�
     expect(列("来月上旬以降").size).toBe(418);
     expect(列("週末以降").size).toBe(452);
     expect(列("来週末以降").size).toBe(450);
-    expect(列("来年度以降").size).toBe(75);
-    expect(列("来年以降").size).toBe(150);
+    expect(列("来年度以降").size).toBe(76);
+    expect(列("来年以降").size).toBe(151);
     expect(列("22日以降").size).toBe(424);
-    expect(列("年度末以降").size).toBe(75);
+    expect(列("年度末以降").size).toBe(76);
     expect(列("来月末以降").size).toBe(324);
   });
   it("幅で絞れる形は件の数欄が「並びます」と嘘を書かない（暦日を打つ形と同じ決まり – 第 413 回）", () => {
@@ -131,7 +131,7 @@ describe("載せない形と其它の機械の守り（第 328 回・第 373 回
     expect(列("来 週末").size).toBe(34);
     expect(案内("来 週末")).toContain("来週末 = 2026年8月15日(土)");
     expect(列("8 月の 締切").size).toBe(114);
-    expect(列("来 年中").size).toBe(150);
+    expect(列("来 年中").size).toBe(151);
   });
 });
 

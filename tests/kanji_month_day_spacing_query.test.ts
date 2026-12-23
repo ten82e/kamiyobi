@@ -40,12 +40,12 @@ describe("漢数字の月・日を離つて打つ形が算用数字と同じ行�
   });
   it("行数の実測（固定ハーネスの品書 435 行 – 実ビルド 868 行ではそれより多い）", () => {
     expect(列("八 月").size).toBe(118);
-    expect(列("一 月").size).toBe(40);
+    expect(列("一 月").size).toBe(41);
     expect(列("五 日").size).toBe(31);
-    expect(列("二十 日").size).toBe(68);
+    expect(列("二十 日").size).toBe(69);
     expect(列("一 月 五 日").size).toBe(6);
     expect(列("八 月 二十 日").size).toBe(7);
-    expect(列("三 月 と 四 月").size).toBe(69);
+    expect(列("三 月 と 四 月").size).toBe(70);
     expect(列("八 月 の 締切").size).toBe(114);
   });
   it("その方に何も足さない – 月はその月、日はその日で絞れる", () => {
@@ -69,7 +69,7 @@ describe("名乗りは打たれた侭 – 畳まない形の実測（第 459 回
   });
   it("第 478 回〜第 481 回と其它の機械は其侭", () => {
     expect(列("来月 終わり").size).toBe(178);
-    expect(列("締切時刻").size).toBe(181);
+    expect(列("締切時刻").size).toBe(182);
     expect(列("一 週間後").size).toBe(13);
     expect(列("半 年後").size).toBe(3);
     expect(列("週 末").size).toBe(162);
