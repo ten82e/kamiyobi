@@ -368,7 +368,7 @@ export function parseFile(path: string | null | undefined): Conference[] {
     out.push({
       key,
       title: title || key,
-      full_name: String(raw.full_name ?? "") || title || key,
+      full_name: cleanTitle(raw.full_name) || title || key,
       acronym: String(raw.acronym ?? (title || key)),
       scope: toStringArray(raw.scope),
       official_scope: toStringArray(raw.official_scope),

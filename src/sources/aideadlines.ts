@@ -286,7 +286,7 @@ export function parseTree(conferencesDir: string | null | undefined): Conference
         conference = {
           key,
           title,
-          full_name: String(raw.full_name ?? title),
+          full_name: cleanTitle(raw.full_name ?? title),
           acronym: String(raw.acronym ?? title),
           scope: toStringArray(raw.scope),
           official_scope: toStringArray(raw.official_scope),
@@ -307,7 +307,7 @@ export function parseTree(conferencesDir: string | null | undefined): Conference
       conference.editions.push(edition);
       // Conference-level facts come from the newest edition seen.
       if (edition.year >= Math.max(...conference.editions.map((e) => e.year))) {
-        conference.full_name = String(raw.full_name ?? title);
+        conference.full_name = cleanTitle(raw.full_name ?? title);
         conference.acronym = String(raw.acronym ?? title);
         conference.scope = toStringArray(raw.scope);
         conference.official_scope = toStringArray(raw.official_scope);

@@ -13,6 +13,7 @@ import {
   clearWarningContext,
   cmpStr,
   computeNextCheckAt,
+  conferencesFromJson,
   dateOnly,
   dateOnlyState,
   dateOnlyWindow,
@@ -1677,6 +1678,42 @@ tags: machine-learning
       expect(confs[0].acronym).toBe("DRAS 2026");
       expect(confs[0].full_name).toBe("DRAS 2026");
       expect(confs[1].title).toBe("Full Width Space 2027");
+
+      const withFullName = join(tmpdir(), `local-fullname-collapse-${Date.now()}.yaml`);
+      writeFileSync(
+        withFullName,
+        `conferences:
+  - title: "Parallel2026"
+    key: parallel-collapse
+    full_name: "The 5th International Conference on Theory, Applications and Future Trends  for Parallel R"
+    editions:
+      - year: 2026
+`,
+        "utf8",
+      );
+      try {
+        const named = localParseFile(withFullName);
+        expect(named).toHaveLength(1);
+        expect(named[0].full_name).toBe(
+          "The 5th International Conference on Theory, Applications and Future Trends for Parallel R",
+        );
+        // snapshot 復元 (conferencesFromJson) も同じ整形を通る – offline ビルドは此の道で組む。
+        const restored = conferencesFromJson({
+          conferences: [
+            {
+              key: "parallel-collapse",
+              title: "Parallel2026",
+              full_name:
+                "The 5th International Conference on Theory, Applications and Future Trends  for Parallel R",
+              editions: [{ year: 2026 }],
+            },
+          ],
+        });
+        expect(restored).toHaveLength(1);
+        expect(restored[0].full_name).toBe(named[0].full_name);
+      } finally {
+        if (existsSync(withFullName)) unlinkSync(withFullName);
+      }
     } finally {
       if (existsSync(tmp)) unlinkSync(tmp);
     }

@@ -2525,7 +2525,7 @@ export function conferencesFromJson(
     out.push({
       key: String(conf.key ?? ""),
       title: cleanTitle(conf.title),
-      full_name: String(conf.full_name ?? ""),
+      full_name: cleanTitle(conf.full_name),
       ...(conf.scope !== undefined ? { scope: toStringArray(conf.scope) } : {}),
       ...(conf.official_scope !== undefined
         ? { official_scope: toStringArray(conf.official_scope) }

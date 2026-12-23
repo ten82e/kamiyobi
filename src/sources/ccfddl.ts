@@ -265,7 +265,7 @@ export function conferenceOf(
   return {
     key: slug(title),
     title,
-    full_name: String(raw.description ?? raw.full_name ?? title),
+    full_name: cleanTitle(raw.description ?? raw.full_name ?? title),
     acronym: String(raw.acronym ?? title),
     scope: toStringArray(raw.scope),
     official_scope: toStringArray(raw.official_scope),
