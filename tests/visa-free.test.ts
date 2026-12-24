@@ -153,6 +153,18 @@ describe("countryFromPlace", () => {
     expect(countryFromPlace("Shanghai, China")).toBe("China");
   });
 
+  it("特別行政区の公式綴り `Macao` も Macau に寄せる", () => {
+    // 実測 2026-12-24: 固定時計ビルドで `Macao` 綴りの 8 会期が本土名に負けて
+    // 🛂 要ビザ（globecom 2026 `Macao, China`・issre 2027 `Taipa, Macao SAR, China`・
+    // apsec 2025 `Macao SAR, China`）。`Macau` 綴りの 6 会期だけ免除に寄っていた。
+    expect(countryFromPlace("Macao, China")).toBe("Macau");
+    expect(countryFromPlace("Macao SAR, China")).toBe("Macau");
+    expect(countryFromPlace("Taipa, Macao SAR, China")).toBe("Macau");
+    // 句点付きの正式表記（Macao S.A.R.）も同じ引き口
+    expect(countryFromPlace("Macao S.A.R., China")).toBe("Macau");
+    expect(visaVerdict(countryFromPlace("Macao, China") ?? undefined)?.free).toBe(true);
+  });
+
   it("空・未定義は null", () => {
     expect(countryFromPlace(undefined)).toBeNull();
     expect(countryFromPlace("")).toBeNull();

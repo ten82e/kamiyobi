@@ -96,6 +96,12 @@ export const COUNTRY_ALIASES: Record<string, string> = {
   "hong kong sar": "Hong Kong",
   macau: "Macau",
   "macau sar": "Macau",
+  /* 特別行政区側の公式綴り（`Macao S.A.R.`）を使う上流入力がある。本土名に負けて
+     要ビザに落ちる（実測 2026-12-24: 固定時計ビルドで `Macao, China`・`Macao SAR, China`
+     の 8 会期が 🛂 要ビザ、guide.html の三区分も要ビザ側に数えていた。`Macao S.A.R.` は
+     `foldCountryKey` が句点を落とすので `macao sar` に寄る）。 */
+  macao: "Macau",
+  "macao sar": "Macau",
   malaysia: "Malaysia",
   thailand: "Thailand",
   indonesia: "Indonesia",
