@@ -98,6 +98,37 @@ describe("countryFromPlace", () => {
     expect(countryFromPlace("Los Angeles, U.S.A.")).toBe("USA");
   });
 
+  it("構成国・正式名称・濁点や語中の句点を交えた上流入力も同じ国に寄せる", () => {
+    // 実測 2026-12-24: 上の 7 とおりの会場名（計 11 会期）が「判定できず」に落ち、
+    // c-page の 🛂 札と guide.html のビザ三区分から素通りしていた。
+    expect(countryFromPlace("Glasgow, Scotland")).toBe("UK");
+    expect(countryFromPlace("Egham, England")).toBe("UK");
+    expect(countryFromPlace("Canterbury, Great Britain(online)")).toBe("UK");
+    expect(countryFromPlace("Hangzhou, Zhejiang, P.R. China")).toBe("China");
+    expect(countryFromPlace("Salt Lake City, U.S.A")).toBe("USA");
+    expect(countryFromPlace("Mérida, México / Online")).toBe("Mexico");
+    expect(countryFromPlace("Istanbul, Turkiye")).toBe("Turkey");
+    // 免除の可否は構成国でも英国として出す（UK は免除一覧に載る。中国は載らない）。
+    expect(visaVerdict("Scotland")).toEqual({ country: "UK", free: true, stay: "90 日" });
+    expect(visaVerdict("P.R. China")).toEqual({ country: "China", free: false, stay: null });
+  });
+
+  it("別名を濁点・句点抜きに畳んだとき、同じ綴りが別の国へ寄らない", () => {
+    // 畳んだ先が同じ別名は最初の 1 件だけを拾うので、別の国に寄せる綴りが混ざった時点で
+    // 落ちるようにする（`turkey` と `türkiye` のように同じ国同士だけを重ねる）。
+    const folded = new Map<string, string>();
+    for (const [alias, country] of Object.entries(COUNTRY_ALIASES)) {
+      const key = alias
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[.\u3002\uff0e]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+      expect(folded.get(key) ?? country).toBe(country);
+      if (!folded.has(key)) folded.set(key, country);
+    }
+  });
+
   it("句点だけを落としても国に寄らない綴りは null のまま（推測しない）", () => {
     expect(countryFromPlace("Somehow.")).toBeNull();
     expect(countryFromPlace("Undecided.")).toBeNull();

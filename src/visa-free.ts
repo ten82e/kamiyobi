@@ -35,6 +35,15 @@ export const COUNTRY_ALIASES: Record<string, string> = {
   italy: "Italy",
   uk: "UK",
   "united kingdom": "UK",
+  /* 連合王国を構成国で書いた上流入力。入境の可否を出すのは英国なので、構成国の
+   * 4 名称と Great Britain はすべて UK に寄せる（実測 2026-12-24: `Glasgow, Scotland`・
+   * `Egham, England`・`Canterbury, Great Britain(online)` の 6 会期が「判定できず」に
+   * 落ち、🛂 札が出ていなかった）。 */
+  england: "UK",
+  scotland: "UK",
+  wales: "UK",
+  "northern ireland": "UK",
+  "great britain": "UK",
   germany: "Germany",
   spain: "Spain",
   france: "France",
@@ -120,6 +129,9 @@ export const COUNTRY_ALIASES: Record<string, string> = {
   japan: "Japan",
   /* 要ビザ（外務省の免除一覧に無い） */
   china: "China",
+  /* 公式の正式名称で書いた上流入力（実測 2026-12-24: `Hangzhou, Zhejiang, P.R. China` の
+   * 2 会期が「判定できず」に落ち、🛂 札が出ていなかった）。 */
+  "p.r. china": "China",
   vietnam: "Vietnam",
   india: "India",
   "south africa": "South Africa",
@@ -313,6 +325,29 @@ const SHORT_STAY: Record<string, string> = {
   Qatar: "30 日",
 };
 
+/** 上流入力と别名表を同じ形に寄せる: 濁点・半濁点をばらし、句点（和文を含む）を落とし、
+ *  語間を 1 つに詰める。`Salt Lake City, U.S.A`（語中の句点）や `Mérida, México / Online`
+ *  （濁点）を `usa`・`mexico` の形へ寄せる為のもので、表の引き口を増やさずに済ませる。
+ *  濁点の有無で別れる綴り（`turkey` と `türkiye`）も同じ引き口へ寄る
+ *  （実測 2026-12-24: `Salt Lake City, U.S.A`・`Mérida, México / Online`・
+ *  `Istanbul, Turkiye` の 3 会期が「判定できず」に落ちていた）。 */
+function foldCountryKey(raw: string): string {
+  return raw
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[.\u3002\uff0e]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** 别名表の濁点・句点抜き写し。ばらした綴りでも同じ国に寄せる（上の foldCountryKey を見て、
+ *  同じ綴りで同じ国にしか寄らないことを tests/visa-free.test.ts が確かめる）。 */
+const FOLDED_COUNTRY_ALIASES: Record<string, string> = {};
+for (const [alias, country] of Object.entries(COUNTRY_ALIASES)) {
+  const folded = foldCountryKey(alias);
+  if (!FOLDED_COUNTRY_ALIASES[folded]) FOLDED_COUNTRY_ALIASES[folded] = country;
+}
+
 /**
  * `place` の末尾（`Kyoto, Japan` の `Japan`）を正典の国名に寄せる。
  * 判定できない綴り（日本語の会場名など）は `null`。
@@ -335,6 +370,9 @@ export function canonicalCountry(raw: string | undefined): string | null {
    * 略称自身の終点（`u.s.a.`）は上の照合で既に拾えるので、落ちるのは二度目の照合だけ。 */
   const unpunctuated = key.replace(/[.\u3002\uff0e]+$/, "");
   if (unpunctuated && COUNTRY_ALIASES[unpunctuated]) return COUNTRY_ALIASES[unpunctuated];
+  /* 語中の句点と濁点を落としても引く（`u.s.a`・`méxico`・`turkiye`）。 */
+  const folded = foldCountryKey(key);
+  if (folded && FOLDED_COUNTRY_ALIASES[folded]) return FOLDED_COUNTRY_ALIASES[folded];
   /* `Virtual`・`Online`・`TBD`・`未定` は渡航先ではない。 */
   if (/^(virtual|online|tbd|web|未定|online only)$/i.test(key)) return null;
   return japanFromJapanesePlace(raw.trim());
