@@ -711,6 +711,34 @@ function 稀有な欄の實測(data: Record<string, unknown>): string {
   );
 }
 
+/**
+ * llms.txt の `verification` の説明に並ぶ語の数を、そのビルドの実測で返す。
+ * 数を直書きした日は、翌日以降は嘘になる（2026-12-24 実測: 'verified'(35) の申告に対し
+ * 実測 87、'manual-required'(4,435) に対し 4,964、'unknown'(335) に対し 499。締切の総数も
+ * 4,990 の申告に対し 5,384）。同じファイルが「数は語の側に付ける」と書いているので、
+ * 語ごとに実数を添える本作りにする。
+ */
+function 確認欄の數(data: Record<string, unknown> | null | undefined, 鍵: string): string {
+  const 數 = (n: number): string => String(n).replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1,");
+  if (!data) return "―";
+  const 會議 = (data.conferences ?? []) as Array<Record<string, unknown>>;
+  const 締切 = 會議
+    .flatMap((c) => (c.editions ?? []) as Array<Record<string, unknown>>)
+    .flatMap((e) => (e.deadlines ?? []) as Array<Record<string, unknown>>);
+  if (鍵 === "total") return 數(締切.length);
+  if (鍵 === "has")
+    return 數(
+      締切.filter((d) => d.verification && Object.keys(d.verification as object).length > 0).length,
+    );
+  const [組, 値] = 鍵.includes(":") ? 鍵.split(":", 2) : ["status", 鍵];
+  return 數(
+    締切.filter((d) => {
+      const v = d.verification as Record<string, unknown> | undefined;
+      return !!v && v[組] === 値;
+    }).length,
+  );
+}
+
 export function titleWithYear(
   title: string | null | undefined,
   year: number | null | undefined,
@@ -4780,7 +4808,27 @@ export function toLlmsTxt(
     "      - round: integer：1 起点。複数投稿ラウンドを持つ会議がある。",
     "      - track: string：投稿のトラック（例 'research track'）。空の行が多い。",
     "      - ics_uid: string：この締切が配付のカレンダー（`deadlines.ics`）で使う UID。配付に載る締切だけが持つ（実測 2026-10-17: 締切 4,990 のうち 938 = 配付の予定数と同じ）。画面の書き出しもこれをそのまま使うので、同じ締切が購読と書き出しで同じ予定になる（画面は SHA-1 を持たず、自分では同じ UID を組めない）。",
-    "      - verification: object：公式 URL を確かめた記録。{official_url, last_attempt_at, last_verified_at, next_check_at, content_hash, status, source_class, source_name, provider_identity, label_signature, selector_or_field, adapter, promotion_ref}。**画面の札と「確認元」はここから出る** – `status` は 'verified'(35)|'manual-required'(4,435)|'parser-failed'(2)|'pending'(2)（ほかに 'source-unreachable'|'retryable'|'changed' が出る日もある）、`source_class` は 'official-cfp'(39)|'publisher'(3)|'aggregator'(4,097)|'unknown'(335)（実測 2026-10-16。'unknown' は確かめた元が分からない行で、値を推測しない）。**数は語の側に付ける** – 並びだけを書くと、語を並べ替えた日に数が別の語に付く。`provider_identity` は {provider, providerKey, strength} で、`provider` は 'easychair'|'openreview'|'hotcrp'|'github-pages'|'acm'|'ieee'|'dedicated-domain'|'unknown'、`strength` は 'explicit'|'provider-scoped'|'dedicated-domain'|'weak'。実測 2026-10-16: 締切 4,990 のうち 4,474 が持つ。",
+    "      - verification: object：公式 URL を確かめた記録。{official_url, last_attempt_at, last_verified_at, next_check_at, content_hash, status, source_class, source_name, provider_identity, label_signature, selector_or_field, adapter, promotion_ref}。**画面の札と「確認元」はここから出る** – `status` は 'verified'(" +
+      確認欄の數(data, "verified") +
+      ")|'manual-required'(" +
+      確認欄の數(data, "manual-required") +
+      ")|'parser-failed'(" +
+      確認欄の數(data, "parser-failed") +
+      ")|'pending'(" +
+      確認欄の數(data, "pending") +
+      ")（ほかに 'source-unreachable'|'retryable'|'changed' が出る日もある）、`source_class` は 'official-cfp'(" +
+      確認欄の數(data, "source_class:official-cfp") +
+      ")|'publisher'(" +
+      確認欄の數(data, "source_class:publisher") +
+      ")|'aggregator'(" +
+      確認欄の數(data, "source_class:aggregator") +
+      ")|'unknown'(" +
+      確認欄の數(data, "source_class:unknown") +
+      ")（このビルドの実測。'unknown' は確かめた元が分からない行で、値を推測しない）。**数は語の側に付ける** – 並びだけを書くと、語を並べ替えた日に数が別の語に付く。`provider_identity` は {provider, providerKey, strength} で、`provider` は 'easychair'|'openreview'|'hotcrp'|'github-pages'|'acm'|'ieee'|'dedicated-domain'|'unknown'、`strength` は 'explicit'|'provider-scoped'|'dedicated-domain'|'weak'。このビルドの実測: 締切 " +
+      確認欄の數(data, "total") +
+      " のうち " +
+      確認欄の數(data, "has") +
+      " が持つ。",
     "      - superseded_deadlines: array：上書きされた古い締切の記録。{value, precision, source, supersededBy, reason, status, supersededAt, evidenceRef}。`reason` は 'manual-resolution'(36)|'official-extension'(2)、`status` は 'superseded'（実測 2026-10-16。締切 4,990 のうち 38 行）。",
     "      - promotion_ref: object：{batch, resolution}。公開した締切から、それを載せた判断（昇格）への参照。",
     `    - 項目ごとに記録の有無が異なります（ビルド時の実測: ${data ? 稀有な欄の實測(data) : "データがないため集計できません"}）。`,
