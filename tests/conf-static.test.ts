@@ -233,4 +233,34 @@ describe("toConfStaticHtml の会期（これからと過去を割る）", () =>
     expect(unknown).not.toContain("過去の会期");
     expect(unknown).toContain("2027年7月12日〜2027年7月14日");
   });
+
+  test("1 日だけの会期は同じ日を 2 度並べない（`c-page` 106 頁 129 行の実測の再現）", () => {
+    /* 実測 2026-12-24（固定時計ビルド --now 2026-08-09T00:00:00Z）: 索引の `e` が
+     * `s` と `x` に同じ日を持つ 131 版のうち、静的頁に載る 106 頁 129 行が
+     * `accml` の「2027年1月19日〜2027年1月19日」のように同じ日を期間として並べていた。
+     * 同じ並びを `guide.html`（`src/guide-page.ts`）・`feed.json`（`src/feed.ts`）・
+     * 画面（`Recommender.meetingRangeJa`）は 1 日分として出すので、頁同士が食い違う。 */
+    const 一日だけ: ConfEntry = {
+      ...e,
+      e: [
+        { y: 2027, p: "Glasgow, UK", s: "2027-01-19", x: "2027-01-19", v: 1 },
+        { y: 2028, p: "Leeds, UK", s: "2028-01-17", x: "2028-01-19", v: 1 },
+        { y: 2029, p: "Bath, UK", s: "2029-01-15" },
+      ],
+    };
+    const 頁 = 会期の塊(toConfStaticHtml(一日だけ, 9, 今日, ""));
+    expect(頁).toContain("Glasgow, UK　🛂 ビザなし　2027年1月19日</span>");
+    expect(頁).not.toContain("2027年1月19日〜");
+    /* 終了日が違う版は今まで通り期間で出す。 */
+    expect(頁).toContain("Leeds, UK　🛂 ビザなし　2028年1月17日〜2028年1月19日</span>");
+    /* 終了日が無い版も 1 日分（末尾に区切りを残さない）。 */
+    expect(頁).toContain("Bath, UK　2029年1月15日</span>");
+  });
 });
+
+/** 会期の塊だけを見やすく返す（`<span class="p">` の中身に行の全部が載る）。 */
+function 会期の塊(html: string): string {
+  const at = html.indexOf("<h2>これからの会期</h2>");
+  expect(at).toBeGreaterThan(-1);
+  return html.slice(at, html.indexOf("</ul>", at));
+}

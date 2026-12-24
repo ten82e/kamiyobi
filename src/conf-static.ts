@@ -142,7 +142,16 @@ function edRows(ed: ConfEdition[]): string {
   return ed
     .map((x) => {
       const v = x.v === 1 ? "　🛂 ビザなし" : x.v === 0 ? "　🛂 要ビザ" : "";
-      const span = x.s ? `　${dayText(x.s)}〜${dayText(x.x ?? x.s)}` : "";
+      /* 1 日だけの会期は 1 日で書く。`guide.html`（`src/guide-page.ts`）、`feed.json`
+       * （`src/feed.ts`）、画面（`Recommender.meetingRangeJa`）は開始日と終了日が同じ時
+       * に 1 日分として出すのに、静的頁だけ「同じ日〜同じ日」と期間のように並べていた
+       * （実測 2026-12-24 – 固定時計ビルドの `c-page` 106 頁 129 行。
+       * `accml` は「2027年1月19日〜2027年1月19日」）。 */
+      const span = !x.s
+        ? ""
+        : x.x && x.x !== x.s
+          ? `　${dayText(x.s)}〜${dayText(x.x)}`
+          : `　${dayText(x.s)}`;
       return `<li><span class="d">${x.y}年</span><span class="p">${esc(x.p ?? "")}${v}${span}</span></li>`;
     })
     .join("");
