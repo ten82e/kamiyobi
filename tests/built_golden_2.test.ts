@@ -779,7 +779,7 @@ it("分野チップは、チップに出る日本語名の五十音順に並ぶ�
   );
 });
 
-it("画面上部の「これからの30日間の締切」は「30 日以内」の一覧と同じ行を数える（SPEC §7）", () => {
+it("画面上部の「これからの30日間の締切」は「30 日以内」の一覧と同じ目盛りで期間を決める（SPEC §7）", () => {
   const app = siteRuntime();
   const fn = (name: string) => jsFunction(app, name);
   const script = [
@@ -3738,6 +3738,13 @@ it("収録状況の四つ組は、何を数えているかと単位がラベル�
   );
   expect(guide).toContain("niche");
   expect(guide).toContain("domestic-jp");
+  // 「これからの30日間の締切」は推定と採否通知などの投稿以外の日を数えないのだから、
+  // 「30 日以内」の一覧と同じ行を数えるとは書けない（2026-12-25 実測: 一覧 81 行に
+  // 対して上の数は 67 で、てびきが画面と逆のことを約束していた）。
+  expect(guide, "てびきが一覧と同じ行を数えると主張したまま").not.toContain("と同じ行を数えます");
+  expect(guide, "てびきが一覧の行数がこの数より大きいうることを書いていない").toContain(
+    "一覧の行数は、この数より大きくなることがあります",
+  );
   // id はそのまま（JS 側の更新先が生きていること）。
   const runtime = siteRuntime();
   for (const id of ["statConfs", "statUpcoming", "statNiche", "statDomestic", "statWorkshopNote"]) {
