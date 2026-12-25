@@ -734,5 +734,132 @@ server.listen(0,'127.0.0.1',()=>{
         `ビルド時の実測では ${format(rows.length)} 行のうち ${format(notDeadline.length)} 行がそうで、うち ${format(withUtc.length)} 行はこの列に日を書いている`,
       );
     });
+
+    it("スキーマ要約が申告する件数は同じビルドの data.json と一致する", () => {
+      /* 索引 `llms.txt` のスキーマ要約は「どの欄にどの値が幾つ」を 2026-10-16/17 の
+       * 実測という定数 8 箇所で写し、2026-12-25 にはすべて実数から崩れていた
+       * （'thcpl' は 696 のうち 344 の物を実測 767 のうち 369、推定 48 版は 36 版、
+       * conflicts 51 行は 59 行、evidence の件数は 5,118 から崩れた）。`確認欄の數`
+       * （2026-12-24）と `data.csv` の行数（2026-12-23）と同じ作りに直し、この検査は
+       * 同じビルドが書いた data.json から数え直すので、定数の頃は落ちる。 */
+      const near = edition("single-day", true);
+      (near.deadlines as unknown[]).push({
+        kind: "paper",
+        label: "paper",
+        date: "2027-03-01 11:59:00",
+        tz: "AoE",
+      });
+      const far = edition("single-day", true);
+      (far.deadlines as unknown[]).push({
+        kind: "notification",
+        label: "noti",
+        date: "2027-04-01 09:00:00",
+        tz: "UTC",
+      });
+      const confs = [conference("A", [near]), conference("B", [far])];
+      confs[0].rank = { ...confs[0].rank, thcpl: "B" };
+      buildAndCheck(confs, { ...zero, "single-day": 2 }, 0, 0);
+      const 記錄 = (value: unknown): Record<string, unknown>[] =>
+        (Array.isArray(value) ? (value as unknown[]) : []).filter(
+          (item): item is Record<string, unknown> => item !== null && typeof item === "object",
+        );
+      const 會議 = 記錄(JSON.parse(readFileSync(join(root, "out/data.json"), "utf8")).conferences);
+      const 版 = 會議.flatMap((c) => 記錄(c.editions));
+      const 締切 = 版.flatMap((e) => 記錄(e.deadlines));
+      const 確認元 = 締切.flatMap((d) => 記錄(d.evidence));
+      const 上書き = 締切.flatMap((d) => 記錄(d.superseded_deadlines));
+      const 入る = (row: Record<string, unknown>, 欄: string): boolean => {
+        const v = row[欄];
+        return Array.isArray(v) ? v.length > 0 : v !== undefined && v !== null && v !== "";
+      };
+      const want = {
+        "conf-total": 會議.length,
+        "conf-thcpl": 會議.filter((c) => 入る((c.rank as Record<string, unknown>) ?? {}, "thcpl"))
+          .length,
+        "ed-total": 版.length,
+        "ed-segments": 版.filter((e) => 入る(e, "event_segments")).length,
+        "ed-estimate": 版.filter((e) => 入る(e, "estimate")).length,
+        "ed-estimate-medium": 版.filter(
+          (e) => (e.estimate as Record<string, unknown> | undefined)?.confidence === "medium",
+        ).length,
+        "ed-estimate-low": 版.filter(
+          (e) => (e.estimate as Record<string, unknown> | undefined)?.confidence === "low",
+        ).length,
+        "ed-sourceids": 版.filter(
+          (e) =>
+            Object.keys(
+              ((e.identity as Record<string, unknown> | undefined)?.sourceIds as object) ?? {},
+            ).length > 0,
+        ).length,
+        "dl-total": 締切.length,
+        "dl-ics": 締切.filter((d) => 入る(d, "ics_uid")).length,
+        "dl-superseded": 締切.filter((d) => 入る(d, "superseded_deadlines")).length,
+        "dl-conflicts": 締切.filter((d) => 入る(d, "conflicts")).length,
+        "ev-total": 確認元.length,
+        "ev-rows": 締切.filter((d) => 入る(d, "evidence")).length,
+      };
+      // フィクスチャの単位が見かけではなく実数で分かれている事（会議と版が同じ数だと
+      // 会議用の件数が版を数え替えても通ってしまう）。
+      expect(
+        [want["conf-total"], want["conf-thcpl"], want["ed-total"], want["dl-total"]],
+        JSON.stringify([會議, 版, 締切]),
+      ).toEqual([2, 1, 2, 2]);
+      const llms = readFileSync(join(root, "out/llms.txt"), "utf8");
+      const format = (n: number): string => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      const lineWith = (needle: string): string =>
+        llms.split("\n").find((line) => line.includes(needle)) ?? "";
+      expect(lineWith("- rank: object")).toContain(
+        `このビルドの実測で ${format(want["conf-total"])} のうち ${format(want["conf-thcpl"])}`,
+      );
+      expect(lineWith("- event_segments:")).toContain(
+        `版 ${format(want["ed-total"])} のうち ${format(want["ed-segments"])} 版`,
+      );
+      expect(lineWith("- estimate:")).toContain(
+        `このビルドの実測: ${format(want["ed-estimate"])} 版`,
+      );
+      expect(lineWith("- estimate:")).toContain(
+        `medium ${format(want["ed-estimate-medium"])}・low ${format(want["ed-estimate-low"])}`,
+      );
+      expect(lineWith("- identity: object：明示的な同一性。{editionId")).toContain(
+        `ビルド時の実測では ${format(want["ed-total"])} のうち ${format(want["ed-sourceids"])}`,
+      );
+      expect(lineWith("- ics_uid:")).toContain(
+        `このビルドの実測: 締切 ${format(want["dl-total"])} のうち ${format(want["dl-ics"])}`,
+      );
+      expect(lineWith("- superseded_deadlines:")).toContain(
+        `締切 ${format(want["dl-total"])} のうち ${format(want["dl-superseded"])} 行`,
+      );
+      expect(lineWith("- conflicts:")).toContain(
+        `このビルドの実測: ${format(want["dl-conflicts"])} 行`,
+      );
+      expect(lineWith("- evidence:")).toContain(
+        `このビルドの実測: 締切 ${format(want["dl-total"])} のうち ${format(want["ev-rows"])} が持ち、件数は ${format(want["ev-total"])}`,
+      );
+      // 値の数えは data.json に証拠が載った時だけ目盛りが見える。載っていない
+      // ビルドでは 0 申告になるので、載った方だけ値ごとに照合する。
+      if (確認元.length > 0) {
+        for (const 値 of ["official", "aggregator", "estimated"]) {
+          expect(lineWith("- evidence:")).toContain(
+            `'${値}'(${format(確認元.filter((e) => e.confidence === 値).length)})`,
+          );
+        }
+        for (const 値 of [
+          "official-cfp",
+          "publisher",
+          "curated-manual",
+          "aggregator",
+          "assumption",
+        ]) {
+          expect(lineWith("- evidence:")).toContain(
+            `'${値}'(${format(確認元.filter((e) => e.sourceClass === 値).length)})`,
+          );
+        }
+      }
+      if (上書き.length > 0) {
+        expect(lineWith("- superseded_deadlines:")).toContain(
+          `'manual-resolution'(${format(上書き.filter((s) => s.reason === "manual-resolution").length)})|'official-extension'(${format(上書き.filter((s) => s.reason === "official-extension").length)})`,
+        );
+      }
+    });
   }
 });

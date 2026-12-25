@@ -739,6 +739,87 @@ function 確認欄の數(data: Record<string, unknown> | null | undefined, 鍵: 
   );
 }
 
+/**
+ * llms.txt のスキーマ要約が「どの欄にどの値が幾つ」と申告する実測數。
+ * このファイルに 2026-10-16/17 の日付付きで入れた定数は 2026-12-25 には実数と
+ * すべって崩れていた（'thcpl' は 696 のうち 344 の物を実測 767 のうち 369、推定
+ * 48 版は 36 版、conflicts 51 行は 59 行、evidence の件数も 5,118 から崩れた）。
+ * 同じ文件の `確認欄の數`（2026-12-24）と同じ作りにし、本ビルドが書いた
+ * data.json から数え直している。
+ */
+function 來歷欄の實測(data: Record<string, unknown> | null | undefined, 鍵: string): string {
+  const 數 = (n: number): string => String(n).replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1,");
+  if (!data) return "―";
+  const 記錄 = (value: unknown): Array<Record<string, unknown>> =>
+    (Array.isArray(value) ? (value as unknown[]) : []).filter(
+      (item): item is Record<string, unknown> => item !== null && typeof item === "object",
+    );
+  const 會議 = 記錄(data.conferences);
+  const 版 = 會議.flatMap((conf) => 記錄(conf.editions));
+  const 締切 = 版.flatMap((edition) => 記錄(edition.deadlines));
+  const 確認元 = 締切.flatMap((deadline) => 記錄(deadline.evidence));
+  const 上書き = 締切.flatMap((deadline) => 記錄(deadline.superseded_deadlines));
+  const 欄が入る = (rows: Array<Record<string, unknown>>, 欄: string): number =>
+    rows.filter((row) => {
+      const v = row[欄];
+      return Array.isArray(v) ? v.length > 0 : v !== null && v !== undefined && v !== "";
+    }).length;
+  const 値の件 = (rows: Array<Record<string, unknown>>, 欄: string, 値: string): number =>
+    rows.filter((row) => row[欄] === 値).length;
+  const 並びに値を含む = (rows: Array<Record<string, unknown>>, 欄: string, 値: string): number =>
+    rows.filter((row) => Array.isArray(row[欄]) && (row[欄] as unknown[]).includes(値)).length;
+  const 欄を構える = (rows: Array<Record<string, unknown>>, 欄: string): number =>
+    rows.filter((row) => row[欄] !== undefined).length;
+  const 接頭辞の先 = (head: string): string | null =>
+    鍵.startsWith(head) ? 鍵.slice(head.length) : null;
+  if (鍵 === "conf-total") return 數(會議.length);
+  if (鍵 === "conf-thcpl")
+    return 數(
+      會議.filter(
+        (conf) =>
+          欄が入る(
+            [((conf.rank as Record<string, unknown>) ?? {}) as Record<string, unknown>],
+            "thcpl",
+          ) > 0,
+      ).length,
+    );
+  if (鍵 === "ed-total") return 數(版.length);
+  if (鍵 === "ed-segments") return 數(欄が入る(版, "event_segments"));
+  if (鍵 === "ed-estimate") return 數(欄が入る(版, "estimate"));
+  const 推定の確かさ = (値: string): number =>
+    版.filter((edition) => ((edition.estimate as Record<string, unknown>) ?? {}).confidence === 値)
+      .length;
+  if (鍵 === "ed-estimate-medium") return 數(推定の確かさ("medium"));
+  if (鍵 === "ed-estimate-low") return 數(推定の確かさ("low"));
+  if (鍵 === "ed-sourceids")
+    return 數(
+      版.filter(
+        (edition) =>
+          Object.keys(
+            ((((edition.identity as Record<string, unknown>) ?? {}) as Record<string, unknown>)
+              .sourceIds as Record<string, unknown>) ?? {},
+          ).length > 0,
+      ).length,
+    );
+  if (鍵 === "dl-total") return 數(締切.length);
+  if (鍵 === "dl-ics") return 數(欄が入る(締切, "ics_uid"));
+  if (鍵 === "dl-superseded") return 數(欄が入る(締切, "superseded_deadlines"));
+  if (鍵 === "dl-conflicts") return 數(欄が入る(締切, "conflicts"));
+  if (鍵 === "ev-total") return 數(確認元.length);
+  if (鍵 === "ev-rows") return 數(欄が入る(締切, "evidence"));
+  const 上書き理由 = 接頭辞の先("sup-entry:");
+  if (上書き理由 !== null) return 數(値の件(上書き, "reason", 上書き理由));
+  const 確認の確かさ = 接頭辞の先("ev-confidence:");
+  if (確認の確かさ !== null) return 數(値の件(確認元, "confidence", 確認の確かさ));
+  const 確認元の種類 = 接頭辞の先("ev-sourceClass:");
+  if (確認元の種類 !== null) return 數(値の件(確認元, "sourceClass", 確認元の種類));
+  const 確かめた欄の値 = 接頭辞の先("ev-verifiedFields:");
+  if (確かめた欄の値 !== null) return 數(並びに値を含む(確認元, "verifiedFields", 確かめた欄の値));
+  const 証拠の欄 = 接頭辞の先("ev-has:");
+  if (証拠の欄 !== null) return 數(欄を構える(確認元, 証拠の欄));
+  return "―";
+}
+
 export function titleWithYear(
   title: string | null | undefined,
   year: number | null | undefined,
@@ -4694,7 +4775,7 @@ export function toLlmsTxt(
     "`search_venues` と `recommend_venues` は `exclude_past: true` で締切済みの候補を除けます（画面の「締切が過ぎた候補を除く」と同じ）。締切未確認・常時受付は残るため、全候補が受付中とは限りません。除外件数は `excluded_past`、`total` とページ送りは除外後の件数です。0件になったら `exclude_past: false` で次回向けの参考候補も確認できます。`order: deadline` で画面と同じ締切が近い順に並べ替えられます（日付の無い候補は後ろ、締切済みは最後）。既定の `order: fit` は各ツールの検索順を保ちます。",
     "収録 snapshot と公開物はビルド時の統合・選択で件数が異なる場合があります。収録全体と初期一覧を同じ範囲として比較しないでください。",
     "`scope: screen` は初期一覧、`scope: all` は収録全体です。初期カタログがない場合は全体へ切り替え、その旨を返します。画面と件数を比べる場合は、期間・種別・推定・過去表示を揃えてください。",
-    "`list_upcoming` の structuredContent.items は type（deadline / event）で分かれ、**どちらも同じ欄**（`categories`・`categories_ja`・`rank`・`domestic`・`full_name`）を持ちます（締切の側だけ `ics_uid` が付きます）。`search_deadlines` の structuredContent は total・rows・next_offset を持ちます。続きは同じ条件で next_offset を offset に渡します。日付のみの行の utc・jst は null です。推定期間、確認状態、投稿トラックは別の項目です。行に `domestic`（国内の学会か。開催地が日本とは別で、日本で開かれる国際会議は false）と `full_name`（正式名。画面の一覧が会議名の下に出すのと同じ）と `categories`（分野の鍵。`security` など）と `categories_ja`（画面の分野の札と配付カレンダーの `分野:` と同じ日本語）を持たせてあります。`ics_uid`（配付カレンダー `deadlines.ics` の予定の UID。`data.json` の締切と同じ値）は、**カレンダーに予定がある締切**に入ります（初期カタログと公開の `data.json` から引きます。`list_upcoming` の締切の行も同じです。実測 2026-10-17: 今後の締切 939 のうち 938 が持ちます）。行のテキストでは `domestic` を「国内」の札で出します。公式確認（確認した日時・確認元・確認範囲・状態・次回確認予定）は `verification_ja` に、画面の行の詳細が並べるのと同じ日本語で入ります。",
+    "`list_upcoming` の structuredContent.items は type（deadline / event）で分かれ、**どちらも同じ欄**（`categories`・`categories_ja`・`rank`・`domestic`・`full_name`）を持ちます（締切の側だけ `ics_uid` が付きます）。`search_deadlines` の structuredContent は total・rows・next_offset を持ちます。続きは同じ条件で next_offset を offset に渡します。日付のみの行の utc・jst は null です。推定期間、確認状態、投稿トラックは別の項目です。行に `domestic`（国内の学会か。開催地が日本とは別で、日本で開かれる国際会議は false）と `full_name`（正式名。画面の一覧が会議名の下に出すのと同じ）と `categories`（分野の鍵。`security` など）と `categories_ja`（画面の分野の札と配付カレンダーの `分野:` と同じ日本語）を持たせてあります。`ics_uid`（配付カレンダー `deadlines.ics` の予定の UID。`data.json` の締切と同じ値）は、**カレンダーに予定がある締切**に入ります（初期カタログと公開の `data.json` から引きます。`list_upcoming` の締切の行も同じで、件数は締切 schema の `ics_uid` の実測と同じものを数えます）。行のテキストでは `domestic` を「国内」の札で出します。公式確認（確認した日時・確認元・確認範囲・状態・次回確認予定）は `verification_ja` に、画面の行の詳細が並べるのと同じ日本語で入ります。",
     "0件では画面と同じ案内を使い、次の一手まで返す設計です。入力や結果の切り詰めは黙らない方針で、採択率・参加費・投稿要件など未収録の情報を推測して答えません。",
     "",
     "## サイト（index.html）の日本語での引き方",
@@ -4743,7 +4824,11 @@ export function toLlmsTxt(
     "  - official_scope_sources: array of string：収録した募集分野の出典URL。過去の募集ページを含み、最新の締切の根拠とは限らない。存在時のみ。",
     "  - paper_abstracts / keywords: array of string：検索用の代表概要・キーワード。存在時のみ。",
     "  - categories: array of string：上記 categories のキー。",
-    "  - rank: object：{'ccf': 'A', 'core': 'A*', 'thcpl': 'B'} の形。欠けうる（'thcpl' を持つ会議は実測 2026-10-16 で 696 のうち 344）。",
+    "  - rank: object：{'ccf': 'A', 'core': 'A*', 'thcpl': 'B'} の形。欠けうる（'thcpl' を持つ会議はこのビルドの実測で " +
+      來歷欄の實測(data, "conf-total") +
+      " のうち " +
+      來歷欄の實測(data, "conf-thcpl") +
+      " が持つ）。",
     "    値 'N' は上流でランクが付いていないことを表す番兵であり、等級ではない。",
     "  - link: string：会議の公式サイト。",
     "  - tags: array of string：補助タグ。カテゴリではない。",
@@ -4790,13 +4875,27 @@ export function toLlmsTxt(
      * この要約の版の箇条書きに無かった（2026-10-16 実測: 版 2,606 のうち 3 版が持つ。
      * CSV の列の節には前から書いてあった）。`event_start`/`event_end` だけを見ると、
      * 離れた開催日や週次セミナーを連続開催と読み違える。 */
-    "    - event_segments: array：離れた開催日・週次セミナーの各回を {start, end, label} で並べた物（実測 2026-10-16: 版 2,606 のうち 3 版）。連続開催では付かない – `event_start`/`event_end` だけでは連続開催を意味しないので、各回が要る時はこちらを見る。",
+    "    - event_segments: array：離れた開催日・週次セミナーの各回を {start, end, label} で並べた物（このビルドの実測: 版 " +
+      來歷欄の實測(data, "ed-total") +
+      " のうち " +
+      來歷欄の實測(data, "ed-segments") +
+      " 版）。連続開催では付かない – `event_start`/`event_end` だけでは連続開催を意味しないので、各回が要る時はこちらを見る。",
     "    - event_review: object：会期の見直しの記録（上流の原文の日付文言 source_date_text・確かめた日 reviewed_on・覚え書き note など。正本は src/model.ts の EventReview）。",
     "    - estimated: boolean：true は過去実績からの推定。実データではない。",
-    "    - estimate: object|null：推定版の作り方。{method, point_estimate, window_start, window_end, source_editions, confidence}。確定版にはない（実測 2026-10-16: 48 版）。`method` は 'median-interval'（直近の版の間隔の中央値）のみ、`confidence` は 'low'|'medium'（実測: medium 39・low 9）。`source_editions` は根拠にした版の年。",
+    "    - estimate: object|null：推定版の作り方。{method, point_estimate, window_start, window_end, source_editions, confidence}。確定版にはない（このビルドの実測: " +
+      來歷欄の實測(data, "ed-estimate") +
+      " 版）。`method` は 'median-interval'（直近の版の間隔の中央値）のみ、`confidence` は 'low'|'medium'（このビルドの実測: medium " +
+      來歷欄の實測(data, "ed-estimate-medium") +
+      "・low " +
+      來歷欄の實測(data, "ed-estimate-low") +
+      "）。`source_editions` は根拠にした版の年。",
     "      window_start / window_end は表示用の日付範囲であり、公式締切ではない。",
     "    - source: string：この開催回を提供した出典名。",
-    "    - identity: object：明示的な同一性。{editionId, officialUrls, sourceIds}。存在時のみ（sourceIds を持つ版は実測 2026-10-16 で 2,606 のうち 2,554。`sourceIds` は会議と同じく出典名から ID への写像）。",
+    "    - identity: object：明示的な同一性。{editionId, officialUrls, sourceIds}。存在時のみ（sourceIds を持つ版はビルド時の実測では " +
+      來歷欄の實測(data, "ed-total") +
+      " のうち " +
+      來歷欄の實測(data, "ed-sourceids") +
+      "。`sourceIds` は会議と同じく出典名から ID への写像）。",
     "    - deadlines: array：各要素は次の形である。",
     "      - kind: string：'abstract'|'paper'|'supplementary'|'notification'" +
       "|'camera_ready'|'rebuttal_start'|'rebuttal_end'|'review_release'" +
@@ -4807,7 +4906,11 @@ export function toLlmsTxt(
     "      - date-only は local_date: 'YYYY-MM-DD' と earliest_utc/latest_utc を持ち、utc/aoe/tz_raw は null。",
     "      - round: integer：1 起点。複数投稿ラウンドを持つ会議がある。",
     "      - track: string：投稿のトラック（例 'research track'）。空の行が多い。",
-    "      - ics_uid: string：この締切が配付のカレンダー（`deadlines.ics`）で使う UID。配付に載る締切だけが持つ（実測 2026-10-17: 締切 4,990 のうち 938 = 配付の予定数と同じ）。画面の書き出しもこれをそのまま使うので、同じ締切が購読と書き出しで同じ予定になる（画面は SHA-1 を持たず、自分では同じ UID を組めない）。",
+    "      - ics_uid: string：この締切が配付のカレンダー（`deadlines.ics`）で使う UID。配付に載る締切だけが持つ（このビルドの実測: 締切 " +
+      來歷欄の實測(data, "dl-total") +
+      " のうち " +
+      來歷欄の實測(data, "dl-ics") +
+      " = 配付の予定数と同じ）。画面の書き出しもこれをそのまま使うので、同じ締切が購読と書き出しで同じ予定になる（画面は SHA-1 を持たず、自分では同じ UID を組めない）。",
     "      - verification: object：公式 URL を確かめた記録。{official_url, last_attempt_at, last_verified_at, next_check_at, content_hash, status, source_class, source_name, provider_identity, label_signature, selector_or_field, adapter, promotion_ref}。**画面の札と「確認元」はここから出る** – `status` は 'verified'(" +
       確認欄の數(data, "verified") +
       ")|'manual-required'(" +
@@ -4829,14 +4932,66 @@ export function toLlmsTxt(
       " のうち " +
       確認欄の數(data, "has") +
       " が持つ。",
-    "      - superseded_deadlines: array：上書きされた古い締切の記録。{value, precision, source, supersededBy, reason, status, supersededAt, evidenceRef}。`reason` は 'manual-resolution'(36)|'official-extension'(2)、`status` は 'superseded'（実測 2026-10-16。締切 4,990 のうち 38 行）。",
+    "      - superseded_deadlines: array：上書きされた古い締切の記録。{value, precision, source, supersededBy, reason, status, supersededAt, evidenceRef}。`reason` は 'manual-resolution'(" +
+      來歷欄の實測(data, "sup-entry:manual-resolution") +
+      ")|'official-extension'(" +
+      來歷欄の實測(data, "sup-entry:official-extension") +
+      ")（この数は superseded 記録の件数）、`status` は 'superseded'（このビルドの実測。締切 " +
+      來歷欄の實測(data, "dl-total") +
+      " のうち " +
+      來歷欄の實測(data, "dl-superseded") +
+      " 行）。",
     "      - promotion_ref: object：{batch, resolution}。公開した締切から、それを載せた判断（昇格）への参照。",
     `    - 項目ごとに記録の有無が異なります（ビルド時の実測: ${data ? 稀有な欄の實測(data) : "データがないため集計できません"}）。`,
     "      - comment: string|null：上流の注記。",
     "      - status: 'confirmed'|'estimated'：開催回の確定/推定状態。",
     "      - selection_rule: string：採用値を選んだ決定規則。",
-    "      - evidence: array：その値をどこで見たかの記録。**二つの書き方が混ざる** – 旧来の snake_case（source_name・source_url・observed_at・original_value・confidence）と、欄ごとの来歴の camelCase（sourceClass・sourceUrl・sourceRevision・retrievedAt・verifiedAt・contentHash・evidenceRef・rawExcerpt・verifiedFields・adapter・structured・selectorOrField）。実測 2026-10-16: `confidence` は 'official'(21)|'aggregator'(5,023)|'estimated'(74)、`sourceClass` が確かめた元の種類（'official-cfp'(41)|'publisher'(3)|'curated-manual'(787)|'aggregator'(4,213)|'assumption'(74)）、`verifiedFields` が確かめた欄（'date'(46)|'time'(10)|'timezone'(10)|'kind'(40)|'round'(27)|'track'(6)）、`contentHash` と `verifiedAt` が揃って初めてその行を「公式で確認した」と数える。実測 2026-10-16: 締切 4,990 の全行が持ち、件数は 5,118（sourceClass 5,118・verifiedFields 46・contentHash 43・verifiedAt 45）。",
-    "      - conflicts: array：採用しなかった候補値。{source, label, at_utc, local_date, precision, original_value, evidence}（存在時のみ。実測 2026-10-16: 51 行。`precision` は 'exact'|'date-only'、`local_date` は date-only の時だけ）。",
+    "      - evidence: array：その値をどこで見たかの記録。**二つの書き方が混ざる** – 旧来の snake_case（source_name・source_url・observed_at・original_value・confidence）と、欄ごとの来歴の camelCase（sourceClass・sourceUrl・sourceRevision・retrievedAt・verifiedAt・contentHash・evidenceRef・rawExcerpt・verifiedFields・adapter・structured・selectorOrField）。このビルドの実測: `confidence` は 'official'(" +
+      來歷欄の實測(data, "ev-confidence:official") +
+      ")|'aggregator'(" +
+      來歷欄の實測(data, "ev-confidence:aggregator") +
+      ")|'estimated'(" +
+      來歷欄の實測(data, "ev-confidence:estimated") +
+      ")、`sourceClass` が確かめた元の種類（'official-cfp'(" +
+      來歷欄の實測(data, "ev-sourceClass:official-cfp") +
+      ")|'publisher'(" +
+      來歷欄の實測(data, "ev-sourceClass:publisher") +
+      ")|'curated-manual'(" +
+      來歷欄の實測(data, "ev-sourceClass:curated-manual") +
+      ")|'aggregator'(" +
+      來歷欄の實測(data, "ev-sourceClass:aggregator") +
+      ")|'assumption'(" +
+      來歷欄の實測(data, "ev-sourceClass:assumption") +
+      ")）、`verifiedFields` が確かめた欄（'date'(" +
+      來歷欄の實測(data, "ev-verifiedFields:date") +
+      ")|'time'(" +
+      來歷欄の實測(data, "ev-verifiedFields:time") +
+      ")|'timezone'(" +
+      來歷欄の實測(data, "ev-verifiedFields:timezone") +
+      ")|'kind'(" +
+      來歷欄の實測(data, "ev-verifiedFields:kind") +
+      ")|'round'(" +
+      來歷欄の實測(data, "ev-verifiedFields:round") +
+      ")|'track'(" +
+      來歷欄の實測(data, "ev-verifiedFields:track") +
+      ")）、`contentHash` と `verifiedAt` が揃って初めてその行を「公式で確認した」と数える。このビルドの実測: 締切 " +
+      來歷欄の實測(data, "dl-total") +
+      " のうち " +
+      來歷欄の實測(data, "ev-rows") +
+      " が持ち、件数は " +
+      來歷欄の實測(data, "ev-total") +
+      "（sourceClass " +
+      來歷欄の實測(data, "ev-has:sourceClass") +
+      "・verifiedFields " +
+      來歷欄の實測(data, "ev-has:verifiedFields") +
+      "・contentHash " +
+      來歷欄の實測(data, "ev-has:contentHash") +
+      "・verifiedAt " +
+      來歷欄の實測(data, "ev-has:verifiedAt") +
+      "）。",
+    "      - conflicts: array：採用しなかった候補値。{source, label, at_utc, local_date, precision, original_value, evidence}（存在時のみ。このビルドの実測: " +
+      來歷欄の實測(data, "dl-conflicts") +
+      " 行。`precision` は 'exact'|'date-only'、`local_date` は date-only の時だけ）。",
     "",
     /* `data.csv` は README でも入口に挙がる成果物なのに、列の辞書がどの公開文書にも無かった
      * （2026-08-09 生成のビルドで実測: 25 本の列名のうち 7 本 ― `rank_ccf`・`rank_core`・
