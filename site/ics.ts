@@ -347,6 +347,75 @@ export interface ScreenDeadlineInput {
   uid?: unknown;
 }
 
+/** 配付物の UID を持たない行だけの、短い印（16 進 8 桁）。画面には暗号の関数が無いので
+ * FNV-1a を使う。**その行の材料（開催回・種別・回次・原表記・JST の暦日）だけで決まる** –
+ * 選ぶ行や並び順で変わらないようにするためで、理由は `icsScreenUid` に書く。 */
+function icsStableTagJa(seed: string): string {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < seed.length; i++) {
+    const code = seed.charCodeAt(i);
+    hash = (Math.imul(hash ^ (code & 0xff), 0x01000193) ^ ((code >>> 8) & 0xff)) >>> 0;
+    hash = Math.imul(hash, 0x01000193) >>> 0;
+  }
+  return hash.toString(16).padStart(8, "0");
+}
+
+/** 配付物（`deadlines.ics`）が採番した UID。載っていなければ空文字。 */
+function icsGivenUid(item: ScreenDeadlineInput): string {
+  return typeof item.uid === "string" ? item.uid.trim() : "";
+}
+
+/** 画面の 1 行が書き出しで使う UID。配付物が採番した物があればそれをそのまま、
+ * 無い行（購読の対象外 – 過ぎた締切など）はここで組む。
+ *
+ * **印はその行だけで決める。** 以前は「その回に重なった順の連番」で採番していたので、
+ * 同じ締切でも落とす一覧が違えば別の UID になり（受け手は更新と見分けられない）、逆に
+ * 同じ版の同じ種別 – 回次違い・原表記違い – は別の締切でも同じ UID になった
+ * （受け手の暦は同じ UID を 1 件に潰す）。実測 2026-12-25: `public/data.json` の
+ * `ics_uid` を持たない行 4,255 件のうち 551 組 1,334 件が、別の締切と UID の種を分かち合っていた
+ * （例: AAAI 2021 の回次 1 と回次 2 の概要締切がどちらも `kamiyobi-aaai21-abstract@kamiyobi`）。 */
+export function icsScreenUid(item: ScreenDeadlineInput): string {
+  const given = icsGivenUid(item);
+  if (given) return given;
+  const rec = (item.dl ?? {}) as { round?: unknown; label?: unknown };
+  const base = [
+    "kamiyobi",
+    icsUidSafe(item.editionId || `${item.key}-${item.year ?? ""}`),
+    icsUidSafe(item.kind),
+  ]
+    .filter(Boolean)
+    .join("-");
+  /* 印は UID の鍵（開催回・種別・回次・原表記・JST の暦日）から決める – 配付物の採番と
+   * 同じ材料を使い、選ぶ行と並び順に依存させない。 */
+  const tag = icsStableTagJa(
+    icsDeadlineUidKey(
+      String(item.editionId || `${item.key}-${item.year ?? ""}`),
+      String(item.kind ?? ""),
+      rec.round,
+      String(rec.label ?? ""),
+      item.day,
+    ),
+  );
+  return `${base}-${tag}@kamiyobi`;
+}
+
+/** 書き出し 1 本のファイル名。**行ごとに違う** – 書き出しの UID と同じ物を使うので、
+ * 同じ締切はいつでも同じ名前、同じ日の別の締切（概要と論文、回次違いなど）は別の名前になる。
+ * 実測 2026-12-25: 旧名は `kamiyobi-<会議の鍵>-<日>.ics` で、書き出し得る 5,385 行が 5,109 の
+ * 名前しか持たず、268 の名前が 544 行で分かち合われていた（同じ日に何件も落とすと端末の上で
+ * 重なる）。 */
+export function icsScreenFileName(item: ScreenDeadlineInput): string {
+  const local = icsScreenUid(item)
+    .split("@")[0]
+    .replace(/[^A-Za-z0-9._-]+/g, "-")
+    .replace(/^[-._]+|[-._]+$/g, "")
+    .slice(0, 120);
+  const day = String(item.day ?? "")
+    .replace(/-/g, "")
+    .slice(0, 8);
+  return `${local || "kamiyobi-deadline"}${day ? `-${day}` : ""}.ics`;
+}
+
 /** 画面の行から、カレンダーの行を組む。**見えている物だけ**を入れる（過ぎた締切を表示して
  * いればそれも入る – 画面と食い違わせない）。
  *
@@ -362,7 +431,6 @@ function icsRowsFromScreen(
 ): IcsRow[] {
   const safeNow = validNow(now);
   const rows: IcsRow[] = [];
-  const used = new Map<string, number>();
   for (const item of items ?? []) {
     const day = String(item.day ?? "")
       .replace(/-/g, "")
@@ -399,21 +467,8 @@ function icsRowsFromScreen(
       `収録: ${ICS_VIEW_CAL_NAME_JA}（データ生成: ${stampHumanJa(safeNow)}）`,
     ].filter(Boolean);
     /* 配付物の UID が渡されていれば、それをそのまま使う（購読と同じ予定になる）。
-     * 渡されない行だけ、此処で組む – 購読の側に無い締切なので二重にはならない。 */
-    const 配付のUID = String(item.uid ?? "").trim();
-    let uid = 配付のUID;
-    if (!uid) {
-      const base = [
-        "kamiyobi",
-        icsUidSafe(item.editionId || `${item.key ?? "conf"}-${item.year ?? ""}`),
-        icsUidSafe(item.kind),
-      ]
-        .filter(Boolean)
-        .join("-");
-      const n = used.get(base) ?? 0;
-      used.set(base, n + 1);
-      uid = `${base}${n === 0 ? "" : `-${n + 1}`}@kamiyobi`;
-    }
+     * 渡されない行は、その行だけで決まる印で組む（理由と実測は `icsScreenUid`）。 */
+    const uid = icsScreenUid(item);
     rows.push({
       day,
       at: Number(item.at) || 0,

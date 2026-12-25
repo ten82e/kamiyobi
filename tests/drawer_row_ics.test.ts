@@ -32,5 +32,5 @@ it("行の詳細から、その 1 件だけをカレンダーに持ち出せる"
     "icsInputForRow(r)",
   );
   expect(exportRow, "1 件でも識別子を揃えていない").toContain("icsViewText([one]");
-  expect(exportRow, "同じ日に何件も落とすと上書きする").toContain("one.day");
+  expect(exportRow, "同じ日に何件も落とすと上書きする").toContain("icsScreenFileName(one)");
 });

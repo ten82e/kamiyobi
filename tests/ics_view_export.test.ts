@@ -184,7 +184,7 @@ describe("画面の一覧をカレンダーに書き出す（第 856 回）", ()
     const 二度 = icsViewText([材料()], NOW, 生成);
     expect(一度, "同じ入力で違う物を書いた").toBe(二度);
     const uid = String(件々(一度)[0].get("UID"));
-    expect(uid, "UID の形が違う").toMatch(/^kamiyobi-sigcomm2027-paper@kamiyobi$/);
+    expect(uid, "UID の形が違う").toMatch(/^kamiyobi-sigcomm2027-paper-[0-9a-f]{8}@kamiyobi$/);
     /* 同じ版・同じ種別の 2 件は、UID が重ならない（受け手が 1 件に潰さない）。 */
     const 二つ = icsViewText(
       [材料(), 材料({ day: "20270305", at: Date.UTC(2027, 2, 5) })],
@@ -193,6 +193,42 @@ describe("画面の一覧をカレンダーに書き出す（第 856 回）", ()
     );
     const uids = 件々(二つ).map((e) => String(e.get("UID")));
     expect(new Set(uids).size, "UID が重なっている").toBe(2);
+  });
+
+  it("配付に載らない締切は、1 件ずつ落としても別の締切と潰れない（選ぶ一覧で UID が変わらない）", () => {
+    /* 実測 2026-12-25: 配付（`deadlines.ics`）に載らない締切 – 過ぎた物など – の UID は
+     * 「その回に重なった順の連番」で採番していた。行の詳細から 1 件ずつ落とすと連番は毎回
+     * 頭から振り直されるので、同じ版の同じ種別（回次違い・原表記違い）は**別の締切でも
+     * 同じ UID** になった – 受け手の暦は 2 件目を 1 件目に潰す。同じ版・同じ種別の行は
+     * `public/data.json` に 551 組 1,334 件あった（AAAI 2021 の回次 1 と 2 の概要締切など）。
+     * 逆に、同じ締切も選ぶ一覧が変われば `-2` が付いたり付かなかったりした。 */
+    const 回次1 = 材料({
+      day: "20260902",
+      at: Date.UTC(2026, 8, 2),
+      dl: { round: 1, label: "Abstract submission" },
+    });
+    const 回次2 = 材料({
+      day: "20260930",
+      at: Date.UTC(2026, 8, 30),
+      dl: { round: 2, label: "Abstract submission" },
+    });
+    const UIDの順 = (items: ScreenDeadlineInput[]) =>
+      icsViewText(items, NOW, 生成)
+        .split("\r\n")
+        .filter((l) => l.startsWith("UID:"))
+        .map((l) => l.slice(4));
+    const UID1 = new Set(UIDの順([回次1]));
+    const UID2 = new Set(UIDの順([回次2]));
+    expect([...UID1][0], "別の締切が同じ UID（暦が 1 件に潰す）").not.toBe([...UID2][0]);
+    /* 同じ締切は、1 件だけで落としても一覧に入れても同じ UID（更新として届く）。
+     * 書き出しは `at` の順に並び替えるので、並べ替えた後の**組**で揃うことを見る。 */
+    expect(new Set(UIDの順([回次1, 回次2])), "一覧に入れて UID が変わった").toEqual(
+      new Set([...UID1, ...UID2]),
+    );
+    expect(new Set(UIDの順([回次2, 回次1])), "並び順で UID が変わった").toEqual(
+      new Set([...UID1, ...UID2]),
+    );
+    expect(UIDの順([回次1, 回次2]).length, "1 件ずつ落とした物と件数が違う").toBe(2);
   });
 
   it("器（VEVENT の並び）が、配付物と同じ", () => {

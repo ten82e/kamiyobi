@@ -1,6 +1,7 @@
 import {
   ICS_VIEW_CAL_NAME_JA,
   ICS_VIEW_CANDIDATE_CAL_NAME_JA,
+  icsScreenFileName,
   icsViewText,
   jstParts,
   type ScreenDeadlineInput,
@@ -1486,10 +1487,11 @@ function semanticOutput(value: unknown): value is SemanticOutput {
     });
     if (typeof Blob === "undefined" || typeof URL === "undefined" || !URL.createObjectURL) return;
     const url = URL.createObjectURL(new Blob([text], { type: "text/calendar;charset=utf-8" }));
-    /* 同じ日に何件も落としても上書きしないよう、会議の鍵と日（画面に出ている日）を名前に入れる。 */
+    /* 同じ日に何件も落としても上書きしないよう、名前は書き出しの UID から組む
+     * （`icsScreenFileName`）。同じ締切は同じ名前、同じ日の別の締切は別の名前。 */
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = `kamiyobi-${String(r.conf.key || "deadline")}-${one.day}.ics`;
+    anchor.download = icsScreenFileName(one);
     document.body.appendChild(anchor);
     anchor.click();
     document.body.removeChild(anchor);
