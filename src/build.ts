@@ -1032,14 +1032,20 @@ function sortedDeadlines(edition: Edition): Deadline[] {
   );
 }
 
-/** `(year, kind, at_utc)` groups holding more than one deadline. */
+/** 行が表に並ぶ時に見える暦日。日付のみ（時刻未確認）の締切は公式が書いた暦日、
+ * 時刻の分かる締切は `jstClock` の日である JST の暦日。`collisions` と `recordsOf` が
+ * 同じ目盛りにならないと、同じ暦日に重なった行同士を区別できないまま並べる。 */
+function displayedDayKey(dl: Deadline): string {
+  if (isDateOnlyDeadline(dl)) return `day:${dl.local_date}`;
+  return `day:${fmtDate(new Date(dl.at_utc.getTime() + 9 * 3_600_000))}`;
+}
+
+/** 同じ版で「同じ暦日・同じ種別」に重なっている締切の鍵（2 件以上）。 */
 function collisions(editions: Edition[]): Set<string> {
   const seen = new Map<string, number>();
   for (const ed of editions) {
     for (const dl of ed.deadlines) {
-      const value = isDateOnlyDeadline(dl)
-        ? `date:${dl.local_date}`
-        : `instant:${dl.at_utc.getTime()}`;
+      const value = displayedDayKey(dl);
       const key = `${ed.year}\u0000${dl.kind}\u0000${value}`;
       seen.set(key, (seen.get(key) ?? 0) + 1);
     }
@@ -1085,9 +1091,7 @@ export function recordsOf(confs: Conference[] | null | undefined): DataRecord[] 
     const collides = collisions(editions);
     editions.forEach((ed) => {
       sortedDeadlines(ed).forEach((dl) => {
-        const dateValue = isDateOnlyDeadline(dl)
-          ? `date:${dl.local_date}`
-          : `instant:${dl.at_utc.getTime()}`;
+        const dateValue = displayedDayKey(dl);
         const labelBase = KIND_LABEL_JA[dl.kind] ?? KIND_LABEL_JA.other;
         let labelJa = labelBase;
         if (collides.has(`${ed.year}\u0000${dl.kind}\u0000${dateValue}`) && dl.label) {
