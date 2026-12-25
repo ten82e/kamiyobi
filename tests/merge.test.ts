@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { load as loadYaml } from "js-yaml";
 import { beforeAll, describe, expect, it } from "vitest";
+import { retainPublishedHistory } from "../src/history.ts";
 import type { MergeStats } from "../src/merge.ts";
 import {
   applyAliases,
@@ -346,6 +347,95 @@ describe("merge_sources", () => {
         },
       }),
     ).toHaveLength(1);
+  });
+
+  it("keeps one cikm venue when upstream rotates the official domain", () => {
+    // 2026-12-25: ccfddl moved CIKM to https://cikm2027.org/ while ai-deadlines
+    // still listed the 2026 Rome domain. Without the config.yaml venue_identities
+    // link the shared key "cikm" split into two venues whose legacy_keys both
+    // claimed "cikm", and retainPublishedHistory aborted the daily build with
+    // "ambiguous published history identity: cikm" (I29 only checks local↔ccfddl).
+    const ai = makeConference({
+      key: "cikm",
+      title: "CIKM",
+      link: "https://cikm2026.diag.uniroma1.it/",
+      sources: ["aideadlines"],
+      identity: {
+        sourceIds: { aideadlines: "cikm" },
+        officialDomains: ["https://cikm2026.diag.uniroma1.it/"],
+      },
+      editions: [
+        makeEdition({
+          year: 2026,
+          edition_id: "cikm26",
+          source: "aideadlines",
+          link: "https://cikm2026.diag.uniroma1.it/",
+          identity: {
+            sourceIds: { aideadlines: "cikm26" },
+            officialUrls: ["https://cikm2026.diag.uniroma1.it/"],
+          },
+        }),
+      ],
+    });
+    const ccf = makeConference({
+      key: "cikm",
+      title: "CIKM",
+      full_name: "ACM International Conference on Information and Knowledge Management",
+      link: "https://cikm2027.org/",
+      sources: ["ccfddl"],
+      upstream_sub: "DB",
+      identity: {
+        dblpKey: "cikm",
+        sourceIds: { ccfddl: "DB/cikm" },
+        officialDomains: ["https://cikm2027.org/"],
+      },
+      editions: [
+        makeEdition({
+          year: 2026,
+          edition_id: "cikm26",
+          link: "https://cikm2026.diag.uniroma1.it/",
+          identity: {
+            sourceIds: { ccfddl: "cikm26" },
+            officialUrls: ["https://cikm2026.diag.uniroma1.it/"],
+          },
+        }),
+        makeEdition({
+          year: 2027,
+          edition_id: "cikm27",
+          link: "https://cikm2027.org/",
+          identity: { sourceIds: { ccfddl: "cikm27" }, officialUrls: ["https://cikm2027.org/"] },
+        }),
+      ],
+    });
+    const saved = [
+      makeConference({
+        key: "cikm",
+        title: "CIKM",
+        link: "https://cikm2026.diag.uniroma1.it/",
+        sources: ["ccfddl"],
+        editions: [
+          makeEdition({
+            year: 2025,
+            edition_id: "cikm25",
+            link: "https://cikm2025.org/",
+            identity: { sourceIds: { ccfddl: "cikm25" } },
+          }),
+        ],
+      }),
+    ];
+
+    const split = mergeSources([[ai], [ccf]], { ...CONFIG, venue_identities: {} });
+    expect(split).toHaveLength(2);
+    expect(split.every((conf) => conf.legacy_keys?.includes("cikm"))).toBe(true);
+    expect(() => retainPublishedHistory(split, structuredClone(saved), TODAY)).toThrow(
+      "ambiguous published history identity: cikm",
+    );
+
+    const merged = mergeSources([[ai], [ccf]], CONFIG);
+    expect(merged.map((conf) => conf.key)).toEqual(["cikm"]);
+    expect(merged[0]?.identity?.venueId).toBe("cikm");
+    const retained = retainPublishedHistory(merged, structuredClone(saved), TODAY);
+    expect(retained.conferences.map((conf) => conf.key)).toEqual(["cikm"]);
   });
 
   it("merges local without upstream_sub only with the same explicit official domain and alias", () => {
