@@ -17,7 +17,7 @@ conferences:
             retrievedAt: '2026-11-07T18:28:28.724Z'
             verifiedAt: '2026-11-07T18:28:28.724Z'
             rawExcerpt: 'Paper submission: 2026-08-14 AoE'
-    _comment: 一次ソース (https://ai4s.github.io/) から自動抽出 (2026-12-25)
+    _comment: 一次ソース (https://ai4s.github.io/) から自動抽出 (2026-12-26)
   cna:
     editions:
       '2026':
@@ -55,7 +55,7 @@ conferences:
             rawExcerpt: 'Paper submission: 2026-09-04 23:59:00 AoE'
     _comment: >-
       一次ソース (https://geoindustry.github.io/geoindustryworkshop2026/) から自動抽出
-      (2026-12-25)
+      (2026-12-26)
   hmem-2026:
     editions:
       '2026':
@@ -73,7 +73,7 @@ conferences:
             contentHash: 904c740605b2e532ecbaa524143496363590d670934a7f006428b2a736070956
             retrievedAt: '2026-11-07T18:28:33.030Z'
             verifiedAt: '2026-11-07T18:28:33.030Z'
-    _comment: 一次ソース (https://hmem-workshop.github.io/) から自動抽出 (2026-12-25)
+    _comment: 一次ソース (https://hmem-workshop.github.io/) から自動抽出 (2026-12-26)
   llvm-hpc-2026:
     editions:
       '2026':
@@ -94,7 +94,7 @@ conferences:
     _comment: >-
       一次ソース
       (https://llvm-in-hpc-workshop.github.io/LLVM-HPC-2026-Workshop.github.io/)
-      から自動抽出 (2026-12-25)
+      から自動抽出 (2026-12-26)
   network-flows-2-0:
     editions:
       '2026':
@@ -107,10 +107,10 @@ conferences:
             adapter: easychair-v1
             structured: true
             sourceUrl: https://easychair.org/cfp/flowchallenge2
-            sourceRevision: 439fc488131bd762f4b31bc39c194c9376f48a661d646827661da8a3e21b449d
-            contentHash: 439fc488131bd762f4b31bc39c194c9376f48a661d646827661da8a3e21b449d
-            retrievedAt: '2026-12-25T23:18:47.968Z'
-            verifiedAt: '2026-12-25T23:18:47.968Z'
+            sourceRevision: 238b8bb7c3d0d660ae870f4507d46d86433e8382e98b9f1bc9367acf3b3f7bf0
+            contentHash: 238b8bb7c3d0d660ae870f4507d46d86433e8382e98b9f1bc9367acf3b3f7bf0
+            retrievedAt: '2026-12-26T23:29:21.821Z'
+            verifiedAt: '2026-12-26T23:29:21.821Z'
           - kind: paper
             label: Paper submission
             date: '2026-09-19'
@@ -119,11 +119,11 @@ conferences:
             adapter: easychair-v1
             structured: true
             sourceUrl: https://easychair.org/cfp/flowchallenge2
-            sourceRevision: 439fc488131bd762f4b31bc39c194c9376f48a661d646827661da8a3e21b449d
-            contentHash: 439fc488131bd762f4b31bc39c194c9376f48a661d646827661da8a3e21b449d
-            retrievedAt: '2026-12-25T23:18:47.968Z'
-            verifiedAt: '2026-12-25T23:18:47.968Z'
-    _comment: 一次ソース (https://easychair.org/cfp/flowchallenge2) から自動抽出 (2026-12-25)
+            sourceRevision: 238b8bb7c3d0d660ae870f4507d46d86433e8382e98b9f1bc9367acf3b3f7bf0
+            contentHash: 238b8bb7c3d0d660ae870f4507d46d86433e8382e98b9f1bc9367acf3b3f7bf0
+            retrievedAt: '2026-12-26T23:29:21.821Z'
+            verifiedAt: '2026-12-26T23:29:21.821Z'
+    _comment: 一次ソース (https://easychair.org/cfp/flowchallenge2) から自動抽出 (2026-12-26)
   polds-2026:
     editions:
       '2026':
@@ -138,11 +138,11 @@ conferences:
             structured: false
             selectorOrField: deadline-text-window
             sourceUrl: https://iharp.umbc.edu/polds26/
-            sourceRevision: c8aba5f21f6e558a14a19101e5629d955b496df531891a3076f5f4fe4aa5c9ec
-            contentHash: c8aba5f21f6e558a14a19101e5629d955b496df531891a3076f5f4fe4aa5c9ec
-            retrievedAt: '2026-12-25T23:18:48.361Z'
-            verifiedAt: '2026-12-25T23:18:48.361Z'
-    _comment: 一次ソース (https://iharp.umbc.edu/polds26/) から自動抽出 (2026-12-25)
+            sourceRevision: a75b72237dc9ee9dd5632c4a921630ccd8cd50fb3fb37fae784818698902cd0f
+            contentHash: a75b72237dc9ee9dd5632c4a921630ccd8cd50fb3fb37fae784818698902cd0f
+            retrievedAt: '2026-12-26T23:29:22.300Z'
+            verifiedAt: '2026-12-26T23:29:22.300Z'
+    _comment: 一次ソース (https://iharp.umbc.edu/polds26/) から自動抽出 (2026-12-26)
   setta:
     editions:
       '2026':
@@ -155,14 +155,14 @@ conferences:
             adapter: easychair-v1
             structured: true
             sourceUrl: https://easychair.org/cfp/SETTA2026
-            sourceRevision: 9974ba3bc470e88caf362647d6186163c9ce145211d4f2016b3e55e1b1d55bd7
-            contentHash: 9974ba3bc470e88caf362647d6186163c9ce145211d4f2016b3e55e1b1d55bd7
-            retrievedAt: '2026-12-25T23:18:49.218Z'
-            verifiedAt: '2026-12-25T23:18:49.218Z'
+            sourceRevision: 51c52aa627a9dbd7306e75a442711078ad867238d7c872f674b21b352d576644
+            contentHash: 51c52aa627a9dbd7306e75a442711078ad867238d7c872f674b21b352d576644
+            retrievedAt: '2026-12-26T23:29:23.116Z'
+            verifiedAt: '2026-12-26T23:29:23.116Z'
         link: https://www.setta2026.sg
         place: Singapore
         date_text: December 2-4, 2026
-    _comment: 一次ソース (https://easychair.org/cfp/SETTA2026) から自動抽出 (2026-12-25)
+    _comment: 一次ソース (https://easychair.org/cfp/SETTA2026) から自動抽出 (2026-12-26)
   whpc-2026:
     editions:
       '2026':
