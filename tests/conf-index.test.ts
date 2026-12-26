@@ -301,6 +301,87 @@ describe("buildConfIndex（1 会議を軽く開く）", () => {
     expect(by.get("exact")?.q).toBeUndefined();
   });
 
+  test("分割会期は各区間を索引に載せる（`c-page` 3 版の実測の再現）", () => {
+    /* 実測 2026-12-26（固定時計ビルド --now 2026-08-09T00:00:00Z）: レコードは区間
+     * ごとに並ぶのに同じ年へ畳むと最後の区間だけ残り、静的頁が公式
+     * "May 31 and June 2-4, 2026"（sigmod）を「2026年6月2日〜2026年6月4日」、
+     * ecir のオンライン日 2023-03-31 を落とし、probml の週次 6 回を
+     * 「2021年2月17日」1 日として並べていた。 */
+    const sigmod = {
+      year: 2026,
+      event_date_precision: "split-dates",
+      event_segments: [
+        { start: "2026-05-31", end: "2026-05-31", label: "" },
+        { start: "2026-06-02", end: "2026-06-04", label: "" },
+      ],
+    };
+    const ecir = {
+      year: 2023,
+      event_date_precision: "split-dates",
+      event_segments: [
+        { start: "2023-03-31", end: "2023-03-31", label: "オンライン" },
+        { start: "2023-04-03", end: "2023-04-05", label: "現地開催" },
+      ],
+    };
+    const idx = buildConfIndex(
+      [
+        rec({
+          type: "event",
+          conf: { key: "sigmod", title: "S" },
+          edition: sigmod,
+          start: new Date("2026-05-31T00:00:00Z"),
+          end: new Date("2026-05-31T00:00:00Z"),
+        }),
+        rec({
+          type: "event",
+          conf: { key: "sigmod", title: "S" },
+          edition: sigmod,
+          start: new Date("2026-06-02T00:00:00Z"),
+          end: new Date("2026-06-04T00:00:00Z"),
+        }),
+        rec({
+          type: "event",
+          conf: { key: "ecir", title: "E" },
+          edition: ecir,
+          start: new Date("2023-03-31T00:00:00Z"),
+          end: new Date("2023-03-31T00:00:00Z"),
+        }),
+        rec({
+          type: "event",
+          conf: { key: "ecir", title: "E" },
+          edition: ecir,
+          start: new Date("2023-04-03T00:00:00Z"),
+          end: new Date("2023-04-05T00:00:00Z"),
+        }),
+        rec({
+          type: "event",
+          conf: { key: "plain", title: "P" },
+          edition: { year: 2027, event_date_precision: "exact-range" },
+          start: new Date("2027-06-01T00:00:00Z"),
+          end: new Date("2027-06-05T00:00:00Z"),
+        }),
+      ],
+      NOW,
+    );
+    const by = new Map(idx.confs.map((c) => [c.k, c.e?.[0]]));
+    /* `s`・`x` は区間外端（終る日は「過去/これから」を割る）、実は `g`。 */
+    expect(by.get("sigmod")).toEqual({
+      y: 2026,
+      s: "2026-05-31",
+      x: "2026-06-04",
+      g: [
+        { s: "2026-05-31", x: "2026-05-31" },
+        { s: "2026-06-02", x: "2026-06-04" },
+      ],
+    });
+    expect(by.get("ecir")?.g).toEqual([
+      { s: "2023-03-31", x: "2023-03-31", l: "オンライン" },
+      { s: "2023-04-03", x: "2023-04-05", l: "現地開催" },
+    ]);
+    /* 単一範囲の版には付けない（索引の重さを増やさない）。 */
+    expect(by.get("plain")?.g).toBeUndefined();
+  });
+
   test("key の昇順に並ぶ", () => {
     const idx = buildConfIndex(
       [rec({ conf: { key: "z", title: "Z" } }), rec({ conf: { key: "a", title: "A" } })],

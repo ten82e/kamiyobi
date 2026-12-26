@@ -12,12 +12,23 @@ import type { Conference } from "./model.ts";
 import { dateOnlyDeadlineDay } from "./model.ts";
 import { countryFromPlace, VISA_FREE } from "./visa-free.ts";
 
+/** 分割会期（`split-dates`）の 1 区間。公式の暦日と、回に付いた表記。 */
+export interface ConfSegment {
+  s: string;
+  x: string;
+  l?: string;
+}
+
 /** 1 つの版（会期）。 */
 export interface ConfEdition {
   y: number;
   p?: string;
   s?: string;
   x?: string;
+  /** 離れた開催日・週次セミナーを区間ごとに並べた物（`data.json` の `event_segments` 対応）。
+   *  これがある版の `s`・`x` は区間外端（最初区の始まり・最後の区の終わり）だけで、
+   *  日程の実は `g` にある。単一範囲の版には付けない。 */
+  g?: ConfSegment[];
   /** ビザ: 1 = 免除（自国含む）、0 = 要ビザ。判定できなければ無し。 */
   v?: number;
   /** 会期の確かさのうち、但し書きの要る 2 種だけ運ぶ。
@@ -77,6 +88,23 @@ function editionQualifier(precision: unknown): "month" | "unverified" | undefine
   if (precision === "month-only") return "month";
   if (precision === "unverified") return "unverified";
   return undefined;
+}
+
+/** 上流原文の分割会期 `{start,end,label}` を索引の区間にする。公式暦日
+ *  （`YYYY-MM-DD`）をそのまま送り、日に書けない値は捨てる（壊れた `end` は
+ *  `start` を下限に 1 日区間へ畳む）。 */
+function segmentDays(value: unknown): ConfSegment[] {
+  const out: ConfSegment[] = [];
+  if (!Array.isArray(value)) return out;
+  for (const part of value as Array<Record<string, unknown>>) {
+    const s = typeof part?.start === "string" ? part.start.trim() : "";
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) continue;
+    const end = typeof part?.end === "string" ? part.end.trim() : "";
+    const x = /^\d{4}-\d{2}-\d{2}$/.test(end) && end >= s ? end : s;
+    const label = typeof part?.label === "string" ? part.label.trim() : "";
+    out.push(label ? { s, x, l: label } : { s, x });
+  }
+  return out;
 }
 
 /** 等級の要約（`CCF A・CORE A*`）。語は画面のランク列と同じ入口
@@ -147,6 +175,23 @@ export function buildConfIndex(
         else delete cur.q;
       }
       if (rec.end) cur.x = jstDay(rec.end);
+      /* 会期が飛ぶ版（`split-dates`）は区間ごとにレコードが並ぶ
+       * （`src/build.ts` の `recordsOf`）。同じ年へ畳むと最後の区間だけ残り、
+       * 索引を読む静的頁が公式 "May 31 and June 2-4, 2026" を
+       * 「2026年6月2日〜2026年6月4日」のように出してしまう
+       * （2026-12-26 実測 – 固定時計ビルドの `c-page`: `sigmod` は 5 月 31 日が、
+       * `ecir` は 2023-03-31 のオンライン日が落ち、`probml` は週次 6 回が
+       * 「2021年2月17日」1 日になっていた）。各区間を `g` に運び、`s`・`x` は
+       * 区間外端（終る日は「過去/これから」を割るのに使う）に揃える。 */
+      const segs = segmentDays(ed.event_segments);
+      if (segs.length) {
+        cur.g = segs;
+        cur.s = segs[0].s;
+        /* 索引の日付は文字列（cmpStr と同じ比較）なので Math.max は使わない。 */
+        let last = segs[0].x;
+        for (const seg of segs) if (seg.x > last) last = seg.x;
+        cur.x = last;
+      }
       slot.editions.set(year, cur);
     }
     if (rec.type === "deadline" && rec.start) {
@@ -199,6 +244,7 @@ export function buildConfIndex(
           if (e.p) out.p = e.p;
           if (e.s) out.s = e.s;
           if (e.x) out.x = e.x;
+          if (e.g?.length) out.g = e.g;
           if (e.q) out.q = e.q;
           /* 渡航の负担を、公式で裏が取れた一覧から判定する（推測しない）。 */
           const v = countryFromPlace(e.p);

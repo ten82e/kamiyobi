@@ -168,6 +168,24 @@ function editionSpan(x: ConfEdition): string {
     return `　${span}（月のみ判明）`;
   }
   const note = x.q === "unverified" ? "（日付未確認）" : "";
+  /* 会期が飛ぶ版は区間ごとに並べる。`s`・`x`（区間外端）だけ掲げると、公式が
+   * 出していない区間外の日も連続開催だったかのように見える
+   * （2026-12-26 実測 – 固定時計ビルドの `c-page` 3 版。`sigmod` は公式
+   * "May 31 and June 2-4, 2026" が「2026年6月2日〜2026年6月4日」、
+   * `ecir` はオンライン日の 2023年3月31日が落ち、`probml` は週次 6 回が
+   * 「2021年2月17日」1 日）。画面・MCP の文が出る式
+   * （`Recommender.eventCellJa`）と同じく、各区間を ` / ` で結び、回に付いた
+   * 表記を（　）で添える。 */
+  if (x.g?.length) {
+    const spans = x.g
+      .map((seg) => {
+        const span =
+          seg.x && seg.x !== seg.s ? `${dayText(seg.s)}〜${dayText(seg.x)}` : dayText(seg.s);
+        return span + (seg.l ? `（${esc(seg.l)}）` : "");
+      })
+      .join(" / ");
+    return `　${spans}${note}`;
+  }
   return x.x && x.x !== x.s
     ? `　${dayText(x.s)}〜${dayText(x.x)}${note}`
     : `　${dayText(x.s)}${note}`;
