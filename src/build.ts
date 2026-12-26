@@ -787,8 +787,7 @@ function 來歷欄の實測(data: Record<string, unknown> | null | undefined, �
   if (鍵 === "ed-segments") return 數(欄が入る(版, "event_segments"));
   if (鍵 === "ed-estimate") return 數(欄が入る(版, "estimate"));
   const 推定の確かさ = (値: string): number =>
-    版.filter((edition) => ((edition.estimate as Record<string, unknown>) ?? {}).confidence === 値)
-      .length;
+    版.filter((edition) => (edition.estimate as Record<string, unknown>)?.confidence === 値).length;
   if (鍵 === "ed-estimate-medium") return 數(推定の確かさ("medium"));
   if (鍵 === "ed-estimate-low") return 數(推定の確かさ("low"));
   if (鍵 === "ed-sourceids")
