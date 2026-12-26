@@ -22,6 +22,8 @@ export interface ConfSegment {
 /** 1 つの版（会期）。 */
 export interface ConfEdition {
   y: number;
+  /** 開催地の上流の原表記（`Virtual` など）。頁（`c-page/<key>.html`）に起こす時だけ
+   *  画面と同じ正本（`Recommender.placeJa` + 県名の補い）に寄せる。 */
   p?: string;
   s?: string;
   x?: string;

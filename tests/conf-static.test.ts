@@ -199,7 +199,30 @@ describe("toConfStaticHtml の会期（これからと過去を割る）", () =>
   test("まだ開かれていない会期は「これからの会期」に掲げる", () => {
     expect(html).toContain("<h2>これからの会期</h2>");
     expect(塊("これからの会期")).toContain("2027年7月12日〜2027年7月14日");
-    expect(塊("これからの会期")).toContain("Tokyo, Japan");
+    /* 開催地は画面・`upcoming.md`・ICS と同じ正本（国名だけ日本語に寄せる）。 */
+    expect(塊("これからの会期")).toContain("Tokyo, 日本");
+  });
+
+  test("開催地は画面・upcoming.md・ICS と同じ正本に寄せる（c-page 2,550 版の実測の再現）", () => {
+    /* 実測 2026-12-26（固定時計ビルド --now 2026-08-09T00:00:00Z）: 静的頁は索引の
+     * `p` を素で並べ、2,593 版のうち 2,550 版（589 頁）が原表記のままだった。
+     * 同じ版を `upcoming.md`・画面・`deadlines.ics` は `Recommender.placeJa` +
+     * 県名の補い（SPEC §4.2 の「語は upcoming.md の開催地欄と同じ正本を呼ぶ」）で
+     * 出すので、`edbt` は頁が「Lille, France」、一覧が「Lille, フランス」と
+     * 食い違った。`Virtual`・`TBD` も同じ入口で「オンライン」「未定」に寄る。 */
+    const 生: ConfEntry = {
+      ...e,
+      e: [
+        { y: 2027, p: "Lille, France", s: "2027-04-06", x: "2027-04-09" },
+        { y: 2028, p: "Virtual", s: "2028-04-06", x: "2028-04-09" },
+        { y: 2029, p: "Philadelphia, Pennsylvania", s: "2029-04-06", x: "2029-04-09" },
+      ],
+    };
+    const 頁 = 会期の塊(toConfStaticHtml(生, 9, 今日, ""));
+    expect(頁).toContain("Lille, フランス　2027年4月6日〜2027年4月9日</span>");
+    expect(頁).toContain("オンライン　2028年4月6日〜2028年4月9日</span>");
+    expect(頁).toContain("Philadelphia, ペンシルベニア州　2029年4月6日〜2029年4月9日</span>");
+    expect(頁).not.toContain("France");
   });
 
   test("月のみ判明は月まで、日付未確認は添える（`c-page` 11 行の実測の再現）", () => {
@@ -312,12 +335,12 @@ describe("toConfStaticHtml の会期（これからと過去を割る）", () =>
       ],
     };
     const 頁 = 会期の塊(toConfStaticHtml(一日だけ, 9, 今日, ""));
-    expect(頁).toContain("Glasgow, UK　🛂 ビザなし　2027年1月19日</span>");
+    expect(頁).toContain("Glasgow, イギリス　🛂 ビザなし　2027年1月19日</span>");
     expect(頁).not.toContain("2027年1月19日〜");
     /* 終了日が違う版は今まで通り期間で出す。 */
-    expect(頁).toContain("Leeds, UK　🛂 ビザなし　2028年1月17日〜2028年1月19日</span>");
+    expect(頁).toContain("Leeds, イギリス　🛂 ビザなし　2028年1月17日〜2028年1月19日</span>");
     /* 終了日が無い版も 1 日分（末尾に区切りを残さない）。 */
-    expect(頁).toContain("Bath, UK　2029年1月15日</span>");
+    expect(頁).toContain("Bath, イギリス　2029年1月15日</span>");
   });
 });
 

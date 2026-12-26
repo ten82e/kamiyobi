@@ -6,6 +6,7 @@
 // `<title>` と `og:` を実値で出すため、
 // 共有（X / Slack / LINE）したときに「OSDI — 論文締切 2026年12月9日」が先に出る。
 
+import Recommender from "../site/recommender.ts";
 import type { ConfDeadline, ConfEdition, ConfEntry } from "./conf-index.ts";
 
 /** `c-page/<key>.html` の相対パス（`conf-index.json` の `k` をそのまま使う）。 */
@@ -142,9 +143,21 @@ function edRows(ed: ConfEdition[]): string {
   return ed
     .map((x) => {
       const v = x.v === 1 ? "　🛂 ビザなし" : x.v === 0 ? "　🛂 要ビザ" : "";
-      return `<li><span class="d">${x.y}年</span><span class="p">${esc(x.p ?? "")}${v}${editionSpan(x)}</span></li>`;
+      return `<li><span class="d">${x.y}年</span><span class="p">${esc(placeShown(x.p))}${v}${editionSpan(x)}</span></li>`;
     })
     .join("");
+}
+
+/** 開催地の表示（画面・`upcoming.md`・`deadlines.ics`・MCP と同じ正本）。
+ *  索引 `conf-index.json` の `p` は上流の原表記のまま運び、頁に起こす時だけ寄せる。
+ *  素で並べていた固定時計ビルドでは 2,593 版のうち 2,550 版（589 頁）が
+ *  「Lille, France」のまま残り、同じ版を出す `upcoming.md`・画面・ICS の
+ *  「Lille, フランス」と食い違っていた（2026-12-26 実測）。`Virtual`・`TBD` も
+ *  同じ入口で「オンライン」「未定」に寄る。 */
+function placeShown(place: string | undefined): string {
+  const raw = String(place ?? "").trim();
+  if (!raw) return "";
+  return String(Recommender.placeJa(Recommender.placeWithPrefectureJa(raw)) ?? raw).trim();
 }
 
 /** 会期の「いつ」。確かさの札（`q`）を画面・CSV・MCP と同じ語で添える。

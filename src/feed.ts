@@ -30,7 +30,7 @@ export interface FeedItem {
   k: string;
   /** 会期の範囲（分かる時だけ）。 */
   s?: string;
-  /** 開催地（分かる時だけ）。 */
+  /** 開催地（分かる時だけ）。画面・`upcoming.md`・ICS と同じ日本語に寄せた表記。 */
   p?: string;
   /** ランクの短い要約（「CCF A」など）。 */
   r?: string;
@@ -147,7 +147,15 @@ export function buildFeed(records: DataRecord[] | null | undefined, now: Date, d
      * CogFinTech 2026 が today.html で 2026-08-14〜2026-08-16、upcoming.md は
      * 2026-08-15 の 1 日だけ）。 */
     if (rec.type === "event" && startDay !== endDay) item.s = `${startDay}〜${endDay}`;
-    const place = String(ed.place ?? "").trim();
+    /* 開催地は画面・`upcoming.md`・`deadlines.ics`・MCP と同じ正本（`placeJa` +
+     * 県名の補い）を呼ぶ。ここに `ed.place` をそのまま載せていたため、固定時計ビルドの
+     * `today.html` は 219 件のうち 213 件が原表記のまま残り、同じ締切の `upcoming.md`
+     * 「Lille, フランス」に対して「Lille, France」と食い違った（2026-12-26 実測）。
+     * `feed.json` は `today.html` が抱えるのと同じ中身を運ぶ口なので、頁側で寄せ直しても
+     * 機械が読む側のズレは消えない。原表記が必要な受け手は `data.json` を使う。 */
+    const place = String(
+      Recommender.placeJa(Recommender.placeWithPrefectureJa(ed.place)) ?? "",
+    ).trim();
     if (place) item.p = place;
     items.push(item);
   }

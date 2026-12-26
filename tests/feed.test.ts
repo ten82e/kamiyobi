@@ -175,6 +175,43 @@ describe("buildFeed", () => {
     expect(feed.items[0].p).toBe("京都");
   });
 
+  it("開催地は画面・upcoming.md・ICS と同じ正本に寄せる", () => {
+    /* 実測 2026-12-26（固定時計ビルド --now 2026-08-09T00:00:00Z）: ここだけ
+     * `ed.place` を素で載せていたため、開催地の載る 219 件のうち 213 件が
+     * 「Lille, France」のまま残り、同じ締切を並べる `upcoming.md` の
+     * 「Lille, フランス」と `today.html` が食い違った。`feed.json` は `today.html` と
+     * 同じ中身を運ぶ口なので、頁側で寄せ直しても機械が読む側のズレは残らない所で直す。
+     * 原表記は `data.json` が持つ。 */
+    const feed = buildFeed(
+      [
+        row({
+          edition: {
+            key: "edbt-2027",
+            acronym: "EDBT 2027",
+            rank: {},
+            link: "",
+            place: "Lille, France",
+            editions: [],
+          } as unknown as DataRecord["edition"],
+          start: new Date(Date.UTC(2026, 7, 9)),
+        }),
+        row({
+          edition: {
+            key: "vcip-2026",
+            acronym: "VCIP 2026",
+            rank: {},
+            link: "",
+            place: "Virtual",
+            editions: [],
+          } as unknown as DataRecord["edition"],
+          start: new Date(Date.UTC(2026, 7, 10)),
+        }),
+      ],
+      NOW,
+    );
+    expect(feed.items.map((i) => i.p)).toEqual(["Lille, フランス", "オンライン"]);
+  });
+
   it("名前は upcoming.md・画面と同じ年付きの組み立て式", () => {
     // ここだけ素の `conf.title` だと、固定時計ビルドの today.html で 157/262 件が
     // `WACV` のように年無しになり、同じ締切の upcoming.md `WACV 2027` と食い違った
