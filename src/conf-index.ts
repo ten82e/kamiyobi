@@ -20,6 +20,10 @@ export interface ConfEdition {
   x?: string;
   /** ビザ: 1 = 免除（自国含む）、0 = 要ビザ。判定できなければ無し。 */
   v?: number;
+  /** 会期の確かさのうち、但し書きの要る 2 種だけ運ぶ。
+   *  `"month"` = 月のみ判明（`s`・`x` は候補範囲の端で、公式が日を出した日ではない）、
+   *  `"unverified"` = 日は出ているが未確認。それ以外（確定した範囲・1 日）は無し。 */
+  q?: "month" | "unverified";
 }
 
 /** 1 つの締切。 */
@@ -66,6 +70,13 @@ const MAX_DEADLINES = 12;
 /** JST の暦日（`YYYY-MM-DD`）。 */
 function jstDay(d: Date): string {
   return new Date(d.getTime() + 9 * 3600_000).toISOString().slice(0, 10);
+}
+
+/** 静的頁が但し書きを要る 2 種だけ運ぶ確かさの札。其它（確定範囲・1 日・未発表）は無し。 */
+function editionQualifier(precision: unknown): "month" | "unverified" | undefined {
+  if (precision === "month-only") return "month";
+  if (precision === "unverified") return "unverified";
+  return undefined;
 }
 
 /** 等級の要約（`CCF A・CORE A*`）。語は画面のランク列と同じ入口
@@ -121,7 +132,20 @@ export function buildConfIndex(
     if (year && rec.type === "event") {
       const cur = slot.editions.get(year) ?? { y: year };
       if (ed.place) cur.p = ed.place;
-      if (rec.start) cur.s = jstDay(rec.start);
+      if (rec.start) {
+        cur.s = jstDay(rec.start);
+        /* 確かさの札は、日を書いた行その物に付ける。`month-only` の `s`・`x` は
+         * 候補範囲の端（月の初め・末日）で公式が出した日ではないのに、この索引を
+         * 読む `c-page/<key>.html` はそれを確定した会期として並べていた
+         * （2026-12-26 実測 – 固定時計ビルドで 11 行。`ieice-sita` は公式が
+         * `December 2026` の月のみ判明なのに「2026年12月1日〜2026年12月31日」、
+         * `dasfaa` は `unverified` なのに画面・CSV・MCP の「日付未確認」が落ちた）。
+         * SPEC「公式根拠と複数会期」の「会期の確かさは一覧・詳細・CSV・ICS本文・
+         * 直近一覧・MCP の文章でも保持する」に従う。 */
+        const qualifier = editionQualifier(rec.edition?.event_date_precision);
+        if (qualifier) cur.q = qualifier;
+        else delete cur.q;
+      }
       if (rec.end) cur.x = jstDay(rec.end);
       slot.editions.set(year, cur);
     }
@@ -175,6 +199,7 @@ export function buildConfIndex(
           if (e.p) out.p = e.p;
           if (e.s) out.s = e.s;
           if (e.x) out.x = e.x;
+          if (e.q) out.q = e.q;
           /* 渡航の负担を、公式で裏が取れた一覧から判定する（推測しない）。 */
           const v = countryFromPlace(e.p);
           if (v) out.v = VISA_FREE.includes(v) || v === "Japan" ? 1 : 0;

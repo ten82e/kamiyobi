@@ -142,19 +142,41 @@ function edRows(ed: ConfEdition[]): string {
   return ed
     .map((x) => {
       const v = x.v === 1 ? "　🛂 ビザなし" : x.v === 0 ? "　🛂 要ビザ" : "";
-      /* 1 日だけの会期は 1 日で書く。`guide.html`（`src/guide-page.ts`）、`feed.json`
-       * （`src/feed.ts`）、画面（`Recommender.meetingRangeJa`）は開始日と終了日が同じ時
-       * に 1 日分として出すのに、静的頁だけ「同じ日〜同じ日」と期間のように並べていた
-       * （実測 2026-12-24 – 固定時計ビルドの `c-page` 106 頁 129 行。
-       * `accml` は「2027年1月19日〜2027年1月19日」）。 */
-      const span = !x.s
-        ? ""
-        : x.x && x.x !== x.s
-          ? `　${dayText(x.s)}〜${dayText(x.x)}`
-          : `　${dayText(x.s)}`;
-      return `<li><span class="d">${x.y}年</span><span class="p">${esc(x.p ?? "")}${v}${span}</span></li>`;
+      return `<li><span class="d">${x.y}年</span><span class="p">${esc(x.p ?? "")}${v}${editionSpan(x)}</span></li>`;
     })
     .join("");
+}
+
+/** 会期の「いつ」。確かさの札（`q`）を画面・CSV・MCP と同じ語で添える。
+ *  1 日だけの会期は 1 日で書く。`guide.html`（`src/guide-page.ts`）、`feed.json`
+ *  （`src/feed.ts`）、画面（`Recommender.meetingRangeJa`）は開始日と終了日が同じ時
+ *  に 1 日分として出すのに、静的頁だけ「同じ日〜同じ日」と期間のように並べていた
+ *  （実測 2026-12-24 – 固定時計ビルドの `c-page` 106 頁 129 行。
+ *  `accml` は「2027年1月19日〜2027年1月19日」）。 */
+function editionSpan(x: ConfEdition): string {
+  if (!x.s) return "";
+  /* 月のみ判明の `s`・`x` は候補範囲の端（月の初め・末日）で、公式が出した日ではない。
+   * ここだけ「2026年12月1日〜2026年12月31日」と確定した会期のように並べると、同じ版を
+   * 画面・CSV・MCP は「2026-12（月のみ判明）」と出すので頁同士が食い違う
+   * （2026-12-26 実測 – 固定時計ビルドの `c-page` 10 頁。`ieice-sita` の公式表記は
+   * `December 2026`）。SPEC「公式根拠と複数会期」は `month-only` を月まで、
+   * `unverified` を日付未確認と一覧・詳細・CSV・MCP で同じように保たせる。 */
+  if (x.q === "month") {
+    const from = monthText(x.s);
+    const to = x.x ? monthText(x.x) : "";
+    const span = to && to !== from ? `${from}〜${to}` : from;
+    return `　${span}（月のみ判明）`;
+  }
+  const note = x.q === "unverified" ? "（日付未確認）" : "";
+  return x.x && x.x !== x.s
+    ? `　${dayText(x.s)}〜${dayText(x.x)}${note}`
+    : `　${dayText(x.s)}${note}`;
+}
+
+/** `YYYY-MM-DD` を「YYYY年M月」に寄せる（月のみ判明の欄）。読めなければそのまま。 */
+function monthText(ja: string): string {
+  const m = /^(\d{4})-(\d{2})-\d{2}$/.exec(ja);
+  return m ? `${m[1]}年${+m[2]}月` : ja;
 }
 
 /** `YYYY-MM-DD` を日本語の日付に寄せる（`conf-page.ts` の `day()` と同じ）。 */

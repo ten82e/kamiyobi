@@ -263,6 +263,44 @@ describe("buildConfIndex（1 会議を軽く開く）", () => {
     ]);
   });
 
+  test("確かさの要る会期は札を索引に載せる（`c-page` 11 行の実測の再現）", () => {
+    /* 実測 2026-12-26（固定時計ビルド --now 2026-08-09T00:00:00Z）: 索引に確かさが
+     * 無いので、索引だけを読む静的頁が月のみ判明 10 版と日付未確認 1 版を、確定した
+     * 期間として並べていた（`ieice-sita` は公式 `December 2026` が
+     * 「2026年12月1日〜2026年12月31日」）。 */
+    const idx = buildConfIndex(
+      [
+        rec({
+          type: "event",
+          conf: { key: "monthonly", title: "M" },
+          edition: { year: 2026, event_date_precision: "month-only" },
+          start: new Date("2026-12-01T00:00:00Z"),
+          end: new Date("2026-12-31T00:00:00Z"),
+        }),
+        rec({
+          type: "event",
+          conf: { key: "unverified", title: "U" },
+          edition: { year: 2027, event_date_precision: "unverified" },
+          start: new Date("2027-05-27T00:00:00Z"),
+          end: new Date("2027-05-30T00:00:00Z"),
+        }),
+        rec({
+          type: "event",
+          conf: { key: "exact", title: "E" },
+          edition: { year: 2028, event_date_precision: "exact-range" },
+          start: new Date("2028-05-27T00:00:00Z"),
+          end: new Date("2028-05-30T00:00:00Z"),
+        }),
+      ],
+      NOW,
+    );
+    const by = new Map(idx.confs.map((c) => [c.k, c.e?.[0]]));
+    expect(by.get("monthonly")).toEqual({ y: 2026, s: "2026-12-01", x: "2026-12-31", q: "month" });
+    expect(by.get("unverified")?.q).toBe("unverified");
+    /* 確かさが決まっている版は札を立たない（索引の重さを増やさない）。 */
+    expect(by.get("exact")?.q).toBeUndefined();
+  });
+
   test("key の昇順に並ぶ", () => {
     const idx = buildConfIndex(
       [rec({ conf: { key: "z", title: "Z" } }), rec({ conf: { key: "a", title: "A" } })],

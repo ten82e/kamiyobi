@@ -202,6 +202,30 @@ describe("toConfStaticHtml の会期（これからと過去を割る）", () =>
     expect(塊("これからの会期")).toContain("Tokyo, Japan");
   });
 
+  test("月のみ判明は月まで、日付未確認は添える（`c-page` 11 行の実測の再現）", () => {
+    /* 実測 2026-12-26（固定時計ビルド --now 2026-08-09T00:00:00Z）: 索引の `e` が
+     * 確かさを持てなかった為、静的頁は月のみ判明 10 版を確定した期間として並べていた。
+     * `ieice-sita` は公式 `December 2026` が「2026年12月1日〜2026年12月31日」、
+     * `dasfaa` は画面・CSV・MCP の「日付未確認」の無い「2027年5月27日〜2027年5月30日」。
+     * 同じ版を一覧・CSV・MCP が出る式（`Recommender.eventCellJa`）は
+     * 「2026-12（月のみ判明）」「2027-05-27(木) 〜 2027-05-30(日)（日付未確認）」。 */
+    const 確かさ: ConfEntry = {
+      ...e,
+      e: [
+        { y: 2026, p: "Online", s: "2026-12-01", x: "2026-12-31", v: 1, q: "month" },
+        { y: 2027, p: "Seoul, South Korea", s: "2027-05-27", x: "2027-05-30", q: "unverified" },
+        { y: 2028, p: "Kyoto, Japan", s: "2028-05-27", x: "2028-05-30", v: 1 },
+      ],
+    };
+    const 頁 = toConfStaticHtml(確かさ, 9, 今日, "");
+    expect(頁).toContain("2026年12月（月のみ判明）");
+    expect(頁).not.toContain("2026年12月1日");
+    expect(頁).not.toContain("2026年12月31日");
+    expect(頁).toContain("2027年5月27日〜2027年5月30日（日付未確認）");
+    /* 確かさが決まっている版は今まで通り。 */
+    expect(頁).toContain("2028年5月27日〜2028年5月30日</span>");
+  });
+
   test("過去の会期に先の日程を混ぜない", () => {
     const 過去 = 塊("過去の会期");
     expect(過去).not.toBeNull();
