@@ -438,6 +438,94 @@ describe("merge_sources", () => {
     expect(retained.conferences.map((conf) => conf.key)).toEqual(["cikm"]);
   });
 
+  it("keeps one emnlp venue when upstream rotates the official domain", () => {
+    // 2026-12-26: ccfddl moved EMNLP to https://2027.emnlp.org/ (adding the 2027
+    // edition) while ai-deadlines still listed https://2026.emnlp.org/. Without the
+    // config.yaml venue_identities link the two records lost their only shared
+    // official domain, so the published emnlp venue split into
+    // emnlp-aideadlines-emnlp and emnlp-ai, both keeping legacy_keys ["emnlp"], and
+    // retainPublishedHistory aborted the daily update with
+    // "ambiguous published history identity: emnlp" (kamiyobi-data 2026-12-26T20:17Z).
+    const ai = makeConference({
+      key: "emnlp",
+      title: "EMNLP",
+      link: "https://2026.emnlp.org/",
+      sources: ["aideadlines"],
+      identity: {
+        sourceIds: { aideadlines: "emnlp" },
+        officialDomains: ["https://2026.emnlp.org/"],
+      },
+      editions: [
+        makeEdition({
+          year: 2026,
+          edition_id: "emnlp26",
+          source: "aideadlines",
+          link: "https://2026.emnlp.org/",
+          identity: {
+            sourceIds: { aideadlines: "emnlp26" },
+            officialUrls: ["https://2026.emnlp.org/"],
+          },
+        }),
+      ],
+    });
+    const ccf = makeConference({
+      key: "emnlp",
+      title: "EMNLP",
+      full_name: "Empirical Methods in Natural Language Processing",
+      link: "https://2027.emnlp.org/",
+      sources: ["ccfddl"],
+      upstream_sub: "AI",
+      identity: {
+        dblpKey: "emnlp",
+        sourceIds: { ccfddl: "AI/emnlp" },
+        officialDomains: ["https://2027.emnlp.org/"],
+      },
+      editions: [
+        makeEdition({
+          year: 2026,
+          edition_id: "emnlp26",
+          link: "https://2026.emnlp.org/",
+          identity: { sourceIds: { ccfddl: "emnlp26" }, officialUrls: ["https://2026.emnlp.org/"] },
+        }),
+        makeEdition({
+          year: 2027,
+          edition_id: "emnlp27",
+          link: "https://2027.emnlp.org/",
+          identity: { sourceIds: { ccfddl: "emnlp27" }, officialUrls: ["https://2027.emnlp.org/"] },
+        }),
+      ],
+    });
+    const saved = [
+      makeConference({
+        key: "emnlp",
+        title: "EMNLP",
+        link: "https://2026.emnlp.org/",
+        sources: ["ccfddl"],
+        editions: [
+          makeEdition({
+            year: 2025,
+            edition_id: "emnlp25",
+            link: "https://2025.emnlp.org/",
+            identity: { sourceIds: { ccfddl: "emnlp25" } },
+          }),
+        ],
+      }),
+    ];
+
+    const split = mergeSources([[ai], [ccf]], { ...CONFIG, venue_identities: {} });
+    expect(split.map((conf) => conf.key).sort()).toEqual(["emnlp-ai", "emnlp-aideadlines-emnlp"]);
+    expect(split.every((conf) => conf.legacy_keys?.includes("emnlp"))).toBe(true);
+    expect(() => retainPublishedHistory(split, structuredClone(saved), TODAY)).toThrow(
+      "ambiguous published history identity: emnlp",
+    );
+
+    const merged = mergeSources([[ai], [ccf]], CONFIG);
+    expect(merged.map((conf) => conf.key)).toEqual(["emnlp"]);
+    expect(merged[0]?.identity?.venueId).toBe("emnlp");
+    const retained = retainPublishedHistory(merged, structuredClone(saved), TODAY);
+    expect(retained.conferences.map((conf) => conf.key)).toEqual(["emnlp"]);
+  });
+
   it("merges local without upstream_sub only with the same explicit official domain and alias", () => {
     const identity = { officialDomains: ["local-workshop.example"], aliases: ["workshop"] };
     const local = makeConference({

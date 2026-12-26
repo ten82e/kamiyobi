@@ -28,6 +28,7 @@ venue_identities:
   cvm: {source_ids: {ccfddl: CG/cvm, local: cvm}}
   dasfaa: {source_ids: {ccfddl: DB/dasfaa, local: dasfaa}}
   ecai: {source_ids: {aideadlines: ecai, ccfddl: AI/ecai}}
+  emnlp: {source_ids: {aideadlines: emnlp, ccfddl: AI/emnlp}} # https://2026.emnlp.org/ → https://2027.emnlp.org/
   evomusart-2027: {source_ids: {ccfddl: AI/evomusart, local: evomusart-2027}, legacy_keys: [evomusart]} # Preserve the published key; https://www.evostar.org/2027/evomusart/
   fg: {source_ids: {aideadlines: fg, ccfddl: AI/fg, local: fg}}
   icassp: {source_ids: {aideadlines: icassp, ccfddl: CG/icassp}}
