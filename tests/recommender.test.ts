@@ -5439,6 +5439,14 @@ describe("開催地の日本語表記（表と upcoming.md が同じ語で読め
     expect(ja("Kigali, Rwanda")).toBe("Kigali, ルワンダ");
     expect(ja("New York City, US")).toBe("New York City, アメリカ");
     expect(ja("Denver, U.S.A.")).toBe("Denver, アメリカ");
+    // 2026-12-26 のデータ更新で末尾が英語のまま残った国・地域（icABCD 2027 ほか）。
+    expect(ja("Flic en Flac, Mauritius")).toBe("Flic en Flac, モーリシャス");
+    expect(ja("Doha, Qatar")).toBe("Doha, カタール");
+    expect(ja("Glasgow, Scotland")).toBe("Glasgow, スコットランド");
+    expect(ja("Belgrade, Serbia (Hybrid)")).toBe("Belgrade, セルビア (ハイブリッド)");
+    // アクセント付き綴りしか無く、無表記の綴りが素通りしていた（sensys 2023）。
+    expect(ja("Istanbul, Turkiye")).toBe("Istanbul, トルコ");
+    expect(ja("Atlantis Hotel, Bahamas")).toBe("Atlantis Hotel, バハマ");
     // 都市だけを書く行も、読み手を置いていかない。
     expect(ja("Paris")).toBe("パリ");
     expect(ja("Montreal")).toBe("モントリオール");
@@ -5468,6 +5476,9 @@ describe("開催地の日本語表記（表と upcoming.md が同じ語で読め
     );
     // 語の途中に当たさない（"USC" を「アメリカC」にしない）。
     expect(ja("Los Angeles, USC")).toBe("Los Angeles, USC");
+    // Georgia は州表記と国表記の両方が収録に在り、日本語が同じ綴りなので寄せない。
+    expect(ja("Atlanta, Georgia, USA")).toBe("Atlanta, Georgia, アメリカ");
+    expect(ja("Tbilisi, Georgia")).toBe("Tbilisi, Georgia");
   });
 });
 

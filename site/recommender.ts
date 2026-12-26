@@ -15030,8 +15030,25 @@ const Recommender = (() => {
     ["buenos aires", "ブエノスアイレス"],
     ["grenoble", "グルノーブル"],
     ["guiyang", "貴陽"],
+    /* 毎日のデータ更新で収録された行の末尾が英語のまま残った語（2026-12-26 実測:
+     * data.json の 2,696 会期を placeJa に通し、末尾が英字のままだった 16 種のうち
+     * 国・地域としてはっきり読めるものだけ。`Istanbul, Turkiye` は上にアクセント付き
+     * `türkiye` があるのに無表記の綴りが無く素通りしていた（visa-free 側は ASCII の
+     * 綴りを持っている）。`Flic en Flac, Mauritius` は icABCD 2027。*/
+    ["scotland", "スコットランド"],
+    ["qatar", "カタール"],
+    ["mauritius", "モーリシャス"],
+    ["bahamas", "バハマ"],
+    ["serbia", "セルビア"],
+    ["tunisia", "チュニジア"],
+    ["uruguay", "ウルグアイ"],
+    ["montenegro", "モンテネグロ"],
+    ["egypt", "エジプト"],
+    ["turkiye", "トルコ"],
     /* 意図的に入れていない語:
      *   BE      … 二字の国コードは "GA"（州か国か）のように迷うので推測しない
+     *   Georgia … `Atlanta, Georgia, USA`（州）と `Tbilisi, Georgia`（国）の両方が
+     *               収録に在り、日本語の綴りは同じなので末尾の語だけでは判定しない
      *   Grenada … `Radisson Grenada Beach Resort Grenada` の会場名の中で置換が当たり、
      *               会場名が壊れる（国名の行は他に無い） */
     ["online only", "オンラインのみ"],

@@ -108,7 +108,11 @@ describe("空格で離した助詞が詰め形と同じ行に出る（第 458 �
     expect(列("を").size).toBe(1);
     expect(列("は").size).toBe(4);
     expect(列("が").size).toBe(14);
-    expect(列("も").size).toBe(11);
+    /* 11 → 12: 開催地の国名を日本語に寄せる表へ `mauritius` が入り、品書の 1 行
+     * （icABCD 2027 `Flic en Flac, モーリシャス`）の語の頭に `モ` が立った。既存の
+     * `rabat, モロッコ` などの行と同じ当たり方。品書は ee942cd の入力に固定した物
+     * （tests/query_reference.ts が sha256 で守る）なので、この数は動かない。 */
+    expect(列("も").size).toBe(12);
     expect(列("で").size).toBe(80);
     /* 語の頭で立つ助詞も落さない（前后の語が要る – 実測 `の 締切` 151 行は
      * 打ち直し前から同じ – 詰め形 `の締切` は 0 行なので寄せない）。 */
