@@ -3,7 +3,7 @@ import Recommender from "../site/recommender.ts";
 import type { DataRecord } from "../src/build.ts";
 import { buildGuide } from "../src/guide.ts";
 import { toGuideHtml } from "../src/guide-page.ts";
-import type { Conference } from "../src/model.ts";
+import { type Conference, dateOnlyWindow } from "../src/model.ts";
 
 const NOW = new Date("2026-08-09T00:00:00Z");
 
@@ -589,6 +589,43 @@ describe("buildGuide（収録済みの数だけ）", () => {
     expect(g.peaks.map((p) => p.day)).toEqual(["2026-08-15"]);
     expect(g.peaks[0].count).toBe(1);
     expect(g.peaks[0].names).toEqual(["D1"]);
+  });
+
+  test("日付のみの締切は公式の暦日で山に数える（ics・upcoming.md・feed.json と同じ日）", () => {
+    /* `flattenRecords` は日付のみの締切の `start` に不確実窓の最早（UTC+14 側で日めくりした
+     * 前日 10:00Z）を入れる。実測 2026-12-26（固定時計ビルド）: これをそのまま JST の暦日に
+     * していたので、「同じ日に締切る」行 5,066 件のうち 204 件が 1 日早い日に数えられ、
+     * 先頭の 2026-08-15 は 17 件と出ていた（公式の暦日で数えると 22 件）。 */
+    const dateOnly = (key: string, title: string, local: string) => {
+      const win = dateOnlyWindow(local);
+      if (!win) throw new Error(`dateOnlyWindow(${local}) が読めない`);
+      return rec({
+        conf: { key, title },
+        deadline: { kind: "paper", precision: "date-only", local_date: local },
+        all_day: true,
+        start: win.earliestPossibleUtc,
+        end: win.latestPossibleUtc,
+      });
+    };
+    const g = buildGuide(
+      [
+        // 公式 2026-08-15 の日付のみの締切 2 件と、同じ日の時刻の分かる締切 1 件。
+        dateOnly("d1", "D1", "2026-08-15"),
+        dateOnly("d2", "D2", "2026-08-15"),
+        rec({
+          conf: { key: "e1", title: "E1" },
+          deadline: { kind: "paper" },
+          start: new Date("2026-08-15T05:00:00Z"),
+        }),
+        // 公式に「今日」締切の日付のみ行。窓最早は昨日なので、従来はここで消えていた。
+        dateOnly("t1", "T1", "2026-08-09"),
+      ],
+      NOW,
+    );
+    expect(g.peaks.map((p) => `${p.day}:${p.count}`)).toEqual(["2026-08-15:3", "2026-08-09:1"]);
+    expect(g.peaks[0].names).toEqual(["D1", "D2", "E1"]);
+    // 1 日早い日に化けた日は立てない。
+    expect(g.peaks.some((p) => p.day === "2026-08-14")).toBe(false);
   });
 });
 

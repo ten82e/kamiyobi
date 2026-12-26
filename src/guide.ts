@@ -4,7 +4,7 @@
 
 import Recommender from "../site/recommender.ts";
 import type { DataRecord } from "./build.ts";
-import type { Conference } from "./model.ts";
+import { type Conference, dateOnlyDeadlineDay } from "./model.ts";
 import { canonicalCountry, countryFromPlace, VISA_FREE } from "./visa-free.ts";
 
 /** 同じ都市で日程が重なる会議を 1 塊にまとめる（推移的に連結）。 */
@@ -290,7 +290,14 @@ function collectPeaks(records: DataRecord[], today: string): DeadlinePeak[] {
   for (const rec of records) {
     if (rec.type !== "deadline") continue;
     if (Recommender.kindDateFieldJa(rec.deadline?.kind) !== "締切") continue;
-    const day = jstDay(rec.start);
+    /* 日付のみの締切は `rec.start` が不確実窓の最早の瞬間（UTC+14 側で日めくりした前日
+     * 10:00Z）で、公式の暦日ではない。これをそのまま JST の暦日にすると、同じ締切の
+     * `deadlines.ics`・`upcoming.md`・`feed.json`・`conf-index.json` が並べる日より
+     * 1 日早い日に寄る（`feed.ts` と同じ直し）。実測 2026-12-26（固定時計ビルド）:
+     * 「同じ日に締切る」行 5,066 件のうち 204 件が 1 日早い日に数えられていて、先頭の
+     * 2026-08-15 は 17 件と出ていたが、公式の暦日で数え直すと 22 件重なる。
+     * 公式に今日締切の行が前日の窓最早で `day < today` から落ちていたのも同じ原因。 */
+    const day = dateOnlyDeadlineDay(rec.deadline) || jstDay(rec.start);
     if (day < today) continue;
     const set = byDay.get(day) ?? new Set<string>();
     set.add(rec.conf.acronym || rec.conf.title);
