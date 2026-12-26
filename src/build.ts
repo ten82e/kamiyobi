@@ -4445,6 +4445,18 @@ export function toUpcomingHtml(markdown: string, styleBlock = "", baseUrl = ""):
   ].join("\n");
 }
 
+/* 「残り」列が取り得る、数で無い語の正本。行を組み立てる所と表のうえの但し書きが同じ定数を
+ * 読む（但し書きだけを手書きすると、表に並ぶ語の説明を落とす – 2026-08-09 生成ビルド実測:
+ * 「まもなく」1 行と「日付未確認」6 行が但し書きに無く、逆に但し書きが約束していた「1 分未満は
+ * 1 分」は、この表が 1 件も出さない語だった – 1 分を切った行は「まもなく」を出す）。
+ * 説明して良い語は、この表の組み立てが自ら出し得る語に限る（画面側にしか並ばない語は書かない）。 */
+const REMAIN_SOON_JA = "まもなく";
+const REMAIN_ON_DEADLINE_DAY_JA = "締切日";
+const REMAIN_EVENT_TODAY_JA = "本日開催";
+const REMAIN_EVENT_DATE_UNKNOWN_JA = "日付未確認";
+/** 進行中の会期の残り日数。但し書きにもこの形（N のまわりに空白を挟まない）で書く。 */
+const remainEventOngoingJa = (days: number): string => `開催中(残り${days}日)`;
+
 export function toUpcomingMd(
   records: DataRecord[] | null | undefined,
   now: Date | null | undefined,
@@ -4508,7 +4520,7 @@ export function toUpcomingMd(
           continue;
         left =
           state === "uncertain-on-date"
-            ? "締切日"
+            ? REMAIN_ON_DEADLINE_DAY_JA
             : `${Math.max(1, Math.ceil((window.earliestPossibleUtc.getTime() - safeNow.getTime()) / DAY_MS))}日`;
         const day = calendarDayJa(dl.local_date);
         when = `${dl.local_date}${day ? `(${day})` : ""}（時刻未確認）`;
@@ -4533,7 +4545,7 @@ export function toUpcomingMd(
              * ここだけ 1 に切り上げていた（2026-08-09 実測: 生成時刻ちょうどに締まる行が
              * 「1分」になっていた。同じ行の画面は「まもなく」を出す）。存在しない猶予を
              * 約束するのがいちばん悪いので、画面と同じ語で「猶予を数えられない」を出す。 */
-            left = "まもなく";
+            left = REMAIN_SOON_JA;
           }
         }
 
@@ -4575,12 +4587,12 @@ export function toUpcomingMd(
       if (today.getTime() < startDay) {
         left = `${(startDay - today.getTime()) / DAY_MS}日`;
       } else if (today.getTime() === startDay) {
-        left = "本日開催";
+        left = REMAIN_EVENT_TODAY_JA;
       } else {
-        left = `開催中(残り${(endDay - today.getTime()) / DAY_MS + 1}日)`;
+        left = remainEventOngoingJa((endDay - today.getTime()) / DAY_MS + 1);
       }
       if (["month-only", "unverified", "not-announced"].includes(ed.event_date_precision || "")) {
-        left = "日付未確認";
+        left = REMAIN_EVENT_DATE_UNKNOWN_JA;
       }
       const when = Recommender.eventCellJa({
         ed: {
@@ -4615,8 +4627,12 @@ export function toUpcomingMd(
     "",
     // 列の名前だけでは読めない（特に短縮した見出し）。この表を単体で開いた人が、
     // 表のうえだけで列の意味を確定できるようにする（サイトと同じ語を使う）。
-    "> 列の意味: 「残り」は生成時刻からの残り（1 分未満は 1 分、以降は日）。種別が「開催」の行は",
-    "> 締切ではなく会議の会期そのもので、残りの列は「本日開催」「開催中(残り N 日)」と書く。",
+    "> 列の意味: 「残り」は生成時刻からの残りで、単位は距離によって日・時間・分を出す（1 日未満は",
+    "> 時間、1 時間未満は分）。締切の瞬間をちょうど過ぎた行は「まもなく」と書き、1 分未満の猶予を",
+    "> 約束しない（画面と同じ語）。時刻未確認の締切で当日の行は「締切日」と書き、何日とは書かない",
+    "> （何時までに済ませるかが公式に出ていないため）。種別が「開催」の行は締切ではなく",
+    "> 会議の会期そのもので、残りの列は「本日開催」「開催中(残りN日)」、会期が月までしか",
+    "> 分からない行は「日付未確認」と書く。",
     "> 「ラウンド」は同じ会議の中の繰り返しの募集（R1・R2 のように数える。会期行は「-」）。",
     "> 「会期」は会議が開かれている日の範囲で、出張の段取りはこの列を見る（`deadlines.ics` の",
     "> 各予定の本文に書いた物と同じ値で、上流が推定とした会期には「（推定）」を添える）。種別が",

@@ -77,6 +77,42 @@ describe("upcoming を単体で読める（第 275 回）", () => {
     }
   });
 
+  it("「残り」列に並び得る語は、表のうえで全部説明している", () => {
+    /* 2026-08-09 生成ビルドで実測: 「残り」の欄は 1,246 行が「N日」で、他に「まもなく」1 行と
+     * 「日付未確認」6 行が並ぶ。なのに但し書きは「1 分未満は 1 分、以降は日」と書き、「本日開催」
+     * 「開催中(残り N 日)」しか挙げていなかった。約束した「1 分」はこの表が 1 件も出さない語
+     * （1 分を切った行は「まもなく」を出す）で、実際に並ぶ 2 語には説明が無かった – 単体で開いた
+     * 人は 7 行の意味を推測するしかなかった（第 275 回と同じ目盛り）。 */
+    const src = page("upcoming.md");
+    const legend = legendText("upcoming.md");
+    const lines = src.split("\n");
+    const headerAt = lines.findIndex((l) => l.startsWith("| 日付 |"));
+    const rows = lines
+      .slice(headerAt + 2)
+      .filter((l) => l.startsWith("|"))
+      .map((l) =>
+        l
+          .split("|")
+          .slice(1, -1)
+          .map((c) => c.trim()),
+      );
+    expect(rows.length, "表の行が読めない").toBeGreaterThan(100);
+    const values = new Set(rows.map((cells) => cells[1]));
+    const words = [...values].filter((v) => v !== "" && !/^\d+(?:日|時間|分)$/.test(v));
+    expect(words.length, "数で無い「残り」の値が 1 つもない（空振り検査になる）").toBeGreaterThan(
+      0,
+    );
+    for (const word of words) {
+      expect(legend, `但し書きが「${word}」を説明していない`).toContain(`「${word}」`);
+    }
+    // 単位は並び得る 3 単位を挙げる（日・時間・分）。
+    for (const unit of ["日", "時間", "分"]) {
+      expect(legend, `但し書きが単位「${unit}」を挙げていない`).toContain(unit);
+    }
+    // 出さない値を約束しない（1 分を切った行は「まもなく」で出す）。
+    expect(legend, "この表が出さない「1 分」を約束している").not.toContain("1 分未満は 1 分");
+  });
+
   it("「未確認」を“収録元がないと決めた意味”と読み違えない文が書いてある", () => {
     const rec = siteRuntime("recommender.js");
     const core = jsFunction(rec, "unconfirmedMeaningJa");
