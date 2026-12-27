@@ -2367,6 +2367,21 @@ describe("分野の日本語表示名と検索語 (SPEC §7)", () => {
       expect(R.placeJa("Phoenix, Arizona, United State")).toBe("Phoenix, Arizona, アメリカ");
     });
 
+    it("; で並べた複数会場の行も各区間の末尾句を正本に寄せる", () => {
+      // 2026-12-27 実測: neurips 2026 は最後の国だけが日本語で
+      // "Sydney, Australia; Atlanta, USA; Paris, フランス" が出ていた
+      // （bibm 2022・emsoft 2022 も同じ）。/ と同じ目盛りで各区間を寄せる。
+      expect(R.placeJa("Sydney, Australia; Atlanta, USA; Paris, France")).toBe(
+        "Sydney, オーストラリア; Atlanta, アメリカ; Paris, フランス",
+      );
+      expect(R.placeJa("Shanghai, China; Phoenix, USA; Virtual")).toBe(
+        "Shanghai, 中国; Phoenix, アメリカ; オンライン",
+      );
+      expect(R.placeJa("Las Vegas, NV, USA; Changsha, China")).toBe(
+        "Las Vegas, NV, アメリカ; Changsha, 中国",
+      );
+    });
+
     it("都市名・会場名は壊さない", () => {
       // 先頭側を置換すると "Panama City" が「パナマ City」に化けて場所を特定できない。
       expect(R.placeJa("Panama City, Panama")).toBe("Panama City, パナマ");

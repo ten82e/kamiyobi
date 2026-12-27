@@ -15573,17 +15573,22 @@ const Recommender = (() => {
   function placeJa(value: unknown): string {
     const raw = typeof value === "string" ? value.trim() : "";
     if (!raw) return "";
-    // 置換は各 "/" 区切りの末尾カンマ句に限定する。国名・開催形式はそこに来る。
+    // 置換は各 "/" と ";" 区切りの末尾カンマ句に限定する。国名・開催形式はそこに来る。
     // 先頭側（会場名・都市名）を置換すると "Panama City, Panama" が
     // 「パナマ City」に化けて場所を特定できなくなる。
+    // ";" も区切りとして扱う。複数の開催地を並べた行で ";" を跨いたまま末尾句だけ
+    // 置換すると、最後の国だけが日本語で他が英語のまま混ざる（2026-12-27 実測:
+    // neurips 2026 の行が "Sydney, Australia; Atlanta, USA; Paris, フランス" に
+    // なっていた。bibm 2022・emsoft 2022 も同じ）。
     return raw
-      .split("/")
-      .map((segment) => {
-        const at = segment.lastIndexOf(",");
-        if (at < 0) return placeTermJa(segment);
-        return segment.slice(0, at + 1) + placeTermJa(segment.slice(at + 1));
+      .split(/([/;])/)
+      .map((part, index) => {
+        if (index % 2 === 1) return part; // 区切りそのものは変えない
+        const at = part.lastIndexOf(",");
+        if (at < 0) return placeTermJa(part);
+        return part.slice(0, at + 1) + placeTermJa(part.slice(at + 1));
       })
-      .join("/");
+      .join("");
   }
 
   /* 締切の公式表記（tz_raw）を、日本側で注記する簡潔な形に寄せる。
