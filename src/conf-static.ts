@@ -29,11 +29,13 @@ export function confStaticDescription(e: ConfEntry, count: number): string {
    * 頁だけ次の予定として言う。 */
   const 提出 = dl.find((x) => !x.o);
   const 先 = 提出
-    ? `次の締切は ${提出.k} ${dayText(提出.u)}${提出.m ? "（推定）" : ""}。`
+    ? `次の締切は ${提出.k} ${dayText(提出.u)}${提出.m ? "（推定）" : ""}${
+        提出.z ? `（${Recommender.timeUnconfirmedLabelJa()}）` : ""
+      }。`
     : dl.length
       ? `今日以降に提出締切はありません（次の予定は ${dl[0].k} ${dayText(dl[0].u)}${
           dl[0].m ? " – 推定" : ""
-        }）。`
+        }${dl[0].z ? ` – ${Recommender.timeUnconfirmedLabelJa()}` : ""}）。`
       : "今日以降の締切は載っていません。";
   return `${e.a}。${先}収録 ${count} 会議の 1 件を、締切・会期・ビザだけで開く。`;
 }
@@ -105,23 +107,32 @@ function dlHeading(dl: ConfDeadline[]): string {
  *  上流が推定とした日は「推定」の札を添える – `deadlines.ics`・`upcoming.md`・
  *  `today.html` は同じ日を推定と書いており、この頁だけ確定した締切として並べると
  *  公式で裏の取れていない日を「その日までに何を出す」と案内することになる
- *  （実測 2026-12-22 固定時計ビルド: 38 頁 58 行）。 */
+ *  （実測 2026-12-22 固定時計ビルド: 38 頁 58 行）。
+ *  日付のみ（時刻未確認）の行も同じ頁だけ札が無く、不確かな時刻を確定として並べていた
+ *  （実測 2026-12-27 固定時計ビルド: 208 行）。語は画面・MCP と同じ正本入口から取る。 */
 function dlRows(dl: ConfDeadline[]): string {
+  const 時刻未確認 = String(Recommender.timeUnconfirmedLabelJa());
   return dl
     .map(
       (x) =>
         `<li><span class="d">${esc(x.k)} ${dayText(x.u)}${
           x.m ? `<span class="mk">推定</span>` : ""
-        }</span><span class="p"></span></li>`,
+        }${x.z ? `<span class="mk">${esc(時刻未確認)}</span>` : ""}</span><span class="p"></span></li>`,
     )
     .join("");
 }
 
-/** 推定の行を 1 つでも掲げる頁だけ、その語の意味を但し書きで添える
+/** 推定・時刻未確認の行を 1 つでも掲げる頁だけ、その語の意味を但し書きで添える
  *  （`upcoming.md` の列の説明と同じ事を、頁の中で完結して書く）。 */
 function estimationNote(dl: ConfDeadline[]): string {
-  if (!dl.some((x) => x.m)) return "";
-  return `\n  <p class="hint">「推定」と書いた日は前年までの実績から機械的に置いた未確認の値で、公式の発表ではありません。</p>`;
+  let note = "";
+  if (dl.some((x) => x.m)) {
+    note += `\n  <p class="hint">「推定」と書いた日は前年までの実績から機械的に置いた未確認の値で、公式の発表ではありません。</p>`;
+  }
+  if (dl.some((x) => x.z)) {
+    note += `\n  <p class="hint">「${Recommender.timeUnconfirmedLabelJa()}」と書いた日は、その日であることだけを確認できて、何時までに出すかが公式に出ていません。</p>`;
+  }
+  return note;
 }
 
 /** 会期が終る日（終わりの書けない版は始まり）。日付の無い版は空文字。 */

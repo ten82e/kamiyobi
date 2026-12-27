@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+import Recommender from "../site/recommender.ts";
 import type { ConfEntry } from "../src/conf-index.ts";
 import {
   confStaticDescription,
@@ -136,6 +137,40 @@ describe("toConfStaticHtml（fetch ゼロの 1 枚）", () => {
     );
     /* 推定を 1 つも含まない頁（`html` そのもの）は何も足さない。 */
     expect(html).not.toContain("推定");
+  });
+
+  test("日付のみの締切は「時刻未確認」の札 – 頁だけ札の無い 208 行の実測の再現", () => {
+    /* 実測 2026-12-27（固定時計ビルド --now 2026-08-09T00:00:00Z）: 画面・
+     * `upcoming.md`・MCP は同じ日を「時刻未確認」の札で出し、`feed.json` と
+     * `today.html` も同じ日に `z` を載せていたのに、索引 `d` をそのまま掲げる
+     * `c-page` だけが札も但し書きも無く、171 頁 208 行が確定の締切として並び、
+     * 163 頁の `og:description` は「次の締切は …」とそのまま共有していた。 */
+    const 語 = String(Recommender.timeUnconfirmedLabelJa());
+    const 日付のみを混ぜた: ConfEntry = {
+      ...e,
+      d: [
+        { k: "概要締切", u: "2026-12-02", z: 1 },
+        { k: "論文締切", u: "2026-12-09" },
+      ],
+    };
+    expect(confStaticDescription(日付のみを混ぜた, 733)).toContain(
+      `次の締切は 概要締切 2026年12月2日（${語}）。`,
+    );
+    const 頁 = toConfStaticHtml(日付のみを混ぜた, 733, 今日, "");
+    expect(頁).toContain(`概要締切 2026年12月2日<span class="mk">${語}</span>`);
+    /* 推定を含まない頁にも、この札の意味だけを頁の中で完結して書く。 */
+    expect(頁).toContain(`「${語}」と書いた日は、その日であることだけを確認できて`);
+    expect(頁).not.toContain("「推定」と書いた日は");
+    /* 提出締切の無い頁が日付のみを指している時は、推定と同じ言い回しで続ける。 */
+    const 予定のみの日付のみ: ConfEntry = {
+      ...e,
+      d: [{ k: "採否通知", u: "2026-09-01", o: 1, z: 1 }],
+    };
+    expect(confStaticDescription(予定のみの日付のみ, 733)).toContain(
+      `（次の予定は 採否通知 2026年9月1日 – ${語}）。`,
+    );
+    /* 日付のみを含まない頁（`html` そのもの）は何も足さない。 */
+    expect(html).not.toContain(語);
   });
 
   test("締切でない日が混じる塊は「近い締切 N 件」と数えず、行は減らさない", () => {

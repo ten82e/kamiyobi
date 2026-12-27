@@ -47,6 +47,10 @@ export interface ConfDeadline {
   o?: number;
   /** 上流が推定とした日（前年までの実績から機械的に置いた未確認の値）に 1。 */
   m?: number;
+  /** 日付のみ（時刻未確認）の締切に 1。日付は公式に出た暦日だが、何時までに
+   *  出すかが公式に出ていない。画面・`upcoming.md`・`feed.json`/`today.html` は
+   *  同じ確かさを「時刻未確認」の札で保っている（`feed.json` は 2026-12-27 実測）。 */
+  z?: number;
 }
 
 /** 1 つの会議の軽い姿。 */
@@ -201,7 +205,8 @@ export function buildConfIndex(
        * 最早で、JST に換算すると購読カレンダーや `upcoming.md` より 1 日早く見える
        * （`dateOnlyDeadlineDay` の実測注記 – CODS は公式 2026-10-06 が索引だけで
        * 2026-10-05 になっていた）。 */
-      const day = dateOnlyDeadlineDay(rec.deadline) || jstDay(rec.start);
+      const dateOnlyDay = dateOnlyDeadlineDay(rec.deadline);
+      const day = dateOnlyDay || jstDay(rec.start);
       /* 過ぎた締切は「これから選ぶ」人には要らない。今日以降だけ残す。 */
       if (day >= today) {
         const item: ConfDeadline = { k: rec.kind_label || rec.kind_ja || "締切", u: day };
@@ -217,6 +222,13 @@ export function buildConfIndex(
          * 無い為、`c-page` の 38 頁 58 行とその `og:description` が推定を確定した
          * 締切としてそのまま掲げていた。 */
         if (rec.estimated) item.m = 1;
+        /* 日付のみ（時刻未確認）の締切も、その確かさを一緒に運ぶ – 画面・
+         * `upcoming.md`・MCP は同じ日を「時刻未確認」の札で出し、`feed.json` と
+         * `today.html` も 2026-12-27 に `z` を付けたが、この索引を読む `c-page` だけが
+         * 札の無いまま残っていた。実測（固定時計ビルド --now 2026-08-09）: 索引 `d`
+         * 1,119 件のうち 208 件が札なしで確定の締切として並び、171 頁がそのまま
+         * 「近い締切」に、163 頁が `og:description` で共有していた。 */
+        if (dateOnlyDay) item.z = 1;
         slot.dl.push(item);
       }
     }

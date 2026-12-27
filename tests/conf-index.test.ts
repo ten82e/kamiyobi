@@ -148,9 +148,11 @@ describe("buildConfIndex（1 会議を軽く開く）", () => {
       ],
       NOW,
     );
-    expect(idx.confs.find((c) => c.k === "cods")?.d).toEqual([{ k: "論文締切", u: "2026-10-06" }]);
+    expect(idx.confs.find((c) => c.k === "cods")?.d).toEqual([
+      { k: "論文締切", u: "2026-10-06", z: 1 },
+    ]);
     expect(idx.confs.find((c) => c.k === "cogfintech")?.d).toEqual([
-      { k: "概要締切", u: "2026-08-09" },
+      { k: "概要締切", u: "2026-08-09", z: 1 },
     ]);
     expect(idx.confs.find((c) => c.k === "exact")?.d).toEqual([{ k: "論文締切", u: "2026-09-02" }]);
   });
