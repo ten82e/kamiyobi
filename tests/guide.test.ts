@@ -658,6 +658,26 @@ describe("toGuideHtml（自己完結 HTML）", () => {
     expect(html).not.toContain("fetch(");
   });
 
+  test("塊見出しの国は画面と同じ日本語に換わる（実測 2026-12-27 固定時計ビルド: guide.html だけ「Chicago、USA」だった）", () => {
+    // `guide.ts` の `country` はビザ照合用の正典綴り（`USA`）のままでも、
+    // 人が読む頁は today.html・upcoming.html・deadlines.ics と同じ入口
+    // （`Recommender.placeJa`）で日本語に換わらなければならない。
+    const ev = (key: string, place: string, day: number): DataRecord =>
+      rec({
+        type: "event",
+        conf: { key, title: key.toUpperCase() },
+        edition: { place, year: 2027 },
+        start: new Date(`2027-06-0${day}T00:00:00Z`),
+        end: new Date(`2027-06-0${day + 1}T00:00:00Z`),
+      });
+    const g = buildGuide([ev("a", "Chicago, USA", 1), ev("b", "Chicago, USA", 2)], NOW);
+    // データ（guide.json）側は照合用の正典綴りのまま据える。
+    expect(g.clusters[0].country).toBe("USA");
+    const html = toGuideHtml(g, "https://example.org/");
+    expect(html).toContain("Chicago、アメリカ");
+    expect(html).not.toContain("Chicago、USA");
+  });
+
   test("名前の打ち切りは「…ほか N 件」（実測 2026-12-17: guide.html が「… 彼」を出していた）", () => {
     // 1 日に 9 件の締切が重なり、名前は 8 件で打ち切る（MAX_PEAK_NAMES）。
     const g = buildGuide(

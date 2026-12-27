@@ -1,6 +1,7 @@
 // `guide.ts` が集めた数字を、それだけで読める 1 枚の読み物に組み立てる。
 // 外部の CSS も `fetch` も要らない – ファイル 1 つで描き終わる。
 
+import Recommender from "../site/recommender.ts";
 import type { Guide } from "./guide.ts";
 import { VISA_SOURCE } from "./visa-free.ts";
 
@@ -43,7 +44,16 @@ export function toGuideHtml(guide: Guide, baseUrl: string): string {
   const headerDay = stamp?.day ?? guide.generated_at.slice(0, 10);
   const clusters = guide.clusters.map((c) => {
     const span = c.start === c.end ? jaDay(c.start) : `${jaDay(c.start)}〜${jaDay(c.end)}`;
-    const where = [c.city, c.country].filter(Boolean).join("、");
+    /* 国の表示は画面と同じ正典入口（`Recommender.placeJa`）を通す。`guide.ts` が
+     * `country` に置くのはビザ照合用の正典綴り（`USA`・`UK`）なので、この頁だけが
+     * 国の原文を掲げていた（実測 2026-12-27 固定時計ビルド: guide.html の塊見出しが
+     * 「Chicago、USA」「Glasgow、UK」「Bremen、Germany」で、同じ街を today.html・
+     * upcoming.html・deadlines.ics は `placeJa` 経由の「シカゴ」ではなく都市名は
+     * そのまま国の日本語だけ「アメリカ」「イギリス」「ドイツ」で並べていた）。
+     * 市名の綴りは実物のまま（`guide.ts` の多数決）で、変えない。 */
+    const where = [c.city, c.country ? Recommender.placeJa(c.country) : ""]
+      .filter(Boolean)
+      .join("、");
     return `<li>
       <span class="n">${c.members.length} 本</span>
       <strong>${esc(where)}</strong>
