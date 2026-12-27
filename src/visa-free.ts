@@ -148,6 +148,14 @@ export const COUNTRY_ALIASES: Record<string, string> = {
   cameroon: "Cameroon",
   ecuador: "Ecuador",
   armenia: "Armenia",
+  /* 外務省の免除一覧に無い国で、日本の旅券での渡航側も実際に要ビザな物だけ立て替える
+   * （実測 2026-12-27 固定時計ビルド: `Sochi, Russia` の 2 会期と
+   *  `Sharm El-Sheikh, Egypt` の 1 会期が 🛂 札の無い側に落ちていた）。
+   * コロンビア・フィジー・ルワンダ・グレナダ・セントクリストファー・ネイビスは
+   * 同じ一覧に載らないが日本の旅券では不要（免除一覧は入境側なので実態とずれる）。
+   * どちらにも寄せず「判定できず」のまま置く（`Georgia` と同じ型の押し付け回避）。 */
+  russia: "Russia",
+  egypt: "Egypt",
   /* 米国の州・特別区は USA に寄せる。上流は `Baltimore, Maryland USA` のように国を添えず
    * 州だけ、あるいは市と州だけで書く会期があり、州名を引けなければ 🛂 札その物が落ちていた
    * （実測 2026-12-27 固定時計ビルド: `Philadelphia, Pennsylvania`・`Nashville, Tennessee`・
@@ -485,6 +493,8 @@ export const VISA_REQUIRED: readonly string[] = [
   "Cameroon",
   "Ecuador",
   "Armenia",
+  "Russia",
+  "Egypt",
 ];
 
 /**

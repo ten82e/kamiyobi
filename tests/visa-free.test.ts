@@ -198,6 +198,26 @@ describe("countryFromPlace", () => {
     });
   });
 
+  it("免除一覧に載らず渡航側も要ビザな国は国名を立て替える", () => {
+    // 実測 2026-12-27 固定時計ビルド: mathai 2025/2026 `Sochi, Russia`・
+    // mobilehci 2025 `Sharm El-Sheikh, Egypt` の 3 会期が 🛂 札の無い側に落ちていた。
+    expect(countryFromPlace("Sochi, Russia")).toBe("Russia");
+    expect(countryFromPlace("Sharm El-Sheikh, Egypt")).toBe("Egypt");
+    expect(visaVerdict(countryFromPlace("Sochi, Russia") ?? undefined)).toEqual({
+      country: "Russia",
+      free: false,
+      stay: null,
+    });
+    // コロンビア・フィジー・ルワンダ等は免除一覧（入境側）に載らないが日本の旅券では
+    // 不要で、一覧だけを見て要ビザに寄せると実態と逆の札が出る。どちらにも寄せない
+    // （`Georgia` と同じ型の押し付け回避。icsme 2023 `Bogota, Colombia` 等）。
+    expect(COUNTRY_ALIASES.colombia).toBeUndefined();
+    expect(COUNTRY_ALIASES.fiji).toBeUndefined();
+    expect(COUNTRY_ALIASES.rwanda).toBeUndefined();
+    expect(countryFromPlace("Bogota, Colombia")).toBeNull();
+    expect(countryFromPlace("Nadi, Fiji (Hybrid)")).toBeNull();
+  });
+
   it("国と州で二重に読める綴りは判定できずのまま（推測しない）", () => {
     // `Georgia` はグルジア（国）とジョージア州（USA）の両義。州に寄せる側の誤りは
     // 要ビザ → 免除の裏返しになるので、どちらにも寄せない（rv 2022 `Tbilisi, Georgia`）。
