@@ -483,13 +483,6 @@ function placeDisplayJa(value: unknown): string {
 function line(r: Row, now: number): string {
   const 常時受付 = r.kind === "journal" && !r.dl.utc && !r.dateOnly;
   const 締切未確認 = !常時受付 && !Number.isFinite(r.t);
-  const 日 = 常時受付
-    ? "常時受付（締切なし）"
-    : 締切未確認
-      ? "投稿締切未確認"
-      : r.dateOnly
-        ? r.localDate
-        : jst(r.t);
   const 日の狀態 = Recommender.dateOnlyStateJa(r, now);
   /* 残りの語は**画面の「残り」欄と同じ入口**（`Recommender.remainingLabelJa` –
    * app.ts の `remain()` と同じ語・同じ JST の暦日差）。此処で 24 時間の floor を
@@ -506,6 +499,26 @@ function line(r: Row, now: number): string {
             ? "（時刻未確認。すでに終了している可能性があります）"
             : ""
         : ` ${Recommender.remainingLabelJa(r.t, now).text}`;
+  /* 日付のみ（時刻未確認）の行は、画面の日付列と `upcoming.md` の日付列と同じ
+   * `2026-08-15(土)（時刻未確認）` の形に寄せる。ここでは素の `r.localDate` だけを
+   * 並べていたため、確かさの札も曜日落ちて、不確定の日が確定の締切と同じ面持ちで
+   * AI の面に並んでいた（2026-12-28 実測: `list_upcoming 365` の 5 行と
+   * `search "セキュリティ"` の ICDIACS 2026 が `2026-08-15 |` のまま。同じ日は
+   * `upcoming.md` が `2026-08-15(土)（時刻未確認）`、画面は曜日に続けて但し書き、
+   * `feed.json`/`conf-index.json` は確かさの札を載せている – 2026-12-27 に揃えた所）。
+   * 過ぎた行・不確実な行は 殘り文が既に「時刻未確認」を言ふので、曜日だけを足す
+   * （語を二重にしない）。語は画面・MCP と同じ正本入口 `timeUnconfirmedLabelJa`。 */
+  const 日曜 = r.dateOnly ? String(Recommender.weekdayJaFromDate(r.localDate) ?? "") : "";
+  const 日 = 常時受付
+    ? "常時受付（締切なし）"
+    : 締切未確認
+      ? "投稿締切未確認"
+      : r.dateOnly
+        ? `${r.localDate}${日曜 ? `(${日曜})` : ""}` +
+          (殘り文.includes(String(Recommender.timeUnconfirmedLabelJa()))
+            ? ""
+            : `（${Recommender.timeUnconfirmedLabelJa()}）`)
+        : jst(r.t);
 
   const トラック = String((r.dl as { track?: unknown }).track ?? "").trim();
   const 種別 =
