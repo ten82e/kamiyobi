@@ -132,6 +132,29 @@ describe("buildFeed", () => {
     }
   });
 
+  it("日付のみ（時刻未確認）の締切は z を立ち、today.html も同じ語で札を出す", () => {
+    /* `upcoming.md` は日付列に「（時刻未確認）」、画面は公式表記列の「時刻未確認」札、
+     * MCP は date-only の行に倒計時を出さない、で同じ確かさを保っていたが、
+     * `feed.json` と `today.html` だけ札が無く、確定の締切として並んでいた
+     * （2026-12-27 実測 – 固定時計ビルドの 30 日窓 262 件のうち 66 件）。 */
+    const feed = buildFeed(
+      [
+        dateOnlyRow("2026-08-15"),
+        row({ start: new Date(Date.UTC(2026, 7, 15)), end: new Date(Date.UTC(2026, 7, 15)) }),
+      ],
+      NOW,
+    );
+    expect(feed.items.map((i) => [i.d, i.z])).toEqual([
+      ["2026-08-15", true],
+      ["2026-08-15", undefined],
+    ]);
+    const html = toTodayHtml(feed);
+    // 札は時刻未確認の 1 行にだけ、画面と同じ語で立つ（但し書きは頁に 1 度）。
+    expect(html.match(/class="mk">時刻未確認</g)?.length).toBe(1);
+    expect(html.match(/「時刻未確認」の札付き/g)?.length).toBe(1);
+    expect(feed.note).toContain("z");
+  });
+
   it("kind_label が無ければ kind_ja、両方無ければ空の種別", () => {
     const feed = buildFeed(
       [

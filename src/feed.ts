@@ -38,6 +38,10 @@ export interface FeedItem {
   e?: boolean;
   /** その行が会議そのもの（締切ではなく会期）か。 */
   v?: boolean;
+  /** 日付のみ（時刻未確認）の締切に true。`upcoming.md` の「（時刻未確認）」と
+   *  同じ確かさを、この口を読む機械にも伝える（2026-12-27 実測 – 固定時計ビルドの
+   *  30 日窓 262 件のうち 66 件が、確かさの札なしで確定の締切として並んでいた）。 */
+  z?: boolean;
 }
 
 export interface Feed {
@@ -116,7 +120,8 @@ export function buildFeed(records: DataRecord[] | null | undefined, now: Date, d
      * n=5）。公式が書いた暦日をそのまま使う。窓の最早が昨日だった行（＝公式には今日
      * 締切）は従来 `gap < 0` で落ちていて、**当日の締切が today.html から消える**
      * のも同じ原因で、これでも直る。 */
-    const day = dateOnlyDeadlineDay(rec.deadline) || jstDay(at);
+    const dateOnlyDay = dateOnlyDeadlineDay(rec.deadline);
+    const day = dateOnlyDay || jstDay(at);
     const gap = dayGap(today, day);
     // 過ぎた日は出さない（今日から先だけ）。遠い日も切る。
     if (gap < 0 || gap > span) continue;
@@ -137,6 +142,11 @@ export function buildFeed(records: DataRecord[] | null | undefined, now: Date, d
      * （2026-12-22 実測 – feed.json を読む機械が締切を会期として数える）。 */
     if (rec.type === "event") item.v = true;
     if (rec.estimated) item.e = true;
+    /* 時刻未確認の締切は `upcoming.md`（日付列に「（時刻未確認）」）・画面（公式表記列の
+     * 「時刻未確認」札）・MCP（date-only の行に倒計時を出さない）が同じ確かさを保っているが、
+     * この口だけ札が無く、不確実性区間の最早を数えた `n` が確定の残り日数として並んでいた
+     * （2026-12-27 実測 – 固定時計ビルドの 30 日窓 262 件のうち 66 件）。 */
+    if (dateOnlyDay) item.z = true;
     const rank = rankShort(conf.rank);
     if (rank) item.r = rank;
     const startDay = jstDay(rec.start);
@@ -165,6 +175,7 @@ export function buildFeed(records: DataRecord[] | null | undefined, now: Date, d
     note:
       "今日から先の締切と会期だけを、日の近い順に並べた軽い口。" +
       "日付は日本時間の暦日で、時刻の出ていない締切は公式に出た日そのもの。" +
+      "日付のみ（時刻未確認）の締切の行には z が付く。" +
       "残り（n）は今日を 0 とした日数。" +
       "同じ内容の全部版は data.json と upcoming.md にある。",
     days: span,

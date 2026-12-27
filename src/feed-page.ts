@@ -9,6 +9,7 @@
  * 出すのは今日から先の締切と会期だけ。上部の札（chip）で種類を絞り込む。
  */
 
+import Recommender from "../site/recommender.ts";
 import type { Feed, FeedItem } from "./feed.ts";
 
 /** 属性に置ける形へ。 */
@@ -40,6 +41,11 @@ function kindBase(k: string): string {
 function card(item: FeedItem): string {
   const marks: string[] = [];
   if (item.e) marks.push("推定");
+  /* 時刻未確認の語は画面・MCP と同じ正本入口（`timeUnconfirmedLabelJa`）から取る。
+   * `upcoming.md` は日付列に「（時刻未確認）」を載せているが、この頁とその口
+   * （`feed.json`）には確かさが伝わらず、固定時計ビルドの 30 日窓 262 件のうち
+   * 66 件が確定の締切として並んでいた（2026-12-27 実測）。 */
+  if (item.z) marks.push(String(Recommender.timeUnconfirmedLabelJa()));
   const mark = marks.length ? `<span class="mk">${marks.join("・")}</span>` : "";
   const place = item.p ? `<span class="pl">${attr(item.p)}</span>` : "";
   const rank = item.r ? `<span class="rk">${attr(item.r)}</span>` : "";
@@ -131,7 +137,9 @@ ${feed.items.map(card).join("\n")}
 </ul>
 <p class="empty" id="empty" hidden>この種類の予定は無い。</p>
 <footer>
-  今日から ${feed.days} 日先までの締切と会期。日付は日本時間の暦日で、時刻の出ていない締切は公式に出た日そのもの。<br>
+  今日から ${feed.days} 日先までの締切と会期。日付は日本時間の暦日で、時刻の出ていない締切は公式に出た日そのもの${
+    feed.items.some((i) => i.z) ? "（「時刻未確認」の札付き）" : ""
+  }。<br>
   全部を絞り込むなら <a href="index.html">一覧</a>、カレンダーに入れるなら
   <a href="deadlines.ics">購読</a>、機械が読むなら <a href="feed.json">feed.json</a>。
 </footer>
