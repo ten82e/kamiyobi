@@ -1797,6 +1797,12 @@
       "source_url_hash": "c79416e9c2ff9769102900bac5ef676f6c52d83a9e2161ac8a0175de3174241c"
     },
     {
+      "fingerprint": "candidate-c69f75308009de5cf08d465f",
+      "decision": "no-official-evidence",
+      "last_reviewed": "2026-12-27T20:21:53.058Z",
+      "source_url_hash": "3280d0fc27eaeffba24c2c41d9e321bdaef359176cf50de727807f6d8628a0ec"
+    },
+    {
       "fingerprint": "candidate-8613296f3dccabd833203e1f",
       "decision": "already-curated",
       "last_reviewed": "2026-09-01T00:00:00.000Z",
@@ -13153,6 +13159,12 @@
       "decision": "no-official-evidence",
       "last_reviewed": "2026-12-26T23:33:43.109Z",
       "source_url_hash": "0cf657f1698047694711f2985a4d93e16cd5a40307a31f51323f763d3f12d98b"
+    },
+    {
+      "fingerprint": "candidate-7fa4224bf91fea8df116b880",
+      "decision": "no-official-evidence",
+      "last_reviewed": "2026-12-27T20:21:53.058Z",
+      "source_url_hash": "7acc96ab3fec3d7bb9650889c151c0146b34d4c250d753e3a68fa926bd01d811"
     },
     {
       "fingerprint": "candidate-69b78dd03ac588709af01dae",
