@@ -165,6 +165,51 @@ describe("countryFromPlace", () => {
     expect(visaVerdict(countryFromPlace("Macao, China") ?? undefined)?.free).toBe(true);
   });
 
+  it("国を書かず州・特別区だけ書いた会場名もその国に寄せる", () => {
+    // 実測 2026-12-27: 固定時計ビルドの 17 会期（17 の会場名）が国を添えず市と州だけで
+    // 書かれていて、🛂 札その物が落ち、guide.html の「会場名から国を判定できず 440 件」に
+    // 混ぜられていた（aaai 2025 `Philadelphia, Pennsylvania`・icml 2022
+    // `Baltimore, Maryland USA`・iiswc 2024 `Vancouver BC Canada`・
+    // wowmom 2024 `Perth, Western Australia`・emnlp 2022 `Abu Dhabi (Hybrid)`）。
+    expect(countryFromPlace("Philadelphia, Pennsylvania")).toBe("USA");
+    expect(countryFromPlace("Nashville, Tennessee")).toBe("USA");
+    expect(countryFromPlace("Honolulu, Hawaii")).toBe("USA");
+    expect(countryFromPlace("Albuquerque, New Mexico")).toBe("USA");
+    expect(countryFromPlace("Portland, Oregon")).toBe("USA");
+    expect(countryFromPlace("Indianapolis, Indiana")).toBe("USA");
+    expect(countryFromPlace("New Orleans, Louisiana (Hybrid)")).toBe("USA");
+    expect(countryFromPlace("Washington, DC and Online")).toBe("USA");
+    // 州の後ろに国を添える形（国をそのまま使う）。
+    expect(countryFromPlace("Baltimore, Maryland USA")).toBe("USA");
+    expect(countryFromPlace("Orlando, Florida USA")).toBe("USA");
+    expect(countryFromPlace("St. Petersburg, Florida USA")).toBe("USA");
+    expect(countryFromPlace("San Francisco, California USA")).toBe("USA");
+    expect(countryFromPlace("Greenville, South Carolina USA")).toBe("USA");
+    expect(countryFromPlace("Bedford, PA USA")).toBe("USA");
+    expect(countryFromPlace("Vancouver BC Canada")).toBe("Canada");
+    // 州・準州名だけの行も同じ国（Perth はオーストラリア側だけ立て替える）。
+    expect(countryFromPlace("Perth, Western Australia")).toBe("Australia");
+    expect(countryFromPlace("Abu Dhabi (Hybrid)")).toBe("UAE");
+    // 免除の札として出る（USA・Australia・UAE は外務省の免除一覧に載る）。
+    expect(visaVerdict(countryFromPlace("Baltimore, Maryland USA") ?? undefined)).toEqual({
+      country: "USA",
+      free: true,
+      stay: "90 日",
+    });
+  });
+
+  it("国と州で二重に読める綴りは判定できずのまま（推測しない）", () => {
+    // `Georgia` はグルジア（国）とジョージア州（USA）の両義。州に寄せる側の誤りは
+    // 要ビザ → 免除の裏返しになるので、どちらにも寄せない（rv 2022 `Tbilisi, Georgia`）。
+    // `Victoria` も同じ理由で入れていない（カナダ・セイシェル等の都市名）。
+    expect(COUNTRY_ALIASES.georgia).toBeUndefined();
+    expect(COUNTRY_ALIASES.victoria).toBeUndefined();
+    expect(countryFromPlace("Tbilisi, Georgia")).toBeNull();
+    // 末尾が説明文の会場名も語尾巴から国を推測しない。
+    expect(countryFromPlace("Sydney, Australia, co-located with SIGCOMM'24")).toBeNull();
+    expect(countryFromPlace("Online / Co-located")).toBeNull();
+  });
+
   it("空・未定義は null", () => {
     expect(countryFromPlace(undefined)).toBeNull();
     expect(countryFromPlace("")).toBeNull();

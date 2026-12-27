@@ -148,10 +148,77 @@ export const COUNTRY_ALIASES: Record<string, string> = {
   cameroon: "Cameroon",
   ecuador: "Ecuador",
   armenia: "Armenia",
-  /* 米国の州名は USA に寄せる */
+  /* 米国の州・特別区は USA に寄せる。上流は `Baltimore, Maryland USA` のように国を添えず
+   * 州だけ、あるいは市と州だけで書く会期があり、州名を引けなければ 🛂 札その物が落ちていた
+   * （実測 2026-12-27 固定時計ビルド: `Philadelphia, Pennsylvania`・`Nashville, Tennessee`・
+   *  `Honolulu, Hawaii`・`Portland, Oregon`・`Albuquerque, New Mexico`・`Indianapolis, Indiana`
+   *  の 6 会期が「判定できず」に落ち、guide.html の 440 件に混ぜられていた）。
+   * `Georgia` は国（グルジア）と州が同じ綴りなので入れない – 州と読んだ側が誤りで、
+   * 「判定できず」のままが正しい（`Tbilisi, Georgia` が実例）。 */
   ca: "USA",
+  alabama: "USA",
+  alaska: "USA",
+  arizona: "USA",
+  arkansas: "USA",
   california: "USA",
   colorado: "USA",
+  connecticut: "USA",
+  delaware: "USA",
+  dc: "USA",
+  florida: "USA",
+  hawaii: "USA",
+  idaho: "USA",
+  illinois: "USA",
+  indiana: "USA",
+  iowa: "USA",
+  kansas: "USA",
+  kentucky: "USA",
+  louisiana: "USA",
+  maine: "USA",
+  maryland: "USA",
+  massachusetts: "USA",
+  michigan: "USA",
+  minnesota: "USA",
+  mississippi: "USA",
+  missouri: "USA",
+  montana: "USA",
+  nebraska: "USA",
+  nevada: "USA",
+  "new hampshire": "USA",
+  "new jersey": "USA",
+  "new mexico": "USA",
+  "new york": "USA",
+  "north carolina": "USA",
+  "north dakota": "USA",
+  ohio: "USA",
+  oklahoma: "USA",
+  oregon: "USA",
+  pennsylvania: "USA",
+  "rhode island": "USA",
+  "south carolina": "USA",
+  "south dakota": "USA",
+  tennessee: "USA",
+  texas: "USA",
+  utah: "USA",
+  vermont: "USA",
+  virginia: "USA",
+  washington: "USA",
+  "west virginia": "USA",
+  wisconsin: "USA",
+  wyoming: "USA",
+  "district of columbia": "USA",
+  /* オーストラリアの州・準州。`Victoria` はカナダ・セイシェル等の都市名と重なるので入れない
+   * （実測 2026-12-27: `Perth, Western Australia` の 1 会期が 🛂 札の無い側に入っていた）。 */
+  "new south wales": "Australia",
+  queensland: "Australia",
+  "south australia": "Australia",
+  tasmania: "Australia",
+  "western australia": "Australia",
+  "northern territory": "Australia",
+  "australian capital territory": "Australia",
+  /* 首都名だけでもその国の入境制度を受ける（`mexico city`・`taipei` と同じ扱い。
+     実測 2026-12-27: `Abu Dhabi (Hybrid)` の 1 会期が 🛂 札の無い側に入っていた）。 */
+  "abu dhabi": "UAE",
 };
 
 /** 47 都道府県（会場名から日本の国内開催を見分ける）。 */
@@ -381,6 +448,17 @@ export function canonicalCountry(raw: string | undefined): string | null {
   if (folded && FOLDED_COUNTRY_ALIASES[folded]) return FOLDED_COUNTRY_ALIASES[folded];
   /* `Virtual`・`Online`・`TBD`・`未定` は渡航先ではない。 */
   if (/^(virtual|online|tbd|web|未定|online only)$/i.test(key)) return null;
+  /* 市・州の後に国を並べた上流入力（`Baltimore, Maryland USA`・`Vancouver BC Canada`・
+     `Washington, DC and Online` の `DC`）。末尾の区切りが国ではなく州や特別区で、国がその
+     後ろに続く形は上の全一致で拾えない（実測 2026-12-27 固定時計ビルド: icml 2022・
+     ipdps 2023・ieee-vr 2024・ipdps 2024・iui 2024・nspw 2024・iiswc 2024 の 7 会期が
+     🛂 札の無い側に入っていた）。語の最後の 1 個だけが国名に寄る時だけ立て替え、
+     それ以外（`co-located with SIGCOMM'24` など）は推測しない）。 */
+  const words = key.split(/\s+/);
+  if (words.length > 1) {
+    const tail = FOLDED_COUNTRY_ALIASES[foldCountryKey(words[words.length - 1])];
+    if (tail) return tail;
+  }
   return japanFromJapanesePlace(raw.trim());
 }
 
