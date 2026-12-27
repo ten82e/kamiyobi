@@ -50,7 +50,17 @@ export function toConfStaticHtml(e: ConfEntry, count: number, today: string, bas
   const ed = e.e ?? [];
   const badges: string[] = [];
   if (e.r) badges.push(`<span class="badge">${esc(e.r)}</span>`);
-  for (const t of e.t ?? []) badges.push(`<span class="tag">${esc(t)}</span>`);
+  /* 主題の札は画面・AI と同じ正本で起こす。索引 `t` は `data.json` の
+   * `conferences[].tags` と同じ上流の原表記（機械が引く語）なのでそのまま置くが、
+   * 頁にそのまま並べると人間向けの語にならない（実測 2026-12-27 固定時計ビルド:
+   * `c-page` の 246 頁 391 個が `machine-learning`・`niche` のまま並んでいた）。
+   * 画面の詳細（`app.ts`）と MCP の `venue_info` は `Recommender.topicTagsJa` で
+   * 「機械学習」「穴場」に起こし、構造タグ 4 種（`journal`・`domestic-jp`・
+   * `sensys`・`virtual-execution`）は主題として出さない – この 4 種は同じビルドで
+   * 79 頁 81 個そのまま出ていた。國內の札は画面・MCP と同じ「国内」。 */
+  const 國內 = String(Recommender.domesticTagLabelJa(e.t) ?? "");
+  if (國內) badges.push(`<span class="tag">${esc(國內)}</span>`);
+  for (const t of Recommender.topicTagsJa(e.t)) badges.push(`<span class="tag">${esc(t)}</span>`);
   if (e.l) badges.push(` <a href="${esc(e.l)}" rel="nofollow">公式</a>`);
   return `<!doctype html>
 <html lang="ja">

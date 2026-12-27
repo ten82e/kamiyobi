@@ -78,6 +78,11 @@ describe("toConfStaticHtml（fetch ゼロの 1 枚）", () => {
   const 今日 = "2026-12-18";
   const html = toConfStaticHtml(e, 733, 今日, "https://kamiyobi.example/");
 
+  /** 頁に並んだ主題の札（`<span class="tag">`）を並んだ順に返す。 */
+  function 札(頁: string): string[] {
+    return [...頁.matchAll(/<span class="tag">([^<]*)<\/span>/g)].map((m) => m[1]);
+  }
+
   test("JS も fetch も無い – 開いた瞬間に読める", () => {
     expect(html).not.toContain("<script");
     expect(html).not.toContain("fetch(");
@@ -158,6 +163,47 @@ describe("toConfStaticHtml（fetch ゼロの 1 枚）", () => {
   test("HTML 特殊文字は整える", () => {
     const odd: ConfEntry = { ...e, n: "A & B <c>" };
     expect(toConfStaticHtml(odd, 1, 今日, "")).toContain('<p class="sub">A &amp; B &lt;c&gt;</p>');
+  });
+
+  test("主題の札は画面・AI と同じ日本語（`c-page` 246 頁 391 個の実測の再現）", () => {
+    /* 実測 2026-12-27（固定時計ビルド --now 2026-08-09T00:00:00Z）: 静的頁は索引の
+     * `t` を素で並べ、246 頁 391 個の札が `machine-learning`・`niche` のような
+     * 上流の原表記のままだった。画面の詳細（`app.ts` の `Recommender.topicTagsJa`）
+     * と MCP の `venue_info` は同じタグを「機械学習」「穴場」に起こしており、
+     * 頁だけ人間に読めない語を並べていた。上から 1 語残らず日本語に寄る。 */
+    const 頁 = toConfStaticHtml(
+      {
+        ...e,
+        t: ["machine-learning", "computer vision", "niche", "Systems"],
+      },
+      733,
+      今日,
+      "",
+    );
+    expect(札(頁)).toEqual(["機械学習", "コンピュータビジョン", "穴場", "システム"]);
+    expect(頁).not.toContain("machine-learning");
+    expect(頁).not.toContain("niche");
+    /* 索引（機械が引く原表記）は直しのまま – 検索語 `tags` は `data.json` と同じ。 */
+    expect(e.t).toEqual(["Systems"]);
+  });
+
+  test("構造タグは主題として出さず、國內は画面と同じ「国内」の札にする（79 頁 81 個の実測）", () => {
+    /* 同じビルドで `journal` 23・`domestic-jp` 56・`sensys` 1・`virtual-execution` 1 の
+     * 81 個がそのまま並んでいた。内 4 種は `TAG_HIDDEN_FROM_UI`（構造のタグ）で、
+     * 画面も MCP も主題の札として出さない。國內だけは情報が落ちると困るので、
+     * 画面・MCP と同じ語（`Recommender.domesticTagLabelJa` = 「国内」）を先に立てる。 */
+    const 頁 = toConfStaticHtml(
+      { ...e, t: ["journal", "domestic-jp", "sensys", "virtual-execution", "robotics"] },
+      733,
+      今日,
+      "",
+    );
+    expect(札(頁)).toEqual(["国内", "ロボティクス"]);
+    for (const 構造 of ["journal", "domestic-jp", "sensys", "virtual-execution"]) {
+      expect(頁).not.toContain(構造);
+    }
+    /* 國內で無い頁（上の `html`）は何も足さない。 */
+    expect(札(html)).toEqual(["システム"]);
   });
 
   test("略称と同じ正式名は載せない（`c-page` 全 763 頁が二度掲げた不具合の再現）", () => {
