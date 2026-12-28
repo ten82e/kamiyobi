@@ -15045,6 +15045,17 @@ const Recommender = (() => {
     ["montenegro", "モンテネグロ"],
     ["egypt", "エジプト"],
     ["turkiye", "トルコ"],
+    /* 末尾の語を数えた回（2026-12-26）でも拾えなかった、開催形式の括りの後ろに
+     * 隠れた国名（実測 2026-12-28 固定時計ビルド – c-page 4 行:
+     * `Punta Cana, Dominican Republic (hybrid)` emnlp・conll、
+     * `Canterbury, Great Britain(online)` securecomm、`Nadi, Fiji (Hybrid)` uic）。
+     * Great Britain は Scotland・England と同じ UK 寄せ（イギリス）に表示する –
+     * 🛂 判定はすでに UK へ寄せていて、表示だけが原文のまま残っていた。
+     * Fiji は表示だけ寄せる（🛂 判定は免除一覧に載らないので意図的に「判定できず」
+     * のまま – tests/visa-free.test.ts が据え置く）。 */
+    ["dominican republic", "ドミニカ共和国"],
+    ["great britain", "イギリス"],
+    ["fiji", "フィジー"],
     /* 意図的に入れていない語:
      *   BE      … 二字の国コードは "GA"（州か国か）のように迷うので推測しない
      *   Georgia … `Atlanta, Georgia, USA`（州）と `Tbilisi, Georgia`（国）の両方が

@@ -2367,6 +2367,21 @@ describe("分野の日本語表示名と検索語 (SPEC §7)", () => {
       expect(R.placeJa("Phoenix, Arizona, United State")).toBe("Phoenix, Arizona, アメリカ");
     });
 
+    it("開催形式の括りの後ろに隠れた国名も翻訳する", () => {
+      // 固定時計ビルド実測 2026-12-28: 「末尾が原語の国名」の指標では括りの後ろが
+      // 見えず、c-page の 4 行だけ国名が原語のまま残っていた。
+      expect(R.placeJa("Punta Cana, Dominican Republic (hybrid)")).toBe(
+        "Punta Cana, ドミニカ共和国 (ハイブリッド)",
+      );
+      expect(R.placeJa("Canterbury, Great Britain(online)")).toBe(
+        "Canterbury, イギリス(オンライン)",
+      );
+      expect(R.placeJa("Nadi, Fiji (Hybrid)")).toBe("Nadi, フィジー (ハイブリッド)");
+      // 意図的に曖昧な表記は据え置く（表示でも州と国を押し付けない）。
+      expect(R.placeJa("Tbilisi, Georgia")).toBe("Tbilisi, Georgia");
+      expect(R.placeJa("Albuquerque, New Mexico")).toBe("Albuquerque, New Mexico");
+    });
+
     it("; で並べた複数会場の行も各区間の末尾句を正本に寄せる", () => {
       // 2026-12-27 実測: neurips 2026 は最後の国だけが日本語で
       // "Sydney, Australia; Atlanta, USA; Paris, フランス" が出ていた
