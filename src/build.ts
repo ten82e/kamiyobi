@@ -569,7 +569,8 @@ const LLMS_OUTPUT_NOTES_JA: Record<string, string> = {
   "c-page":
     "1 会議ぶんの静的 HTML を収めた袋。`c-page/<key>.html`（例: `c-page/osdi.html`）は{{c-page}}、" +
     "`fetch` も `<script>` も無く、締切・会期・ビザをその場で読むためのもの" +
-    "（上流が推定とした日は「推定」、日付のみの締切は「時刻未確認」と書いてある）。`conf.html?k=` は" +
+    "（上流が推定とした日は「推定」、日付のみの締切は「時刻未確認」と書いてある）。" +
+    "頁の末尾に生成時刻（何時の写しか）を書く。`conf.html?k=` は" +
     "ここへ飛ぶ{{conf-index.json}}。",
   "404.html":
     "見つけられなかった場所に対する日本語の案内（GitHub Pages がない場所に対して出すページ）。" +
@@ -5345,8 +5346,16 @@ export async function buildAll(
      * 会期を「これから」と「過去」に割るのはビルドの時計（JST の暦日）が正。 */
     mkdirSync(join(outdir, "c-page"), { recursive: true });
     const confTodayJst = new Date(nowUtc.getTime() + 9 * 3_600_000).toISOString().slice(0, 10);
+    /* 頁が自分で言う生成時刻（`upcoming.html`・`guide.html` と同じ読み）。
+     * 2026-12-28 実測 – 固定時計ビルドの `c-page` 767 頁は生成時刻を一言も書かず、
+     * 「近い締切 N 件」「これからの会期」を何時で割った頁なのかを読者が確かめられた
+     * 無かった（共有先のプレビューにも出ない）。 */
+    const confGeneratedAt = `${fmtUTC(nowUtc, "%Y-%m-%dT%H:%M:%SZ")}（JST では ${jstClock(nowUtc)}）`;
     for (const e of confIndex.confs)
-      write(confStaticPath(e.k), toConfStaticHtml(e, confIndex.count, confTodayJst, siteBaseUrl));
+      write(
+        confStaticPath(e.k),
+        toConfStaticHtml(e, confIndex.count, confTodayJst, siteBaseUrl, confGeneratedAt),
+      );
     // 無い場所を開いた人に日本語で口を渡す。画面の見た目のままにする。
     write("404.html", toNotFoundHtml(siteStyleBlock, siteBaseUrl));
     /* 機械が最初に読む 1 枚と、人が開く口の一覧。索引（`llms.txt`）への道を

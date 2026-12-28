@@ -42,8 +42,20 @@ export function confStaticDescription(e: ConfEntry, count: number): string {
 
 /** `c-page/<key>.html` の自己完結 HTML（fetch なし・JS なし）。
  *  `today` は JST の暦日（`YYYY-MM-DD`）。会期を「これから」と「過去」に割る基準で、
- *  ビルドの時計から渡す（頁の中で別の時計を読まない）。 */
-export function toConfStaticHtml(e: ConfEntry, count: number, today: string, baseUrl = ""): string {
+ *  ビルドの時計から渡す（頁の中で別の時計を読まない）。
+ *  `generatedAt` は同じ時計の読み（`2026-08-09T00:00:00Z（JST では 2026-08-09(日) 09:00）`）。
+ *  「近い締切」「これからの会期」はすべてビルドの時刻で決まる値なので、頁はその時刻を
+ *  自分で言わないといけない – `upcoming.html`・`guide.html`・`index.html` は生成時刻を
+ *  掲げているのに、この頁だけは 767 頁すべて何も書いていなかった
+ *  （2026-12-28 実測 – 固定時計ビルド。共有された頁が何時の写しかを言わない）。
+ *  時計が渡されない時は時刻を断定しない（`today` が無い時に会期を「会期」に畳むのと同じ）。 */
+export function toConfStaticHtml(
+  e: ConfEntry,
+  count: number,
+  today: string,
+  baseUrl = "",
+  generatedAt = "",
+): string {
   const base = baseUrl.replace(/\/+$/, "");
   const canonical = `${base}/c-page/${esc(e.k)}.html`;
   const desc = confStaticDescription(e, count);
@@ -64,6 +76,12 @@ export function toConfStaticHtml(e: ConfEntry, count: number, today: string, bas
   if (國內) badges.push(`<span class="tag">${esc(國內)}</span>`);
   for (const t of Recommender.topicTagsJa(e.t)) badges.push(`<span class="tag">${esc(t)}</span>`);
   if (e.l) badges.push(` <a href="${esc(e.l)}" rel="nofollow">公式</a>`);
+  /* 頁の末尾に「何時の写しか」を書く。上の塊の名前（「近い締切」「これからの会期」）も
+   * 締切の並びもビルドの時刻で決まるので、時刻の無い頁はいつ開いても「今」に
+   * 見えてしまう（`upcoming.html`・`guide.html` は同じ値を先頭に掲けている）。 */
+  const 写し = generatedAt
+    ? `この頁の生成時刻は ${esc(generatedAt)}。「これからの会期」と「過去の会期」もこの時刻で割っています。`
+    : "";
   return `<!doctype html>
 <html lang="ja">
 <head>
@@ -89,7 +107,7 @@ export function toConfStaticHtml(e: ConfEntry, count: number, today: string, bas
   <h2>${dlHeading(dl)}</h2>
   <ul>${dlRows(dl) || `<li><span class="hint">今日以降の締切は載っていません。</span></li>`}</ul>${estimationNote(dl)}
   ${editionSections(ed, today)}
-  <p class="hint">収録 ${count} 会議の 1 件。</p>
+  <p class="hint">収録 ${count} 会議の 1 件。${写し}</p>
 </main>
 <footer><a href="${base}/index.html">表を全部読む</a> / <a href="${base}/today.html">近い締切だけ</a> / <a href="${base}/guide.html">読み物</a></footer>
 </body>
