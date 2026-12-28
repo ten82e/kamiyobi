@@ -10,9 +10,11 @@ import {
   call,
   callAt,
   callPinned,
+  callWith,
   client,
   displayCandidates,
   fixedClient,
+  mcpClient,
   mcpSandbox,
   rawSubmissionIsClosed,
   searchCandidates,
@@ -792,6 +794,24 @@ it("collection_stats が、画面の右上と同じ書き方でデータ生成�
     const catalog = JSON.parse(readFileSync(品書, "utf8")) as { generated_at?: string };
     const 窓 = String(catalog.generated_at ?? "");
     if (窓) expect(text, "窓の生成時刻を言つていない").toContain(畫面の書き方(窓));
+  }
+});
+
+it("collection_stats は「今後の締切」の以降を JST の暦日で言う（UTC の日付で前日を言わない）", async () => {
+  /* サイトは日を JST の暦日で書く（一覧も upcoming.md も、同じ出力の「データ生成」も）。
+   * この行の「以降」だけ ISO 文字列の切り出し（UTC の暦日）から作つていたので、JST の
+   * 00:00〜09:00 に画面の「今日」より一日前の日付を言つた（実測 2026-12-28: JST 04:09 に
+   * 「2026-12-28 以降」と出した – 同じ出力の「データ生成」は JST の 12-28 05:17 を書いていた）。 */
+  const 夜明け前 = mcpClient(["--now", "2026-08-09T15:30:00Z"]);
+  try {
+    const text = await callWith(夜明け前, 918, "collection_stats", {});
+    expect(text, "今後の締切の行を返していない").toContain("うち今後の締切");
+    expect(text, "JST では 2026-08-10 の筈が UTC の日付の侭").toContain(
+      "JST の暦日 2026-08-10 以降",
+    );
+    expect(text, "UTC の暦日が漏れて居る").not.toContain("（2026-08-09 以降）");
+  } finally {
+    夜明け前.child.kill();
   }
 });
 

@@ -666,6 +666,16 @@ function 日數幅の案内(
   ];
 }
 
+/** あラ時刻の JST の暦日を `YYYY-MM-DD` にする（画面・`feed.ts` の `jstDay` と同じ数へ方
+ *  – オフセットはここに置く）。`toISOString()` の切り出しは UTC の暦日なので、
+ *  JST の 00:00〜09:00 に前日を返す（`collection_stats` で実測 2026-12-28: JST 04:09 に
+ *  「2026-12-28 以降」と出していた – 同じ出力の「データ生成」は JST で書いている）。 */
+function JST暦日(ms: number): string {
+  const jst = new Date(ms + 9 * 3600000);
+  const pad = (n: number): string => (n < 10 ? `0${n}` : String(n));
+  return `${jst.getUTCFullYear()}-${pad(jst.getUTCMonth() + 1)}-${pad(jst.getUTCDate())}`;
+}
+
 /** 一覧の中で一番遠い締切の日（JST の暦日。画面の `farthestRowDayJa` と同じ物を、
  * こちらの行の形で数へる）。時刻を持たん行は数へない。 */
 function 一番遠い日(list: Row[]): string {
@@ -2880,7 +2890,7 @@ function collectionStats(args: Record<string, unknown> = {}, now: number): strin
     `収録（${DATA_PATH.replace(`${ROOT}/`, "")}）: 会議 ${会議} 件 / 版 ${版} 件（元の収録データ。生成時に重複をまとめるため、表示件数と異なる場合があります）/ 締切の行 ${千の桁の文(list.length)} 行（${日.length ? `日付の幅 ${日[0]} 〜 ${日[日.length - 1]}` : "締切の日付は未収録"}）`,
     `データ生成: ${生成の表示(元の生成)}（上の行と同じ出所。画面の右上と同じ書き方）`,
     ...(窓の生成 ? [`画面が最初に読む窓（public/catalog.json）のデータ生成: ${窓の生成}`] : []),
-    `うち今後の締切: ${千の桁の文(今後)} 行（${new Date(now).toISOString().slice(0, 10)} 以降）`,
+    `うち今後の締切: ${千の桁の文(今後)} 行（JST の暦日 ${JST暦日(Number(now))} 以降）`,
     `確認の状態: ${確認の內譯(list)}`,
 
     ...((): string[] => {
