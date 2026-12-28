@@ -98,6 +98,9 @@ it.each([
   ["search", "memory", "--now"],
   ["search", "memory", "--now", "garbage"],
   ["search", "memory", "--now", "2026-08-09T00:00:00Z", "--now", "2026-08-09T00:00:00Z"],
+  /* 先頭に付いた --now も同じ検証で倒す（道具名を挟んだ二重指定・読めない時刻）。 */
+  ["--now", "garbage", "search", "memory"],
+  ["--now", "2026-08-09T00:00:00Z", "search", "memory", "--now", "2026-08-09T00:00:00Z"],
 ])("rejects invalid mode/output flags %j instead of putting them into the paper", (...args) => {
   const result = run(args);
   expect(result.status).toBe(1);
@@ -116,6 +119,17 @@ it("passes --now through a one-shot CLI call and keeps the real clock without it
   const at = Date.parse(JSON.parse(live.stdout).evaluated_at);
   expect(at).toBeGreaterThanOrEqual(before);
   expect(at).toBeLessThanOrEqual(Date.now());
+});
+it("accepts --now ahead of the tool name with the same clock and the same output", () => {
+  /* --help の第一例は旗が先頭（`node src/mcp.ts --now <時計>`）。その並びで道具名を
+   * 続ける 1 回呼び出しを、以前は直接起動の口が valid な ISO 8601 ごと拒んだ
+   * （2026-12-28 実測）。先頭でも後ろでも同じ時計・同じ出力を見る。 */
+  const lead = run(["--now", "2026-08-09T00:00:00Z", "search_venues", "memory", "--json"]);
+  expect(lead.status, lead.stderr).toBe(0);
+  expect(JSON.parse(lead.stdout).evaluated_at).toBe("2026-08-09T00:00:00.000Z");
+  const tail = run(["search_venues", "memory", "--json", "--now", "2026-08-09T00:00:00Z"]);
+  expect(tail.status, tail.stderr).toBe(0);
+  expect(lead.stdout).toBe(tail.stdout);
 });
 it("actually selects semantic inference and reports missing weights as a failure", () => {
   const result = run(["recommend", "memory storage", "--retrieval", "semantic", "--json"]);

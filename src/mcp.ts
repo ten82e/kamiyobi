@@ -3971,7 +3971,20 @@ function 固定の時計(value: string | undefined): number | undefined {
 }
 
 async function main(): Promise<void> {
-  const [tool, ...rawArgs] = process.argv.slice(2);
+  let [tool, ...rawArgs] = process.argv.slice(2);
+  /* 道具名より前の --now も受ける（--help の第一例の並びそのもの。以前は直接起動の
+   * 口がこの並びを「ISO 8601 の時刻を1つ指定してください」で拒んで、道具名より
+   * 後ろの並びしか通らなかった – 2026-12-28 実測）。 */
+  let 先頭の固定時計: number | undefined;
+  if (tool === "--now") {
+    先頭の固定時計 = 固定の時計(rawArgs[0]);
+    if (先頭の固定時計 === undefined) {
+      process.stderr.write(固定時計の誤り);
+      process.exitCode = 1;
+      return;
+    }
+    [tool, ...rawArgs] = rawArgs.slice(1);
+  }
   const rest = [...rawArgs];
   if (!tool || tool === "--help" || tool === "-h") {
     process.stdout.write(
@@ -4023,17 +4036,20 @@ async function main(): Promise<void> {
     return;
   }
   /* 固定の時計は 1 回呼び出しにも通す（stdio 起動の口だけでは、CLI の経路を見る検査が
-   * 実時計に縛られて、収録の窓を過ぎた途端に前提が崩れる）。未指定なら実時計のまま。 */
+   * 実時計に縛られて、収録の窓を過ぎた途端に前提が崩れる）。未指定なら実時計のまま。
+   * 先頭に付いた物はここで数えない（上の通り、読み替えてから降りてくる）。 */
   const nowAt = rest.indexOf("--now");
   if (nowAt >= 0) {
     const 時刻 = 固定の時計(rest[nowAt + 1]);
-    if (rest.lastIndexOf("--now") !== nowAt || 時刻 === undefined) {
+    if (先頭の固定時計 !== undefined || rest.lastIndexOf("--now") !== nowAt || 時刻 === undefined) {
       process.stderr.write(固定時計の誤り);
       process.exitCode = 1;
       return;
     }
     now = 時刻;
     rest.splice(nowAt, 2);
+  } else if (先頭の固定時計 !== undefined) {
+    now = 先頭の固定時計;
   }
   let retrieval: string | undefined;
   const retrievalAt = rest.indexOf("--retrieval");
@@ -4219,10 +4235,12 @@ function isDirectExecution(): boolean {
 /* 直接起動された時だけ stdio を開く（import した検査では開かない）。 */
 if (isDirectExecution()) {
   const 引數 = process.argv.slice(2);
-  if (引數[0] === "--now") {
-    /* 固定の時計（検査・再生用の口）。指定しなければ実時計のまま。 */
+  if (引數[0] === "--now" && 引數.length === 2) {
+    /* 固定の時計（検査・再生用の口）。指定しなければ実時計のまま。
+     * 先に道具名を構う並び（--now X venue_info kdd）は main に降ろす –
+     * ここで抱えると、valid な ISO 8601 を拒む文で止まる（2026-12-28 実測）。 */
     const 時刻 = 固定の時計(引數[1]);
-    if (引數.length !== 2 || 時刻 === undefined) {
+    if (時刻 === undefined) {
       process.stderr.write(固定時計の誤り);
       process.exit(1);
     }
