@@ -557,4 +557,82 @@ describe("toConfHtml（`?k=` の 1 枚）", () => {
       expect(html).toContain(`<link rel="canonical" href="${expected}">`);
     }
   });
+
+  test("`conf.html` を key 無しで開いた人に、key が付いていないと告げる", async () => {
+    /* 固定時計ビルド（2026-12-28）の実測: `conf.html` をそのまま開くと索引
+       `conf-index.json` を 1 往復引いた挙げ句、見出し「?」＋「収録 767 会議にこの
+       key はありません。」が出ていた。key を打っていない人に打ち間違いを告げて
+       おり、`?k=%20%20` の時は見出しが空白そのもの。`conf.html` は sitemap.xml に
+       載る入口なので、この開き方は実在する。 */
+    const html = toConfHtml("https://example.org/");
+    for (const search of ["", "?k=", "?k=%20%20"]) {
+      const seen = await runConfShell(html, search);
+      expect(seen.fetches, `「${search}」では何も引かない`).toEqual([]);
+      expect(seen.jumps, `「${search}」では飛ばない`).toEqual([]);
+      expect(seen.h1, `「${search}」の見出し`).not.toBe("?");
+      expect(seen.h1, `「${search}」の見出しが空`).not.toBe("");
+      expect(seen.h1).toContain("key が付いていません");
+      expect(seen.hint, `「${search}」の但し書きが key の付け方を言っていない`).toContain(
+        "conf.html?k=",
+      );
+      expect(seen.hint, `「${search}」に打ち間違いの告げ方`).not.toContain("この key はありません");
+      expect(seen.title).toContain("key が付いていません");
+    }
+  });
+
+  test("引けなかった key は打たれた表記そのままで告げる", async () => {
+    const html = toConfHtml("https://example.org/");
+    const seen = await runConfShell(html, "?k=%20ICASSP-2077%20");
+    expect(seen.jumps, "外れたのに飛んでいる").toEqual([]);
+    expect(seen.h1, "打たれた語そのままの見出し").toBe("ICASSP-2077");
+    expect(seen.hint).toContain("収録 767 会議に");
+    expect(seen.hint).toContain("「icassp-2077」");
+    expect(seen.title).toContain("会議が見つからない");
+  });
 });
+
+/** `conf.html` の `<script>` を、最小の DOM と fetch の代役で走らせて出る物を読む。
+ *  `c-page/` への HEAD は受け取れない（無い頁）扱いにし、索引だけは返す。 */
+async function runConfShell(
+  html: string,
+  search: string,
+  index = { count: 767, confs: [{ k: "icassp", a: "ICASSP" }] },
+): Promise<{
+  title: string;
+  h1: string;
+  hint: string;
+  fetches: string[];
+  jumps: string[];
+}> {
+  const js = /<script>([\s\S]*?)<\/script>/.exec(html)?.[1] ?? "";
+  expect(js, "conf.html に <script> がない").toBeTruthy();
+  const nodes: Record<string, { textContent: string }> = {
+    a: { textContent: "" },
+    sub: { textContent: "" },
+    meta: { textContent: "" },
+    hint: { textContent: "" },
+  };
+  const doc = { title: "", getElementById: (id: string) => nodes[id] };
+  const fetches: string[] = [];
+  const jumps: string[] = [];
+  const fetchStub = (url: string) => {
+    fetches.push(String(url));
+    const ok = !String(url).startsWith("c-page/");
+    return Promise.resolve({ ok, json: () => Promise.resolve(index) });
+  };
+  new Function("document", "location", "fetch", "URLSearchParams", js)(
+    doc,
+    { search, replace: (url: string) => jumps.push(url) },
+    fetchStub,
+    URLSearchParams,
+  );
+  /* fetch の応答と pick までの待ちを落とす。 */
+  for (let i = 0; i < 10; i += 1) await Promise.resolve();
+  return {
+    title: doc.title,
+    h1: nodes.a.textContent,
+    hint: nodes.hint.textContent,
+    fetches,
+    jumps,
+  };
+}

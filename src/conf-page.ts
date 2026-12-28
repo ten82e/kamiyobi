@@ -68,14 +68,20 @@ footer{padding:1rem 0;color:var(--muted);font-size:.78rem;border-top:1px solid v
    索引 conf-index.json を先に引かず、HEAD 1 往復で静的頁の有る無しだけを見て飛ぶ。
    頁が無い時（打ち間違い・略称で指された時）だけ索引 conf-index.json を
    1 往復引いて正しい key に引き直し、引けなければその場で告げる。 */
+/* 場面に合った題・見出し・但し書きを同じ一か所で立てる（見出しだけの更新だと
+   タブが「会議 1 件」のまま残り、何を言われている頁か分からない）。 */
+function say(tab,h1,hint){
+  document.title=tab+" — kamiyobi";
+  document.getElementById("a").textContent=h1;
+  document.getElementById("hint").textContent=hint;
+}
 function pick(idx){
   var q=new URLSearchParams(location.search).get("k")||"";
   var key=q.trim().toLowerCase();
   var hit=idx.confs.filter(function(c){return c.k.toLowerCase()===key;})[0]
     ||idx.confs.filter(function(c){return (c.a||"").toLowerCase()===key;})[0];
   if(!hit){
-    document.getElementById("a").textContent=q||"?";
-    document.getElementById("hint").textContent="収録 "+idx.count+" 会議にこの key はありません。";
+    say("会議が見つからない",q.trim(),"収録 "+idx.count+" 会議に key・略称のどちらでも「"+key+"」に来る物はありません。下の「表を全部読む」から選んでください。");
     return;
   }
   location.replace("c-page/"+hit.k+".html");
@@ -93,6 +99,14 @@ var LEGY={${redirectLiteral(legacyKeys)}};
 var key=(new URLSearchParams(location.search).get("k")||"").trim().toLowerCase();
 var leg=Object.prototype.hasOwnProperty.call(LEGY,key)?LEGY[key]:"";
 if(leg){location.replace("c-page/"+leg+".html");}
+/* key が付いていない開き方（conf.html をそのまま開く・?k= を空で付ける）。
+   sitemap.xml に conf.html が入っているのでこの道は実在する。今まで索引
+   conf-index.json を引いた挙げ句に見出し「?」と「収録 N 会議にこの key は
+   ありません。」を出しており、key を打っていない人に打ち間違いを告げていた
+   （2026-12-28 実測: 固定時計ビルドで fetch 1 往復 + 見出し「?」）。 */
+else if(!key){
+  say("会議の key が付いていません","会議の key が付いていません","この頁は conf.html?k=<key> の形で 1 会議の頁へ飛びます。key が分からない時は下の「表を全部読む」から選んでください。");
+}
 /* key の形（小英数で始まり . と - を挟める）の時だけ直接飛びを試し、
    それ以外（略称・空白混じり）は索引へ回す。試して外れても lookup に落ちる。 */
 else if(/^[a-z0-9][a-z0-9.-]*$/.test(key)){
