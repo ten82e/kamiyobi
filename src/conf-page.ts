@@ -1,6 +1,8 @@
 // `?k=` を 1 会議ぶんの静的頁 `c-page/<key>.html` へ飛ばす入口。
 // 頁のシェルは小さく、重い `index.html` も索引も先には引かない。
 
+import { siteIconLink } from "./util.ts";
+
 /** `data.json` の `legacy_key_redirects` と同じ形の旧 key → 現在の key。 */
 type LegacyKeys = Record<string, string>;
 
@@ -26,6 +28,7 @@ export function toConfHtml(baseUrl: string, legacyKeys: LegacyKeys = {}): string
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>会議 1 件 — kamiyobi</title>
 <meta name="description" content="1 つの国際会議・論文誌を、近い締切と会期だけで軽く開く。">
+${siteIconLink()}
 <link rel="canonical" href="${esc(canonical)}">
 <style>
 :root{--fg:#1c1c1a;--muted:#6b6b66;--bg:#f8f8f6;--card:#fff;--line:#e4e4df;--accent:#2a7d5c;}

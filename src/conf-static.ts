@@ -8,6 +8,7 @@
 
 import Recommender from "../site/recommender.ts";
 import type { ConfDeadline, ConfEdition, ConfEntry } from "./conf-index.ts";
+import { siteIconLink } from "./util.ts";
 
 /** `c-page/<key>.html` の相対パス（`conf-index.json` の `k` をそのまま使う）。 */
 export function confStaticPath(key: string): string {
@@ -95,6 +96,7 @@ export function toConfStaticHtml(
 <meta property="og:url" content="${esc(canonical)}">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="${esc(canonical)}">
+${siteIconLink(1)}
 <style>${CSS}</style>
 </head>
 <body>

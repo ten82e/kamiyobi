@@ -1,5 +1,5 @@
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { dirname, join, relative, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { toUpcomingHtml } from "../src/build.ts";
 import { site } from "./built_golden_shared.ts";
@@ -283,4 +283,48 @@ describe("静的な一覧の入口情報（第 286 回）", () => {
       /<meta name="description" content="([^"]*)"/.exec(src)?.[1] ?? "";
     expect(desc(withBase), "所在の有無で説明が変わった").toBe(desc(bare));
   });
+});
+
+/* 人の開く頁はどれも自前のアイコンを持つ。無い頁はブラウザのタブとブックマークに
+ * 絵が出ず、`/favicon.ico` を試しに行って 404 を受ける（実測 2026-12-28: 公開面の
+ * 773 頁のうち `index.html`・`upcoming.html`・`today.html`・`404.html` の 4 頁だけが
+ * 持っていて、`guide.html`・`conf.html`・`c-page/` の 769 頁が空白だった）。*/
+it("public に並ぶ HTML は全て、自前のアイコンへの link を持つ", () => {
+  const pub = join(REPO_ROOT, "public");
+  const html: string[] = [];
+  const walk = (dir: string): void => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const p = join(dir, entry.name);
+      if (entry.isDirectory()) walk(p);
+      else if (entry.name.endsWith(".html")) html.push(p);
+    }
+  };
+  walk(pub);
+  expect(
+    html.length,
+    "public/ に HTML が見当たらない（先に固定時計で build する）",
+  ).toBeGreaterThan(100);
+  const 欠け: string[] = [];
+  for (const file of html) {
+    const shown = relative(pub, file);
+    const head = headOf(readFileSync(file, "utf8"));
+    let href = "";
+    for (const m of head.matchAll(/<link\b([^>]*)>/g)) {
+      const rel = /\brel="([^"]*)"/.exec(m[1])?.[1] ?? "";
+      if (rel.split(/\s+/).includes("icon")) href = /\bhref="([^"]*)"/.exec(m[1])?.[1] ?? "";
+    }
+    if (!href) {
+      欠け.push(`${shown}（icon への link が無い）`);
+      continue;
+    }
+    /* `404.html` はどの階層の代理応答でも引けるよう絶対 URL で持つ。
+     * それ以外は相対なので、その頁の階層から本当に辿れるところまで見る。 */
+    if (/^https?:\/\//.test(href)) {
+      if (!href.endsWith("/icon.svg"))
+        欠け.push(`${shown}（絶対 URL が icon.svg を指さない: ${href}）`);
+    } else if (!existsSync(resolve(dirname(file), href))) {
+      欠け.push(`${shown}（${href} が辿れない）`);
+    }
+  }
+  expect(欠け, `アイコンの出ない頁 ${欠け.length} 件`).toEqual([]);
 });
