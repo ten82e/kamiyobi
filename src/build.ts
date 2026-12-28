@@ -534,7 +534,8 @@ const LLMS_OUTPUT_NOTES_JA: Record<string, string> = {
     "スマホで気軽に開く 1 枚。今日から 30 日先までの締切と会期だけを、日の近い順にカードで並べる。" +
     "`index.html`{{index.html}}と `data.json`{{data.json}}を待たず、この頁だけで中身を持って、" +
     "4G の回線で 1 往復{{today.html}}で描き終わる。`upcoming.html` が「表を全部読む」頁なのに対し、" +
-    "こちらは「今日何をするか」だけを見る頁。",
+    "こちらは「今日何をするか」だけを見る頁。頁の末尾に生成時刻（何時の写しか）を書き、" +
+    "「今日」「N 日後」はその時刻から数えた値だと自分で言う。",
   "feed.json":
     "`today.html` が抱えるのと同じ中身を、単独で読める形にしたもの（`generated_at`・`today`・" +
     "`items` の締切と会期）。`items[]` は `t`（名前）・`u`（行き先）・`d`（予定の日 – 時刻の" +
@@ -5328,9 +5329,15 @@ export async function buildAll(
     // `upcoming.md` は Markdown のまま渡すとブラウザが表に整形してくれないので、
     // 同じ内容の読みやすい版を隣に置く。画面からの導線はこっちに向ける。
     write("upcoming.html", toUpcomingHtml(upcomingMd, siteStyleBlock, siteBaseUrl));
+    /* 頁が自分で言う生成時刻（`upcoming.html`・`guide.html` と同じ読み）。
+     * 2026-12-28 実測 – 固定時計ビルドの `c-page` 767 頁は生成時刻を一言も書かず、
+     * 「近い締切 N 件」「これからの会期」を何時で割った頁なのかを読者が確かめられた
+     * 無かった（共有先のプレビューにも出ない）。`today.html` の「今日」「N 日後」も
+     * 同じビルドの時刻で決まるので、同じ読みを渡す（暦日だけを掲げていた）。 */
+    const confGeneratedAt = `${fmtUTC(nowUtc, "%Y-%m-%dT%H:%M:%SZ")}（JST では ${jstClock(nowUtc)}）`;
     /* `feed.json` をその場で抱えた 1 枚。`fetch` を待たないので、4G のスマホでも
      * 1 往復で描き終わる（`index.html` の 0.8 MB とは別ルート）。 */
-    write("today.html", toTodayHtml(feed, siteBaseUrl));
+    write("today.html", toTodayHtml(feed, siteBaseUrl, confGeneratedAt));
     /* 合同開催・締切の山・定番/穴場を数える読み物。`index.html` とは別の 1 往復で読める
      * （頁の gzip 実測は索引 `llms.txt` が測って書く）。 */
     write("guide.html", toGuideHtml(guide, siteBaseUrl));
@@ -5346,11 +5353,6 @@ export async function buildAll(
      * 会期を「これから」と「過去」に割るのはビルドの時計（JST の暦日）が正。 */
     mkdirSync(join(outdir, "c-page"), { recursive: true });
     const confTodayJst = new Date(nowUtc.getTime() + 9 * 3_600_000).toISOString().slice(0, 10);
-    /* 頁が自分で言う生成時刻（`upcoming.html`・`guide.html` と同じ読み）。
-     * 2026-12-28 実測 – 固定時計ビルドの `c-page` 767 頁は生成時刻を一言も書かず、
-     * 「近い締切 N 件」「これからの会期」を何時で割った頁なのかを読者が確かめられた
-     * 無かった（共有先のプレビューにも出ない）。 */
-    const confGeneratedAt = `${fmtUTC(nowUtc, "%Y-%m-%dT%H:%M:%SZ")}（JST では ${jstClock(nowUtc)}）`;
     for (const e of confIndex.confs)
       write(
         confStaticPath(e.k),

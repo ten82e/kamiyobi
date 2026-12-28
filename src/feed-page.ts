@@ -7,6 +7,12 @@
  * 行かせない為に、ここだけは自己完結にする。
  *
  * 出すのは今日から先の締切と会期だけ。上部の札（chip）で種類を絞り込む。
+ *
+ * `generatedAt` はビルドの時計の読み（`2026-08-09T00:00:00Z（JST では 2026-08-09(日) 09:00）`）。
+ * 「今日」「明日」「N 日後」はビルドの時刻で決まる値なので、頁は自分でその時刻を
+ * 書く – `upcoming.html`・`guide.html`・`index.html`・`c-page` は生成時刻を掲げているのに、
+ * この頁だけは JST の暦日しか書いていなかった（2026-12-28 実測 – 固定時計ビルド）。
+ * 時計が渡されない時は時刻を断定しない（`c-page` の `generatedAt` 畳みと同じ）。
  */
 
 import Recommender from "../site/recommender.ts";
@@ -64,7 +70,7 @@ function card(item: FeedItem): string {
   return `    <li data-kind="${attr(kindBase(item.k))}">${tag}</li>`;
 }
 
-export function toTodayHtml(feed: Feed, baseUrl = ""): string {
+export function toTodayHtml(feed: Feed, baseUrl = "", generatedAt = ""): string {
   const kinds = [...new Set(feed.items.map((i) => kindBase(i.k)))].filter(Boolean);
   const chips = ["すべて", ...kinds]
     .map(
@@ -139,7 +145,11 @@ ${feed.items.map(card).join("\n")}
 <footer>
   今日から ${feed.days} 日先までの締切と会期。日付は日本時間の暦日で、時刻の出ていない締切は公式に出た日そのもの${
     feed.items.some((i) => i.z) ? "（「時刻未確認」の札付き）" : ""
-  }。<br>
+  }。${
+    generatedAt
+      ? `<br>\n  この頁の生成時刻は ${attr(generatedAt)}。「今日」「明日」「N 日後」もこの時刻から数えています。`
+      : ""
+  }<br>
   全部を絞り込むなら <a href="index.html">一覧</a>、カレンダーに入れるなら
   <a href="deadlines.ics">購読</a>、機械が読むなら <a href="feed.json">feed.json</a>。
 </footer>

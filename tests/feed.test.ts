@@ -416,4 +416,29 @@ describe("toTodayHtml", () => {
     // 行の区別はカードの種別欄に残る。
     expect(labeled).toContain("論文締切: Paper submission");
   });
+
+  it("生成時刻を渡すと頁の末尾が何時の写しかを言い、残りの日数の根拠も同じ時刻だと書く", () => {
+    // 「今日」「明日」「N 日後」はビルドの時刻で決まる値なのに、`today.html` だけ
+    // JST の暦日（`feed.today`）を書いていて生成時刻を書かなかった
+    // （2026-12-28 実測 – 固定時計ビルド。`upcoming.html`・`guide.html`・`c-page` は書く）。
+    const stamped = toTodayHtml(
+      feed,
+      "https://kamiyobi.example",
+      "2026-08-09T00:00:00Z（JST では 2026-08-09(日) 09:00）",
+    );
+    expect(stamped).toContain(
+      "この頁の生成時刻は 2026-08-09T00:00:00Z（JST では 2026-08-09(日) 09:00）。",
+    );
+    expect(stamped).toContain("「今日」「明日」「N 日後」もこの時刻から数えています。");
+    // 生成時刻の行は既存の但し書きと導線の間に立つ（末尾の口を押し下げない）。
+    const 頁 = stamped.slice(stamped.indexOf("<footer>"), stamped.indexOf("</footer>"));
+    expect(頁.indexOf("この頁の生成時刻は")).toBeGreaterThan(頁.indexOf("日付は日本時間の暦日で"));
+    expect(頁.indexOf("この頁の生成時刻は")).toBeLessThan(頁.indexOf("全部を絞り込むなら"));
+  });
+
+  it("時計を渡さない呼び出しは生成時刻を断定しない", () => {
+    // 上の「その場で中身を持つ」で組む頁は時計無し。無い時は時刻を書かない
+    // （`c-page` の `generatedAt` 畳みと同じ）。
+    expect(html).not.toContain("この頁の生成時刻は");
+  });
 });
