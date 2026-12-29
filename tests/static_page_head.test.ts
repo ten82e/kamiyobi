@@ -328,3 +328,36 @@ it("public に並ぶ HTML は全て、自前のアイコンへの link を持つ
   }
   expect(欠け, `アイコンの出ない頁 ${欠け.length} 件`).toEqual([]);
 });
+
+/* タブ・ブックマーク・検索結果・共有カードに並ぶ `<title>` は、頁ごとに違わないと
+ * 何の頁か区別できない。実測 2026-12-29 固定時計ビルド: `c-page` の 4 頁が
+ * `FSE — 会議 1 件 | kamiyobi` / `SEC — 会議 1 件 | kamiyobi` の 2 組でバイト一致
+ * （別会議なのに）。略称の重複は title の正式名で分ける決まりを、公開物全体で見る。 */
+it("public に並ぶ HTML は全て、<title> が頁ごとに違う", () => {
+  const pub = join(REPO_ROOT, "public");
+  const html: string[] = [];
+  const walk = (dir: string): void => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const p = join(dir, entry.name);
+      if (entry.isDirectory()) walk(p);
+      else if (entry.name.endsWith(".html")) html.push(p);
+    }
+  };
+  walk(pub);
+  expect(
+    html.length,
+    "public/ に HTML が見当たらない（先に固定時計で build する）",
+  ).toBeGreaterThan(100);
+  const 枚下 = new Map<string, string[]>();
+  for (const file of html) {
+    const 題 = /<title>([^<]*)<\/title>/.exec(readFileSync(file, "utf8"))?.[1] ?? "";
+    const 組 = 枚下.get(題) ?? [];
+    組.push(relative(pub, file));
+    枚下.set(題, 組);
+  }
+  const 重複 = [...枚下].filter(([, 頁]) => 頁.length > 1);
+  expect(
+    重複.map(([題, 頁]) => `${題} → ${頁.join(" / ")}`),
+    `<title> が一致する頁がある`,
+  ).toEqual([]);
+});

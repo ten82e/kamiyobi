@@ -5,6 +5,7 @@ import {
   confStaticDescription,
   confStaticPath,
   confStaticTitle,
+  duplicatedConfAbbrevs,
   toConfStaticHtml,
 } from "../src/conf-static.ts";
 
@@ -32,6 +33,33 @@ describe("confStaticPath / title / description", () => {
 
   test("title は会議名＋1 件の申告", () => {
     expect(confStaticTitle(e)).toBe("OSDI — 会議 1 件 | kamiyobi");
+  });
+
+  test("略称が収録内で重なる頁だけ title に正式名を添える（FSE・SEC の実測の再現）", () => {
+    /* 実測 2026-12-29 固定時計ビルド: `c-page` の `<title>`/`og:title` が
+     * `FSE — 会議 1 件 | kamiyobi` の 2 頁（Fast Software Encryption と ACM
+     * International Conference on the Foundations of Software Engineering）と
+     * `SEC — 会議 1 件 | kamiyobi` の 2 頁（ACM/IEEE Symposium on Edge Computing と
+     * IFIP International Information Security Conference）でバイト一致だった。*/
+    const fast: ConfEntry = { k: "fse-sc", a: "FSE", n: "Fast Software Encryption" };
+    const found: ConfEntry = {
+      k: "fse-se",
+      a: "FSE",
+      n: "ACM International Conference on the Foundations of Software Engineering",
+    };
+    expect([...duplicatedConfAbbrevs([fast, found, e])]).toEqual(["FSE"]);
+    expect(confStaticTitle(fast, true)).toBe(
+      "FSE（Fast Software Encryption） — 会議 1 件 | kamiyobi",
+    );
+    expect(confStaticTitle(found, true)).not.toBe(confStaticTitle(fast, true));
+    /* 重複しない略称は旗を外すので従来通り（763 頁の title を動かさない）。 */
+    expect(confStaticTitle(e, duplicatedConfAbbrevs([fast, found, e]).has(e.a))).toBe(
+      "OSDI — 会議 1 件 | kamiyobi",
+    );
+    /* 正式名が略称と同じ会議は添える物が無いので素のまま（title は変えない）。 */
+    const 同名: ConfEntry = { k: "x", a: "X", n: "X" };
+    expect([...duplicatedConfAbbrevs([同名, { ...同名, k: "x2" }])]).toEqual(["X"]);
+    expect(confStaticTitle(同名, true)).toBe("X — 会議 1 件 | kamiyobi");
   });
 
   test("description は次の締切を先に言う（推測しない）", () => {

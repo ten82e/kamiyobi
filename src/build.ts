@@ -37,7 +37,7 @@ import {
 import { recommendationAxes, type SourceFreshness } from "../site/recommendation-core.ts";
 import { buildConfIndex } from "./conf-index.ts";
 import { toConfHtml } from "./conf-page.ts";
-import { confStaticPath, toConfStaticHtml } from "./conf-static.ts";
+import { confStaticPath, duplicatedConfAbbrevs, toConfStaticHtml } from "./conf-static.ts";
 import { buildFeed } from "./feed.ts";
 import { toTodayHtml } from "./feed-page.ts";
 import { buildGuide } from "./guide.ts";
@@ -5353,10 +5353,21 @@ export async function buildAll(
      * 会期を「これから」と「過去」に割るのはビルドの時計（JST の暦日）が正。 */
     mkdirSync(join(outdir, "c-page"), { recursive: true });
     const confTodayJst = new Date(nowUtc.getTime() + 9 * 3_600_000).toISOString().slice(0, 10);
+    /* 略称が収録内で重なる会議（FSE ×2・SEC ×2、実測 2026-12-29）は、その頁だけの
+     * `<title>`/`og:title` がバイト一致になり、タブ・ブックマーク・検索結果・
+     * 共有カードで別会議と区別できない。重なった略称の頁だけ title に正式名を添える。 */
+    const 略称重複 = duplicatedConfAbbrevs(confIndex.confs);
     for (const e of confIndex.confs)
       write(
         confStaticPath(e.k),
-        toConfStaticHtml(e, confIndex.count, confTodayJst, siteBaseUrl, confGeneratedAt),
+        toConfStaticHtml(
+          e,
+          confIndex.count,
+          confTodayJst,
+          siteBaseUrl,
+          confGeneratedAt,
+          略称重複.has(e.a),
+        ),
       );
     // 無い場所を開いた人に日本語で口を渡す。画面の見た目のままにする。
     write("404.html", toNotFoundHtml(siteStyleBlock, siteBaseUrl));

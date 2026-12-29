@@ -15,9 +15,23 @@ export function confStaticPath(key: string): string {
   return `c-page/${key}.html`;
 }
 
-/** 静的頁の `<title>`。 */
-export function confStaticTitle(e: ConfEntry): string {
-  return `${e.a} — 会議 1 件 | kamiyobi`;
+/** 静的頁の `<title>`。`sameName` は略称が収録内で他の会議と重なっている時の旗 –
+ *  略称だけだと同名の別会議と `<title>` も `og:title` もバイト一致のままになる
+ *  （実測 2026-12-29 固定時計ビルド: `FSE`（Fast Software Encryption と ACM
+ *  International Conference on the Foundations of Software Engineering）と
+ *  `SEC`（ACM/IEEE Symposium on Edge Computing と IFIP International Information
+ *  Security Conference）の 4 頁が、タブ・ブックマーク・検索結果・共有カードで
+ *  区別できなかった）。重なった頁だけ正式名を添えて分ける。 */
+export function confStaticTitle(e: ConfEntry, sameName = false): string {
+  const 誰 = sameName && e.n && e.n !== e.a ? `（${e.n}）` : "";
+  return `${e.a}${誰} — 会議 1 件 | kamiyobi`;
+}
+
+/** 略称が 2 会議以上で重なっている略称の集合（title の正式名を添えるかの判定）。 */
+export function duplicatedConfAbbrevs(confs: readonly ConfEntry[]): Set<string> {
+  const 回数 = new Map<string, number>();
+  for (const e of confs) 回数.set(e.a, (回数.get(e.a) ?? 0) + 1);
+  return new Set([...回数].filter(([, n]) => n > 1).map(([a]) => a));
 }
 
 /** `og:description` / `meta description` — 次の**提出締切**を先に言う。 */
@@ -49,18 +63,20 @@ export function confStaticDescription(e: ConfEntry, count: number): string {
  *  自分で言わないといけない – `upcoming.html`・`guide.html`・`index.html` は生成時刻を
  *  掲げているのに、この頁だけは 767 頁すべて何も書いていなかった
  *  （2026-12-28 実測 – 固定時計ビルド。共有された頁が何時の写しかを言わない）。
- *  時計が渡されない時は時刻を断定しない（`today` が無い時に会期を「会期」に畳むのと同じ）。 */
+ *  時計が渡されない時は時刻を断定しない（`today` が無い時に会期を「会期」に畳むのと同じ）。
+ *  `sameName` は略称が収録内で他の会議と重なっている旗（title に正式名を添える）。 */
 export function toConfStaticHtml(
   e: ConfEntry,
   count: number,
   today: string,
   baseUrl = "",
   generatedAt = "",
+  sameName = false,
 ): string {
   const base = baseUrl.replace(/\/+$/, "");
   const canonical = `${base}/c-page/${esc(e.k)}.html`;
   const desc = confStaticDescription(e, count);
-  const title = confStaticTitle(e);
+  const title = confStaticTitle(e, sameName);
   const dl = e.d ?? [];
   const ed = e.e ?? [];
   const badges: string[] = [];
