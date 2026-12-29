@@ -217,6 +217,10 @@ export const SEARCH_CANON = (() => {
     ["ONLINE_TERMS_JA", /const ONLINE_TERMS_JA = [^\n]*;/],
     ["ONLINE_TERMS_EN", /const ONLINE_TERMS_EN = [^\n]*;/],
     ["ONLINE_VENUE_FALSE_POSITIVES", /const ONLINE_VENUE_FALSE_POSITIVES = [^\n]*;/],
+    /* 「オンライン参加可」の判定が参加形式としての remote を見る語（2026-12-29 追加）。
+     * `placeOffersOnline` が読むので、抜き出した関数と一緒に注入する（此処へ足さないと同じ
+     * 列の 3 本が `ONLINE_REMOTE_ATTENDANCE is not defined` で落ちる – 第 257 回と同じ穴）。 */
+    ["ONLINE_REMOTE_ATTENDANCE", /const ONLINE_REMOTE_ATTENDANCE =\s*\n?\s*\/[^\n]*;/],
     ["QUERY_SYNONYMS_JA", /const QUERY_SYNONYMS_JA[\s\S]*?\];/],
     ["ABBREV_YEAR_TOKEN", /const ABBREV_YEAR_TOKEN = [^\n]*;/],
     // 分野の語を繋げて打った名詞を割る規則が読む三つの正本の内、画面に分野語として

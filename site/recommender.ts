@@ -15442,6 +15442,16 @@ const Recommender = (() => {
   // 会場名の一部として現れる句（2026-09-22 の実データ `San Francisco Bay, USA and KSIR
   // Virtual Conference Center, USA` で誤って online 扱いになった）。
   const ONLINE_VENUE_FALSE_POSITIVES = ["virtual conference center"];
+  /* remote は online と同じ意味で使われる表記だが、そのまま語列表へ入れると会場名・地名・
+   * 分野名を巻き込む（Remote, Idaho / Remote Sensing 等）。**参加形式として書かれた**
+   * remote だけを見る：「with remote attendance」のように前後に参加の語が着く形、
+   * 「Online or remote」のように並べられる形、`(remote)` のように括りだけで囲まれる形。
+   * 2026-12-29 の実データ `Stavanger, Norway (with remote attendance)`（ecir 2022）と
+   * `Seattle, WA, USA (with remote attendance)` が「オンライン参加可のみ」から
+   * 落ちていた（remote が online・virtual・hybrid と並ぶ参加形式の語なのに語列表に
+   * 無かったため）。 */
+  const ONLINE_REMOTE_ATTENDANCE =
+    /(?:\b(?:with|or|and)\s+remote\b|\bremote\s+(?:attendance|attendees?|participat\w*|joining?|viewing?|only)\b|[(/;,、。]\s*remote\s*(?:[)/;,、。]|$))/;
 
   function conferenceNameSearchTerms(conf: ConferenceRecord): string {
     const name = [conf.title, conf.full_name, conf.acronym]
@@ -15568,7 +15578,7 @@ const Recommender = (() => {
     for (const phrase of ONLINE_VENUE_FALSE_POSITIVES) text = text.split(phrase).join(" ");
     for (const term of ONLINE_TERMS_JA) if (text.indexOf(term) >= 0) return true;
     for (const term of ONLINE_TERMS_EN) if (text.indexOf(term) >= 0) return true;
-    return false;
+    return ONLINE_REMOTE_ATTENDANCE.test(text);
   }
 
   /* プリセットボタンが担当する条件。検索語・締切種別・推定・過去表示は**ここで扱わない**

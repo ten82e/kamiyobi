@@ -5332,6 +5332,28 @@ describe("会場表記からオンライン参加かを見る", () => {
     }
   });
 
+  it("参加形式として書かれた remote を拾う", () => {
+    // 実データ: 参加形式として remote と書いてある行が「オンライン参加可のみ」から
+    // 落ちていた（2026-12-29 実測。remote が語列表になく、online・virtual・hybrid の
+    // どれでもなかったため）。
+    for (const place of [
+      "Stavanger, Norway (with remote attendance)",
+      "Seattle, WA, USA (with remote attendance)",
+      "Berlin, Germany (remote)",
+      "In-person or remote",
+    ]) {
+      expect(recommender.placeOffersOnline(place), `${place} が online でない`).toBe(true);
+    }
+    // remote の綴りを含む地名・会場名・分野名を対面と判定したまま（語だけでは判断しない）。
+    for (const place of [
+      "Remote, ID, USA",
+      "Remote Hotel, USA",
+      "Washington, USA (Remote Sensing Symposium)",
+    ]) {
+      expect(recommender.placeOffersOnline(place), `${place} が online になる`).toBe(false);
+    }
+  });
+
   it("会場名の一部として語が入っている例は除外する", () => {
     // 実データ: 会場名に Virtual を含む。オンライン開催ではない。
     expect(
