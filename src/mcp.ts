@@ -4013,6 +4013,7 @@ async function main(): Promise<void> {
         `  ツール: ${TOOLS.map((t) => t.name).join(" / ")}`,
         "  論文の入力: --input ファイル名でUTF-8テキスト・JSONを読む。--input - は標準入力。",
         "  件数: --limit N で指定すると、題名末尾の数字も題名として扱います。",
+        '  検索語: 複数語は "…" で1語にまとめてください。読み余った語は結果に交じりません（読まなかった旨を返します）。',
         "  投稿先検索・推薦: --retrieval semantic で実モデル、lexical で語彙検索（既定）。",
         "  検索・推薦・直近一覧: --json で構造化結果を出力。--offset で続きの取得位置を指定。",
         '  例: node src/mcp.ts search "セキュリティ" 5',
@@ -4179,37 +4180,39 @@ async function main(): Promise<void> {
     rest.length > 1 &&
     /^\d+$/.test(String(rest[rest.length - 1] ?? ""));
   const args: Record<string, unknown> =
-    名 === "search_deadlines" || 名 === "explain_word"
+    名 === "search_deadlines"
       ? { query: rest[0], word: rest[0], limit: cliNumber(rest[1]) }
-      : 名 === "search_venues"
-        ? {
-            query: (尾が數 ? rest.slice(0, -1) : rest).join(" "),
-            limit: 尾が數 ? cliNumber(rest[rest.length - 1]) : undefined,
-          }
-        : 名 === "recommend_venues"
+      : 名 === "explain_word"
+        ? { query: rest[0], word: rest[0] }
+        : 名 === "search_venues"
           ? {
-              paper: (尾が數 ? rest.slice(0, -1) : rest).join(" "),
+              query: (尾が數 ? rest.slice(0, -1) : rest).join(" "),
               limit: 尾が數 ? cliNumber(rest[rest.length - 1]) : undefined,
             }
-          : 名 === "list_upcoming"
-            ? { days: cliNumber(rest[0]), kind: rest[1] }
-            : (() => {
-                /* 打たれた語が**そのまま key** にある時は key として扱ふ。名の一部として引くと、
-                 * `sc` の様に 42 件の候補に割れてしまふ（実測 2026-10-12 – その語の会議を
-                 * 一意に指しているのに、候補の一覽を返していた）。 */
-                const 語 = String(rest[0] ?? "").trim();
+          : 名 === "recommend_venues"
+            ? {
+                paper: (尾が數 ? rest.slice(0, -1) : rest).join(" "),
+                limit: 尾が數 ? cliNumber(rest[rest.length - 1]) : undefined,
+              }
+            : 名 === "list_upcoming"
+              ? { days: cliNumber(rest[0]), kind: rest[1] }
+              : (() => {
+                  /* 打たれた語が**そのまま key** にある時は key として扱ふ。名の一部として引くと、
+                   * `sc` の様に 42 件の候補に割れてしまふ（実測 2026-10-12 – その語の会議を
+                   * 一意に指しているのに、候補の一覽を返していた）。 */
+                  const 語 = String(rest[0] ?? "").trim();
 
-                const 其の儘 =
-                  Boolean(語) &&
-                  (snapshot().conferences ?? []).some((c) => {
-                    if (venueLookupText(c.key) === venueLookupText(語)) return true;
-                    const 古い = (c as { legacy_keys?: unknown }).legacy_keys;
-                    return (Array.isArray(古い) ? 古い : []).some(
-                      (l: unknown) => venueLookupText(l) === venueLookupText(語),
-                    );
-                  });
-                return 其の儘 ? { key: 語 } : { name: 語 };
-              })();
+                  const 其の儘 =
+                    Boolean(語) &&
+                    (snapshot().conferences ?? []).some((c) => {
+                      if (venueLookupText(c.key) === venueLookupText(語)) return true;
+                      const 古い = (c as { legacy_keys?: unknown }).legacy_keys;
+                      return (Array.isArray(古い) ? 古い : []).some(
+                        (l: unknown) => venueLookupText(l) === venueLookupText(語),
+                      );
+                    });
+                  return 其の儘 ? { key: 語 } : { name: 語 };
+                })();
   if (inputText !== undefined) {
     if (名 === "search_venues") args.query = inputText;
     else args.paper = inputText;
@@ -4217,6 +4220,28 @@ async function main(): Promise<void> {
   } else if (explicitLimit !== undefined) args.limit = explicitLimit;
   if (offset !== undefined) args.offset = offset;
   if (retrieval !== undefined) args.retrieval = retrieval;
+  /* 1 回呼び出しの口が読む語の数は道具ごとに決まっている。読み余った語は今まで
+   * 黙って捨てていた（実測 2026-12-29: `search 分散 システム 5` は「分散」だけ
+   * 探して件数指定も消え、`venue_info kdd 2026` も 2 語目以降が消えていた）。
+   * 黙って部分一致の結果を返さず、読まなかった語を名指す。--json では stdout が
+   * JSON のみになるよう stderr に出す（--offset の断りと同じ経路）。 */
+  const 読む語の数 =
+    名 === "search_deadlines"
+      ? explicitLimit === undefined
+        ? 2
+        : 1
+      : 名 === "list_upcoming"
+        ? 2
+        : 名 === "explain_word" || 名 === "venue_info"
+          ? 1
+          : 名 === "collection_stats"
+            ? 0
+            : rest.length;
+  const 読まなかった語 = rest.slice(読む語の数);
+  if (読まなかった語.length)
+    (json ? process.stderr : process.stdout).write(
+      `読まなかった引数: ${読まなかった語.map((語) => `「${語}」`).join(" ")} – この道具が読む引数は決まっています（複数語の検索語は "…" で1語にまとめてください）。結果は読んだ分だけ出ています。\n`,
+    );
   let page: Record<string, unknown> | undefined;
   const result = await callTool(名, args, now, (value) => {
     page = value;
