@@ -49,10 +49,12 @@ describe("助詞を含む和名も寄せ表が引ける（第 676 回）", () =>
       expect(組[0], `${ja} の組に寄せ先が無い`).toContain(ja);
     }
     // 門は表に載つた鍵だけを守る – 他の打ち方の割り方は変はらん（減 0 の根拠）。
+    // `性能` は第 365 回に表へ載いたので、載って居ない語の例へに打ち替える（`[[性能,
+    // performance]]` と割れる事自体は載せたい挙動で、上の組検査が同じ事を数える）。
     expect(Recommender.queryTokenGroups("機械の学習", AT)).toEqual([["機械"], ["学習"]]);
-    expect(Recommender.queryTokenGroups("ネットワークの性能", AT)).toEqual([
+    expect(Recommender.queryTokenGroups("ネットワークの実験", AT)).toEqual([
       ["ネットワーク"],
-      ["性能"],
+      ["実験"],
     ]);
     expect(Recommender.queryTokenGroups("データの分析", AT)[0].length).toBeGreaterThan(0);
     // 助詞を含む鍵を載せて居ない表（開催地・主題の既存の 362 条）に助詞の鍵は無い –
@@ -120,6 +122,7 @@ describe("助詞を含む和名も寄せ表が引ける（第 676 回）", () =>
     ];
     for (const [q, n] of 金型) expect(當(q).length, `搜 ${q}`).toBe(n);
     expect(品書.length, "品書の行数その物が動いた").toBe(3250);
-    expect(TOPIC_QUERY_ALIASES_JA.length, "主題の寄せ表の条目数").toBe(151);
+    // 第 365 回で主題の寄せに 8 条足した（151 → 159）。減ったら落ちる決め打ちの侭。
+    expect(TOPIC_QUERY_ALIASES_JA.length, "主題の寄せ表の条目数").toBe(159);
   });
 });
