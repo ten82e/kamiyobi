@@ -3002,6 +3002,44 @@ it("collection_stats が上流のソースの状態を出す – 品書と同じ
   );
 });
 
+it("collection_stats は上流の取得日時を JST で言う（画面の「各データ源の取得日時」と同じ読み）", () => {
+  /* 画面（`site/app.ts` の `sourceUpdateNoteJa`）は取得日時を `fmtJst` で出す –
+   * 「2026-12-29(火) 05:17 JST」。MCP のこの行だけ `toISOString()` の切り出し（UTC の暦日）
+   * だった為、日次更新（JST 05:17 ＝ UTC では前日 20:17）の後に一日前の日付を言い続けた
+   * （2026-12-29 実測 JST 14:58: 画面「ccfddl: 保存済みデータ（2026-12-29(火) 05:17 JST）」 /
+   * MCP「ccfddl: 保存済みの収録データを使用（2026-12-28 に取得）」 – 同じ回答の「データ生成」は
+   * 2026-12-29(火) 05:17 JST）。境界でなく毎日ずれる。
+   * 品書を写した箱庭に固定の `fetched_at` を入れて確かめる（実データの日付へ検査を縛らない）。 */
+  const 品書の道 = join(REPO_ROOT, "public", "catalog.json");
+  expect(
+    existsSync(品書の道),
+    "検証に必要な生成物がありません。オフラインビルドを実行してください",
+  ).toBe(true);
+  const root = mcpSandbox();
+  const 品 = JSON.parse(readFileSync(品書の道, "utf8")) as { source_updates?: unknown[] };
+  品.source_updates = [
+    { name: "tkyoto", status: "fresh", fetched_at: "2026-08-09T20:17:19.000Z" },
+    { name: "tutc", status: "cache-fallback", fetched_at: null },
+  ];
+  writeFileSync(join(root, "public", "catalog.json"), `${JSON.stringify(品, null, 2)}\n`);
+  const 手順 = spawnSync(process.execPath, [join(root, "src", "mcp.ts"), "stats"], {
+    encoding: "utf8",
+    timeout: 180_000,
+  });
+  expect(手順.status, 手順.stderr).toBe(0);
+  const 答 = `${手順.stdout ?? ""}${手順.stderr ?? ""}`;
+  /* 上の瞬間は JST では 2026-08-10(月) 05:17（UTC の暦日は 08-09）。 */
+  expect(答, "取得日時が JST の暦日と時刻で出ていない").toContain(
+    "tkyoto: 今回あたって取得（2026-08-10(月) 05:17 JST に取得）",
+  );
+  expect(答, "UTC の暦日が漏れて居る").not.toContain("2026-08-09 に取得");
+  /* 読み取れない取得日時は以前同様そのものを添えない（勝手に日付を作らない）。 */
+  expect(答, "取得日時の無い行へ日付を付けた").toContain("tutc: 前回の取得データを使用");
+  /* 画面側の読み手が `fmtJst` をやめたら、上の期待値も一緒に見直す（第 140 回と同じ來源の約束）。 */
+  const 畫面 = readFileSync(join(REPO_ROOT, "site", "app.ts"), "utf8");
+  expect(畫面, "画面が取得日時を fmtJst で書かなくなった").toContain("fmtJst(new Date(at))");
+});
+
 it("道具の說明が、実際に出ているものを名指す（第 914 回）", async () => {
   /* 固定時計の側で呼ぶ: 実時計では収録の今後の行が尽きた途端に前提が崩れる
    * （2026-12-11 実測: 時計を 2029-01-01 へ進めると落ちた。第 752 回と同じ扱い）。 */

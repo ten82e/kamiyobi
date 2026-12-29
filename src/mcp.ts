@@ -418,8 +418,15 @@ function ソースの狀態(): string[] {
     .map((u) => {
       const 名 = String(u.name ?? "?");
       const 狀態 = String(u.status ?? "");
+      /* 取得の日は**画面と同じ読み**で出す（`site/app.ts` の `sourceUpdateNoteJa` は
+       * `fmtJst` – JST の暦日と時刻）。ここは `toISOString()` の切り出し（UTC の暦日）だつた。
+       * 日次更新は JST の 05:17（UTC では前日の 20:17）に走る為、その後は**一日前の日付**を
+       * 言い続ける（2026-12-29 実測 JST 14:58: 画面は「ccfddl: 保存済みデータ（2026-12-29(火)
+       * 05:17 JST）」、この行は「（2026-12-28 に取得）」。同じ回答の「データ生成」は
+       * 2026-12-29(火) 05:17 JST を書いて居た）。境界の話ではなく、毎日の更新の後に常にずれる。
+       * 分までの書き方も「データ生成」と同じ `jst書` に通す（同じ物は同じ入口）。 */
       const 見た = Date.parse(String(u.fetched_at ?? ""));
-      const 日 = Number.isFinite(見た) ? new Date(見た).toISOString().slice(0, 10) : "";
+      const 日 = Number.isFinite(見た) ? jst書(見た, false) : "";
       const 説 = 語[狀態] ?? `解釈できない状態（${狀態}）`;
       return `${名}: ${説}${日 ? `（${日} に取得）` : ""}`;
     })
