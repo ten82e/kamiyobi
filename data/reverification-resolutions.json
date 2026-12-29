@@ -897,6 +897,25 @@
       "status": "manual-required",
       "previous_value": "2026-12-08T23:59:59Z",
       "current_value": ""
+    },
+    {
+      "resolution_id": "resolution:5c73bdaa7ec1e4af89495f18544c4bd690fd82c2be55563a6150ebd1cc102a24",
+      "deadline_id": "meco|meco-2027|paper|1|",
+      "page_id": "page:488b9f8781999664b5af95957f43a824357a082ca1af91a8f8eca82daf65ca9c",
+      "official_url": "https://easychair.org/cfp/meco2027",
+      "observed_at": "2026-12-29T20:17:17.000Z",
+      "state": "open",
+      "first_detected_at": "2026-12-29T20:17:17.000Z",
+      "last_seen_at": "2026-12-29T20:17:17.000Z",
+      "old_value": "2027-03-31T11:59:59Z",
+      "new_value": "2027-03-31",
+      "change_kind": "precision-downgrade",
+      "evidence_ref": "evidence/blobs/82a72e08e3673a24bf6a123373c61f3149fb5f780695e0af362bf3a92e815672.body",
+      "content_hash": "82a72e08e3673a24bf6a123373c61f3149fb5f780695e0af362bf3a92e815672",
+      "raw_excerpt": "Submission deadline March 31, 2027",
+      "status": "manual-required",
+      "previous_value": "2027-03-31T11:59:59Z",
+      "current_value": "2027-03-31"
     }
   ]
 }

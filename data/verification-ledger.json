@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "producer_revision": "reverification-v2",
-  "generated_at": "2026-12-28T20:17:19.000Z",
+  "generated_at": "2026-12-29T20:17:17.000Z",
   "pages": {
     "page:005402970b5f6e095e2768251b5c95725eda996c953cca577d2b7af3d5262685": {
       "requested_url": "https://github.com/ten82e/kamiyobi",
@@ -1608,17 +1608,17 @@
       "requested_url": "https://easychair.org/cfp/meco2027",
       "final_url": "https://easychair.org/cfp/meco2027",
       "status": 200,
-      "content_type": "",
-      "content_length": 0,
+      "content_type": "text/html; charset=UTF-8",
+      "content_length": 9354,
       "headers": {},
-      "content_hash": "14e1aa1beb01ee493b50387163f1204673c109022511c97bf4fb40eb52ce8781",
-      "source_revision": "sha256:14e1aa1beb01ee493b50387163f1204673c109022511c97bf4fb40eb52ce8781",
-      "parser_version": "promotion-evidence-bootstrap",
+      "content_hash": "82a72e08e3673a24bf6a123373c61f3149fb5f780695e0af362bf3a92e815672",
+      "source_revision": "sha256:82a72e08e3673a24bf6a123373c61f3149fb5f780695e0af362bf3a92e815672",
+      "parser_version": "reverification-v2",
       "provider": "easychair",
       "provider_key": "cfp/meco2027",
-      "last_attempt_at": "2026-11-10T05:00:00.000Z",
-      "last_success_at": "2026-11-10T05:00:00.000Z",
-      "body_ref": ""
+      "last_attempt_at": "2026-12-29T20:22:07.706Z",
+      "last_success_at": "2026-12-29T20:22:07.706Z",
+      "body_ref": "evidence/blobs/82a72e08e3673a24bf6a123373c61f3149fb5f780695e0af362bf3a92e815672.body"
     },
     "page:491d7f7345f8cfed57c47fd48f757b30b9f7e2d08c03cc1d39c613c1fd6a7c82": {
       "requested_url": "https://easychair.org/cfp/eehpcsop2027",
@@ -1866,17 +1866,17 @@
       "requested_url": "https://easychair.org/cfp/AICAS2027",
       "final_url": "https://easychair.org/cfp/AICAS2027",
       "status": 200,
-      "content_type": "",
-      "content_length": 0,
+      "content_type": "text/html; charset=UTF-8",
+      "content_length": 12291,
       "headers": {},
-      "content_hash": "d11e58e48b4b91b42031e3e08effa65f297c2de7f40930e052bea338f7a22603",
-      "source_revision": "sha256:d11e58e48b4b91b42031e3e08effa65f297c2de7f40930e052bea338f7a22603",
-      "parser_version": "promotion-evidence-bootstrap",
+      "content_hash": "8f5ead9b8a58c1be1433ba122c5ea4909638bc69ac7b1ebeaaae11cd453849f5",
+      "source_revision": "sha256:8f5ead9b8a58c1be1433ba122c5ea4909638bc69ac7b1ebeaaae11cd453849f5",
+      "parser_version": "reverification-v2",
       "provider": "easychair",
       "provider_key": "cfp/aicas2027",
-      "last_attempt_at": "2026-11-10T07:20:00.000Z",
-      "last_success_at": "2026-11-10T07:20:00.000Z",
-      "body_ref": ""
+      "last_attempt_at": "2026-12-29T20:22:08.767Z",
+      "last_success_at": "2026-12-29T20:22:08.767Z",
+      "body_ref": "evidence/blobs/8f5ead9b8a58c1be1433ba122c5ea4909638bc69ac7b1ebeaaae11cd453849f5.body"
     },
     "page:51012b1e6478c97928452112d41d92a2c197b551a3ba7bddfb0fc1cfe4918927": {
       "requested_url": "https://iccvm.org/2027/index.htm",
@@ -3149,16 +3149,16 @@
       "final_url": "https://easychair.org/cfp/ICCCM2027",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
-      "content_length": 10962,
+      "content_length": 10964,
       "headers": {},
-      "content_hash": "1ccbecfcc720044da4af4a92f4dab5667078b1b0a5d0d9da998ca5fe904f7382",
-      "source_revision": "sha256:1ccbecfcc720044da4af4a92f4dab5667078b1b0a5d0d9da998ca5fe904f7382",
+      "content_hash": "95b8354add9b94c1534d4b14d5fb6e5c9750e1f10c1fc10960836e2c1f372f3a",
+      "source_revision": "sha256:95b8354add9b94c1534d4b14d5fb6e5c9750e1f10c1fc10960836e2c1f372f3a",
       "parser_version": "reverification-v2",
       "provider": "easychair",
       "provider_key": "cfp/icccm2027",
-      "last_attempt_at": "2026-12-27T20:22:04.807Z",
-      "last_success_at": "2026-12-27T20:22:04.807Z",
-      "body_ref": "evidence/blobs/1ccbecfcc720044da4af4a92f4dab5667078b1b0a5d0d9da998ca5fe904f7382.body"
+      "last_attempt_at": "2026-12-29T20:22:05.344Z",
+      "last_success_at": "2026-12-29T20:22:05.344Z",
+      "body_ref": "evidence/blobs/95b8354add9b94c1534d4b14d5fb6e5c9750e1f10c1fc10960836e2c1f372f3a.body"
     },
     "page:892754252ff06fdee0a37e87029019f9db0d525544a682d725e8d7554c336b2e": {
       "requested_url": "https://ccoe-uemk.github.io/cyberchain-2026/index.html",
@@ -4839,16 +4839,16 @@
       "final_url": "https://easychair.org/cfp/bmsb-2027",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
-      "content_length": 9279,
+      "content_length": 9278,
       "headers": {},
-      "content_hash": "e85c786fef156f998b073521588316836ba9b80a67a0aed5dea42f6e91dff269",
-      "source_revision": "sha256:e85c786fef156f998b073521588316836ba9b80a67a0aed5dea42f6e91dff269",
+      "content_hash": "4c2f214c01b08ff70549b3a2e7ba1d8e54e6cf206e947ddd168a2960686b8e2c",
+      "source_revision": "sha256:4c2f214c01b08ff70549b3a2e7ba1d8e54e6cf206e947ddd168a2960686b8e2c",
       "parser_version": "reverification-v2",
       "provider": "easychair",
       "provider_key": "cfp/bmsb-2027",
-      "last_attempt_at": "2026-12-27T20:22:03.720Z",
-      "last_success_at": "2026-12-27T20:22:03.720Z",
-      "body_ref": "evidence/blobs/e85c786fef156f998b073521588316836ba9b80a67a0aed5dea42f6e91dff269.body"
+      "last_attempt_at": "2026-12-29T20:22:04.258Z",
+      "last_success_at": "2026-12-29T20:22:04.258Z",
+      "body_ref": "evidence/blobs/4c2f214c01b08ff70549b3a2e7ba1d8e54e6cf206e947ddd168a2960686b8e2c.body"
     },
     "page:d898a68278f95e503bc9ec2239c7b6f1d1fcc92b2810c5690033daa385d2b103": {
       "requested_url": "https://ken.ieice.org/ken/program/?tgid=IEICE-RCS",
@@ -4918,16 +4918,16 @@
       "final_url": "https://easychair.org/cfp/EDT2027",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
-      "content_length": 15961,
+      "content_length": 15960,
       "headers": {},
-      "content_hash": "4aeb8fc3ef3c00889690a3947abf9ca73ed169255ac8a8cf6e0d90901ee2da0a",
-      "source_revision": "sha256:4aeb8fc3ef3c00889690a3947abf9ca73ed169255ac8a8cf6e0d90901ee2da0a",
+      "content_hash": "73ba138524146e3a90829718f56e0684c0a6923129dd97c292e5ec1d00199cd1",
+      "source_revision": "sha256:73ba138524146e3a90829718f56e0684c0a6923129dd97c292e5ec1d00199cd1",
       "parser_version": "reverification-v2",
       "provider": "easychair",
       "provider_key": "cfp/edt2027",
-      "last_attempt_at": "2026-12-27T20:22:05.863Z",
-      "last_success_at": "2026-12-27T20:22:05.863Z",
-      "body_ref": "evidence/blobs/4aeb8fc3ef3c00889690a3947abf9ca73ed169255ac8a8cf6e0d90901ee2da0a.body"
+      "last_attempt_at": "2026-12-29T20:22:06.422Z",
+      "last_success_at": "2026-12-29T20:22:06.422Z",
+      "body_ref": "evidence/blobs/73ba138524146e3a90829718f56e0684c0a6923129dd97c292e5ec1d00199cd1.body"
     },
     "page:dc9c1dbc5960634cc7b52cf9b2509285ed99d77b62ee0f13839108b3e6b3c0df": {
       "requested_url": "https://listserv.acm.org/SCRIPTS/WA-ACMLPX.CGI?A2=MOD-DBWORLD;b5f2fd3c.2608",
@@ -7027,10 +7027,10 @@
       "label": "Paper submission deadline",
       "page_id": "page:507977704261aa9b64917195d50a6904f97dcc2ce3099d3445ac4a70a3926b61",
       "official_url": "https://easychair.org/cfp/AICAS2027",
-      "last_attempt_at": "2026-11-10T07:20:00.000Z",
-      "last_verified_at": "2026-11-10T07:20:00.000Z",
-      "next_check_at": "2026-11-19T01:55:58.000Z",
-      "content_hash": "d11e58e48b4b91b42031e3e08effa65f297c2de7f40930e052bea338f7a22603",
+      "last_attempt_at": "2026-12-29T20:17:17.000Z",
+      "last_verified_at": "2026-12-29T20:17:17.000Z",
+      "next_check_at": "2027-01-05T20:17:17.000Z",
+      "content_hash": "8f5ead9b8a58c1be1433ba122c5ea4909638bc69ac7b1ebeaaae11cd453849f5",
       "status": "verified",
       "source_class": "official-cfp",
       "source_name": "local",
@@ -7043,7 +7043,11 @@
         "providerKey": "cfp/aicas2027",
         "strength": "provider-scoped"
       },
-      "label_signature": "paper submission"
+      "label_signature": "paper submission",
+      "observed_value": "2027-04-13",
+      "observed_precision": "date-only",
+      "raw_excerpt": "Submission deadline April 13, 2027",
+      "body_ref": "evidence/blobs/8f5ead9b8a58c1be1433ba122c5ea4909638bc69ac7b1ebeaaae11cd453849f5.body"
     },
     "aidc-2026|aidc-202627-est|paper|1|": {
       "deadline_id": "aidc-2026|aidc-202627-est|paper|1|",
@@ -8976,10 +8980,10 @@
       "label": "Paper submission deadline",
       "page_id": "page:d7f31dcdcc80518033095268205932ff08947b8c97ddd2773e4ef1cdb94a031f",
       "official_url": "https://easychair.org/cfp/bmsb-2027",
-      "last_attempt_at": "2026-12-27T20:17:21.000Z",
-      "last_verified_at": "2026-12-27T20:17:21.000Z",
-      "next_check_at": "2026-12-28T20:17:21.000Z",
-      "content_hash": "e85c786fef156f998b073521588316836ba9b80a67a0aed5dea42f6e91dff269",
+      "last_attempt_at": "2026-12-29T20:17:17.000Z",
+      "last_verified_at": "2026-12-29T20:17:17.000Z",
+      "next_check_at": "2026-12-30T20:17:17.000Z",
+      "content_hash": "4c2f214c01b08ff70549b3a2e7ba1d8e54e6cf206e947ddd168a2960686b8e2c",
       "status": "verified",
       "source_class": "official-cfp",
       "source_name": "local",
@@ -8996,7 +9000,7 @@
       "observed_value": "2027-01-15",
       "observed_precision": "date-only",
       "raw_excerpt": "Submission deadline January 15, 2027",
-      "body_ref": "evidence/blobs/e85c786fef156f998b073521588316836ba9b80a67a0aed5dea42f6e91dff269.body"
+      "body_ref": "evidence/blobs/4c2f214c01b08ff70549b3a2e7ba1d8e54e6cf206e947ddd168a2960686b8e2c.body"
     },
     "bmvc|bmvc27-est|abstract|1|": {
       "deadline_id": "bmvc|bmvc27-est|abstract|1|",
@@ -12659,8 +12663,8 @@
         "strength": "provider-scoped"
       },
       "label_signature": "abstract and title full paper and pictorials",
-      "body_ref": "evidence/blobs/9bd4f497028f13fa4d118da650223c76a28a04731369de3c7a7159029801908b.body",
-      "raw_excerpt": "source is not an automatically verifiable official page"
+      "raw_excerpt": "source is not an automatically verifiable official page",
+      "body_ref": "evidence/blobs/9bd4f497028f13fa4d118da650223c76a28a04731369de3c7a7159029801908b.body"
     },
     "dis|dis27|camera_ready|1|full-papers-pictorials-workshops-interactivities-dc-camera-ready": {
       "deadline_id": "dis|dis27|camera_ready|1|full-papers-pictorials-workshops-interactivities-dc-camera-ready",
@@ -12736,8 +12740,8 @@
         "strength": "provider-scoped"
       },
       "label_signature": "full paper and pictorials submission",
-      "body_ref": "evidence/blobs/9bd4f497028f13fa4d118da650223c76a28a04731369de3c7a7159029801908b.body",
-      "raw_excerpt": "source is not an automatically verifiable official page"
+      "raw_excerpt": "source is not an automatically verifiable official page",
+      "body_ref": "evidence/blobs/9bd4f497028f13fa4d118da650223c76a28a04731369de3c7a7159029801908b.body"
     },
     "dras-2026|dras-202626|paper|1|submission-deadline": {
       "deadline_id": "dras-2026|dras-202626|paper|1|submission-deadline",
@@ -13263,8 +13267,8 @@
         "strength": "dedicated-domain"
       },
       "label_signature": "tutorial camera ready",
-      "body_ref": "evidence/blobs/9fa0ec2dc4e5a161e31f2e34a9f9738e80d2ce7ac80f885dd1f47c17464a1294.body",
-      "raw_excerpt": "source is not an automatically verifiable official page"
+      "raw_excerpt": "source is not an automatically verifiable official page",
+      "body_ref": "evidence/blobs/9fa0ec2dc4e5a161e31f2e34a9f9738e80d2ce7ac80f885dd1f47c17464a1294.body"
     },
     "ecir|ecir27|notification|1|notification-of-acceptance": {
       "deadline_id": "ecir|ecir27|notification|1|notification-of-acceptance",
@@ -13778,10 +13782,10 @@
       "label": "Paper submission deadline",
       "page_id": "page:dbd6100de2ad6bebf7867c02d857bebefc403a90bd5a5fcef3b4603925b7e14b",
       "official_url": "https://easychair.org/cfp/EDT2027",
-      "last_attempt_at": "2026-12-27T20:17:21.000Z",
-      "last_verified_at": "2026-12-27T20:17:21.000Z",
-      "next_check_at": "2026-12-28T20:17:21.000Z",
-      "content_hash": "4aeb8fc3ef3c00889690a3947abf9ca73ed169255ac8a8cf6e0d90901ee2da0a",
+      "last_attempt_at": "2026-12-29T20:17:17.000Z",
+      "last_verified_at": "2026-12-29T20:17:17.000Z",
+      "next_check_at": "2026-12-30T20:17:17.000Z",
+      "content_hash": "73ba138524146e3a90829718f56e0684c0a6923129dd97c292e5ec1d00199cd1",
       "status": "verified",
       "source_class": "official-cfp",
       "source_name": "local",
@@ -13798,7 +13802,7 @@
       "observed_value": "2027-01-22",
       "observed_precision": "date-only",
       "raw_excerpt": "Submission deadline January 22, 2027",
-      "body_ref": "evidence/blobs/4aeb8fc3ef3c00889690a3947abf9ca73ed169255ac8a8cf6e0d90901ee2da0a.body"
+      "body_ref": "evidence/blobs/73ba138524146e3a90829718f56e0684c0a6923129dd97c292e5ec1d00199cd1.body"
     },
     "eecr-2027|eecr-202727|paper|1|submission-deadline": {
       "deadline_id": "eecr-2027|eecr-202727|paper|1|submission-deadline",
@@ -18610,10 +18614,10 @@
       "label": "Paper submission deadline",
       "page_id": "page:8838f9eb4cef26a281f59185d5cee4d9a8879fd1112e194d3ca7a7fa1d803df5",
       "official_url": "https://easychair.org/cfp/ICCCM2027",
-      "last_attempt_at": "2026-12-27T20:17:21.000Z",
-      "last_verified_at": "2026-12-27T20:17:21.000Z",
-      "next_check_at": "2026-12-28T20:17:21.000Z",
-      "content_hash": "1ccbecfcc720044da4af4a92f4dab5667078b1b0a5d0d9da998ca5fe904f7382",
+      "last_attempt_at": "2026-12-29T20:17:17.000Z",
+      "last_verified_at": "2026-12-29T20:17:17.000Z",
+      "next_check_at": "2026-12-30T20:17:17.000Z",
+      "content_hash": "95b8354add9b94c1534d4b14d5fb6e5c9750e1f10c1fc10960836e2c1f372f3a",
       "status": "verified",
       "source_class": "official-cfp",
       "source_name": "local",
@@ -18630,7 +18634,7 @@
       "observed_value": "2027-01-15",
       "observed_precision": "date-only",
       "raw_excerpt": "Submission deadline January 15, 2027",
-      "body_ref": "evidence/blobs/1ccbecfcc720044da4af4a92f4dab5667078b1b0a5d0d9da998ca5fe904f7382.body"
+      "body_ref": "evidence/blobs/95b8354add9b94c1534d4b14d5fb6e5c9750e1f10c1fc10960836e2c1f372f3a.body"
     },
     "icccn|icccn27-est|abstract|1|": {
       "deadline_id": "icccn|icccn27-est|abstract|1|",
@@ -25323,11 +25327,11 @@
       "label": "Paper submission deadline",
       "page_id": "page:488b9f8781999664b5af95957f43a824357a082ca1af91a8f8eca82daf65ca9c",
       "official_url": "https://easychair.org/cfp/meco2027",
-      "last_attempt_at": "2026-11-10T05:00:00.000Z",
+      "last_attempt_at": "2026-12-29T20:17:17.000Z",
       "last_verified_at": "2026-11-10T05:00:00.000Z",
-      "next_check_at": "2026-11-19T01:55:58.000Z",
-      "content_hash": "14e1aa1beb01ee493b50387163f1204673c109022511c97bf4fb40eb52ce8781",
-      "status": "verified",
+      "next_check_at": "2027-01-05T20:17:17.000Z",
+      "content_hash": "82a72e08e3673a24bf6a123373c61f3149fb5f780695e0af362bf3a92e815672",
+      "status": "manual-required",
       "source_class": "official-cfp",
       "source_name": "local",
       "promotion_ref": {
@@ -25339,7 +25343,11 @@
         "providerKey": "cfp/meco2027",
         "strength": "provider-scoped"
       },
-      "label_signature": "paper submission"
+      "label_signature": "paper submission",
+      "observed_value": "2027-03-31",
+      "observed_precision": "date-only",
+      "raw_excerpt": "Submission deadline March 31, 2027",
+      "body_ref": "evidence/blobs/82a72e08e3673a24bf6a123373c61f3149fb5f780695e0af362bf3a92e815672.body"
     },
     "micro|micro27-est|abstract|1|": {
       "deadline_id": "micro|micro27-est|abstract|1|",
@@ -34276,6 +34284,25 @@
       "status": "manual-required",
       "previous_value": "2026-12-01",
       "current_value": ""
+    },
+    {
+      "resolution_id": "resolution:5c73bdaa7ec1e4af89495f18544c4bd690fd82c2be55563a6150ebd1cc102a24",
+      "deadline_id": "meco|meco-2027|paper|1|",
+      "page_id": "page:488b9f8781999664b5af95957f43a824357a082ca1af91a8f8eca82daf65ca9c",
+      "official_url": "https://easychair.org/cfp/meco2027",
+      "observed_at": "2026-12-29T20:17:17.000Z",
+      "state": "open",
+      "first_detected_at": "2026-12-29T20:17:17.000Z",
+      "last_seen_at": "2026-12-29T20:17:17.000Z",
+      "old_value": "2027-03-31T11:59:59Z",
+      "new_value": "2027-03-31",
+      "change_kind": "precision-downgrade",
+      "evidence_ref": "evidence/blobs/82a72e08e3673a24bf6a123373c61f3149fb5f780695e0af362bf3a92e815672.body",
+      "content_hash": "82a72e08e3673a24bf6a123373c61f3149fb5f780695e0af362bf3a92e815672",
+      "raw_excerpt": "Submission deadline March 31, 2027",
+      "status": "manual-required",
+      "previous_value": "2027-03-31T11:59:59Z",
+      "current_value": "2027-03-31"
     },
     {
       "resolution_id": "resolution:5f2112ea073ea07c7ea56e3eb83bac35621c3f81b7a8bab030647a44a1548362",
