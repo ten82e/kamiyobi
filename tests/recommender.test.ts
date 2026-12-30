@@ -2412,6 +2412,41 @@ describe("分野の日本語表示名と検索語 (SPEC §7)", () => {
       expect(R.placeJa("Portland, USA (MECC)")).toBe("Portland, アメリカ (MECC)");
     });
 
+    it("括りの中の読点で末尾句がずれ括りの外だけ原語で残らない", () => {
+      // 固定時計ビルド実測 2026-12-30: 「末尾カンマ句」を lastIndexOf で数えていた
+      // ため、chiir 2020–2022 `Virtual (originally Vancouver, カナダ)`・pods 2021
+      // `Online (with a local event in Xi'an, 中国)` の 4 行は、括りの中の読点が
+      // 区切りになり括りの内側の国だけ日本語で外側の開催形式が原語のままだった。
+      // 同じ括りの `(hybrid)`・`(with remote attendance)` は全体が寄っているので、
+      // 同じ一覧で片方だけ日英混交だった。
+      expect(R.placeJa("Virtual (originally Vancouver, Canada)")).toBe(
+        "オンライン (元は バンクーバー, カナダ)",
+      );
+      expect(R.placeJa("Online (with a local event in Xi'an, China)")).toBe(
+        "オンライン (現地開催: Xi'an, 中国)",
+      );
+      // 閉じ括弧の無い上流誤記でも、内側だけ翻訳する形に戻らない。
+      expect(R.placeJa("Xi'an, China (local event")).toBe("Xi'an, 中国 (現地開催");
+      // 読点が括りの外にある行は従来のまま（会場名側の置換はしない）。
+      expect(R.placeJa("Virtual Conference Center, USA")).toBe(
+        "Virtual Conference Center, アメリカ",
+      );
+    });
+
+    it("Virtual conference・Virtual Event は句ごと開催形式に寄せる", () => {
+      // 固定時計ビルド実測 2026-12-30: `Virtual conference` は "Virtual" だけが
+      // オンラインに寄って `オンライン conference`、`Virtual Event` は
+      // `オンライン Event` と語の途中だけ翻訳された形が残っていた
+      // （iclr 2021・2022、icml 2021、ijcai 2021、lisa 2021）。
+      expect(R.placeJa("Virtual conference")).toBe("オンライン開催");
+      expect(R.placeJa("Virtual Event")).toBe("オンライン開催");
+      // 会場名は末尾句の外なので据え置く（seke 2023 の KSIR Virtual Conference
+      // Center と同じ形）。
+      expect(R.placeJa("KSIR Virtual Conference Center, USA")).toBe(
+        "KSIR Virtual Conference Center, アメリカ",
+      );
+    });
+
     it("上流の全角読点も一覧と同じ半角カンマに寄せる", () => {
       // 固定時計ビルド実測 2026-12-30: apbc の 2 版（Nanjing， China・
       // Hsinchu, Taiwan， China）だけ全角読点がそのまま出ていた。同じ開催地列の

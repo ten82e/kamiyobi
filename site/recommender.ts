@@ -15063,6 +15063,15 @@ const Recommender = (() => {
      *   Grenada … `Radisson Grenada Beach Resort Grenada` の会場名の中で置換が当たり、
      *               会場名が壊れる（国名の行は他に無い） */
     ["online only", "オンラインのみ"],
+    /* 固定時計ビルド実測 2026-12-30: `Virtual conference` は "Virtual" だけが
+     * オンラインに寄って `オンライン conference`、`Virtual Event` は
+     * `オンライン Event` と、語の途中だけ翻訳された形が残っていた（iclr 2021・
+     * 2022、icml 2021、ijcai 2021、seke 2023、lisa 2021）。句全体を語として
+     * 先に寄せる。読点より前（会場名側）はどのみち置換しないので、会場名
+     * `… KSIR Virtual Conference Center, アメリカ`（seke 2023 の会場社名）は
+     * 壊れない – tests/recommender.test.ts が据え置く。 */
+    ["virtual event", "オンライン開催"],
+    ["virtual conference", "オンライン開催"],
     ["online", "オンライン"],
     ["virtual", "オンライン"],
     ["hybrid", "ハイブリッド"],
@@ -15077,6 +15086,15 @@ const Recommender = (() => {
      * 対面のまま据え置く行）まで「オンライン」に化ける。
      * 表示語はチェック欄と同じ `オンライン参加可`（表示語は一度だけ書く決まり）。 */
     ["with remote attendance", "オンライン参加可"],
+    /* 括りの中の注記（上の括り越えの直しで括りごと置換対象になったあと、
+     * 内側の英字が新たに残った。固定時計ビルド実測 2026-12-30:
+     * pods 2021 `Online (with a local event in Xi'an, 中国)`・
+     * sigmod 2021 `オンライン / Xi'an, 中国 (local event)`・
+     * chiir 2020–2022 `Virtual (originally Vancouver, カナダ)`）。
+     * 長い連句を先に置く（`local event` は `with a local event in` の中に在る）。 */
+    ["with a local event in", "現地開催:"],
+    ["local event", "現地開催"],
+    ["originally", "元は"],
     ["in person", "対面"],
     ["in-person", "対面"],
     ["onsite", "対面"],
@@ -15610,6 +15628,28 @@ const Recommender = (() => {
     online: boolean;
   };
 
+  /* 「末尾カンマ句」の区切りは括りを越えない。括りは会場・開催形式の注記で、
+   * 内側は「都市, 国」の形ではない。lastIndexOf でそのまま数えると括りの中の
+   * 読点が区切りになり、括りの内側の国だけ翻訳して外側の開催形式が原語で
+   * 残る（固定時計ビルド実測 2026-12-30: chiir 2020
+   * `Virtual (originally Vancouver, カナダ)`・pods 2021
+   * `Online (with a local event in Xi'an, 中国)` の 4 行。同じ括りの
+   * `(hybrid)`・`(with remote attendance)` は全体が寄っているので、
+   * 同じ一覧で片方だけ日英混交だった）。
+   * 開き括弧からは深度 1、閉じで戻す。閉じの無い誤記では以降を括り内のまま
+   * とみなし、直前の深度 0 読点を区切りにする（内側だけ翻訳する形に戻らない）。 */
+  function lastTopLevelComma(text: string): number {
+    let depth = 0;
+    let last = -1;
+    for (let i = 0; i < text.length; i += 1) {
+      const ch = text[i];
+      if (ch === "(") depth += 1;
+      else if (ch === ")") depth = depth > 0 ? depth - 1 : 0;
+      else if (ch === "," && depth === 0) last = i;
+    }
+    return last;
+  }
+
   function placeJa(value: unknown): string {
     const raw = typeof value === "string" ? value.trim() : "";
     if (!raw) return "";
@@ -15630,7 +15670,7 @@ const Recommender = (() => {
       .split(/([/;])/)
       .map((part, index) => {
         if (index % 2 === 1) return part; // 区切りそのものは変えない
-        const at = part.lastIndexOf(",");
+        const at = lastTopLevelComma(part);
         if (at < 0) return placeTermJa(part);
         return part.slice(0, at + 1) + placeTermJa(part.slice(at + 1));
       })
