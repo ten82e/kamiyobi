@@ -4479,6 +4479,22 @@ export function toUpcomingMd(
    * この表で出張の予定を読む人が、噓をつかずに済む側へ寄せる。 */
   const today = dateOnly(new Date(safeNow.getTime() + 9 * 3_600_000));
   const horizonDay = dateOnly(new Date(horizon.getTime() + 9 * 3_600_000));
+  const todayKey = fmtDate(today);
+  /* 「残り N 日」は、その行の日付列に書いた暦日（`displayedDayKey` が決める日）から数える。
+   * 画面の `remain()`（「残りは JST の暦日が正本」）と `feed.json` の `n` は既にこの数え方で、
+   * 経過時刻の floor / 不確実性区間の最早の ceil は、同じ締切へ別の日数を返していた
+   * （2026-12-30 公開サイト実測: 281 行中 28 行が、日付列は JST で 3 日後と行きながら「2日」と
+   *  言い、同じ締切の `feed.json` と `today.html` は 3 を出していた。日付のみ（時刻未確認）の行も
+   *  生成が JST 19 時を越えると 1 日短くなった）。同じ締切に二つの日数があると、この表を読む人だけ
+   *  損をする（`src/feed.ts` の先是「同じ時刻に別の日を指す表が二つあると決められない」と書いている）。
+   * 24 時間未満の行は日の欄を出さない（画面と同じで「あと 2 時間」を「あと 1 日」とは書かない）。 */
+  const remainDaysJa = (dl: Deadline): string => {
+    const shown = displayedDayKey(dl).slice("day:".length);
+    const gap = Math.round(
+      (Date.parse(`${shown}T00:00:00Z`) - Date.parse(`${todayKey}T00:00:00Z`)) / DAY_MS,
+    );
+    return `${Math.max(1, gap)}日`;
+  };
   const rows: string[] = [];
   for (const rec of records ?? []) {
     if (!rec || typeof rec !== "object") continue;
@@ -4523,10 +4539,7 @@ export function toUpcomingMd(
           window.earliestPossibleUtc.getTime() > horizon.getTime()
         )
           continue;
-        left =
-          state === "uncertain-on-date"
-            ? REMAIN_ON_DEADLINE_DAY_JA
-            : `${Math.max(1, Math.ceil((window.earliestPossibleUtc.getTime() - safeNow.getTime()) / DAY_MS))}日`;
+        left = state === "uncertain-on-date" ? REMAIN_ON_DEADLINE_DAY_JA : remainDaysJa(dl);
         const day = calendarDayJa(dl.local_date);
         when = `${dl.local_date}${day ? `(${day})` : ""}（時刻未確認）`;
       } else {
@@ -4536,9 +4549,8 @@ export function toUpcomingMd(
         )
           continue;
         const remainMs = dl.at_utc.getTime() - safeNow.getTime();
-        const remainDays = Math.floor(remainMs / DAY_MS);
-        if (remainDays >= 1) {
-          left = `${remainDays}日`;
+        if (Math.floor(remainMs / DAY_MS) >= 1) {
+          left = remainDaysJa(dl);
         } else {
           const hours = Math.floor(remainMs / 3_600_000);
           if (hours >= 1) {
@@ -4632,8 +4644,10 @@ export function toUpcomingMd(
     "",
     // 列の名前だけでは読めない（特に短縮した見出し）。この表を単体で開いた人が、
     // 表のうえだけで列の意味を確定できるようにする（サイトと同じ語を使う）。
-    "> 列の意味: 「残り」は生成時刻からの残りで、単位は距離によって日・時間・分を出す（1 日未満は",
-    "> 時間、1 時間未満は分）。締切の瞬間をちょうど過ぎた行は「まもなく」と書き、1 分未満の猶予を",
+    "> 列の意味: 「残り」の日数は、その行の日付列に書いた暦日を今日（日本時間の暦日）から数えた日を出す",
+    "> （画面の一覧と `feed.json` の `n` が同じ数え方。同じ締切に出口ごとに違う日数を出さないため）。",
+    "> 24 時間未満の行は日を出さず、単位によって時間・分を出す（1 時間未満は分）。",
+    "> 締切の瞬間をちょうど過ぎた行は「まもなく」と書き、1 分未満の猶予を",
     "> 約束しない（画面と同じ語）。時刻未確認の締切で当日の行は「締切日」と書き、何日とは書かない",
     "> （何時までに済ませるかが公式に出ていないため）。種別が「開催」の行は締切ではなく",
     "> 会議の会期そのもので、残りの列は「本日開催」「開催中(残りN日)」、会期が月までしか",

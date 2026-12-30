@@ -637,6 +637,12 @@ it("upcoming.md の「残り」が、実在しない猶予を約束していな�
    * (1) 通常のビルドの全行で、書いた猶予が実在し、次の単位までは届いていないこと。
    * (2) 分の欄は通常のビルドでは踏まないので、`upcoming.md` に載る最も早い締切の 30 秒前に
    *     生成時刻を置いたビルドを別途作り、その行を通す（切り上げなら「1分」と書いて落ちる）。
+   * 「N日」だけ基準が別（2026-12-30 に画面・`feed.json` の `n` と揃えた）。日の数は**その行の
+   * 日付列に書いた日本時間の暦日**を今日から数えた日で、経過時刻の 24 時間 floor ではない。
+   * AoE 23:59 の締切は JST では翌日の朝なので、経過 floor は同じ行の日付列より 1 日短い数を
+   * 言い、`feed.json` と `today.html` は正しい数を出していた（固定時計ビルド実測 877 行中 87 行）。
+   * そこで日の行は「日付列の JST 暦日 − 今日の JST 暦日」と一致を見る（大小どちらのズレも落ちる）。
+   * 時間・分は従来どおり経過時刻の切り下げで、書いた猶予が実在し次の単位に届かないことを見る。
    * 語の形は検査側で組み立てて比べ、実装の語を検査に書き写さない。 */
   const rowsOf = (mdPath: string, jsonPath: string) =>
     [
@@ -645,7 +651,7 @@ it("upcoming.md の「残り」が、実在しない猶予を約束していな�
       `const DATA = JSON.parse(readFileSync('${jsonPath}', 'utf8'));`,
       "const now = Date.parse(DATA.generated_at);",
       "if (!Number.isFinite(now)) throw new Error('生成時刻が読めない');",
-      "const MIN = 60_000, HOUR = 3_600_000, DAY = 86_400_000;",
+      "const MIN = 60_000, HOUR = 3_600_000, DAY = 86_400_000, JST = 9 * HOUR;",
       // 「2026-08-09(日) 00:00:00 UTC」の形だけ読む。末尾の「（公式 PT）」などは落として良い。
       "const INST = /^([0-9]{4})-([0-9]{2})-([0-9]{2})\\(([日月火水木金土])\\) ([0-9]{2}):([0-9]{2}):([0-9]{2}) (UTC|JST|AoE)(?:（[^）]*）)?$/;",
       // AoE は UTC-12、JST は UTC+9。表示されているInstantに戻す。
@@ -658,6 +664,11 @@ it("upcoming.md の「残り」が、実在しない猶予を約束していな�
       "  if (m[8] === 'AoE') return base + 12 * HOUR;",
       "  return base;",
       "}",
+      // JST の暦日（その日 0 時の UTC）。日の欄の基準はこれ（画面と `feed.json` が同じ数え方）。
+      "function jstDay(t) {",
+      "  const d = new Date(t + JST);",
+      "  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());",
+      "}",
       // 「残り」欄の形を (書いた猶予, 単位) に落とす。数えられない形は数えない。
       "function claimOf(text) {",
       "  const t = text.trim();",
@@ -667,7 +678,7 @@ it("upcoming.md の「残り」が、実在しない猶予を約束していな�
       "  m = t.match(/^([0-9]+)時間$/);",
       "  if (m) return { want: Number(m[1]) * HOUR, unit: HOUR };",
       "  m = t.match(/^([0-9]+)日$/);",
-      "  if (m) return { want: Number(m[1]) * DAY, unit: DAY };",
+      "  if (m) return { days: Number(m[1]) };",
       "  return null;",
       "}",
       "const bad = [], targets = [];",
@@ -685,7 +696,17 @@ it("upcoming.md の「残り」が、実在しない猶予を約束していな�
       "  if (!claim) continue;",
       "  claims++;",
       "  if (left >= 0 && left < MIN) soon++;",
-      "  // 書き方は切り下げなので、書いた猶予は実在し、次の単位までは届いていないはず。",
+      "  if (claim.days !== undefined) {",
+      "    // 日の欄: 同じ行の日付列に書いた JST 暦日を今日から数えた日でなければならない。",
+      "    const cal = Math.round((jstDay(at) - jstDay(now)) / DAY);",
+      "    if (cal !== claim.days) {",
+      "      if (bad.length < 5)",
+      "        bad.push('「' + cells[1].trim() + '」の JST 暦日差 ' + cal + ' ' +",
+      "          cells[0].trim() + ' ／ ' + String(cells[2]).slice(0, 26));",
+      "    }",
+      "    continue;",
+      "  }",
+      "  // 時間・分の書き方は切り下げなので、書いた猶予は実在し、次の単位までは届いていないはず。",
       "  if (left < claim.want || left >= claim.want + claim.unit) {",
       "    if (bad.length < 5)",
       "      bad.push('「' + cells[1].trim() + '」の実残り ' + Math.floor(left / MIN) + '分 ' +",
