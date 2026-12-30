@@ -170,6 +170,29 @@ describe("索引が収録範囲を実測で言う（第 291 回）", () => {
       deadlineSpan({ conferences: [{ editions: [{ deadlines: [{ note: "日付なし" }] }] }] }),
     ).toBeNull();
   });
+
+  it("`feed.json` の items に出る鍵は索引の feed.json 行が全部説明している", () => {
+    /* 2026-12-30 実測: 索引は `items[]` の鍵を `t`・`u`・`d`・`n`・`k` と `v`・`s`・`z`
+     * だけと書いていたが、固定時計ビルドの品書は `p`（開催地）219 件・`r`（ランク要約）97 件・
+     * `e`（推定）1 件を出していた。索引だけで読む機械は出る鍵の意味を決められず、
+     * 「どこで開かれるか」に答えられない。 */
+    const line = indexLine("feed.json");
+    const documented = new Set([...line.matchAll(/`([a-z])`/g)].map((m) => m[1]));
+    const feed = json("feed.json") as { items: Array<Record<string, unknown>> };
+    expect(
+      feed.items.length,
+      "この検査の前提（feed.json に item が載っていない）が崩れた",
+    ).toBeGreaterThan(50);
+    const observed = new Set<string>();
+    for (const item of feed.items) for (const key of Object.keys(item)) observed.add(key);
+    for (const core of ["t", "u", "d", "n", "k"])
+      expect(observed.has(core), `items から中核の鍵 ${core} が消えた`).toBe(true);
+    const 未記載 = [...observed].filter((k) => !documented.has(k)).sort();
+    expect(
+      未記載,
+      `items に出る鍵が索引に説明なし: ${未記載.join("・")}（鍵を足すときは索引の行も直す）`,
+    ).toEqual([]);
+  });
 });
 
 it("索引が、カレンダーの購読先の URL を言う（第 877 回）", () => {
