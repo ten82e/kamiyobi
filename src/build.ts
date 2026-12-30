@@ -4428,7 +4428,7 @@ export function toUpcomingHtml(markdown: string, styleBlock = "", baseUrl = ""):
     '<p id="top"><a href="index.html">' +
       UPCOMING_BACK_LABEL_JA +
       "</a>（同じ収録内容の一覧で、日本時間への" +
-      "換算と残り日数も出します。機械が読む形のマークダウンは " +
+      "換算と残り日数も出します）。機械が読む形のマークダウンは " +
       '<a href="upcoming.md">upcoming.md</a>、全件は <a href="data.csv">data.csv</a> にあります。' +
       '締切を自分のカレンダーに入れるには <a href="deadlines.ics">deadlines.ics</a>（今後の締切が全て、' +
       "1 件 = 1 つの終日（JST の暦日）で、このページの絞り込みはありません）。</p>",
