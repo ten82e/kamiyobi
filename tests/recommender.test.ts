@@ -2399,6 +2399,19 @@ describe("分野の日本語表示名と検索語 (SPEC §7)", () => {
       );
     });
 
+    it("接続詞に付いた括りも括りの無い行と同じ中点に寄せる", () => {
+      // 固定時計ビルド実測 2026-12-30: vldb 2024 `Guangzhou, China (and hybrid)` だけ
+      // 「(and ハイブリッド)」と接続詞が原語で残っていた。同じ "and hybrid" でも
+      // securecomm 2026 の `Lancaster, UK and hybrid` は
+      // 「Lancaster, イギリス・ハイブリッド」に寄っており、同じ一覧の隣同士で
+      // 片方だけ日英混交になっていた。
+      expect(R.placeJa("Guangzhou, China (and hybrid)")).toBe("Guangzhou, 中国・ハイブリッド");
+      expect(R.placeJa("Lancaster, UK and hybrid")).toBe("Lancaster, イギリス・ハイブリッド");
+      // 会場名・施設名の括りは括りの先頭が接続詞でないのでunwrapしない
+      // （収録実測の `(MECC)`・`(PA)` と同じ形）。
+      expect(R.placeJa("Portland, USA (MECC)")).toBe("Portland, アメリカ (MECC)");
+    });
+
     it("; で並べた複数会場の行も各区間の末尾句を正本に寄せる", () => {
       // 2026-12-27 実測: neurips 2026 は最後の国だけが日本語で
       // "Sydney, Australia; Atlanta, USA; Paris, フランス" が出ていた

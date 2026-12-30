@@ -15134,7 +15134,15 @@ const Recommender = (() => {
       out = out.split(`\u0000${i}\u0000`).join(matched);
     });
     // "UK and hybrid" 等の接続詞は中点に寄せる（一覧の 1 行で読める形にする）。
-    return out.replace(/\s+and\s+|\s*&\s*/gi, "・");
+    /* 接続詞に付く括り `China (and hybrid)` も同じ接続詞（2026-12-30 実測:
+     * securecomm 2026 の `Lancaster, UK and hybrid` は「Lancaster, イギリス・ハイブリッド」に
+     * 寄るのに、同じ "and hybrid" でも vldb 2024 の括りは `(and ハイブリッド)` と
+     * 接続詞だけ原語で残っていた。語の置換は括りの内側に効くので、片方だけ
+     * 日英混交になっていた。
+     * **括りの先頭が接続詞のときだけ** unwrap する – 会場名・施設名の括り
+     * （収録実測の `(MECC)`・`(PA)` や `Remote Sensing Symposium` の前例）は
+     * 接続詞で始まらず、そのまま残る。 */
+    return out.replace(/\s*\(\s*and\s+([^()]*)\)/gi, "・$1").replace(/\s+and\s+|\s*&\s*/gi, "・");
   }
 
   /* 会場表記に都道府県が書かれるとは限らない（`倉敷市芸文館`、`名古屋大学 基盤センター` など）。
