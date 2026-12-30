@@ -2382,6 +2382,23 @@ describe("分野の日本語表示名と検索語 (SPEC §7)", () => {
       expect(R.placeJa("Albuquerque, New Mexico")).toBe("Albuquerque, New Mexico");
     });
 
+    it("remote 参加の括りも表示語に寄せる", () => {
+      // 固定時計ビルド実測 2026-12-29: 参加形式の判定が remote を拾うようにした後も
+      // 表示だけ原文が残っていた（c-page 2 行）。同じ括りの `(hybrid)` は
+      // 「(ハイブリッド)」に寄っているので、片方だけ原語だった。
+      expect(R.placeJa("Stavanger, Norway (with remote attendance)")).toBe(
+        "Stavanger, ノルウェー (オンライン参加可)",
+      );
+      expect(R.placeJa("Seattle, WA, USA (with remote attendance)")).toBe(
+        "Seattle, WA, アメリカ (オンライン参加可)",
+      );
+      // 連句で寄せる（`remote` の一語を足すと会場名・分野名が化ける）。
+      expect(R.placeJa("Remote Hotel, USA")).toBe("Remote Hotel, アメリカ");
+      expect(R.placeJa("Washington, USA (Remote Sensing Symposium)")).toBe(
+        "Washington, アメリカ (Remote Sensing Symposium)",
+      );
+    });
+
     it("; で並べた複数会場の行も各区間の末尾句を正本に寄せる", () => {
       // 2026-12-27 実測: neurips 2026 は最後の国だけが日本語で
       // "Sydney, Australia; Atlanta, USA; Paris, フランス" が出ていた

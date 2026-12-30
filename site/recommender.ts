@@ -15066,6 +15066,17 @@ const Recommender = (() => {
     ["online", "オンライン"],
     ["virtual", "オンライン"],
     ["hybrid", "ハイブリッド"],
+    /* 参加形式の判定（`placeOffersOnline`）が remote を拾うようにした 2026-12-29 の
+     * 後も、表示だけが原文のまま残っていた行（実測 2026-12-29 固定時計ビルドの
+     * public/c-page 2 行: ecir 2022 `Stavanger, ノルウェー (with remote attendance)`、
+     * recsys 2022 `Seattle, WA, アメリカ (with remote attendance)`）。同じ頁の
+     * `(hybrid)` は「(ハイブリッド)」に寄っているので、**同じ括りの内容が一方だけ
+     * 原語**になっていた。
+     * **語ではなく連句**で寄せる – `remote` の一語を足すと会場名・分野名
+     * （`Remote Hotel`・`Remote Sensing Symposium`。tests/recommender.test.ts が
+     * 対面のまま据え置く行）まで「オンライン」に化ける。
+     * 表示語はチェック欄と同じ `オンライン参加可`（表示語は一度だけ書く決まり）。 */
+    ["with remote attendance", "オンライン参加可"],
     ["in person", "対面"],
     ["in-person", "対面"],
     ["onsite", "対面"],
