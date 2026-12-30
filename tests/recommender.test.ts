@@ -2412,6 +2412,17 @@ describe("分野の日本語表示名と検索語 (SPEC §7)", () => {
       expect(R.placeJa("Portland, USA (MECC)")).toBe("Portland, アメリカ (MECC)");
     });
 
+    it("上流の全角読点も一覧と同じ半角カンマに寄せる", () => {
+      // 固定時計ビルド実測 2026-12-30: apbc の 2 版（Nanjing， China・
+      // Hsinchu, Taiwan， China）だけ全角読点がそのまま出ていた。同じ開催地列の
+      // 他の行は全部半角カンマで、語の置換（台湾・中国）は効いているのに
+      // 句だけ 2 通りの書き方だった（visa-free.ts は既に区切りとして扱う）。
+      expect(R.placeJa("Nanjing， China")).toBe("Nanjing, 中国");
+      expect(R.placeJa("Hsinchu, Taiwan， China")).toBe("Hsinchu, 台湾, 中国");
+      // 半角カンマの行は不変（他の開催地を触らない）。
+      expect(R.placeJa("Hsinchu, Taiwan, China")).toBe("Hsinchu, Taiwan, 中国");
+    });
+
     it("; で並べた複数会場の行も各区間の末尾句を正本に寄せる", () => {
       // 2026-12-27 実測: neurips 2026 は最後の国だけが日本語で
       // "Sydney, Australia; Atlanta, USA; Paris, フランス" が出ていた

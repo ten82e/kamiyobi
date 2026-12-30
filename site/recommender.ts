@@ -15620,6 +15620,12 @@ const Recommender = (() => {
     // 置換すると、最後の国だけが日本語で他が英語のまま混ざる（2026-12-27 実測:
     // neurips 2026 の行が "Sydney, Australia; Atlanta, USA; Paris, フランス" に
     // なっていた。bibm 2022・emsoft 2022 も同じ）。
+    // 上流の全角読点（，）は行の半角カンマに寄せる。固定時計ビルド 2026-12-30 実測で
+    // apbc の 2 版だけ "Nanjing， China"・"Hsinchu, Taiwan， China" がそのまま出ていた。
+    // 語の置換のあとは後に引かないので、ここで折ると翻訳（台湾・中国）はそのまま
+    // 句だけ一覧と同じになる。検索も査証分けも `，` を既に区切りとして扱っており
+    // （`src/visa-free.ts` の「全角コンマも区切りとして扱う」）、2 通りの書き方を
+    // 見ているのは表示だけだった。
     return raw
       .split(/([/;])/)
       .map((part, index) => {
@@ -15628,7 +15634,8 @@ const Recommender = (() => {
         if (at < 0) return placeTermJa(part);
         return part.slice(0, at + 1) + placeTermJa(part.slice(at + 1));
       })
-      .join("");
+      .join("")
+      .replace(/，/g, ",");
   }
 
   /* 締切の公式表記（tz_raw）を、日本側で注記する簡潔な形に寄せる。
