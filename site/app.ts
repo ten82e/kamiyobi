@@ -6983,9 +6983,20 @@ function semanticOutput(value: unknown): value is SemanticOutput {
    * 絞られるわけではなく、「すべてのファイル」に切り替えれば運べるので、拡張子で止める。 */
   function unsupportedPaperFormatJa(name: unknown): string | null {
     const text = String(name || "");
-    const m = /\.(docx?|odt|rtf|pages|wps|pptx?|odp|key|epub|zip)$/i.exec(text);
+    /* 対応しているのは PDF と TXT の二つだけなので、弾く語を数え上げるより読む側を数える。
+     * 前は Word・発表・epub・zip の十二語だけを弾いており、研究で良く扱う生のテキスト
+     * （`.tex`・`.md`）・保存した頁（`.html`）・表（`.csv`）などは素通りして pdf.js に渡って
+     * いた（2026-12-31 実測: `paper.tex` を選ぶと `Invalid PDF structure.` が落ちて、画面は
+     * 「PDF から文字を読み取れませんでした（文字が入っていない PDF や、パスワード付きは
+     * 読めません）」と言った – PDF を選んでいない人に、PDF のせいだと言って直せない所を
+     * 探させる。上と同じ誤りの、語の列挙を取りこぼした分）。
+     * 拡張子の無い名前は従来どおり PDF として読む（中身が PDF なら読める）。数字から始まる
+     * 拡張子（`model.2`）も名前の一部と見て通す。 */
+    const m = /\.([a-z][a-z0-9]{0,7})$/i.exec(text);
     if (!m) return null;
-    return `unsupported document format: ${m[1].toLowerCase()}`;
+    const ext = m[1].toLowerCase();
+    if (ext === "pdf" || ext === "txt") return null;
+    return `unsupported document format: ${ext}`;
   }
 
   function decodePaperText(buffer: ArrayBuffer): string {

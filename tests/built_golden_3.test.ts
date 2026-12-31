@@ -2386,7 +2386,7 @@ it("読めない形式のファイルを PDF のせいにしない（SPEC §7）
     "const PDF_MAX_PAGES = 3;",
     `const unsupportedPaperFormatJa = (${jsFunction(app, "unsupportedPaperFormatJa")});`,
     `const message = (${jsFunction(app, "pdfFailureMessageJa")});`,
-    "const names = ['paper.docx', 'ronbun.doc', 'talk.odp', 'TALK.ODP', 'notes.txt', 'paper.pdf', 'paper.PDF', 'summary', 'book.epub'];",
+    "const names = ['paper.docx', 'ronbun.doc', 'talk.odp', 'TALK.ODP', 'notes.txt', 'paper.pdf', 'paper.PDF', 'summary', 'book.epub', 'paper.tex', 'ronbun.md', 'page.html', 'table.csv', 'draft.pages', 'model.2'];",
     "console.log(JSON.stringify({",
     "  verdicts: names.map((n) => {",
     "    const u = unsupportedPaperFormatJa(n);",
@@ -2409,15 +2409,36 @@ it("読めない形式のファイルを PDF のせいにしない（SPEC §7）
   };
   const byName: { [k: string]: string } = {};
   for (const v of got.verdicts) byName[v.name] = v.msg;
-  for (const n of ["paper.docx", "ronbun.doc", "talk.odp", "TALK.ODP", "book.epub"]) {
+  /* 弾く語を数え上げていた列挙（docx・odt・epub など十二語）は、研究で良く扱う生のテキスト
+   * とその仲間を取りこぼしていた（2026-12-31 実測: `paper.tex`・`ronbun.md`・`page.html`・
+   * `table.csv`・`main.bbl`・`refs.ris`・`figure.svg` の七語が素通りして pdf.js に渡り、
+   * `Invalid PDF structure.` で「PDF から文字を読み取れませんでした（文字が入っていない PDF や、
+   * パスワード付きは読めません）」になっていた。PDF を選んでいない人に PDF のせいだと言う
+   * ので、同じ文が読んでいた `.docx` と同じ扱いに直す（読む側が PDF・TXT の二語だけの
+   * 許可列挙なので、無い語は全部この文で返す）。 */
+  for (const n of [
+    "paper.docx",
+    "ronbun.doc",
+    "talk.odp",
+    "TALK.ODP",
+    "book.epub",
+    "paper.tex",
+    "ronbun.md",
+    "page.html",
+    "table.csv",
+    "draft.pages",
+  ]) {
     expect(byName[n], `${n} が読み取れることになっている（検査が空振り）`).not.toBe("");
     // 「あなたの PDF が壊れている」とは言わない。拡張子を実名で出して、次を指示する。
     expect(byName[n]).not.toMatch(/PDF (から|を)(文字)?が?読み取れ/);
     expect(byName[n]).toContain("対応しているのは PDF と TXT です");
     expect(byName[n]).toContain("貼り付けてください");
+    expect(byName[n], `${n} の拡張子が実名で出ていない`).toContain(
+      `.${n.split(".").pop()?.toLowerCase()}`,
+    );
   }
   expect(byName["TALK.ODP"], "大文字の拡張子を取りこぼしている").toContain(".odp");
-  for (const n of ["notes.txt", "paper.pdf", "paper.PDF", "summary"]) {
+  for (const n of ["notes.txt", "paper.pdf", "paper.PDF", "summary", "model.2"]) {
     expect(byName[n], `${n} を弾いている（従来読めていたものを壊した）`).toBe("");
   }
   expect(got.invalid).toContain("PDF から文字を読み取れませんでした");
