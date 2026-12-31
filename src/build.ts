@@ -4217,8 +4217,16 @@ export function toRobotsTxt(baseUrl = ""): string {
   return `${lines.join("\n")}\n`;
 }
 
+/** ビルド時計（UTC の瞬間）が指す JST の暦日。頁に出す「今日」と同じ数え方をする –
+ * 締切の「今日」「明日」「N 日後」も、会期を「これから」と「過去」に割るのも JST の暦日。
+ * `toISOString()` をそのまま切ると UTC の暦日になって、JST の 00:00〜08:59 に作った
+ * 公開物だけ一日古くなる（毎日の締切データ更新は 05:17 JST = 前日 20:17Z に走る）。 */
+export function jstCalendarDay(nowUtc: Date): string {
+  return new Date(nowUtc.getTime() + 9 * 3_600_000).toISOString().slice(0, 10);
+}
+
 /** 人が開く口の一覧。データのファイル（`data.json` など）は索引（`llms.txt`）が名指す –
- * ここに並べるのは頁として開ける物だけにする。 */
+ * ここに並べるのは頁として開ける物だけにする。`lastmod` は頁自身が「今日」と書く暦日（JST）。 */
 export function toSitemapXml(baseUrl = "", lastmod = "", keys: string[] = []): string {
   const base = baseUrl.replace(/\/+$/, "");
   const day = /^\d{4}-\d{2}-\d{2}$/.test(lastmod) ? lastmod : "";
@@ -5368,7 +5376,7 @@ export async function buildAll(
      * するが、これは fetch ゼロで `<title>` と `og:` を実値で出す – 共有した瞬間に締切が見える。
      * 会期を「これから」と「過去」に割るのはビルドの時計（JST の暦日）が正。 */
     mkdirSync(join(outdir, "c-page"), { recursive: true });
-    const confTodayJst = new Date(nowUtc.getTime() + 9 * 3_600_000).toISOString().slice(0, 10);
+    const confTodayJst = jstCalendarDay(nowUtc);
     /* 略称が収録内で重なる会議（FSE ×2・SEC ×2、実測 2026-12-29）は、その頁だけの
      * `<title>`/`og:title` がバイト一致になり、タブ・ブックマーク・検索結果・
      * 共有カードで別会議と区別できない。重なった略称の頁だけ title に正式名を添える。 */
@@ -5390,11 +5398,16 @@ export async function buildAll(
     /* 機械が最初に読む 1 枚と、人が開く口の一覧。索引（`llms.txt`）への道を
      * ここにも書く – クローラは頁より先に robots.txt を読む。 */
     write("robots.txt", toRobotsTxt(siteBaseUrl));
+    /* `lastmod` は頁と同じ暦日にする – 頁の末尾は「JST では 2027-01-01(金) 05:30」と
+     * 言うのに索引だけ UTC で `2026-12-31` と申告していた（実測 2026-12-31、固定時計
+     * `--now 2026-12-31T20:30:00Z` のビルドで 774 件すべて一日古い）。毎日の締切データ
+     * 更新は 05:17 JST（前日 20:17Z）に走るので、UTC で切ると公開物が恒常的に昨日の
+     * 日付を名乗る。 */
     write(
       "sitemap.xml",
       toSitemapXml(
         siteBaseUrl,
-        nowUtc.toISOString().slice(0, 10),
+        jstCalendarDay(nowUtc),
         confIndex.confs.map((e) => e.k),
       ),
     );
