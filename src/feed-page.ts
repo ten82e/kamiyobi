@@ -47,6 +47,7 @@ function kindBase(k: string): string {
 function card(item: FeedItem): string {
   const marks: string[] = [];
   if (item.e) marks.push("推定");
+  const word = item.n === 0 || item.n === 1 ? remaining(item.n) : "";
   /* 時刻未確認の語は画面・MCP と同じ正本入口（`timeUnconfirmedLabelJa`）から取る。
    * `upcoming.md` は日付列に「（時刻未確認）」を載せているが、この頁とその口
    * （`feed.json`）には確かさが伝わらず、固定時計ビルドの 30 日窓 262 件のうち
@@ -58,7 +59,7 @@ function card(item: FeedItem): string {
   const span = item.s ? `<span class="sp">${attr(item.s)}</span>` : "";
   const href = item.u ? attr(item.u) : "";
   const body = `
-      <span class="num"><b>${item.n === 0 ? "今日" : item.n}</b>${item.n === 0 ? "" : "<i>日後</i>"}</span>
+      <span class="num"><b>${word || item.n}</b>${word ? "" : "<i>日後</i>"}</span>
       <span class="main">
         <span class="kind">${attr(item.k)}${mark}</span>
         <span class="title">${attr(item.t)}</span>

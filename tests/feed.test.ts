@@ -417,6 +417,23 @@ describe("toTodayHtml", () => {
     expect(labeled).toContain("論文締切: Paper submission");
   });
 
+  it("今日と明日と2日後を同じ言い方で出す", () => {
+    const page = toTodayHtml(
+      buildFeed(
+        [
+          row({ start: new Date(Date.UTC(2026, 7, 9)) }),
+          row({ start: new Date(Date.UTC(2026, 7, 10)) }),
+          row({ start: new Date(Date.UTC(2026, 7, 11)) }),
+        ],
+        NOW,
+      ),
+    );
+    expect(page).toContain('<span class="num"><b>今日</b></span>');
+    expect(page).toContain('<span class="num"><b>明日</b></span>');
+    expect(page).not.toContain('<span class="num"><b>1</b><i>日後</i></span>');
+    expect(page).toContain('<span class="num"><b>2</b><i>日後</i></span>');
+  });
+
   it("生成時刻を渡すと頁の末尾が何時の写しかを言い、残りの日数の根拠も同じ時刻だと書く", () => {
     // 「今日」「明日」「N 日後」はビルドの時刻で決まる値なのに、`today.html` だけ
     // JST の暦日（`feed.today`）を書いていて生成時刻を書かなかった
