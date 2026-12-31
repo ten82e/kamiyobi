@@ -5268,7 +5268,7 @@ export async function buildAll(
   const upcomingMd = toUpcomingMd(records, nowUtc, upcomingDays使ふ);
   write("upcoming.md", upcomingMd);
   /* スマホで「次の締切」を 1 行見るだけの口。`upcoming.md` と同じ組から、今日から先の
-   * 30 日だけを数十 KB で出す（画面の 0.8 MB を埋め合わせに行かせない）。 */
+   * 30 日だけを数十 KB で出す（数百 KB の画面を埋め合わせに行かせない）。 */
   const feed = buildFeed(records, nowUtc, 30);
   write("feed.json", jsonCompact(feed));
   /* 読み物（`guide.html`）の数字も同じ組から – 合同開催の塊と締切の山を訪ねる。
@@ -5276,7 +5276,7 @@ export async function buildAll(
    * これが無いと「収録 N 会議」が `data.json`（`conf-index.json` と同じ直し、#1087）より減る。 */
   const guide = buildGuide(records, nowUtc, safeConfs);
   write("guide.json", jsonCompact(guide));
-  /* 1 会議を軽く開くための索引。`index.html` の 244 KB を待たせない。
+  /* 1 会議を軽く開くための索引。数百 KB の `index.html` を待たせない。
    * 収録一覧も渡す – 締切も会期も無い会議（常時受付ジャーナルなど）は
    * `records` に 1 行も残らないので、これが無いと索引から消える。 */
   const confIndex = buildConfIndex(records, nowUtc, safeConfs);
@@ -5374,7 +5374,7 @@ export async function buildAll(
      * 同じビルドの時刻で決まるので、同じ読みを渡す（暦日だけを掲げていた）。 */
     const confGeneratedAt = `${fmtUTC(nowUtc, "%Y-%m-%dT%H:%M:%SZ")}（JST では ${jstClock(nowUtc)}）`;
     /* `feed.json` をその場で抱えた 1 枚。`fetch` を待たないので、4G のスマホでも
-     * 1 往復で描き終わる（`index.html` の 0.8 MB とは別ルート）。 */
+     * 1 往復で描き終わる（gzip で数百 KB の `index.html` とは別ルート）。 */
     write("today.html", toTodayHtml(feed, siteBaseUrl, confGeneratedAt));
     /* 合同開催・締切の山・定番/穴場を数える読み物。`index.html` とは別の 1 往復で読める
      * （頁の gzip 実測は索引 `llms.txt` が測って書く）。 */
