@@ -361,3 +361,30 @@ it("public に並ぶ HTML は全て、<title> が頁ごとに違う", () => {
     `<title> が一致する頁がある`,
   ).toEqual([]);
 });
+
+/* 「学会を選ぶ読み物」（guide.html）へ誘う導線は三箇所（index.html の案内・guide.html 自身の
+ * 説明・llms.txt の案内）で「同じ週に同じ街で開かれる」と言っていた。塊は `src/guide.ts` の
+ * 連結（同じ街で会期が重なる物を推移的にまとめる）で作るので、週に収まらない実測が有る –
+ * 2026-12-31 固定時計ビルド（--now 2026-08-09T00:00:00Z）の Bremen の塊は
+ * 2026-08-13〜2026-08-21 の 9 暦日で、どの週にも入らない。頁の本文（`同じ街で日程が重なる
+ * 会議は行けば全部聴けます`）が既に正しい言い方所以、そこへ揃える。 */
+it("guide.html へ誘う導線は『同じ週』でなく会期の重複で言う", () => {
+  const 面: Array<[string, string]> = [
+    ["index.html の案内", page("index.html")],
+    ["guide.html", page("guide.html")],
+    ["llms.txt", readFileSync(join(site, "llms.txt"), "utf8")],
+  ];
+  const 導 = JSON.parse(readFileSync(join(site, "guide.json"), "utf8")) as {
+    clusters: Array<{ start: string; end: string; members: unknown[] }>;
+  };
+  expect(導.clusters.length, "guide.json に塊が並ぶ").toBeGreaterThan(0);
+  const 暦日 = (日: string): number => Date.parse(`${日}T00:00:00Z`);
+  const 週を越える = 導.clusters.filter((c) => (暦日(c.end) - 暦日(c.start)) / 86_400_000 + 1 > 7);
+  const 噓: string[] = [];
+  for (const [名, 文] of 面) {
+    /* 週に収まらない塊が一つでもある時、「同じ週」は噓になる。 */
+    if (週を越える.length > 0 && 文.includes("同じ週")) 噓.push(`${名}が同じ週を言う`);
+    if (!文.includes("同じ街で日程が重なる")) 噓.push(`${名}が会期の重複を言わない`);
+  }
+  expect(噓).toEqual([]);
+});

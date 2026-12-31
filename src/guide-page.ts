@@ -85,7 +85,7 @@ export function toGuideHtml(guide: Guide, baseUrl: string): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>🐴 学会を選ぶ読み物 — 合同開催と締切の山</title>
-<meta name="description" content="同じ週に同じ街で開かれる会議、1 日に最も重なる締切、定番・穴場・国内・論文誌の件数、ビザなしで行ける会期。採択率・参加費はこの表が持っていません。">
+<meta name="description" content="同じ街で日程が重なる会議、1 日に最も重なる締切、定番・穴場・国内・論文誌の件数、ビザなしで行ける会期。採択率・参加費はこの表が持っていません。">
 ${siteIconLink()}
 <link rel="canonical" href="${esc(canonical)}">
 <style>
