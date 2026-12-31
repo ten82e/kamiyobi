@@ -723,6 +723,9 @@ function 稀有な欄の實測(data: Record<string, unknown>): string {
  * 実測 87、'manual-required'(4,435) に対し 4,964、'unknown'(335) に対し 499。締切の総数も
  * 4,990 の申告に対し 5,384）。同じファイルが「数は語の側に付ける」と書いているので、
  * 語ごとに実数を添える本作りにする。
+ * 実数を添えても、語を離して置けば同じ嘘が出る（2026-12-31 実測: `provider_identity` の
+ * 直後に「締切 5,393 のうち 5,068 が持つ」と置いていたが、5,068 は `verification` を持つ
+ * 締切の数で、`provider_identity` を持つのは 750 だった）。2 つの数はそれぞれ語の直後に置く。
  */
 function 確認欄の數(data: Record<string, unknown> | null | undefined, 鍵: string): string {
   const 數 = (n: number): string => String(n).replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1,");
@@ -735,6 +738,15 @@ function 確認欄の數(data: Record<string, unknown> | null | undefined, 鍵: 
   if (鍵 === "has")
     return 數(
       締切.filter((d) => d.verification && Object.keys(d.verification as object).length > 0).length,
+    );
+  // `provider_identity` は `verification` の中の欄なので、母を `verification` に置く。
+  if (鍵 === "has-provider")
+    return 數(
+      締切.filter((d) => {
+        const 確認 = d.verification as Record<string, unknown> | undefined;
+        const 提供者 = 確認?.provider_identity as Record<string, unknown> | undefined;
+        return !!提供者 && Object.keys(提供者).length > 0;
+      }).length,
     );
   const [組, 値] = 鍵.includes(":") ? 鍵.split(":", 2) : ["status", 鍵];
   return 數(
@@ -4976,9 +4988,11 @@ export function toLlmsTxt(
       確認欄の數(data, "source_class:unknown") +
       ")（このビルドの実測。'unknown' は確かめた元が分からない行で、値を推測しない）。**数は語の側に付ける** – 並びだけを書くと、語を並べ替えた日に数が別の語に付く。`provider_identity` は {provider, providerKey, strength} で、`provider` は 'easychair'|'openreview'|'hotcrp'|'github-pages'|'acm'|'ieee'|'dedicated-domain'|'unknown'、`strength` は 'explicit'|'provider-scoped'|'dedicated-domain'|'weak'。このビルドの実測: 締切 " +
       確認欄の數(data, "total") +
-      " のうち " +
+      " のうち `verification` を持つのは " +
       確認欄の數(data, "has") +
-      " が持つ。",
+      "、うち `provider_identity` を持つのは " +
+      確認欄の數(data, "has-provider") +
+      "。",
     "      - superseded_deadlines: array：上書きされた古い締切の記録。{value, precision, source, supersededBy, reason, status, supersededAt, evidenceRef}。`reason` は 'manual-resolution'(" +
       來歷欄の實測(data, "sup-entry:manual-resolution") +
       ")|'official-extension'(" +
