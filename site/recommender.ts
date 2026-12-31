@@ -15095,6 +15095,22 @@ const Recommender = (() => {
     ["with a local event in", "現地開催:"],
     ["local event", "現地開催"],
     ["originally", "元は"],
+    /* 併催と形式の注記（固定時計ビルド実測 2026-12-31: `Co-located`・
+     * `オンライン / Co-located`・`IEEE PerCom Co-located`・
+     * `未定 (joint with SPM/SMI 2026)`・
+     * `オンライン / …, 中国 (format unconfirmed)` の 7 行は、すぐ隣の
+     * 未定・オンライン・国名が寄るのに注記だけ原語で残っていた。同じ括りの
+     * `(hybrid)`・`(with remote attendance)` は全体が寄っており、同じ一覧で
+     * 片方だけ日英混交だった。`併催` は src/model.ts が注記の種類として既に
+     * 使っている語。`形式未定` は同じ欄の TBD → 未定 と同じ組み立てにする。
+     * ここだけ `未確認` にすると、缺落欄の目印語（SPEC §7「未確認と出した行は
+     * そのまま検索できる」）が値の揃った行に撒ける。長い連句を先に
+     * 置く（`co-located with` は `co-located` の中に在る）。会議名の題名に
+     * 入る co-located（accml の副題）は開催地欄を通らないので不変。 */
+    ["co-located with", "併催:"],
+    ["joint with", "併催:"],
+    ["co-located", "併催"],
+    ["format unconfirmed", "形式未定"],
     ["in person", "対面"],
     ["in-person", "対面"],
     ["onsite", "対面"],

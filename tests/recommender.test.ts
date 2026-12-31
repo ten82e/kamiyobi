@@ -2447,6 +2447,27 @@ describe("分野の日本語表示名と検索語 (SPEC §7)", () => {
       );
     });
 
+    it("併催と形式の注記も開催形式の表示語に寄せる", () => {
+      // 固定時計ビルド実測 2026-12-31: `Co-located`・`オンライン / Co-located`・
+      // `IEEE PerCom Co-located`・smi/spm 2026 の `未定 (joint with …)`・
+      // cocoon 2022 の `オンライン / …, 中国 (format unconfirmed)` の 7 行は、
+      // 隣の 未定・オンライン・国名だけが寄って注記が原語のままだった
+      // （同じ括りの `(hybrid)` は (ハイブリッド) に寄っている）。
+      expect(R.placeJa("Co-located")).toBe("併催");
+      expect(R.placeJa("Online / Co-located")).toBe("オンライン / 併催");
+      expect(R.placeJa("IEEE PerCom Co-located")).toBe("IEEE PerCom 併催");
+      expect(R.placeJa("TBD (joint with SPM 2026)")).toBe("未定 (併催: SPM 2026)");
+      // 末尾カンマ句の併催（apnet 2024）。会場名側は従来どおり置換しない。
+      expect(R.placeJa("Sydney, Australia, co-located with SIGCOMM'24")).toBe(
+        "Sydney, Australia, 併催: SIGCOMM'24",
+      );
+      expect(R.placeJa("Online / Shenzhen, China (format unconfirmed)")).toBe(
+        "オンライン / Shenzhen, 中国 (形式未定)",
+      );
+      // 缺落欄の目印語 `未確認` は値の揃った行に撒かない（SPEC §7 の検査と対）。
+      expect(R.placeJa("Online / Hangzhou, China (format unconfirmed)")).not.toContain("未確認");
+    });
+
     it("上流の全角読点も一覧と同じ半角カンマに寄せる", () => {
       // 固定時計ビルド実測 2026-12-30: apbc の 2 版（Nanjing， China・
       // Hsinchu, Taiwan， China）だけ全角読点がそのまま出ていた。同じ開催地列の
