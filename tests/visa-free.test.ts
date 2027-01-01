@@ -113,6 +113,17 @@ describe("countryFromPlace", () => {
     expect(visaVerdict("P.R. China")).toEqual({ country: "China", free: false, stay: null });
   });
 
+  it("国名の ISO Alpha-2 表記も同じ国に寄せる", () => {
+    // 実測 2027-01-01 固定時計ビルド: date 2023 の `Antwerp, BE` 1 会期だけが
+    // 🛂 札の無い側に落ち、同じ街の concur 2023 `Antwerp, Belgium` は免除へ寄っていた。
+    expect(countryFromPlace("Antwerp, BE")).toBe("Belgium");
+    expect(visaVerdict(countryFromPlace("Antwerp, BE") ?? undefined)).toEqual({
+      country: "Belgium",
+      free: true,
+      stay: "90 日",
+    });
+  });
+
   it("別名を濁点・句点抜きに畳んだとき、同じ綴りが別の国へ寄らない", () => {
     // 畳んだ先が同じ別名は最初の 1 件だけを拾うので、別の国に寄せる綴りが混ざった時点で
     // 落ちるようにする（`turkey` と `türkiye` のように同じ国同士だけを重ねる）。

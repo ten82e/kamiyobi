@@ -52,6 +52,11 @@ export const COUNTRY_ALIASES: Record<string, string> = {
   "the netherlands": "Netherlands",
   greece: "Greece",
   belgium: "Belgium",
+  /* 国名を ISO Alpha-2 で書いた上流入力。`BE` は会場名の末尾に立ち、ほかに同じ
+   * 意味で末尾へ来る国名略号は無い（実測 2027-01-01 固定時計ビルド: date 2023 の
+   * `Antwerp, BE` 1 会期だけが 🛂 札の無い側に落ち、同じ街の `Antwerp, Belgium` は
+   * 免除へ寄っていた）。 */
+  be: "Belgium",
   ireland: "Ireland",
   sweden: "Sweden",
   hungary: "Hungary",
