@@ -73,12 +73,15 @@ function card(item: FeedItem): string {
 
 export function toTodayHtml(feed: Feed, baseUrl = "", generatedAt = ""): string {
   const kinds = [...new Set(feed.items.map((i) => kindBase(i.k)))].filter(Boolean);
+  /* 効いている札は `.chip.on` の塗りだけで示していた（実測 2027-01-01 – 固定時計ビルド）。
+   * 塗りは目に見える人にだけ伝わる合図なので、`aria-pressed` を同じボタンに出す
+   * （`index.html` の「締切まで 7 日以内」などのボタンと同じ約束）。 */
   const chips = ["すべて", ...kinds]
     .map(
       (k, index) =>
         `<button class="chip${index === 0 ? " on" : ""}" data-filter="${
           index === 0 ? "" : attr(k)
-        }" type="button">${attr(k)}</button>`,
+        }" type="button" aria-pressed="${index === 0 ? "true" : "false"}">${attr(k)}</button>`,
     )
     .join("");
   const today = feed.today;
@@ -137,7 +140,7 @@ footer a{color:var(--dim)}
     <h1>近い締切</h1>
     <span class="t">${attr(today)} ・ ${count} 件</span>
   </div>
-  <div class="chips">${chips}</div>
+  <div class="chips" role="group" aria-label="予定の種類で絞り込む">${chips}</div>
 </header>
 <ul id="list">
 ${feed.items.map(card).join("\n")}
@@ -167,8 +170,10 @@ ${feed.items.map(card).join("\n")}
     chip.addEventListener("click", function () {
       document.querySelectorAll(".chip").forEach(function (c) {
         c.classList.remove("on");
+        c.setAttribute("aria-pressed", "false");
       });
       chip.classList.add("on");
+      chip.setAttribute("aria-pressed", "true");
       var want = chip.getAttribute("data-filter");
       var shown = 0;
       items.forEach(function (li) {

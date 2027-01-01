@@ -381,12 +381,35 @@ describe("toTodayHtml", () => {
   });
 
   it("上部の札は「すべて」と載っている種類だけ", () => {
-    expect(html).toContain('<button class="chip on" data-filter="" type="button">すべて</button>');
     expect(html).toContain(
-      '<button class="chip" data-filter="Paper Submission" type="button">Paper Submission</button>',
+      '<button class="chip on" data-filter="" type="button" aria-pressed="true">すべて</button>',
+    );
+    expect(html).toContain(
+      '<button class="chip" data-filter="Paper Submission" type="button" aria-pressed="false">Paper Submission</button>',
     );
     expect(html.match(/data-filter="/g)?.length).toBe(2);
     expect(html).toContain('<li data-kind="Paper Submission">');
+  });
+
+  it("効いている札が塗り以外にも出る（クラスだけだった – 目に見えない人には無かった）", () => {
+    /* `.chip.on` の背景色だけが合図で、スクリーンリーダーではどの札が効いているか
+     * 分からなかった（`index.html` の「締切まで 7 日以内」などは `aria-pressed` を
+     * 出している）。実測 2027-01-01 – 固定時計ビルドの `today.html` に属性が無かった。
+     * 札の塊が何をする物かも名前が無かったので、群の名前を同じ場所に出す。 */
+    expect(html.match(/aria-pressed="true"/g)?.length).toBe(1);
+    expect(html.match(/aria-pressed="false"/g)?.length).toBe(1);
+    expect(html).toContain('<div class="chips" role="group" aria-label="予定の種類で絞り込む">');
+    // クリックで移る側も同じ属性を保つ – 塗だけ直して属性を古いままにしない。
+    const 押した時 = html.slice(
+      html.indexOf('chip.addEventListener("click"'),
+      html.indexOf("empty.hidden"),
+    );
+    expect(押した時, "外れる札の aria-pressed を戻していない").toContain(
+      'setAttribute("aria-pressed", "false")',
+    );
+    expect(押した時, "押した札の aria-pressed を立てていない").toContain(
+      'setAttribute("aria-pressed", "true")',
+    );
   });
 
   it("上流の呼び名が続く行も同じ種の札で絞れる（カードの表示は長い形のまま）", () => {
@@ -408,7 +431,7 @@ describe("toTodayHtml", () => {
     // 札は語の種別だけ – 呼び名付きの札は立たない。
     expect(labeled.match(/data-filter="/g)?.length).toBe(2);
     expect(labeled).toContain(
-      '<button class="chip" data-filter="論文締切" type="button">論文締切</button>',
+      '<button class="chip" data-filter="論文締切" type="button" aria-pressed="false">論文締切</button>',
     );
     expect(labeled).not.toContain('data-filter="論文締切: Paper submission"');
     // 両方のカードが同じ `data-kind` を指す – 1 つの札で 2 枚とも出る。
