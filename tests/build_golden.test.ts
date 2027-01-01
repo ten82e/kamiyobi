@@ -6092,7 +6092,7 @@ it("使われない位置引数は黙つて捨てない（第 1021 回）", () =
       const 鳴いた = spy.mock.calls.filter((c) => String(c[0]).includes("warning")).length;
       expect(鳴いた, `${JSON.stringify(argv)} の餘分な引數を默つて捨てた`).toBe(1);
       expect(String(spy.mock.calls[0]?.[0]), "どれを無視するか書いていない").toContain(
-        "使はれません",
+        "このコマンドでは使いません",
       );
     }
     /* **予約された位置**（reverify・evidence の動作）は warning を出さない。 */

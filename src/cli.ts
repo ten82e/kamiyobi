@@ -1928,7 +1928,7 @@ export function parseArgs(argv: string[] | null | undefined): CliArgs {
   const 使はぬ位置 = positionals.slice(予約);
   if (使はぬ位置.length > 0) {
     process.stderr.write(
-      `warning: ${使はぬ位置.map((p) => JSON.stringify(p)).join("・")} は此のコマンドでは使はれません（無視します）\n`,
+      `warning: ${使はぬ位置.map((p) => JSON.stringify(p)).join("・")} はこのコマンドでは使いません（無視します）\n`,
     );
   }
   const reverifyAction = command === "reverify" ? positionals[1] : undefined;

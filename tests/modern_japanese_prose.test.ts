@@ -61,6 +61,7 @@ const 見るファイル = [
   "site/submission-identity.ts",
   "site/topic-aliases.ts",
   "src/build.ts",
+  "src/cli.ts",
   "src/mcp.ts",
 ];
 
