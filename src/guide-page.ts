@@ -55,11 +55,14 @@ export function toGuideHtml(guide: Guide, baseUrl: string): string {
     const where = [c.city, c.country ? Recommender.placeJa(c.country) : ""]
       .filter(Boolean)
       .join("、");
+    /* メンバーは同じビルドで必ず出る 1 会議ぶん静的頁へ直接繋ぐ。conf.html?k= は
+     * JS で HEAD 1 往復して c-page/ へ飛ぶ殻なので、JS の無い読み手は「読み込み中…」で
+     * 止まる（2027-01-01 実測: guide.html の会議リンク 77 本が全部その殻行き）。 */
     return `<li>
       <span class="n">${c.members.length} 本</span>
       <strong>${esc(where)}</strong>
       <span class="when">${esc(span)}</span>
-      <ul class="who">${c.members.map((m) => `<li><a href="conf.html?k=${esc(m.k)}">${esc(m.n)}</a></li>`).join("")}</ul>
+      <ul class="who">${c.members.map((m) => `<li><a href="c-page/${esc(m.k)}.html">${esc(m.n)}</a></li>`).join("")}</ul>
       ${c.rank ? `<p class="rank">${esc(c.rank)}</p>` : ""}
     </li>`;
   });

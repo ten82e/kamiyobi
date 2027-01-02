@@ -388,3 +388,30 @@ it("guide.html へ誘う導線は『同じ週』でなく会期の重複で言�
   }
   expect(噓).toEqual([]);
 });
+
+/* guide.html の塊メンバーの会議リンクは `conf.html?k=<key>` を指していた。conf.html は
+ * JS で HEAD を 1 往復して c-page/ へ飛ぶだけの殻で、JS を動かさない読み手（クローラ・
+ * リーダー環境・fetch を止めたブラウザ）は「読み込み中…」のまま止まる。1 会議ぶん静的頁
+ * `c-page/<key>.html` は同じビルドで全会議に必ず出る（build.ts が confIndex.confs を周る）
+ * ので、殻を飛ばして直接繋ぐ。2027-01-01 固定時計ビルド実測: guide.html の会議リンク
+ * 77 本がすべて JS 無しでは着地しない殻行きで、うち 77 本全部に対応する c-page が実在。 */
+it("guide.html の会議リンクは JS の往復無しで着地する静的頁を指す", () => {
+  const html = page("guide.html");
+  const lists = [...html.matchAll(/<ul class="who">([\s\S]*?)<\/ul>/g)];
+  expect(lists.length, "塊のメンバー一覧が無い").toBeGreaterThan(0);
+  const links: string[] = [];
+  for (const m of lists) {
+    for (const a of m[1].matchAll(/<a href="([^"]+)">/g)) links.push(a[1]);
+  }
+  const 導 = JSON.parse(readFileSync(join(site, "guide.json"), "utf8")) as {
+    clusters: Array<{ members: Array<{ k: string }> }>;
+  };
+  const 総 = 導.clusters.reduce((n, c) => n + c.members.length, 0);
+  expect(links.length, "メンバーの数とリンクの数が違う").toBe(総);
+  const 殻 = links.filter((h) => h.startsWith("conf.html"));
+  expect(殻, `JS が無いと着地しない殻行きのリンク: ${殻.join(" / ")}`).toEqual([]);
+  const 壊 = links.filter((h) => !/^c-page\/[a-z0-9][a-z0-9.-]*\.html$/.test(h));
+  expect(壊, `静的頁の形でないリンク: ${壊.join(" / ")}`).toEqual([]);
+  const 無し = [...new Set(links)].filter((h) => !existsSync(join(site, h)));
+  expect(無し, `リンク先がビルドに無い: ${無し.join(" / ")}`).toEqual([]);
+});
