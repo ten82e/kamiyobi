@@ -193,6 +193,29 @@ describe("索引が収録範囲を実測で言う（第 291 回）", () => {
       `items に出る鍵が索引に説明なし: ${未記載.join("・")}（鍵を足すときは索引の行も直す）`,
     ).toEqual([]);
   });
+
+  it("`s` の付き方が索引に書いてある – 1 日の会期には `s` が付かない（第 930 回）", () => {
+    /* 実測 2027-01-02 公開サイト: 会期行（`v` 付き）28 件のうち 6 件（JVAC2027・PEPM 2027・
+     * PARMA-DITAM 2027・AccML 2027・IEEEBC27・GreenAI2027）に `s` が無かった。みな上流で
+     * `single-day` の 1 日の会期で、生成側（`src/feed.ts`）は開始日と終了日が同じ行に `s` を
+     * 付けない。索引はその例外を書かず「`s` はその行の日付の範囲（締切行には付けない）」と
+     * だけ述べ、索引だけで読む機械には 1 日の会期に `s` が付かないとは決まっていなかった。 */
+    const line = indexLine("feed.json");
+    const feed = json("feed.json") as {
+      items: Array<{ v?: boolean; s?: string; d: string; t?: string }>;
+    };
+    for (const item of feed.items)
+      if (item.s !== undefined)
+        expect(item.v, `s 付きの ${item.t} が会期行でない（生成側の規則が変わった）`).toBe(true);
+    const 一日の会期 = feed.items.filter((it) => it.v && it.s === undefined).length;
+    if (一日の会期 === 0) return; // 窓に 1 日の会期が無い月は確かめる物がない
+    const s句 = line.match(/`s` は[^。]*/)?.[0] ?? "";
+    expect(s句, "索引の feed.json 行に `s` の説明が無い").not.toBe("");
+    expect(
+      s句,
+      `1 日の会期 ${一日の会期} 件が s 無しで出るが、索引の s 句にその付き方の宣言が無い`,
+    ).toContain("1 日");
+  });
 });
 
 it("索引が、カレンダーの購読先の URL を言う（第 877 回）", () => {

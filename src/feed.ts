@@ -29,7 +29,7 @@ export interface FeedItem {
   n: number;
   /** 種別の語（「論文締切」「開催」など）。 */
   k: string;
-  /** 会期の範囲（分かる時だけ）。 */
+  /** 会期の範囲（2 日以上行く行だけ。1 日の会期には付かず、`d` の日がその日）。 */
   s?: string;
   /** 開催地（分かる時だけ）。画面・`upcoming.md`・ICS と同じ日本語に寄せた表記。 */
   p?: string;
