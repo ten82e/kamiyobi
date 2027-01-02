@@ -38,7 +38,7 @@ import { recommendationAxes, type SourceFreshness } from "../site/recommendation
 import { buildConfIndex } from "./conf-index.ts";
 import { toConfHtml } from "./conf-page.ts";
 import { confStaticPath, duplicatedConfAbbrevs, toConfStaticHtml } from "./conf-static.ts";
-import { buildFeed } from "./feed.ts";
+import { buildFeed, FEED_WINDOW_DAYS } from "./feed.ts";
 import { toTodayHtml } from "./feed-page.ts";
 import { buildGuide } from "./guide.ts";
 import { toGuideHtml } from "./guide-page.ts";
@@ -531,14 +531,21 @@ const LLMS_OUTPUT_NOTES_JA: Record<string, string> = {
     "`upcoming.md` と同じ表を、ブラウザでそのまま読める形にしたもの（第 263 回）。" +
     "Markdown の方は機械が読む用のまま残してある。",
   "today.html":
-    "スマホで気軽に開く 1 枚。今日から 30 日先までの締切と会期だけを、日の近い順にカードで並べる。" +
+    "スマホで気軽に開く 1 枚。" +
+    `今日から ${FEED_WINDOW_DAYS} 日先までの締切と会期だけを、日の近い順にカードで並べる。` +
     "`index.html`{{index.html}}と `data.json`{{data.json}}を待たず、この頁だけで中身を持って、" +
     "4G の回線で 1 往復{{today.html}}で描き終わる。`upcoming.html` が「表を全部読む」頁なのに対し、" +
     "こちらは「今日何をするか」だけを見る頁。頁の末尾に生成時刻（何時の写しか）を書き、" +
     "「今日」「N 日後」はその時刻から数えた値だと自分で言う。",
   "feed.json":
-    "`today.html` が抱えるのと同じ中身を、単独で読める形にしたもの（`generated_at`・`today`・" +
-    "`items` の締切と会期）。`items[]` は `t`（名前）・`u`（行き先）・`d`（予定の日 – 時刻の" +
+    "`today.html` が抱えるのと同じ中身を、単独で読める形にしたもの（`generated_at`・`note`・" +
+    "`days`・`today`・`items` を並べ、`items` が締切と会期の一覧）。" +
+    "`days` はこの口が抱える窓の日数（" +
+    FEED_WINDOW_DAYS +
+    " 日）で、`items` には今日から `days` 日先までの日だけが入る – " +
+    "窓より先の日付はここには無い。収録している今後の日付は `deadlines.ics`、版と締切の" +
+    "全部は `data.json` にある。" +
+    "`items[]` は `t`（名前）・`u`（行き先）・`d`（予定の日 – 時刻の" +
     "分かる行は JST の暦日、時刻未確認の締切は公式に出た日そのもの。`deadlines.ics` と同じ日）・" +
     "`n`（残りの日数、今日を 0）・`k`（種別）を短く持つ。`p`（開催地 – 分かる時だけ、" +
     "画面や `upcoming.md` と同じ日本語に寄せた表記）・`r`（ランクの短い要約、例: `CCF B・CORE A` " +
@@ -5269,8 +5276,9 @@ export async function buildAll(
   const upcomingMd = toUpcomingMd(records, nowUtc, upcomingDays使ふ);
   write("upcoming.md", upcomingMd);
   /* スマホで「次の締切」を 1 行見るだけの口。`upcoming.md` と同じ組から、今日から先の
-   * 30 日だけを数十 KB で出す（数百 KB の画面を埋め合わせに行かせない）。 */
-  const feed = buildFeed(records, nowUtc, 30);
+   * 窓（`FEED_WINDOW_DAYS` 日）だけを数十 KB で出す（数百 KB の画面を埋め合わせに
+   * 行かせない）。窓の日数は索引 `llms.txt` の説明が書く数と同一の定数。 */
+  const feed = buildFeed(records, nowUtc, FEED_WINDOW_DAYS);
   write("feed.json", jsonCompact(feed));
   /* 読み物（`guide.html`）の数字も同じ組から – 合同開催の塊と締切の山を訪ねる。
    * 収録一覧も渡す – 締切も会期も無い会議は `records` に 1 行も残らないので、

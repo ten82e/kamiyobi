@@ -194,6 +194,47 @@ describe("索引が収録範囲を実測で言う（第 291 回）", () => {
     ).toEqual([]);
   });
 
+  it("`feed.json` の窓（`days`）を索引と自分の note の両方が言う（第 932 回）", () => {
+    /* 実測 2027-01-02 固定時計ビルド: `feed.json` は 2026-08-09 〜 2026-09-08 の 262 件
+     * （`days` = 30）だけを載せていたが、自分自身の note は「今日から先の締切と会期だけを
+     * 並べた軽い口」と言って窓の切れ目を言わず、索引の feed.json 行も `generated_at`・
+     * `today`・`items` の 3 鍵を並べて、実在する `days` を挙げていなかった。同じ索引の
+     * `deadlines.ics` 行は収録範囲（1,138 件・2026-08-09 〜 2028-02-14）を実測で書くので、
+     * 軽い口を選んだ機械は「この 262 件が収録の将来の全部」と読んでしまう。 */
+    const feed = json("feed.json") as {
+      days: number;
+      today: string;
+      note: string;
+      items: Array<{ d: string }>;
+    };
+    expect(feed.items.length, "この検査の前提（feed.json に item が載っていない）").toBeGreaterThan(
+      50,
+    );
+    expect(feed.days, "feed.json の days が窓として使えない値になった").toBeGreaterThan(0);
+    const 末日 = feed.items.reduce((a, b) => (a.d > b.d ? a : b)).d;
+    const 窓の日数 = Math.round(
+      (Date.parse(`${末日}T00:00:00Z`) - Date.parse(`${feed.today}T00:00:00Z`)) / 86_400_000,
+    );
+    expect(窓の日数, `items の末日 ${末日} が窓（${feed.days} 日）と食い違う`).toBeLessThanOrEqual(
+      feed.days,
+    );
+    /* 窓が実際に何かを切っている時だけ意味のある申告 – 収録の将来の日（`deadlines.ics`）が
+     * 窓の先まで無いなら、この行は確かめる物がない。 */
+    if (icsDays().last.localeCompare(末日) <= 0) return;
+    const line = indexLine("feed.json");
+    expect(line, "索引の feed.json 行が `days` の鍵を挙げていない").toContain("`days`");
+    expect(
+      line,
+      `items は ${feed.today} から ${末日}（${窓の日数} 日）まで、収録の将来の日は ${
+        icsDays().last
+      } まで – 索引の feed.json 行に窓の長さが宣言されていない`,
+    ).toContain(`${feed.days} 日`);
+    expect(
+      feed.note,
+      `feed.json 自身の note に窓の長さ（実測 ${feed.days} 日）が書いていない`,
+    ).toContain(`${feed.days} 日`);
+  });
+
   it("`s` の付き方が索引に書いてある – 1 日の会期には `s` が付かない（第 930 回）", () => {
     /* 実測 2027-01-02 公開サイト: 会期行（`v` 付き）28 件のうち 6 件（JVAC2027・PEPM 2027・
      * PARMA-DITAM 2027・AccML 2027・IEEEBC27・GreenAI2027）に `s` が無かった。みな上流で

@@ -98,15 +98,29 @@ function rankShort(rank: unknown): string {
 }
 
 /**
+ * 「今日から何日先まで」を出す口（`feed.json`・`today.html`）の窓。既定は 30 日 —
+ * スマホで見る人が一度に気にする範囲に合わせる（1 年先まで入れると件数だけで重くなる）。
+ * 窓の日数を数える組みはこの定数だけを見る（索引 `llms.txt` の説明もこれを読む）。
+ * 実数を書き写した箇所は 2026-12-19 の gzip 実測と同じ仕方で古くなる。
+ */
+export const FEED_WINDOW_DAYS = 30;
+
+/**
  * `feed.json` の中身を組む。
  *
- * `days` は「今日から何日先まで」か。既定は 30 日 — スマホで見る人が一度に
- * 気にする範囲に合わせる（1 年先まで入れると件数だけで重くなる）。
+ * `days` は「今日から何日先まで」か（既定は `FEED_WINDOW_DAYS`）。
  */
-export function buildFeed(records: DataRecord[] | null | undefined, now: Date, days = 30): Feed {
+export function buildFeed(
+  records: DataRecord[] | null | undefined,
+  now: Date,
+  days = FEED_WINDOW_DAYS,
+): Feed {
   const today = jstDay(now);
   const rawDays = Number(days);
-  const span = Number.isFinite(rawDays) && Number.isInteger(rawDays) && rawDays > 0 ? rawDays : 30;
+  const span =
+    Number.isFinite(rawDays) && Number.isInteger(rawDays) && rawDays > 0
+      ? rawDays
+      : FEED_WINDOW_DAYS;
   const items: FeedItem[] = [];
   for (const rec of records ?? []) {
     if (!rec || typeof rec !== "object") continue;
@@ -174,11 +188,12 @@ export function buildFeed(records: DataRecord[] | null | undefined, now: Date, d
   return {
     generated_at: now.toISOString(),
     note:
-      "今日から先の締切と会期だけを、日の近い順に並べた軽い口。" +
+      `今日から ${span} 日先までの締切と会期だけを、日の近い順に並べた軽い口。` +
+      `${span} 日より先の日はこの口に入らない – 収録している今後の日付は deadlines.ics、` +
+      "版と締切の全部は data.json にある。" +
       "日付は日本時間の暦日で、時刻の出ていない締切は公式に出た日そのもの。" +
       "日付のみ（時刻未確認）の締切の行には z が付く。" +
-      "残り（n）は今日を 0 とした日数。" +
-      "同じ内容の全部版は data.json と upcoming.md にある。",
+      "残り（n）は今日を 0 とした日数。",
     days: span,
     today,
     items,
